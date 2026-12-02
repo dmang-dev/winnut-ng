@@ -4,6 +4,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.0.0-beta.2] - 2026-12-02
+
 ### Added
 - Event actions (upstream #92, #68, discussion #236). **Settings → Actions** runs a program, calls a webhook or sends an email when a UPS goes on battery, comes back on mains, runs low, needs a new battery, is overloaded, gets an FSD, loses or regains its connection, or when a shutdown countdown starts or is cancelled:
   - Each action can be limited to some UPSes and can wait first, and is called off if the condition clears in the meantime.
@@ -116,7 +118,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-beta.1...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-beta.2...HEAD
+[3.0.0-beta.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-beta.1...v3.0.0-beta.2
 [3.0.0-beta.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.4...v3.0.0-beta.1
 [3.0.0-alpha.4]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.3...v3.0.0-alpha.4
 [3.0.0-alpha.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.2...v3.0.0-alpha.3

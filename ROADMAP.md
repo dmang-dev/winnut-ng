@@ -7,7 +7,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0-alpha.3 | Make shutdown decisions trustworthy | Released |
 | 3.0.0-alpha.4 | Harden the NUT client | Released |
 | 3.0.0-beta.1 | Windows service mode | Released |
-| 3.0.0-beta.2 | Event actions and outage history | Planned |
+| 3.0.0-beta.2 | Event actions and outage history | Released |
 | 3.0.0 | Per-UPS power policy | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
@@ -42,7 +42,7 @@ The biggest gap among Windows NUT clients and the most requested feature (upstre
 - The MSI offers "Install as a service". Without it, the per-user tray mode stays.
 - With nobody logged in, the service acts on its own. With users logged in, every session's tray app shows the countdown.
 
-## 3.0.0-beta.2: event actions and outage history
+## 3.0.0-beta.2: event actions and outage history (released)
 
 Design (agreed): [docs/design-beta.2.md](docs/design-beta.2.md).
 
