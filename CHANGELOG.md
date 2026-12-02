@@ -4,6 +4,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- Shutdown limits per UPS. The limits on the Shutdown page are now the defaults, and a UPS that powers this computer can have its own on the UPSes page: charge, runtime, time on battery, the low-battery flag, FSD, estimated values and the server-lost fail-safe. Settings files from earlier versions keep their limits as the defaults.
+
 ## [3.0.0-beta.2] - 2026-12-02
 
 ### Added

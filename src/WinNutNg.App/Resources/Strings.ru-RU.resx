@@ -682,6 +682,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="LastUpdated" xml:space="preserve">
     <value>Обновлено: {0}</value>
   </data>
+  <data name="Limits_Own" xml:space="preserve">
+    <value>Свои пределы вместо пределов по умолчанию со страницы «Выключение»</value>
+  </data>
   <data name="LogLevel_Debug" xml:space="preserve">
     <value>Отладка (всё)</value>
   </data>
@@ -756,6 +759,9 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Power_Countdown" xml:space="preserve">
     <value>Обратный отсчёт</value>
+  </data>
+  <data name="Power_Defaults_Help" xml:space="preserve">
+    <value>Это пределы по умолчанию для каждого ИБП, питающего этот компьютер. У ИБП могут быть свои пределы на странице «ИБП».</value>
   </data>
   <data name="Power_ForceClose" xml:space="preserve">
     <value>Закрывать приложения, не дожидаясь их</value>

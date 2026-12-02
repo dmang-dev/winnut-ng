@@ -103,6 +103,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
         }
 
         var settings = _settings();
+        var limits = settings.LimitsFor(profile);
         PendingShutdown? started = null;
         PendingShutdown? upgraded = null;
         ShutdownCancellation? cancelled = null;
@@ -112,7 +113,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
             if (snapshot.IsStale)
             {
                 // The server is up but has lost the UPS: as blind as having lost the server.
-                ArmServerLostLocked(profile, snapshot, settings);
+                ArmServerLostLocked(profile, snapshot, limits);
             }
             else
             {
@@ -134,7 +135,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
                     cancelled = new ShutdownCancellation(pending, r);
                 }
                 else if (pending.CanCancel && !_executed
-                         && ShutdownPolicy.Evaluate(snapshot, settings) is var stronger and not ShutdownTrigger.None
+                         && ShutdownPolicy.Evaluate(snapshot, limits) is var stronger and not ShutdownTrigger.None
                          && !ShutdownPolicy.CanBeCancelledByUser(stronger))
                 {
                     // FSD or low battery arrived during a countdown the user could cancel: they no longer can.
@@ -144,7 +145,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
 
             if (_pending is null)
             {
-                var trigger = ShutdownPolicy.Evaluate(snapshot, settings);
+                var trigger = ShutdownPolicy.Evaluate(snapshot, limits);
                 if (trigger != ShutdownTrigger.None && !IsSuppressedLocked(profile.Id, trigger))
                 {
                     started = StartLocked(profile, trigger, settings);
@@ -172,7 +173,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
 
     /// <summary>
     /// The monitor lost its connection. If the UPS was last seen on battery and the fail-safe is on, a countdown starts
-    /// unless the server answers again within <see cref="PowerSettings.ServerLostSeconds"/>.
+    /// unless the server answers again within the UPS's <see cref="ShutdownLimits.ServerLostSeconds"/>.
     /// </summary>
     public void ReportConnectionLost(UpsProfile profile, UpsSnapshot? lastSnapshot)
     {
@@ -182,10 +183,10 @@ public sealed partial class ShutdownCoordinator : IDisposable
             return;
         }
 
-        var settings = _settings();
+        var limits = _settings().LimitsFor(profile);
         lock (_sync)
         {
-            ArmServerLostLocked(profile, lastSnapshot, settings);
+            ArmServerLostLocked(profile, lastSnapshot, limits);
         }
     }
 
@@ -289,16 +290,16 @@ public sealed partial class ShutdownCoordinator : IDisposable
         }
     }
 
-    private void ArmServerLostLocked(UpsProfile profile, UpsSnapshot lastSnapshot, PowerSettings settings)
+    private void ArmServerLostLocked(UpsProfile profile, UpsSnapshot lastSnapshot, ShutdownLimits limits)
     {
-        if (settings.ServerLostSeconds <= 0 || !lastSnapshot.IsOnBattery || _lostTimers.ContainsKey(profile.Id))
+        if (limits.ServerLostSeconds <= 0 || !lastSnapshot.IsOnBattery || _lostTimers.ContainsKey(profile.Id))
         {
             return;
         }
 
-        LogServerLostArmed(profile.Title, settings.ServerLostSeconds);
+        LogServerLostArmed(profile.Title, limits.ServerLostSeconds);
         _lostTimers[profile.Id] = _time.CreateTimer(
-            _ => OnServerLost(profile), null, TimeSpan.FromSeconds(settings.ServerLostSeconds), Timeout.InfiniteTimeSpan);
+            _ => OnServerLost(profile), null, TimeSpan.FromSeconds(limits.ServerLostSeconds), Timeout.InfiniteTimeSpan);
     }
 
     private void DisarmServerLostLocked(Guid profileId)

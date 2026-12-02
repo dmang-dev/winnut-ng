@@ -374,5 +374,7 @@
   "Validate_EmailPort465": "Port 465 wird nicht unterstützt (Aktion „{0}“). Verwenden Sie Port 587 mit STARTTLS.",
   "Validate_EmailFrom": "Geben Sie eine gültige Absenderadresse für die Aktion „{0}“ ein.",
   "Validate_EmailTo": "Geben Sie gültige Empfängeradressen für die Aktion „{0}“ ein.",
-  "Validate_EmailPassword": "Geben Sie das Passwort für die Aktion „{0}“ ein oder lassen Sie den Benutzernamen leer."
+  "Validate_EmailPassword": "Geben Sie das Passwort für die Aktion „{0}“ ein oder lassen Sie den Benutzernamen leer.",
+  "Power_Defaults_Help": "Dies sind die Standardgrenzwerte für jede USV, die diesen Computer versorgt. Eine USV kann auf der Seite „USVs“ eigene haben.",
+  "Limits_Own": "Eigene Grenzwerte statt der Standardwerte von der Seite „Herunterfahren“ verwenden"
 }

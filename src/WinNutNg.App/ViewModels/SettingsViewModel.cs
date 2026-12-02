@@ -23,11 +23,12 @@ public sealed partial class SettingsViewModel : ObservableObject
     public SettingsViewModel(AppSettings working, bool serviceMode = false, Func<EventAction, Task<ActionNotice>>? testAction = null)
     {
         Working = working;
+        DefaultLimits = working.Power.Defaults;
         IsServiceMode = serviceMode;
         _testAction = testAction;
         foreach (var profile in working.Ups)
         {
-            Profiles.Add(new UpsProfileViewModel(profile));
+            Profiles.Add(new UpsProfileViewModel(profile, () => DefaultLimits));
         }
 
         foreach (var action in working.Actions)
@@ -117,6 +118,9 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public PowerSettings Power => Working.Power;
 
+    /// <summary>The limits on the Shutdown page, for every UPS without its own. Written back by <see cref="Build"/>.</summary>
+    public ShutdownLimits DefaultLimits { get; }
+
     public DisplaySettings Display => Working.Display;
 
     public GeneralSettings General => Working.General;
@@ -153,7 +157,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     public void AddProfile()
     {
-        var vm = new UpsProfileViewModel(new UpsProfile { PowersThisComputer = Profiles.Count == 0 });
+        var vm = new UpsProfileViewModel(new UpsProfile { PowersThisComputer = Profiles.Count == 0 }, () => DefaultLimits);
         Profiles.Add(vm);
         SelectedProfile = vm;
     }
@@ -337,6 +341,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
 
         Working.Actions = Actions.Select(a => a.Model).ToList();
+        Working.Power.Defaults = DefaultLimits;
         return Working.Normalize();
     }
 
@@ -401,9 +406,29 @@ public sealed partial class SettingsViewModel : ObservableObject
 }
 
 /// <summary>Write-through wrapper so the list title updates while typing.</summary>
-public sealed class UpsProfileViewModel(UpsProfile model) : ObservableObject
+public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> defaultLimits) : ObservableObject
 {
     public UpsProfile Model { get; } = model;
+
+    /// <summary>This UPS's own shutdown limits; null while it uses the defaults.</summary>
+    public ShutdownLimits? Limits => Model.Limits;
+
+    /// <summary>Choosing own limits starts from a copy of the defaults as they are now.</summary>
+    public bool HasOwnLimits
+    {
+        get => Model.Limits is not null;
+        set
+        {
+            if (value == HasOwnLimits)
+            {
+                return;
+            }
+
+            Model.Limits = value ? defaultLimits().Clone() : null;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(Limits));
+        }
+    }
 
     public string Title => Model.Title;
 

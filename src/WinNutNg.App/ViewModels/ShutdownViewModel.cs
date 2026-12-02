@@ -145,19 +145,20 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
     private string BuildReason()
     {
         var ups = _findUps(Pending.ProfileId);
+        var limits = ups is null ? _settings.Defaults : _settings.LimitsFor(ups.Profile);
         var charge = ups?.ChargeText ?? "—";
         var runtime = ups?.Snapshot?.BatteryRuntime is { } r ? UpsViewModel.FormatDuration(r) : "—";
         return Pending.Trigger switch
         {
             ShutdownTrigger.ForcedShutdown => Loc.Format("Reason_Fsd", Pending.UpsTitle),
             ShutdownTrigger.LowBatteryFlag => Loc.Format("Reason_LowBattery", Pending.UpsTitle, charge, runtime),
-            ShutdownTrigger.ChargeBelowThreshold => Loc.Format("Reason_Charge", Pending.UpsTitle, charge, _settings.BatteryChargeFloorPercent),
+            ShutdownTrigger.ChargeBelowThreshold => Loc.Format("Reason_Charge", Pending.UpsTitle, charge, limits.BatteryChargeFloorPercent),
             ShutdownTrigger.RuntimeBelowThreshold => Loc.Format("Reason_Runtime", Pending.UpsTitle, runtime,
-                UpsViewModel.FormatDuration(TimeSpan.FromSeconds(_settings.RuntimeFloorSeconds))),
+                UpsViewModel.FormatDuration(TimeSpan.FromSeconds(limits.RuntimeFloorSeconds))),
             ShutdownTrigger.TimeOnBattery => Loc.Format("Reason_TimeOnBattery", Pending.UpsTitle,
-                UpsViewModel.FormatDuration(TimeSpan.FromMinutes(_settings.OnBatteryLimitMinutes)), charge),
+                UpsViewModel.FormatDuration(TimeSpan.FromMinutes(limits.OnBatteryLimitMinutes)), charge),
             ShutdownTrigger.ServerLost => Loc.Format("Reason_ServerLost", Pending.UpsTitle,
-                UpsViewModel.FormatDuration(TimeSpan.FromSeconds(_settings.ServerLostSeconds))),
+                UpsViewModel.FormatDuration(TimeSpan.FromSeconds(limits.ServerLostSeconds))),
             _ => string.Empty,
         };
     }

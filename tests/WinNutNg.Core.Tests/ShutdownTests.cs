@@ -296,6 +296,44 @@ public class ShutdownCoordinatorTests
     }
 
     [Fact]
+    public void A_ups_with_its_own_limits_triggers_at_them_while_another_uses_the_defaults()
+    {
+        var own = new UpsProfile { UpsName = "rack", Host = "nas", Limits = new ShutdownLimits { BatteryChargeFloorPercent = 60, RuntimeFloorSeconds = 0 } };
+
+        Feed("OB", 50);                 // above the default 30 %
+        Assert.Empty(_events);
+        Feed("OB", 50, own);            // at or below its own 60 %
+        Assert.Equal(["started:ChargeBelowThreshold"], _events);
+        Assert.Equal(own.Id, _sut.Pending!.ProfileId);
+    }
+
+    [Fact]
+    public void Own_limits_can_turn_off_what_the_defaults_act_on()
+    {
+        var own = new UpsProfile { Limits = new ShutdownLimits { BatteryChargeFloorPercent = 0, ShutdownOnLowBatteryFlag = false } };
+
+        Feed("OB LB", 10, own);
+        Assert.Empty(_events);
+        Feed("OB LB", 10);
+        Assert.Equal(["started:LowBatteryFlag"], _events);
+    }
+
+    [Fact]
+    public void Server_lost_uses_the_ups_s_own_grace_period()
+    {
+        _settings.ServerLostSeconds = 0; // off by default
+        var own = new UpsProfile { Limits = new ShutdownLimits { ServerLostSeconds = 20 } };
+        var last = ShutdownPolicyTests.Snap("OB DISCHRG", 80);
+
+        _sut.ReportConnectionLost(_ups, last);
+        _sut.ReportConnectionLost(own, last);
+        _time.Advance(TimeSpan.FromSeconds(20));
+
+        Assert.Equal(["started:ServerLost"], _events);
+        Assert.Equal(own.Id, _sut.Pending!.ProfileId);
+    }
+
+    [Fact]
     public void Extension_postpones_once()
     {
         Feed("OB", 20);

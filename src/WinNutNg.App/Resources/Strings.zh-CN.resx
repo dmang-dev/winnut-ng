@@ -682,6 +682,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="LastUpdated" xml:space="preserve">
     <value>更新于 {0}</value>
   </data>
+  <data name="Limits_Own" xml:space="preserve">
+    <value>使用单独的关机限值，而不是“关机”页上的默认限值</value>
+  </data>
   <data name="LogLevel_Debug" xml:space="preserve">
     <value>调试（全部）</value>
   </data>
@@ -756,6 +759,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Power_Countdown" xml:space="preserve">
     <value>倒计时时长</value>
+  </data>
+  <data name="Power_Defaults_Help" xml:space="preserve">
+    <value>这些是为本计算机供电的每台 UPS 的默认限值。可在“UPS”页为某台 UPS 单独设置限值。</value>
   </data>
   <data name="Power_ForceClose" xml:space="preserve">
     <value>不等待应用程序，直接将其关闭</value>

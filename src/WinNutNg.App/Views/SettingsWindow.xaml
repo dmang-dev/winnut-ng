@@ -18,6 +18,46 @@
             <Setter Property="Width" Value="90" />
             <Setter Property="HorizontalAlignment" Value="Left" />
         </Style>
+        <!-- The limits of one UPS, or the defaults: bound to a ShutdownLimits. -->
+        <DataTemplate x:Key="LimitsTemplate">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr Power_When_Help}" Style="{StaticResource Help}" />
+                <Grid Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" MinWidth="260" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" /><RowDefinition Height="8" /><RowDefinition Height="Auto" />
+                        <RowDefinition Height="8" /><RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="{loc:Tr Power_ChargeFloor}" Style="{StaticResource FieldLabel}" />
+                    <TextBox Grid.Column="1" Style="{StaticResource Num}" Text="{Binding BatteryChargeFloorPercent, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="2" Text="%" VerticalAlignment="Center" Margin="8,0,0,0" />
+                    <TextBlock Grid.Row="2" Text="{loc:Tr Power_RuntimeFloor}" Style="{StaticResource FieldLabel}" />
+                    <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource Num}" Text="{Binding RuntimeFloorSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Row="2" Grid.Column="2" Text="{loc:Tr Unit_Seconds}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                    <TextBlock Grid.Row="4" Text="{loc:Tr Power_OnBatteryLimit}" Style="{StaticResource FieldLabel}" />
+                    <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource Num}" Text="{Binding OnBatteryLimitMinutes, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Row="4" Grid.Column="2" Text="{loc:Tr Unit_Minutes}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                </Grid>
+                <TextBlock Text="{loc:Tr Power_LimitOff_Help}" Style="{StaticResource Help}" Margin="0,6,0,0" />
+                <CheckBox Content="{loc:Tr Power_LowBatteryFlag}" IsChecked="{Binding ShutdownOnLowBatteryFlag}" Margin="0,12,0,4" />
+                <CheckBox Content="{loc:Tr Power_RespectFsd}" IsChecked="{Binding RespectForcedShutdown}" />
+                <TextBlock Text="{loc:Tr Power_RespectFsd_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
+                <CheckBox Content="{loc:Tr Power_TrustEstimates}" IsChecked="{Binding TrustEstimatedValues}" Margin="0,8,0,0" />
+                <TextBlock Text="{loc:Tr Power_TrustEstimates_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
+
+                <TextBlock Text="{loc:Tr Section_ServerLost}" Style="{StaticResource SectionHeader}" />
+                <TextBlock Text="{loc:Tr Power_ServerLost_Help}" Style="{StaticResource Help}" />
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <TextBlock Text="{loc:Tr Power_ServerLost}" Style="{StaticResource FieldLabel}" MinWidth="248" />
+                    <TextBox Style="{StaticResource Num}" Text="{Binding ServerLostSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="{loc:Tr Unit_Seconds}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                </StackPanel>
+            </StackPanel>
+        </DataTemplate>
     </Window.Resources>
     <Grid Margin="20,12,20,16">
         <Grid.RowDefinitions>
@@ -121,6 +161,12 @@
 
                             <CheckBox Content="{loc:Tr Field_PowersThisComputer}" IsChecked="{Binding PowersThisComputer}" />
                             <TextBlock Text="{loc:Tr Field_PowersThisComputer_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
+                            <StackPanel Margin="28,4,0,8" Visibility="{Binding PowersThisComputer, Converter={StaticResource VisibleWhen}}">
+                                <!-- A CheckBox, not two RadioButtons: a radio group writes back to the previous UPS when the selection changes. -->
+                                <CheckBox Content="{loc:Tr Limits_Own}" IsChecked="{Binding HasOwnLimits}" />
+                                <ContentControl Focusable="False" Margin="28,8,0,0" Content="{Binding Limits}" ContentTemplate="{StaticResource LimitsTemplate}"
+                                                Visibility="{Binding HasOwnLimits, Converter={StaticResource VisibleWhen}}" />
+                            </StackPanel>
                             <CheckBox Content="{loc:Tr Field_AutoReconnect}" IsChecked="{Binding AutoReconnect}" />
                             <CheckBox Content="{loc:Tr Field_RegisterAsClient}" IsChecked="{Binding RegisterAsClient}" />
                             <TextBlock Text="{loc:Tr Field_RegisterAsClient_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
@@ -162,41 +208,9 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel DataContext="{Binding Power}" Margin="0,4,12,0" MaxWidth="640" HorizontalAlignment="Left">
                         <TextBlock Text="{loc:Tr Section_When}" Style="{StaticResource SectionHeader}" />
-                        <TextBlock Text="{loc:Tr Power_When_Help}" Style="{StaticResource Help}" />
-                        <Grid Margin="0,4,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" MinWidth="260" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" /><RowDefinition Height="8" /><RowDefinition Height="Auto" />
-                                <RowDefinition Height="8" /><RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <TextBlock Text="{loc:Tr Power_ChargeFloor}" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Column="1" Style="{StaticResource Num}" Text="{Binding BatteryChargeFloorPercent, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBlock Grid.Column="2" Text="%" VerticalAlignment="Center" Margin="8,0,0,0" />
-                            <TextBlock Grid.Row="2" Text="{loc:Tr Power_RuntimeFloor}" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource Num}" Text="{Binding RuntimeFloorSeconds, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBlock Grid.Row="2" Grid.Column="2" Text="{loc:Tr Unit_Seconds}" VerticalAlignment="Center" Margin="8,0,0,0" />
-                            <TextBlock Grid.Row="4" Text="{loc:Tr Power_OnBatteryLimit}" Style="{StaticResource FieldLabel}" />
-                            <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource Num}" Text="{Binding OnBatteryLimitMinutes, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBlock Grid.Row="4" Grid.Column="2" Text="{loc:Tr Unit_Minutes}" VerticalAlignment="Center" Margin="8,0,0,0" />
-                        </Grid>
-                        <TextBlock Text="{loc:Tr Power_LimitOff_Help}" Style="{StaticResource Help}" Margin="0,6,0,0" />
-                        <CheckBox Content="{loc:Tr Power_LowBatteryFlag}" IsChecked="{Binding ShutdownOnLowBatteryFlag}" Margin="0,12,0,4" />
-                        <CheckBox Content="{loc:Tr Power_RespectFsd}" IsChecked="{Binding RespectForcedShutdown}" />
-                        <TextBlock Text="{loc:Tr Power_RespectFsd_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
-                        <CheckBox Content="{loc:Tr Power_TrustEstimates}" IsChecked="{Binding TrustEstimatedValues}" Margin="0,8,0,0" />
-                        <TextBlock Text="{loc:Tr Power_TrustEstimates_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
-
-                        <TextBlock Text="{loc:Tr Section_ServerLost}" Style="{StaticResource SectionHeader}" />
-                        <TextBlock Text="{loc:Tr Power_ServerLost_Help}" Style="{StaticResource Help}" />
-                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                            <TextBlock Text="{loc:Tr Power_ServerLost}" Style="{StaticResource FieldLabel}" MinWidth="248" />
-                            <TextBox Style="{StaticResource Num}" Text="{Binding ServerLostSeconds, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBlock Text="{loc:Tr Unit_Seconds}" VerticalAlignment="Center" Margin="8,0,0,0" />
-                        </StackPanel>
+                        <TextBlock Text="{loc:Tr Power_Defaults_Help}" Style="{StaticResource Help}" Margin="0,0,0,8" />
+                        <ContentControl Focusable="False" Content="{Binding DataContext.DefaultLimits, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        ContentTemplate="{StaticResource LimitsTemplate}" />
 
                         <TextBlock Text="{loc:Tr Section_What}" Style="{StaticResource SectionHeader}" />
                         <StackPanel Orientation="Horizontal">

@@ -374,5 +374,7 @@
   "Validate_EmailPort465": "不支持 465 端口（操作“{0}”）。请使用带 STARTTLS 的 587 端口。",
   "Validate_EmailFrom": "请为操作“{0}”输入有效的发件人地址。",
   "Validate_EmailTo": "请为操作“{0}”输入有效的收件人地址。",
-  "Validate_EmailPassword": "请输入操作“{0}”的密码，或将用户名留空。"
+  "Validate_EmailPassword": "请输入操作“{0}”的密码，或将用户名留空。",
+  "Power_Defaults_Help": "这些是为本计算机供电的每台 UPS 的默认限值。可在“UPS”页为某台 UPS 单独设置限值。",
+  "Limits_Own": "使用单独的关机限值，而不是“关机”页上的默认限值"
 }

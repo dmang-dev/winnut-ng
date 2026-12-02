@@ -22,10 +22,17 @@ public enum ShutdownTrigger
 /// <summary>Decides from one snapshot whether this computer must shut down. Pure, so it is easy to test.</summary>
 public static class ShutdownPolicy
 {
+    /// <summary>Evaluates with the default limits; see <see cref="PowerSettings.LimitsFor"/> for a UPS's own.</summary>
     public static ShutdownTrigger Evaluate(UpsSnapshot snapshot, PowerSettings settings)
     {
-        ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(settings);
+        return Evaluate(snapshot, settings.Defaults);
+    }
+
+    public static ShutdownTrigger Evaluate(UpsSnapshot snapshot, ShutdownLimits limits)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        ArgumentNullException.ThrowIfNull(limits);
 
         if (snapshot.IsStale)
         {
@@ -34,7 +41,7 @@ public static class ShutdownPolicy
 
         // An FSD flag that was already set while on mains when monitoring started is most likely stale (#55): acting on
         // it would shut the PC down every time it starts. One that appears while we watch, or comes with OB, is real.
-        if (settings.RespectForcedShutdown
+        if (limits.RespectForcedShutdown
             && snapshot.Status.Has(UpsStatusCodes.ForcedShutdown)
             && (snapshot.IsOnBattery || !snapshot.ForcedShutdownAtStart))
         {
@@ -46,30 +53,30 @@ public static class ShutdownPolicy
             return ShutdownTrigger.None;
         }
 
-        if (settings.ShutdownOnLowBatteryFlag && snapshot.Status.Has(UpsStatusCodes.LowBattery))
+        if (limits.ShutdownOnLowBatteryFlag && snapshot.Status.Has(UpsStatusCodes.LowBattery))
         {
             return ShutdownTrigger.LowBatteryFlag;
         }
 
-        if (settings.BatteryChargeFloorPercent > 0
+        if (limits.BatteryChargeFloorPercent > 0
             && snapshot.BatteryCharge is { } charge
-            && (!snapshot.BatteryChargeEstimated || settings.TrustEstimatedValues)
-            && charge <= settings.BatteryChargeFloorPercent)
+            && (!snapshot.BatteryChargeEstimated || limits.TrustEstimatedValues)
+            && charge <= limits.BatteryChargeFloorPercent)
         {
             return ShutdownTrigger.ChargeBelowThreshold;
         }
 
-        if (settings.RuntimeFloorSeconds > 0
+        if (limits.RuntimeFloorSeconds > 0
             && snapshot.BatteryRuntime is { } runtime
-            && (!snapshot.BatteryRuntimeEstimated || settings.TrustEstimatedValues)
-            && runtime.TotalSeconds <= settings.RuntimeFloorSeconds)
+            && (!snapshot.BatteryRuntimeEstimated || limits.TrustEstimatedValues)
+            && runtime.TotalSeconds <= limits.RuntimeFloorSeconds)
         {
             return ShutdownTrigger.RuntimeBelowThreshold;
         }
 
-        if (settings.OnBatteryLimitMinutes > 0
+        if (limits.OnBatteryLimitMinutes > 0
             && snapshot.OnBatterySince is { } since
-            && snapshot.Timestamp - since >= TimeSpan.FromMinutes(settings.OnBatteryLimitMinutes))
+            && snapshot.Timestamp - since >= TimeSpan.FromMinutes(limits.OnBatteryLimitMinutes))
         {
             return ShutdownTrigger.TimeOnBattery;
         }

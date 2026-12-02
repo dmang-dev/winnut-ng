@@ -49,12 +49,10 @@ public sealed class AppSettings
             ups.PollIntervalSeconds = Math.Clamp(ups.PollIntervalSeconds, 0.5, 300);
             ups.Host = (ups.Host ?? string.Empty).Trim();
             ups.UpsName = (ups.UpsName ?? string.Empty).Trim();
+            ups.Limits?.Normalize();
         }
 
-        Power.BatteryChargeFloorPercent = Math.Clamp(Power.BatteryChargeFloorPercent, 0, 100);
-        Power.RuntimeFloorSeconds = Math.Clamp(Power.RuntimeFloorSeconds, 0, 86_400);
-        Power.OnBatteryLimitMinutes = Math.Clamp(Power.OnBatteryLimitMinutes, 0, 1_440);
-        Power.ServerLostSeconds = Math.Clamp(Power.ServerLostSeconds, 0, 3_600);
+        Power.Defaults = Power.Defaults.Normalize();
         Power.CountdownSeconds = Math.Clamp(Power.CountdownSeconds, 0, 3_600);
         Power.ExtensionSeconds = Math.Clamp(Power.ExtensionSeconds, 0, 3_600);
         return this;
@@ -106,6 +104,9 @@ public sealed class UpsProfile
     /// </summary>
     public bool RegisterAsClient { get; set; } = true;
 
+    /// <summary>This UPS's own shutdown limits, or null to use <see cref="PowerSettings.Defaults"/>.</summary>
+    public ShutdownLimits? Limits { get; set; }
+
     [JsonIgnore]
     public string Title => string.IsNullOrWhiteSpace(DisplayName) ? $"{UpsName}@{Host}" : DisplayName;
 
@@ -121,6 +122,7 @@ public sealed class UpsProfile
     public UpsProfile Clone()
     {
         var copy = (UpsProfile)MemberwiseClone();
+        copy.Limits = Limits?.Clone();
         return copy;
     }
 }
@@ -171,6 +173,79 @@ public sealed class PowerSettings
 
     /// <summary>Go through the whole sequence but only log the action. For testing a configuration safely.</summary>
     public bool TestMode { get; set; }
+
+    /// <summary>
+    /// The default limits, for every UPS without <see cref="UpsProfile.Limits"/> of its own. They stay flat in this class
+    /// so that a settings file from beta.2 and older keeps its meaning both ways.
+    /// </summary>
+    [JsonIgnore]
+    public ShutdownLimits Defaults
+    {
+        get => new()
+        {
+            BatteryChargeFloorPercent = BatteryChargeFloorPercent,
+            RuntimeFloorSeconds = RuntimeFloorSeconds,
+            OnBatteryLimitMinutes = OnBatteryLimitMinutes,
+            TrustEstimatedValues = TrustEstimatedValues,
+            ServerLostSeconds = ServerLostSeconds,
+            ShutdownOnLowBatteryFlag = ShutdownOnLowBatteryFlag,
+            RespectForcedShutdown = RespectForcedShutdown,
+        };
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            BatteryChargeFloorPercent = value.BatteryChargeFloorPercent;
+            RuntimeFloorSeconds = value.RuntimeFloorSeconds;
+            OnBatteryLimitMinutes = value.OnBatteryLimitMinutes;
+            TrustEstimatedValues = value.TrustEstimatedValues;
+            ServerLostSeconds = value.ServerLostSeconds;
+            ShutdownOnLowBatteryFlag = value.ShutdownOnLowBatteryFlag;
+            RespectForcedShutdown = value.RespectForcedShutdown;
+        }
+    }
+
+    /// <summary>The limits that apply to <paramref name="profile"/>: its own, or the defaults.</summary>
+    public ShutdownLimits LimitsFor(UpsProfile profile)
+    {
+        ArgumentNullException.ThrowIfNull(profile);
+        return profile.Limits ?? Defaults;
+    }
+}
+
+/// <summary>When a UPS that powers this computer should start a shutdown. See <see cref="Shutdown.ShutdownPolicy"/>.</summary>
+public sealed class ShutdownLimits
+{
+    /// <summary>Shut down when the battery charge falls to this percentage while on battery. 0 turns this off.</summary>
+    public int BatteryChargeFloorPercent { get; set; } = 30;
+
+    /// <summary>Shut down when the remaining runtime falls to this many seconds while on battery. 0 turns this off.</summary>
+    public int RuntimeFloorSeconds { get; set; } = 120;
+
+    /// <summary>Shut down once the UPS has been on battery for this many minutes. 0 turns this off.</summary>
+    public int OnBatteryLimitMinutes { get; set; }
+
+    /// <summary>Let charge and runtime that WinNUT-ng estimated trigger a shutdown.</summary>
+    public bool TrustEstimatedValues { get; set; }
+
+    /// <summary>Fail-safe, like upsmon's DEADTIME. 0 turns this off.</summary>
+    public int ServerLostSeconds { get; set; }
+
+    /// <summary>Shut down when the UPS itself reports low battery (OB LB).</summary>
+    public bool ShutdownOnLowBatteryFlag { get; set; } = true;
+
+    /// <summary>Shut down when the NUT primary declares a forced shutdown (FSD).</summary>
+    public bool RespectForcedShutdown { get; set; } = true;
+
+    public ShutdownLimits Clone() => (ShutdownLimits)MemberwiseClone();
+
+    public ShutdownLimits Normalize()
+    {
+        BatteryChargeFloorPercent = Math.Clamp(BatteryChargeFloorPercent, 0, 100);
+        RuntimeFloorSeconds = Math.Clamp(RuntimeFloorSeconds, 0, 86_400);
+        OnBatteryLimitMinutes = Math.Clamp(OnBatteryLimitMinutes, 0, 1_440);
+        ServerLostSeconds = Math.Clamp(ServerLostSeconds, 0, 3_600);
+        return this;
+    }
 }
 
 public sealed class DisplaySettings

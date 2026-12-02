@@ -77,6 +77,61 @@ public sealed class SettingsTests : IDisposable
     }
 
     [Fact]
+    public void A_beta_2_file_keeps_its_limits_as_the_defaults()
+    {
+        var path = Path.Combine(_dir, "settings.json");
+        File.WriteAllText(path, """
+            {
+              "schemaVersion": 1,
+              "ups": [ { "host": "nas", "upsName": "ups", "powersThisComputer": true } ],
+              "power": { "batteryChargeFloorPercent": 45, "runtimeFloorSeconds": 300, "serverLostSeconds": 90, "shutdownOnLowBatteryFlag": false }
+            }
+            """);
+
+        var loaded = new SettingsStore(path).Load();
+        var limits = loaded.Power.LimitsFor(loaded.Ups[0]);
+
+        Assert.Null(loaded.Ups[0].Limits);
+        Assert.Equal(45, limits.BatteryChargeFloorPercent);
+        Assert.Equal(300, limits.RuntimeFloorSeconds);
+        Assert.Equal(90, limits.ServerLostSeconds);
+        Assert.False(limits.ShutdownOnLowBatteryFlag);
+        Assert.True(limits.RespectForcedShutdown);
+    }
+
+    [Fact]
+    public void Own_limits_round_trip_and_the_defaults_stay_flat()
+    {
+        var store = new SettingsStore(Path.Combine(_dir, "settings.json"));
+        var settings = new AppSettings();
+        settings.Power.BatteryChargeFloorPercent = 40;
+        settings.Ups.Add(new UpsProfile { Limits = new ShutdownLimits { BatteryChargeFloorPercent = 70, TrustEstimatedValues = true } });
+        settings.Ups.Add(new UpsProfile());
+
+        store.Save(settings);
+        var json = File.ReadAllText(store.FilePath);
+        var loaded = store.Load();
+
+        Assert.DoesNotContain("\"defaults\"", json, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(70, loaded.Power.LimitsFor(loaded.Ups[0]).BatteryChargeFloorPercent);
+        Assert.True(loaded.Ups[0].Limits!.TrustEstimatedValues);
+        Assert.Equal(40, loaded.Power.LimitsFor(loaded.Ups[1]).BatteryChargeFloorPercent);
+    }
+
+    [Fact]
+    public void Own_limits_are_clamped_and_cloned()
+    {
+        var profile = new UpsProfile { Limits = new ShutdownLimits { BatteryChargeFloorPercent = 250, ServerLostSeconds = -5 } };
+        var settings = new AppSettings { Ups = [profile] }.Normalize();
+        var copy = profile.Clone();
+        copy.Limits!.RuntimeFloorSeconds = 999;
+
+        Assert.Equal(100, settings.Ups[0].Limits!.BatteryChargeFloorPercent);
+        Assert.Equal(0, settings.Ups[0].Limits!.ServerLostSeconds);
+        Assert.Equal(120, profile.Limits.RuntimeFloorSeconds);
+    }
+
+    [Fact]
     public void Imports_winnut_client_2_settings_including_protected_credentials()
     {
         var folder = Path.Combine(_dir, "NUTDotNet", "WinNUT-Client.exe_Url_abc123", "2.3.9492.0");

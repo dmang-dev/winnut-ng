@@ -374,5 +374,7 @@
   "Validate_EmailPort465": "Le port 465 n’est pas pris en charge (action « {0} »). Utilisez le port 587 avec STARTTLS.",
   "Validate_EmailFrom": "Indiquez une adresse d’expéditeur valide pour l’action « {0} ».",
   "Validate_EmailTo": "Indiquez des adresses de destinataires valides pour l’action « {0} ».",
-  "Validate_EmailPassword": "Indiquez le mot de passe de l’action « {0} », ou laissez le nom d’utilisateur vide."
+  "Validate_EmailPassword": "Indiquez le mot de passe de l’action « {0} », ou laissez le nom d’utilisateur vide.",
+  "Power_Defaults_Help": "Voici les limites par défaut pour chaque onduleur qui alimente cet ordinateur. Un onduleur peut avoir les siennes dans la page Onduleurs.",
+  "Limits_Own": "Utiliser ses propres limites au lieu de celles par défaut de la page Arrêt"
 }

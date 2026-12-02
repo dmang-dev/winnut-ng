@@ -129,7 +129,7 @@ public sealed partial class UpsViewModel(UpsInfo info, Func<AppSettings> setting
     {
         get
         {
-            var floor = settings().Power.BatteryChargeFloorPercent;
+            var floor = settings().Power.LimitsFor(Profile).BatteryChargeFloorPercent;
             return Snapshot switch
             {
                 { BatteryCharge: { } c } when c <= floor => Severity.Critical,

@@ -374,5 +374,7 @@
   "Validate_EmailPort465": "Port 465 isn't supported (action “{0}”). Use port 587 with STARTTLS.",
   "Validate_EmailFrom": "Enter a valid From address for the action “{0}”.",
   "Validate_EmailTo": "Enter valid recipient addresses for the action “{0}”.",
-  "Validate_EmailPassword": "Enter the password for the action “{0}”, or leave the username empty."
+  "Validate_EmailPassword": "Enter the password for the action “{0}”, or leave the username empty.",
+  "Power_Defaults_Help": "These are the default limits for every UPS that powers this computer. A UPS can have its own on the UPSes page.",
+  "Limits_Own": "Use its own shutdown limits instead of the defaults on the Shutdown page"
 }
