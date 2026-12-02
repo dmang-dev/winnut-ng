@@ -34,7 +34,7 @@ jobs:
       - run: dotnet build WinNutNg.slnx -c Release --no-restore
       - run: dotnet test WinNutNg.slnx -c Release --no-build --logger trx --results-directory TestResults --collect "XPlat Code Coverage"
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-results
@@ -84,7 +84,7 @@ jobs:
           $msi = Get-ChildItem artifacts/msi/*.msi | Select-Object -First 1
           Compress-Archive -Path artifacts/publish/${{ matrix.rid }}/* -DestinationPath ("artifacts/msi/" + $msi.BaseName + "-portable.zip")
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: WinNUT-ng-${{ matrix.rid }}
           path: |
@@ -99,7 +99,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           path: dist
           merge-multiple: true
