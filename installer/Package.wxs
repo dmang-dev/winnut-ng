@@ -16,7 +16,7 @@
                   DowngradeErrorMessage="A newer version of WinNUT-ng is already installed." />
     <MediaTemplate EmbedCab="yes" />
 
-    <Icon Id="WinNutIcon" SourceFile="..\src\WinNutNg.App\Assets\WinNut.ico" />
+    <Icon Id="WinNutIcon" SourceFile="..\src\WinNutNg.App\Assets\WinNutNg.ico" />
     <Property Id="ARPPRODUCTICON" Value="WinNutIcon" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/dmang-dev/winnut-ng" />
     <Property Id="ARPHELPLINK" Value="https://github.com/dmang-dev/winnut-ng/issues" />
@@ -96,7 +96,8 @@
     </Feature>
 
     <!-- Close a running copy so files can be replaced; settings live in %APPDATA% and %ProgramData% and are left alone
-         on uninstall. -->
-    <util:CloseApplication Id="CloseWinNut" Target="WinNUT-ng.exe" CloseMessage="yes" RebootPrompt="no" />
+         on uninstall. Closing the window only hides the app to the tray, so ask it the way Windows does at logoff:
+         it saves and exits, and Restart Manager starts it again after an upgrade. -->
+    <util:CloseApplication Id="CloseWinNut" Target="WinNUT-ng.exe" EndSessionMessage="yes" RebootPrompt="no" />
   </Package>
 </Wix>

@@ -223,6 +223,7 @@ public sealed partial class EngineClient : IUpsEngine
         if (_requireService && !IsServedFromSessionZero(pipe))
         {
             await pipe.DisposeAsync().ConfigureAwait(false);
+            LogNotAService(_log, _pipeName);
             throw new UnauthorizedAccessException($"The pipe {_pipeName} isn't served by a Windows service.");
         }
 
@@ -345,7 +346,8 @@ public sealed partial class EngineClient : IUpsEngine
             request.TrySetException(new ServiceRequestException(ServiceProtocol.Errors.Failed, ServiceUnreachableMessage));
         }
 
-        if (!wasConnected)
+        // Closed on purpose (the app is exiting): nothing was lost, so no warning and no "service gone" events.
+        if (!wasConnected || _stopping.IsCancellationRequested)
         {
             return;
         }
@@ -385,10 +387,9 @@ public sealed partial class EngineClient : IUpsEngine
         }
     }
 
+    // Asks the pipe, not the process: a standard user may not query a SYSTEM process (ProcessIdToSessionId fails).
     private static bool IsServedFromSessionZero(NamedPipeClientStream pipe) =>
-        GetNamedPipeServerProcessId(pipe.SafePipeHandle, out var pid)
-        && ProcessIdToSessionId(pid, out var session)
-        && session == 0;
+        GetNamedPipeServerSessionId(pipe.SafePipeHandle, out var session) && session == 0;
 
     public async ValueTask DisposeAsync()
     {
@@ -403,17 +404,16 @@ public sealed partial class EngineClient : IUpsEngine
 
     [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static partial bool GetNamedPipeServerProcessId(Microsoft.Win32.SafeHandles.SafePipeHandle pipe, out uint serverProcessId);
-
-    [LibraryImport("kernel32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static partial bool ProcessIdToSessionId(uint processId, out uint sessionId);
+    private static partial bool GetNamedPipeServerSessionId(Microsoft.Win32.SafeHandles.SafePipeHandle pipe, out uint serverSessionId);
 
     [LoggerMessage(LogLevel.Information, "Connected to the WinNUT-ng service {Version}")]
     private static partial void LogConnected(ILogger logger, string version);
 
     [LoggerMessage(LogLevel.Warning, "Lost the connection to the WinNUT-ng service")]
     private static partial void LogDisconnected(ILogger logger);
+
+    [LoggerMessage(LogLevel.Warning, "The pipe {PipeName} is served from a user session, not by the WinNUT-ng service; not using it")]
+    private static partial void LogNotAService(ILogger logger, string pipeName);
 
     [LoggerMessage(LogLevel.Debug, "Can't reach the WinNUT-ng service: {Reason}")]
     private static partial void LogConnectFailed(ILogger logger, string reason);

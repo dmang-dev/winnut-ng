@@ -9,7 +9,7 @@
     <AssemblyName>WinNUT-ng</AssemblyName>
     <!-- Program.Main picks between the app and the service. -->
     <StartupObject>WinNutNg.App.Program</StartupObject>
-    <ApplicationIcon>Assets\WinNut.ico</ApplicationIcon>
+    <ApplicationIcon>Assets\WinNutNg.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <SatelliteResourceLanguages>en;de;fr;ru;uk;zh-Hans;zh-Hant</SatelliteResourceLanguages>
@@ -31,6 +31,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Assets\WinNut.ico" />
+    <Resource Include="Assets\WinNutNg.ico" />
   </ItemGroup>
 </Project>

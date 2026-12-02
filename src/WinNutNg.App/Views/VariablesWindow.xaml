@@ -7,7 +7,7 @@
         xmlns:vm="clr-namespace:WinNutNg.App.ViewModels"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance vm:VariablesViewModel}"
-        Icon="/Assets/WinNut.ico"
+        Icon="/Assets/WinNutNg.ico"
         Width="900" Height="640" MinWidth="560" MinHeight="360"
         WindowStartupLocation="CenterOwner">
     <Grid Margin="20,12,20,16">

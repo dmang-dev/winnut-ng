@@ -1,5 +1,7 @@
 # WinNUT-ng
 
+<img src="docs/icon.png" alt="" width="96" align="right">
+
 A Windows client for [Network UPS Tools](https://networkupstools.org/) (NUT). It watches one or more UPSes through a NUT server (`upsd`), shows their state, and shuts this computer down safely before the battery runs out.
 
 WinNUT-ng is a rewrite of [WinNUT-Client](https://github.com/nutdotnet/WinNUT-Client) in C# on .NET 10 with a WPF Fluent interface. It keeps the 2.x features, can import 2.x settings, and adds the items listed below.
@@ -182,6 +184,7 @@ $env:WINNUTNG_HOME = "$env:TEMP\winnut-ng-test"; dotnet run --project src/WinNut
 | `src/WinNutNg.App` | WPF app (MVVM with CommunityToolkit.Mvvm): windows, gauges, tray icon, notifications, localisation |
 | `tests/` | xUnit tests for the protocol client and the core logic, run against an in-process fake NUT server |
 | `tools/FakeUpsd` | The simulated `upsd` described above |
+| `tools/make_icon.py` | Draws the app icon (`src/WinNutNg.App/Assets/WinNutNg.ico` and `docs/icon.png`); needs Pillow |
 | `installer/` | WiX v5 MSI project |
 
 ## Translations

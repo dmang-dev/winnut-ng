@@ -2,11 +2,11 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:WinNutNg.App.Localization"
-        Title="{loc:Tr About_Title}" Icon="/Assets/WinNut.ico"
+        Title="{loc:Tr About_Title}" Icon="/Assets/WinNutNg.ico"
         Width="480" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
     <StackPanel Margin="24,20">
         <DockPanel>
-            <Image Source="/Assets/WinNut.ico" Width="64" Height="64" Margin="0,0,16,0" />
+            <Image Source="/Assets/WinNutNg.ico" Width="64" Height="64" Margin="0,0,16,0" />
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="WinNUT-ng" FontSize="24" FontWeight="SemiBold" />
                 <TextBlock x:Name="VersionText" Style="{StaticResource Secondary}" />

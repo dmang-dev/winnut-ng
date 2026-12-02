@@ -109,6 +109,7 @@ public sealed partial class AppController : IAsyncDisposable
         {
             Activity.Add("WinNUT-ng", Loc.Get("Service_Mode"));
             client.Start();
+            _ = WarnIfServiceUnreachableAsync(client);
         }
 
         if (Settings.General.StartWithWindows)
@@ -225,6 +226,20 @@ public sealed partial class AppController : IAsyncDisposable
         }
     }
 
+    /// <summary>
+    /// Without this, a service that never answers would look like "no UPS configured". Later losses of the connection
+    /// are reported by <see cref="OnServiceConnectionChanged"/>.
+    /// </summary>
+    private async Task WarnIfServiceUnreachableAsync(EngineClient client)
+    {
+        await client.WaitForFirstContactAsync(TimeSpan.FromSeconds(10));
+        if (!client.IsConnected && !_exiting)
+        {
+            Activity.Add("WinNUT-ng", Loc.Get("Service_Unreachable"), Severity.Critical);
+            Main.SettingsWarning = Loc.Get("Service_Unreachable");
+        }
+    }
+
     private void OnServiceConnectionChanged()
     {
         if (_engine is not EngineClient client || _exiting)
@@ -235,6 +250,10 @@ public sealed partial class AppController : IAsyncDisposable
         if (client.IsConnected)
         {
             Activity.Add("WinNUT-ng", Loc.Format("Service_Connected", client.ServiceVersion ?? "?"), Severity.Success);
+            if (Main.SettingsWarning == Loc.Get("Service_Unreachable"))
+            {
+                Main.SettingsWarning = null;
+            }
         }
         else
         {
@@ -685,6 +704,25 @@ public sealed partial class AppController : IAsyncDisposable
         copy.Ups = [.. _userUps.Select(u => u.Clone())];
         copy.Power = _userPower;
         _store.Save(copy);
+    }
+
+    /// <summary>The session is ending or an installer is closing the app: keep the selected UPS and any unsaved state.</summary>
+    public void SaveOnSessionEnd()
+    {
+        if (_exiting || _settingsOnly)
+        {
+            return;
+        }
+
+        Settings.General.SelectedUps = Main.Selected?.Profile.Id;
+        try
+        {
+            SaveUserSettings();
+        }
+        catch (IOException ex)
+        {
+            LogSaveFailed(_log, ex);
+        }
     }
 
     #endregion

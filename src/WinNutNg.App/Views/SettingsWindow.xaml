@@ -7,7 +7,7 @@
         xmlns:vm="clr-namespace:WinNutNg.App.ViewModels"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance vm:SettingsViewModel}"
-        Title="{loc:Tr Settings_Title}" Icon="/Assets/WinNut.ico"
+        Title="{loc:Tr Settings_Title}" Icon="/Assets/WinNutNg.ico"
         Width="860" Height="700" MinWidth="700" MinHeight="520"
         WindowStartupLocation="CenterOwner">
     <Window.Resources>

@@ -98,10 +98,22 @@ public partial class App : Application
 
         _instance!.ListenForActivation(() => Dispatcher.BeginInvoke(_controller.ShowMainWindow));
 
+        // An installer upgrade closes the app through Restart Manager; this has it started again afterwards, in the
+        // tray. Not after a crash, a hang or a reboot: the logon entry covers the reboot.
+        _ = RegisterApplicationRestart("--autostart", RestartNoCrash | RestartNoHang | RestartNoReboot);
+
         // Started with Windows (--autostart) or asked to (--minimized): go straight to the tray.
         var startHidden = settings.General.StartMinimized
             || e.Args.Any(a => a.Equals("--minimized", StringComparison.OrdinalIgnoreCase) || a.Equals("--autostart", StringComparison.OrdinalIgnoreCase));
         _controller.Start(showWindow: !startHidden);
+    }
+
+    // Logoff, shutdown, or an installer closing the app to replace it: WPF ends the process right after this without
+    // closing the windows the usual way, so save now.
+    protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
+    {
+        base.OnSessionEnding(e);
+        _controller?.SaveOnSessionEnd();
     }
 
     protected override void OnExit(ExitEventArgs e)
@@ -214,4 +226,11 @@ public partial class App : Application
 
     [LoggerMessage(LogLevel.Warning, "Could not import legacy settings from {Path}")]
     private static partial void LogImportFailed(ILogger logger, Exception ex, string path);
+
+    private const int RestartNoCrash = 1;
+    private const int RestartNoHang = 2;
+    private const int RestartNoReboot = 8;
+
+    [System.Runtime.InteropServices.LibraryImport("kernel32.dll", StringMarshalling = System.Runtime.InteropServices.StringMarshalling.Utf16)]
+    private static partial int RegisterApplicationRestart(string commandLine, int flags);
 }

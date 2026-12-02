@@ -7,7 +7,7 @@
         xmlns:vm="clr-namespace:WinNutNg.App.ViewModels"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance vm:ShutdownViewModel}"
-        Title="{Binding Heading}" Icon="/Assets/WinNut.ico"
+        Title="{Binding Heading}" Icon="/Assets/WinNutNg.ico"
         Width="520" SizeToContent="Height" ResizeMode="NoResize"
         Topmost="True" ShowInTaskbar="True" WindowStartupLocation="CenterScreen">
     <StackPanel Margin="24,20,24,20">
