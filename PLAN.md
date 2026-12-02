@@ -281,7 +281,7 @@ Use **Hosted Weblate (Libre plan)**, which is free for public, libre-licensed pr
 
 ## Open decisions
 
-1. The service-mode design above: LocalSystem service, ProgramData settings, named-pipe app. Agree before starting beta.1.
+1. The service-mode design above: LocalSystem service, ProgramData settings, named-pipe app. Agreed and shipped in beta.1.
 2. Whether 3.0.0-alpha.3 should also include the shutdown-after-time-on-battery trigger, or stay a fixes-only release.
 3. The name and timing of the protocol library package, and whether to contact upstream and Coco.Nut.
 4. The fail-safe default: off (safer against false shutdowns) or on (safer against a dead server). Proposed: off.
@@ -289,3 +289,4 @@ Use **Hosted Weblate (Libre plan)**, which is free for public, libre-licensed pr
    - Whether to set up Hosted Weblate.
    - Who reviews each language.
    - Whether to answer #246 (Arabic) now.
+6. The [beta.2 design](docs/design-beta.2.md): event stream in the engine, history storage, the email library, test-mode defaults for actions, and programs running as SYSTEM in service mode.

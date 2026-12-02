@@ -1,7 +1,8 @@
-using System.Collections.Concurrent;
+﻿using System.Collections.Concurrent;
 using System.Text.Json;
 using Microsoft.Extensions.Logging.Abstractions;
 using WinNutNg.Core.Engine;
+using WinNutNg.Core.History;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
 using WinNutNg.Core.Remote;
@@ -160,6 +161,94 @@ public sealed class ServiceTests : IAsyncLifetime
         Assert.Equal(2, engine.Upses.Count);
         Assert.Equal(50, engine.Power.BatteryChargeFloorPercent);
         await Until(() => engine.Upses.All(u => u.State == MonitorState.Connected), "both connected");
+    }
+
+    [Fact]
+    public async Task Engine_raises_power_connection_and_countdown_events()
+    {
+        var engine = new MonitoringEngine([Profile()], new PowerSettings { BatteryChargeFloorPercent = 30, CountdownSeconds = 600 },
+            options: EngineOptions());
+        _cleanup.Add(engine);
+        var events = new ConcurrentQueue<UpsEvent>();
+        engine.EventRaised += (_, e) => events.Enqueue(e);
+        engine.Start();
+        await Until(() => engine.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "connected");
+        Assert.Empty(events);
+
+        _ups.Set("ups.status", "OB DISCHRG").Set("battery.charge", "50");
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.OnBattery), "on battery");
+
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "20");
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.ShutdownStarting), "the countdown");
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.LowBattery && !e.Cleared), "low battery");
+
+        _ups.Set("ups.status", "OL CHRG").Set("battery.charge", "21");
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.OnLine), "power back");
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.ShutdownCancelled), "the countdown cancelled");
+        Assert.Contains(events, e => e is { Kind: UpsEventKind.LowBattery, Cleared: true });
+
+        _nut.DropAllConnections();
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.ConnectionLost), "connection lost");
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.ConnectionRestored), "connection restored");
+
+        var first = events.First(e => e.Kind == UpsEventKind.OnBattery);
+        Assert.Equal(engine.Upses[0].Profile.Id, first.ProfileId);
+        Assert.Equal(50, first.Snapshot?.BatteryCharge);
+        Assert.Equal(nameof(ShutdownTrigger.LowBatteryFlag), events.First(e => e.Kind == UpsEventKind.ShutdownStarting).Detail);
+        Assert.Equal(nameof(ShutdownCancelReason.PowerRestored), events.First(e => e.Kind == UpsEventKind.ShutdownCancelled).Detail);
+        Assert.Empty(_executed);
+    }
+
+    [Fact]
+    public async Task Engine_raises_before_shutdown_ahead_of_the_power_action()
+    {
+        var engine = new MonitoringEngine([Profile()], new PowerSettings { CountdownSeconds = 1 }, options: EngineOptions());
+        _cleanup.Add(engine);
+        var events = new ConcurrentQueue<UpsEvent>();
+        engine.EventRaised += (_, e) => events.Enqueue(e);
+        engine.Start();
+        await Until(() => engine.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "connected");
+
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
+        await Until(() => !_executed.IsEmpty, "the power action");
+        Assert.Contains(events, e => e.Kind == UpsEventKind.BeforeShutdown);
+    }
+
+    [Fact]
+    public async Task Apps_get_the_service_events()
+    {
+        StartHost();
+        var client = await ConnectAsync();
+        var events = new ConcurrentQueue<UpsEvent>();
+        client.EventRaised += (_, e) => events.Enqueue(e);
+        await Until(() => client.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "data over the pipe");
+
+        _ups.Set("ups.status", "OB DISCHRG").Set("battery.charge", "64");
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.OnBattery), "the event over the pipe");
+        var e = events.First(e => e.Kind == UpsEventKind.OnBattery);
+        Assert.Equal(64, e.Snapshot?.BatteryCharge);
+        Assert.Equal(client.Upses[0].Profile.Id, e.ProfileId);
+    }
+
+    [Fact]
+    public async Task Apps_read_the_service_outage_history()
+    {
+        StartHost();
+        var client = await ConnectAsync();
+        await Until(() => client.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "data over the pipe");
+
+        _ups.Set("ups.status", "OB DISCHRG").Set("battery.charge", "64");
+        await Until(() => client.Upses[0].Snapshot?.BatteryCharge == 64, "on battery");
+        var ongoing = Assert.Single(await client.GetHistoryAsync());
+        Assert.Equal(OutageEnd.Ongoing, ongoing.EndedBy);
+
+        _ups.Set("ups.status", "OL CHRG").Set("battery.charge", "65");
+        await Until(() => client.Upses[0].Snapshot?.BatteryCharge == 65, "power back");
+        var outage = Assert.Single(await client.GetHistoryAsync(since: DateTimeOffset.UtcNow.AddHours(-1)));
+        Assert.Equal(OutageEnd.PowerRestored, outage.EndedBy);
+        Assert.Equal(64, outage.LowestCharge);
+        Assert.Empty(await client.GetHistoryAsync(since: DateTimeOffset.UtcNow.AddHours(1)));
+        Assert.True(File.Exists(Path.Combine(_dataDirectory, "history.jsonl")));
     }
 
     [Fact]

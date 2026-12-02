@@ -44,6 +44,8 @@ The biggest gap among Windows NUT clients and the most requested feature (upstre
 
 ## 3.0.0-beta.2: event actions and outage history
 
+Design (agreed): [docs/design-beta.2.md](docs/design-beta.2.md).
+
 - **Event actions** (upstream #92, #68, discussion #236): run a program or script, call a webhook, or send an email on online, on battery, low battery, FSD, connection lost or restored, and shutdown starting. Each action can have a delay and can be cancelled if the condition clears. Actions honour test mode. A pre-shutdown command runs before the shutdown.
 - **Outage history** (upstream #245): start, end, duration, lowest charge and runtime, and whether a shutdown happened, with CSV export. A chart can follow later.
 

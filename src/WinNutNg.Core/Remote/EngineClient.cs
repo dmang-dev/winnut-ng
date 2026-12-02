@@ -6,6 +6,7 @@ using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using WinNutNg.Core.Engine;
+using WinNutNg.Core.History;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Settings;
 using WinNutNg.Core.Shutdown;
@@ -102,6 +103,8 @@ public sealed partial class EngineClient : IUpsEngine
 
     public event EventHandler<PowerActionNotice>? PowerActionReported;
 
+    public event EventHandler<UpsEvent>? EventRaised;
+
     public void Start() => _loop ??= Task.Run(() => RunAsync(_stopping.Token));
 
     /// <summary>Waits until the first connection attempt has either succeeded or failed.</summary>
@@ -126,6 +129,13 @@ public sealed partial class EngineClient : IUpsEngine
         var reply = await RequestAsync(ServiceProtocol.Ops.Descriptions, new DescriptionsRequest(profileId, [.. variables]), cancellationToken)
             .ConfigureAwait(false);
         return reply.Read<Dictionary<string, string>>() ?? [];
+    }
+
+    public async Task<IReadOnlyList<OutageRecord>> GetHistoryAsync(DateTimeOffset? since = null, DateTimeOffset? until = null,
+        CancellationToken cancellationToken = default)
+    {
+        var reply = await RequestAsync(ServiceProtocol.Ops.History, new HistoryRequest(since, until), cancellationToken).ConfigureAwait(false);
+        return reply.Read<List<OutageRecord>>() ?? [];
     }
 
     /// <summary>The service's settings, with stored passwords shown as <see cref="ServiceProtocol.StoredPasswordMarker"/>. Administrators only.</summary>
@@ -313,6 +323,9 @@ public sealed partial class EngineClient : IUpsEngine
                 break;
             case ServiceProtocol.Ops.PowerAction when e.Read<PowerActionNotice>() is { } n:
                 PowerActionReported?.Invoke(this, n);
+                break;
+            case ServiceProtocol.Ops.Event when e.Read<UpsEventDto>() is { } ev:
+                EventRaised?.Invoke(this, ev.ToEvent());
                 break;
         }
     }

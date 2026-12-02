@@ -55,6 +55,9 @@
   <data name="Action_Export" xml:space="preserve">
     <value>Export…</value>
   </data>
+  <data name="Action_History" xml:space="preserve">
+    <value>Outage history</value>
+  </data>
   <data name="Action_More" xml:space="preserve">
     <value>More</value>
   </data>
@@ -349,6 +352,126 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="General_Theme" xml:space="preserve">
     <value>Theme</value>
+  </data>
+  <data name="History_AllUps" xml:space="preserve">
+    <value>All UPSes</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>Outages shown: {0}</value>
+  </data>
+  <data name="History_Countdown" xml:space="preserve">
+    <value>Shutdown countdown ({0})</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>No outages recorded yet. WinNUT-ng records every time a UPS runs on battery.</value>
+  </data>
+  <data name="History_End" xml:space="preserve">
+    <value>Ended</value>
+  </data>
+  <data name="History_EndApproximate" xml:space="preserve">
+    <value>end time approximate (the connection was lost)</value>
+  </data>
+  <data name="History_End_MonitoringStopped" xml:space="preserve">
+    <value>monitoring stopped</value>
+  </data>
+  <data name="History_End_Ongoing" xml:space="preserve">
+    <value>still on battery</value>
+  </data>
+  <data name="History_End_PowerRestored" xml:space="preserve">
+    <value>power restored</value>
+  </data>
+  <data name="History_End_Shutdown" xml:space="preserve">
+    <value>ended by the shutdown</value>
+  </data>
+  <data name="History_End_Unknown" xml:space="preserve">
+    <value>WinNUT-ng stopped before the end</value>
+  </data>
+  <data name="History_Export_Tip" xml:space="preserve">
+    <value>Save the outages shown as a CSV file</value>
+  </data>
+  <data name="History_HideShorter" xml:space="preserve">
+    <value>Hide outages under {0}</value>
+  </data>
+  <data name="History_Last12Months_Title" xml:space="preserve">
+    <value>Last 12 months</value>
+  </data>
+  <data name="History_Last30Days_Title" xml:space="preserve">
+    <value>Last 30 days</value>
+  </data>
+  <data name="History_LengthFilter" xml:space="preserve">
+    <value>Hide short outages</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>Couldn't load the history: {0}</value>
+  </data>
+  <data name="History_LowestCharge" xml:space="preserve">
+    <value>Lowest charge</value>
+  </data>
+  <data name="History_LowestRuntime" xml:space="preserve">
+    <value>Lowest runtime</value>
+  </data>
+  <data name="History_NoOutages" xml:space="preserve">
+    <value>No outages.</value>
+  </data>
+  <data name="History_Ongoing" xml:space="preserve">
+    <value>Still going</value>
+  </data>
+  <data name="History_Outcome" xml:space="preserve">
+    <value>What happened</value>
+  </data>
+  <data name="History_Refresh_Tip" xml:space="preserve">
+    <value>Reload the history</value>
+  </data>
+  <data name="History_ShowAll" xml:space="preserve">
+    <value>All outages</value>
+  </data>
+  <data name="History_Shutdown_Executed" xml:space="preserve">
+    <value>power action carried out</value>
+  </data>
+  <data name="History_Shutdown_Failed" xml:space="preserve">
+    <value>power action failed</value>
+  </data>
+  <data name="History_Shutdown_Simulated" xml:space="preserve">
+    <value>test mode: shutdown only logged</value>
+  </data>
+  <data name="History_Start" xml:space="preserve">
+    <value>Started</value>
+  </data>
+  <data name="History_StartedBefore_Tip" xml:space="preserve">
+    <value>The UPS was already on battery when monitoring started, so this outage lasted at least this long.</value>
+  </data>
+  <data name="History_Summary" xml:space="preserve">
+    <value>Outages: {0}. On battery {1} in total; the longest lasted {2}.</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Outage history</value>
+  </data>
+  <data name="History_Trigger_ChargeBelowThreshold" xml:space="preserve">
+    <value>charge limit</value>
+  </data>
+  <data name="History_Trigger_ForcedShutdown" xml:space="preserve">
+    <value>FSD</value>
+  </data>
+  <data name="History_Trigger_LowBatteryFlag" xml:space="preserve">
+    <value>low battery</value>
+  </data>
+  <data name="History_Trigger_RuntimeBelowThreshold" xml:space="preserve">
+    <value>runtime limit</value>
+  </data>
+  <data name="History_Trigger_ServerLost" xml:space="preserve">
+    <value>server lost</value>
+  </data>
+  <data name="History_Trigger_TimeOnBattery" xml:space="preserve">
+    <value>time on battery</value>
+  </data>
+  <data name="History_Ups" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="History_UpsFilter" xml:space="preserve">
+    <value>UPS</value>
   </data>
   <data name="Import_Prompt" xml:space="preserve">
     <value>Settings from WinNUT-Client 2.x were found ({0}).

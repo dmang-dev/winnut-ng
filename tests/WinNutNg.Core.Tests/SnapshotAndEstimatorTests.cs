@@ -112,6 +112,23 @@ public class SnapshotAndEstimatorTests
     }
 
     [Fact]
+    public void Detects_conditions_that_end()
+    {
+        var onBattery = Snap(("ups.status", "OB DISCHRG"));
+        var low = Snap(("ups.status", "OB LB RB"));
+        var online = Snap(("ups.status", "OL CHRG RB"));
+
+        Assert.Empty(UpsEventDetector.DetectCleared(null, low));
+        Assert.Empty(UpsEventDetector.DetectCleared(onBattery, low));
+        Assert.Equal([UpsEventKind.LowBattery], UpsEventDetector.DetectCleared(low, online));
+        Assert.Equal([UpsEventKind.ReplaceBattery], UpsEventDetector.DetectCleared(online, Snap(("ups.status", "OL"))));
+
+        // A stale reading says nothing about what ended.
+        Assert.Empty(UpsEventDetector.DetectCleared(low, online with { IsStale = true }));
+        Assert.Empty(UpsEventDetector.DetectCleared(low with { IsStale = true }, online));
+    }
+
+    [Fact]
     public void Unknown_status_tokens_do_not_break_the_snapshot()
     {
         var s = Snap(("ups.status", "OL WAIT"));

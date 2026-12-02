@@ -1,10 +1,20 @@
+using WinNutNg.Core.Settings;
+
 namespace WinNutNg.App.Services;
 
-/// <summary>Keeps one copy running per Windows session; a second launch asks the first to show itself.</summary>
+/// <summary>
+/// Keeps one copy running per Windows session; a second launch asks the first to show itself. A copy with its own data
+/// folder (<see cref="AppPaths.HomeOverrideVariable"/>: portable use, testing) is a separate setup and runs beside it.
+/// </summary>
 public sealed class SingleInstance : IDisposable
 {
-    private const string MutexName = @"Local\WinNUT-ng.SingleInstance";
-    private const string EventName = @"Local\WinNUT-ng.Activate";
+    private static readonly string Scope = AppPaths.IsOverridden
+        ? "." + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes(AppPaths.RoamingDataDirectory.ToUpperInvariant())))[..16]
+        : string.Empty;
+
+    private static readonly string MutexName = @"Local\WinNUT-ng.SingleInstance" + Scope;
+    private static readonly string EventName = @"Local\WinNUT-ng.Activate" + Scope;
 
     private readonly Mutex _mutex;
     private readonly EventWaitHandle? _activate;

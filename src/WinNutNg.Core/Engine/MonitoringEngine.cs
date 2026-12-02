@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using WinNutNg.Core.History;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
 using WinNutNg.Core.Settings;
@@ -7,7 +8,7 @@ using WinNutNg.Core.Shutdown;
 
 namespace WinNutNg.Core.Engine;
 
-public sealed class MonitoringEngineOptions
+public sealed record MonitoringEngineOptions
 {
     /// <summary>Carries out the power action. Defaults to <see cref="PowerActions.Execute"/>.</summary>
     public Action<PowerAction, bool>? ExecutePowerAction { get; init; }
@@ -19,6 +20,9 @@ public sealed class MonitoringEngineOptions
     public TimeSpan StopTimeoutBeforeAction { get; init; } = TimeSpan.FromSeconds(3);
 
     public TimeProvider? TimeProvider { get; init; }
+
+    /// <summary>Where the outage history is kept. Null keeps no history.</summary>
+    public string? HistoryDirectory { get; init; }
 }
 
 /// <summary>
@@ -33,6 +37,10 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private readonly ILogger _log;
     private readonly MonitoringEngineOptions _options;
     private readonly ShutdownCoordinator _coordinator;
+    private readonly TimeProvider _time;
+    private readonly OutageRecorder? _recorder;
+    private readonly Dictionary<Guid, UpsSnapshot> _lastSnapshots = [];
+    private readonly Dictionary<Guid, MonitorState> _lastStates = [];
     private List<UpsMonitor> _monitors = [];
     private PowerSettings _power;
     private bool _suspended;
@@ -46,11 +54,25 @@ public sealed partial class MonitoringEngine : IUpsEngine
         _loggers = loggers ?? NullLoggerFactory.Instance;
         _log = _loggers.CreateLogger("WinNUT-ng.Engine");
         _options = options ?? new MonitoringEngineOptions();
+        _time = _options.TimeProvider ?? TimeProvider.System;
+        if (_options.HistoryDirectory is { } historyDirectory)
+        {
+            _recorder = new OutageRecorder(new HistoryStore(historyDirectory), _time, _loggers.CreateLogger<OutageRecorder>());
+        }
 
         _coordinator = new ShutdownCoordinator(() => Power, _options.TimeProvider, _loggers.CreateLogger<ShutdownCoordinator>());
-        _coordinator.CountdownStarted += (_, p) => CountdownStarted?.Invoke(this, p);
+        _coordinator.CountdownStarted += (_, p) =>
+        {
+            CountdownStarted?.Invoke(this, p);
+            Raise(UpsEventKind.ShutdownStarting, p.ProfileId, p.UpsTitle, Find(p.ProfileId)?.Latest, p.Trigger.ToString());
+        };
         _coordinator.CountdownChanged += (_, p) => CountdownChanged?.Invoke(this, p);
-        _coordinator.CountdownCancelled += (_, c) => CountdownCancelled?.Invoke(this, c);
+        _coordinator.CountdownCancelled += (_, c) =>
+        {
+            CountdownCancelled?.Invoke(this, c);
+            Raise(UpsEventKind.ShutdownCancelled, c.Pending.ProfileId, c.Pending.UpsTitle, Find(c.Pending.ProfileId)?.Latest,
+                c.Reason.ToString());
+        };
         _coordinator.ExecuteRequested += (_, p) => _ = ExecuteAsync(p);
 
         _monitors = Build(profiles);
@@ -92,6 +114,8 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
     public event EventHandler<PowerActionNotice>? PowerActionReported;
 
+    public event EventHandler<UpsEvent>? EventRaised;
+
     /// <summary>Starts every monitor. Call once after subscribing to the events.</summary>
     public void Start()
     {
@@ -115,7 +139,11 @@ public sealed partial class MonitoringEngine : IUpsEngine
             old = _monitors;
             _monitors = fresh;
             _power = power;
+            _lastSnapshots.Clear();
+            _lastStates.Clear();
         }
+
+        _recorder?.OnReconfigured(fresh.Select(m => m.Profile.Id));
 
         await StopAllAsync(old).ConfigureAwait(false);
         Reconfigured?.Invoke(this, EventArgs.Empty);
@@ -179,6 +207,10 @@ public sealed partial class MonitoringEngine : IUpsEngine
         return await monitor.GetDescriptionsAsync(variables, cancellationToken).ConfigureAwait(false);
     }
 
+    public Task<IReadOnlyList<OutageRecord>> GetHistoryAsync(DateTimeOffset? since = null, DateTimeOffset? until = null,
+        CancellationToken cancellationToken = default) =>
+        Task.FromResult(_recorder?.Read(since, until) ?? []);
+
     public async ValueTask DisposeAsync()
     {
         List<UpsMonitor> monitors;
@@ -196,6 +228,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
         await StopAllAsync(monitors).ConfigureAwait(false);
         _coordinator.Dispose();
+        _recorder?.Dispose();
     }
 
     private List<UpsMonitor> Build(IEnumerable<UpsProfile> profiles)
@@ -243,15 +276,40 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private void OnSnapshot(object? sender, UpsSnapshot snapshot)
     {
         var monitor = (UpsMonitor)sender!;
+        UpsSnapshot? previous;
+        lock (_sync)
+        {
+            _lastSnapshots.TryGetValue(monitor.Profile.Id, out previous);
+            _lastSnapshots[monitor.Profile.Id] = snapshot;
+        }
 
         // Decide on the monitor thread, before anyone else hears about the data, so a slow listener can't delay it.
         _coordinator.Evaluate(monitor.Profile, snapshot);
-        UpsChanged?.Invoke(this, UpsInfo.Of(monitor, snapshot));
+        var info = UpsInfo.Of(monitor, snapshot);
+        _recorder?.OnUpsChanged(info);
+        UpsChanged?.Invoke(this, info);
+
+        foreach (var kind in UpsEventDetector.Detect(previous, snapshot))
+        {
+            Raise(kind, monitor.Profile.Id, monitor.Profile.Title, snapshot);
+        }
+
+        foreach (var kind in UpsEventDetector.DetectCleared(previous, snapshot))
+        {
+            Raise(kind, monitor.Profile.Id, monitor.Profile.Title, snapshot, cleared: true);
+        }
     }
 
     private void OnStateChanged(object? sender, MonitorState state)
     {
         var monitor = (UpsMonitor)sender!;
+        MonitorState before;
+        lock (_sync)
+        {
+            _lastStates.TryGetValue(monitor.Profile.Id, out before);
+            _lastStates[monitor.Profile.Id] = state;
+        }
+
         switch (state)
         {
             case MonitorState.Reconnecting or MonitorState.Faulted:
@@ -262,21 +320,46 @@ public sealed partial class MonitoringEngine : IUpsEngine
                 break;
         }
 
-        UpsChanged?.Invoke(this, UpsInfo.Of(monitor) with { State = state });
+        var info = UpsInfo.Of(monitor) with { State = state };
+        _recorder?.OnUpsChanged(info);
+        UpsChanged?.Invoke(this, info);
+
+        if (state == MonitorState.Reconnecting && before == MonitorState.Connected)
+        {
+            Raise(UpsEventKind.ConnectionLost, monitor.Profile.Id, monitor.Profile.Title, monitor.Latest, monitor.LastError);
+        }
+        else if (state == MonitorState.Connected && before == MonitorState.Reconnecting)
+        {
+            Raise(UpsEventKind.ConnectionRestored, monitor.Profile.Id, monitor.Profile.Title, monitor.Latest);
+        }
+    }
+
+    private void Raise(UpsEventKind kind, Guid profileId, string title, UpsSnapshot? snapshot, string? detail = null, bool cleared = false)
+    {
+        var e = new UpsEvent(kind, profileId, title, _time.GetUtcNow(), snapshot, detail, cleared);
+        _recorder?.OnEvent(e);
+        EventRaised?.Invoke(this, e);
+    }
+
+    private void Report(PowerActionNotice notice)
+    {
+        _recorder?.OnPowerAction(notice);
+        PowerActionReported?.Invoke(this, notice);
     }
 
     private async Task ExecuteAsync(PendingShutdown pending)
     {
         var power = Power;
+        Raise(UpsEventKind.BeforeShutdown, pending.ProfileId, pending.UpsTitle, Find(pending.ProfileId)?.Latest, pending.Trigger.ToString());
         if (power.TestMode || _options.SimulateOnly)
         {
             LogSimulated(_log, power.Action, pending.UpsTitle);
-            PowerActionReported?.Invoke(this, new PowerActionNotice(pending, power.Action, PowerActionOutcome.Simulated));
+            Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.Simulated));
             return;
         }
 
         LogExecuting(_log, power.Action, pending.UpsTitle, pending.Trigger);
-        PowerActionReported?.Invoke(this, new PowerActionNotice(pending, power.Action, PowerActionOutcome.Executing));
+        Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.Executing));
 
         // Close our sessions cleanly first so upsd sees this client leave, but never let that delay the shutdown much.
         // A timeout or a failed stop is ignored: shutting down matters more than a tidy goodbye.
@@ -292,7 +375,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
 #pragma warning restore CA1031
         {
             LogPowerActionFailed(_log, ex, power.Action);
-            PowerActionReported?.Invoke(this, new PowerActionNotice(pending, power.Action, PowerActionOutcome.Failed, ex.Message));
+            Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.Failed, ex.Message));
         }
     }
 

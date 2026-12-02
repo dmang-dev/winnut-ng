@@ -55,6 +55,9 @@
   <data name="Action_Export" xml:space="preserve">
     <value>导出…</value>
   </data>
+  <data name="Action_History" xml:space="preserve">
+    <value>停电历史</value>
+  </data>
   <data name="Action_More" xml:space="preserve">
     <value>更多</value>
   </data>
@@ -349,6 +352,126 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="General_Theme" xml:space="preserve">
     <value>主题</value>
+  </data>
+  <data name="History_AllUps" xml:space="preserve">
+    <value>所有 UPS</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>显示的停电：{0}</value>
+  </data>
+  <data name="History_Countdown" xml:space="preserve">
+    <value>关机倒计时（{0}）</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>时长</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>尚无停电记录。每当 UPS 切换到电池供电，WinNUT-ng 都会记录。</value>
+  </data>
+  <data name="History_End" xml:space="preserve">
+    <value>结束</value>
+  </data>
+  <data name="History_EndApproximate" xml:space="preserve">
+    <value>结束时间为近似值（连接曾中断）</value>
+  </data>
+  <data name="History_End_MonitoringStopped" xml:space="preserve">
+    <value>监控已停止</value>
+  </data>
+  <data name="History_End_Ongoing" xml:space="preserve">
+    <value>仍在使用电池</value>
+  </data>
+  <data name="History_End_PowerRestored" xml:space="preserve">
+    <value>电力已恢复</value>
+  </data>
+  <data name="History_End_Shutdown" xml:space="preserve">
+    <value>因关机结束</value>
+  </data>
+  <data name="History_End_Unknown" xml:space="preserve">
+    <value>WinNUT-ng 在结束前停止</value>
+  </data>
+  <data name="History_Export_Tip" xml:space="preserve">
+    <value>将显示的停电记录保存为 CSV 文件</value>
+  </data>
+  <data name="History_HideShorter" xml:space="preserve">
+    <value>隐藏短于 {0} 的停电</value>
+  </data>
+  <data name="History_Last12Months_Title" xml:space="preserve">
+    <value>最近 12 个月</value>
+  </data>
+  <data name="History_Last30Days_Title" xml:space="preserve">
+    <value>最近 30 天</value>
+  </data>
+  <data name="History_LengthFilter" xml:space="preserve">
+    <value>隐藏短时停电</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>无法加载历史：{0}</value>
+  </data>
+  <data name="History_LowestCharge" xml:space="preserve">
+    <value>最低电量</value>
+  </data>
+  <data name="History_LowestRuntime" xml:space="preserve">
+    <value>最短剩余时间</value>
+  </data>
+  <data name="History_NoOutages" xml:space="preserve">
+    <value>没有停电。</value>
+  </data>
+  <data name="History_Ongoing" xml:space="preserve">
+    <value>进行中</value>
+  </data>
+  <data name="History_Outcome" xml:space="preserve">
+    <value>经过</value>
+  </data>
+  <data name="History_Refresh_Tip" xml:space="preserve">
+    <value>重新加载历史</value>
+  </data>
+  <data name="History_ShowAll" xml:space="preserve">
+    <value>所有停电</value>
+  </data>
+  <data name="History_Shutdown_Executed" xml:space="preserve">
+    <value>已执行电源操作</value>
+  </data>
+  <data name="History_Shutdown_Failed" xml:space="preserve">
+    <value>电源操作失败</value>
+  </data>
+  <data name="History_Shutdown_Simulated" xml:space="preserve">
+    <value>测试模式：仅记录关机</value>
+  </data>
+  <data name="History_Start" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="History_StartedBefore_Tip" xml:space="preserve">
+    <value>开始监控时 UPS 已在使用电池，因此此次停电至少持续了这么久。</value>
+  </data>
+  <data name="History_Summary" xml:space="preserve">
+    <value>停电 {0} 次。电池供电共 {1}；最长一次 {2}。</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>停电历史</value>
+  </data>
+  <data name="History_Trigger_ChargeBelowThreshold" xml:space="preserve">
+    <value>电量下限</value>
+  </data>
+  <data name="History_Trigger_ForcedShutdown" xml:space="preserve">
+    <value>FSD</value>
+  </data>
+  <data name="History_Trigger_LowBatteryFlag" xml:space="preserve">
+    <value>电池电量低</value>
+  </data>
+  <data name="History_Trigger_RuntimeBelowThreshold" xml:space="preserve">
+    <value>剩余时间下限</value>
+  </data>
+  <data name="History_Trigger_ServerLost" xml:space="preserve">
+    <value>服务器失联</value>
+  </data>
+  <data name="History_Trigger_TimeOnBattery" xml:space="preserve">
+    <value>电池供电时长</value>
+  </data>
+  <data name="History_Ups" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="History_UpsFilter" xml:space="preserve">
+    <value>UPS</value>
   </data>
   <data name="Import_Prompt" xml:space="preserve">
     <value>发现了 WinNUT-Client 2.x 的设置（{0}）。

@@ -72,6 +72,9 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void OpenHistory() => _controller.OpenHistory();
+
+    [RelayCommand]
     private void OpenAbout() => _controller.OpenAbout();
 
     [RelayCommand]

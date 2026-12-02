@@ -55,6 +55,7 @@ public sealed partial class EngineServer : IAsyncDisposable
         _engine.CountdownChanged += (_, p) => Broadcast(ServiceProtocol.Ops.CountdownChanged, p);
         _engine.CountdownCancelled += (_, c) => Broadcast(ServiceProtocol.Ops.CountdownCancelled, new CancellationDto(c.Pending, c.Reason));
         _engine.PowerActionReported += (_, n) => Broadcast(ServiceProtocol.Ops.PowerAction, n);
+        _engine.EventRaised += (_, ev) => Broadcast(ServiceProtocol.Ops.Event, UpsEventDto.Of(ev));
     }
 
     public int ClientCount
@@ -289,6 +290,10 @@ public sealed partial class EngineServer : IAsyncDisposable
             case ServiceProtocol.Ops.Descriptions:
                 var d = Require<DescriptionsRequest>(request);
                 return await _engine.GetDescriptionsAsync(d.Id, d.Names).ConfigureAwait(false);
+            case ServiceProtocol.Ops.History:
+                // Open to every local user, like the UPS data itself.
+                var h = request.Read<HistoryRequest>();
+                return await _engine.GetHistoryAsync(h?.Since, h?.Until).ConfigureAwait(false);
             case ServiceProtocol.Ops.GetSettings:
                 RequireAdministrator(client);
                 return _options.GetSettings();

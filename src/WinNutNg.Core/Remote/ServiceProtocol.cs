@@ -19,7 +19,7 @@ public static class ServiceProtocol
     public const string DefaultPipeName = "WinNUT-ng";
 
     /// <summary>Bump when a change would confuse the other side; the client refuses a server it doesn't understand.</summary>
-    public const int Version = 1;
+    public const int Version = 2;
 
     /// <summary>Stands in for a stored password in settings sent to a client; the password itself never leaves the service.</summary>
     public const string StoredPasswordMarker = "(stored)";
@@ -42,6 +42,7 @@ public static class ServiceProtocol
         public const string CountdownChanged = "countdownChanged";
         public const string CountdownCancelled = "countdownCancelled";
         public const string PowerAction = "powerAction";
+        public const string Event = "event";
 
         // Requests, client to server.
         public const string Start = "start";
@@ -51,6 +52,7 @@ public static class ServiceProtocol
         public const string Cancel = "cancel";
         public const string ExecuteNow = "executeNow";
         public const string Descriptions = "descriptions";
+        public const string History = "history";
         public const string GetSettings = "getSettings";
         public const string SetSettings = "setSettings";
     }
@@ -106,6 +108,8 @@ internal sealed record ProfileRequest(Guid Id);
 
 internal sealed record DescriptionsRequest(Guid Id, List<string> Names);
 
+internal sealed record HistoryRequest(DateTimeOffset? Since, DateTimeOffset? Until);
+
 internal sealed record CancellationDto(PendingShutdown Pending, ShutdownCancelReason Reason);
 
 internal sealed record HelloDto(int ProtocolVersion, string ServiceVersion, bool IsAdministrator, EngineStateDto State);
@@ -136,6 +140,21 @@ internal sealed record SnapshotDto(
             OnBatterySince = OnBatterySince,
             ForcedShutdownAtStart = ForcedShutdownAtStart,
         };
+}
+
+internal sealed record UpsEventDto(
+    UpsEventKind Kind,
+    Guid ProfileId,
+    string UpsTitle,
+    DateTimeOffset Time,
+    SnapshotDto? Snapshot,
+    string? Detail,
+    bool Cleared)
+{
+    public static UpsEventDto Of(UpsEvent e) =>
+        new(e.Kind, e.ProfileId, e.UpsTitle, e.Time, e.Snapshot is { } s ? SnapshotDto.Of(s) : null, e.Detail, e.Cleared);
+
+    public UpsEvent ToEvent() => new(Kind, ProfileId, UpsTitle, Time, Snapshot?.ToSnapshot(), Detail, Cleared);
 }
 
 internal sealed record UpsInfoDto(

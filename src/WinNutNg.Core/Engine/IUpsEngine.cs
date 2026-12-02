@@ -1,3 +1,4 @@
+using WinNutNg.Core.History;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
 using WinNutNg.Core.Settings;
@@ -38,6 +39,22 @@ public enum PowerActionOutcome
 public sealed record PowerActionNotice(PendingShutdown Pending, PowerAction Action, PowerActionOutcome Outcome, string? Error = null);
 
 /// <summary>
+/// Something happened to a UPS: a power event, the connection, or the shutdown countdown. The same stream feeds the
+/// Activity list, the outage history and event actions.
+/// </summary>
+/// <param name="Snapshot">The reading the event came from, or the latest one.</param>
+/// <param name="Detail">For a lost connection the error, for the countdown its trigger or why it was cancelled.</param>
+/// <param name="Cleared">The condition named by <paramref name="Kind"/> ended (its status flag went away).</param>
+public sealed record UpsEvent(
+    UpsEventKind Kind,
+    Guid ProfileId,
+    string UpsTitle,
+    DateTimeOffset Time,
+    UpsSnapshot? Snapshot = null,
+    string? Detail = null,
+    bool Cleared = false);
+
+/// <summary>
 /// The monitors, the shutdown decision and the power action, as the UI sees them. <see cref="MonitoringEngine"/> runs
 /// them in this process (tray mode); <c>Remote.EngineClient</c> talks to the Windows service that runs them.
 /// Events arrive on background threads.
@@ -64,6 +81,9 @@ public interface IUpsEngine : IAsyncDisposable
 
     event EventHandler<PowerActionNotice>? PowerActionReported;
 
+    /// <summary>A power, connection or countdown event, in the order they happened.</summary>
+    event EventHandler<UpsEvent>? EventRaised;
+
     Task StartMonitorAsync(Guid profileId);
 
     Task StopMonitorAsync(Guid profileId);
@@ -77,5 +97,9 @@ public interface IUpsEngine : IAsyncDisposable
     Task ExecuteNowAsync();
 
     Task<IReadOnlyDictionary<string, string>> GetDescriptionsAsync(Guid profileId, IReadOnlyCollection<string> variables,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Outages that started in the range (finished ones oldest first, then any still going).</summary>
+    Task<IReadOnlyList<OutageRecord>> GetHistoryAsync(DateTimeOffset? since = null, DateTimeOffset? until = null,
         CancellationToken cancellationToken = default);
 }

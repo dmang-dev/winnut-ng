@@ -55,6 +55,9 @@
   <data name="Action_Export" xml:space="preserve">
     <value>Exportieren…</value>
   </data>
+  <data name="Action_History" xml:space="preserve">
+    <value>Stromausfälle</value>
+  </data>
   <data name="Action_More" xml:space="preserve">
     <value>Mehr</value>
   </data>
@@ -349,6 +352,126 @@ WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokol
   </data>
   <data name="General_Theme" xml:space="preserve">
     <value>Design</value>
+  </data>
+  <data name="History_AllUps" xml:space="preserve">
+    <value>Alle USVs</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>Angezeigte Ausfälle: {0}</value>
+  </data>
+  <data name="History_Countdown" xml:space="preserve">
+    <value>Herunterfahr-Countdown ({0})</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>Dauer</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Noch keine Ausfälle aufgezeichnet. WinNUT-ng zeichnet jedes Mal auf, wenn eine USV auf Batterie läuft.</value>
+  </data>
+  <data name="History_End" xml:space="preserve">
+    <value>Ende</value>
+  </data>
+  <data name="History_EndApproximate" xml:space="preserve">
+    <value>Endzeit ungefähr (die Verbindung war unterbrochen)</value>
+  </data>
+  <data name="History_End_MonitoringStopped" xml:space="preserve">
+    <value>Überwachung beendet</value>
+  </data>
+  <data name="History_End_Ongoing" xml:space="preserve">
+    <value>noch auf Batterie</value>
+  </data>
+  <data name="History_End_PowerRestored" xml:space="preserve">
+    <value>Strom wieder da</value>
+  </data>
+  <data name="History_End_Shutdown" xml:space="preserve">
+    <value>durch das Herunterfahren beendet</value>
+  </data>
+  <data name="History_End_Unknown" xml:space="preserve">
+    <value>WinNUT-ng wurde vor dem Ende beendet</value>
+  </data>
+  <data name="History_Export_Tip" xml:space="preserve">
+    <value>Die angezeigten Ausfälle als CSV-Datei speichern</value>
+  </data>
+  <data name="History_HideShorter" xml:space="preserve">
+    <value>Ausfälle unter {0} ausblenden</value>
+  </data>
+  <data name="History_Last12Months_Title" xml:space="preserve">
+    <value>Letzte 12 Monate</value>
+  </data>
+  <data name="History_Last30Days_Title" xml:space="preserve">
+    <value>Letzte 30 Tage</value>
+  </data>
+  <data name="History_LengthFilter" xml:space="preserve">
+    <value>Kurze Ausfälle ausblenden</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>Der Verlauf konnte nicht geladen werden: {0}</value>
+  </data>
+  <data name="History_LowestCharge" xml:space="preserve">
+    <value>Niedrigste Ladung</value>
+  </data>
+  <data name="History_LowestRuntime" xml:space="preserve">
+    <value>Niedrigste Laufzeit</value>
+  </data>
+  <data name="History_NoOutages" xml:space="preserve">
+    <value>Keine Ausfälle.</value>
+  </data>
+  <data name="History_Ongoing" xml:space="preserve">
+    <value>Dauert an</value>
+  </data>
+  <data name="History_Outcome" xml:space="preserve">
+    <value>Was geschah</value>
+  </data>
+  <data name="History_Refresh_Tip" xml:space="preserve">
+    <value>Verlauf neu laden</value>
+  </data>
+  <data name="History_ShowAll" xml:space="preserve">
+    <value>Alle Ausfälle</value>
+  </data>
+  <data name="History_Shutdown_Executed" xml:space="preserve">
+    <value>Energieaktion ausgeführt</value>
+  </data>
+  <data name="History_Shutdown_Failed" xml:space="preserve">
+    <value>Energieaktion fehlgeschlagen</value>
+  </data>
+  <data name="History_Shutdown_Simulated" xml:space="preserve">
+    <value>Testmodus: Herunterfahren nur protokolliert</value>
+  </data>
+  <data name="History_Start" xml:space="preserve">
+    <value>Beginn</value>
+  </data>
+  <data name="History_StartedBefore_Tip" xml:space="preserve">
+    <value>Die USV lief schon auf Batterie, als die Überwachung begann; der Ausfall dauerte also mindestens so lange.</value>
+  </data>
+  <data name="History_Summary" xml:space="preserve">
+    <value>Ausfälle: {0}. Insgesamt {1} auf Batterie; der längste dauerte {2}.</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Stromausfälle</value>
+  </data>
+  <data name="History_Trigger_ChargeBelowThreshold" xml:space="preserve">
+    <value>Ladegrenze</value>
+  </data>
+  <data name="History_Trigger_ForcedShutdown" xml:space="preserve">
+    <value>FSD</value>
+  </data>
+  <data name="History_Trigger_LowBatteryFlag" xml:space="preserve">
+    <value>Batterie schwach</value>
+  </data>
+  <data name="History_Trigger_RuntimeBelowThreshold" xml:space="preserve">
+    <value>Laufzeitgrenze</value>
+  </data>
+  <data name="History_Trigger_ServerLost" xml:space="preserve">
+    <value>Server verloren</value>
+  </data>
+  <data name="History_Trigger_TimeOnBattery" xml:space="preserve">
+    <value>Zeit auf Batterie</value>
+  </data>
+  <data name="History_Ups" xml:space="preserve">
+    <value>USV</value>
+  </data>
+  <data name="History_UpsFilter" xml:space="preserve">
+    <value>USV</value>
   </data>
   <data name="Import_Prompt" xml:space="preserve">
     <value>Einstellungen von WinNUT-Client 2.x wurden gefunden ({0}).

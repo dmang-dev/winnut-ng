@@ -1,0 +1,94 @@
+<Window x:Class="WinNutNg.App.Views.HistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:loc="clr-namespace:WinNutNg.App.Localization"
+        xmlns:vm="clr-namespace:WinNutNg.App.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance vm:HistoryViewModel}"
+        Title="{loc:Tr History_Title}"
+        Icon="/Assets/WinNutNg.ico"
+        Width="1000" Height="640" MinWidth="640" MinHeight="360"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="20,12,20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,10">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button AutomationProperties.Name="{loc:Tr Action_Export}" Click="OnExport" Margin="8,0,0,0" ToolTip="{loc:Tr History_Export_Tip}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE74E;" Margin="0,0,6,0" />
+                        <TextBlock Text="{loc:Tr Action_Export}" />
+                    </StackPanel>
+                </Button>
+                <Button AutomationProperties.Name="{loc:Tr History_Refresh_Tip}" Command="{Binding LoadCommand}" Margin="6,0,0,0" ToolTip="{loc:Tr History_Refresh_Tip}">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" />
+                </Button>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <ComboBox ItemsSource="{Binding Upses}" SelectedItem="{Binding SelectedUps}" DisplayMemberPath="Title" MinWidth="200"
+                          AutomationProperties.Name="{loc:Tr History_UpsFilter}" />
+                <ComboBox ItemsSource="{Binding Lengths}" SelectedItem="{Binding SelectedLength}" DisplayMemberPath="Title" MinWidth="200" Margin="8,0,0,0"
+                          AutomationProperties.Name="{loc:Tr History_LengthFilter}" />
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}" Margin="0,0,6,0">
+                <StackPanel>
+                    <TextBlock Text="{loc:Tr History_Last30Days_Title}" Style="{StaticResource CardTitle}" />
+                    <TextBlock Text="{Binding Last30DaysText}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="6,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="{loc:Tr History_Last12Months_Title}" Style="{StaticResource CardTitle}" />
+                    <TextBlock Text="{Binding Last12MonthsText}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <DataGrid Grid.Row="2" x:Name="Grid" ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" SelectionMode="Extended"
+                  CanUserResizeRows="False" EnableRowVirtualization="True"
+                  AutomationProperties.Name="{loc:Tr History_Title}">
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                    <Setter Property="ToolTip" Value="{Binding NotesTip}" />
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{loc:Tr History_Start}" Binding="{Binding StartText}" SortMemberPath="Start" Width="150" />
+                <DataGridTextColumn Header="{loc:Tr History_End}" Binding="{Binding EndText}" SortMemberPath="Record.End" Width="150" />
+                <DataGridTextColumn Header="{loc:Tr History_Duration}" Binding="{Binding DurationText}" SortMemberPath="Duration" Width="110" />
+                <DataGridTextColumn Header="{loc:Tr History_Ups}" Binding="{Binding Ups}" Width="150" />
+                <DataGridTextColumn Header="{loc:Tr History_LowestCharge}" Binding="{Binding LowestChargeText}" SortMemberPath="Record.LowestCharge" Width="110" />
+                <DataGridTextColumn Header="{loc:Tr History_LowestRuntime}" Binding="{Binding LowestRuntimeText}" SortMemberPath="Record.LowestRuntimeSeconds" Width="120" />
+                <DataGridTextColumn Header="{loc:Tr History_Outcome}" Binding="{Binding OutcomeText}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Row="2" Text="{loc:Tr History_Empty}" Style="{StaticResource Caption}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                   TextWrapping="Wrap" MaxWidth="420" TextAlignment="Center" IsHitTestVisible="False"
+                   Visibility="{Binding IsEmpty, Converter={StaticResource VisibleWhen}}" />
+
+        <DockPanel Grid.Row="3" Margin="0,8,0,0">
+            <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="100" VerticalAlignment="Center"
+                         Visibility="{Binding IsLoading, Converter={StaticResource VisibleWhen}}" />
+            <TextBlock Text="{Binding Error}" Foreground="{StaticResource CriticalBrush}" TextWrapping="Wrap"
+                       Visibility="{Binding Error, Converter={StaticResource VisibleWhen}}" />
+            <TextBlock Text="{Binding CountText}" Style="{StaticResource Caption}"
+                       Visibility="{Binding Error, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
+        </DockPanel>
+    </Grid>
+</Window>

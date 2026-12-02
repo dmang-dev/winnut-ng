@@ -37,12 +37,12 @@ public sealed partial class AppController : IAsyncDisposable
     private readonly IUpsEngine _engine;
     private readonly List<UpsProfile> _userUps;
     private readonly PowerSettings _userPower;
-    private readonly Dictionary<Guid, UpsSnapshot?> _previousSnapshots = [];
     private readonly Dictionary<Guid, MonitorState> _previousStates = [];
     private TrayIconService? _tray;
     private MainWindow? _mainWindow;
     private ShutdownWindow? _shutdownWindow;
     private SettingsWindow? _settingsWindow;
+    private HistoryWindow? _historyWindow;
     private bool _exiting;
     private bool _settingsOnly;
     private Task? _savingSettings;
@@ -69,6 +69,7 @@ public sealed partial class AppController : IAsyncDisposable
         _engine.CountdownChanged += (_, p) => _dispatcher.BeginInvoke(() => _shutdownWindow?.ViewModel.Pending = p);
         _engine.CountdownCancelled += (_, c) => _dispatcher.BeginInvoke(() => OnCountdownCancelled(c));
         _engine.PowerActionReported += (_, n) => _dispatcher.BeginInvoke(() => OnPowerAction(n));
+        _engine.EventRaised += (_, ev) => _dispatcher.BeginInvoke(() => OnUpsEvent(ev));
         if (_engine is EngineClient client)
         {
             client.ConnectionChanged += (_, _) => _dispatcher.BeginInvoke(OnServiceConnectionChanged);
@@ -142,13 +143,11 @@ public sealed partial class AppController : IAsyncDisposable
         }
 
         Main.Upses.Clear();
-        _previousSnapshots.Clear();
         _previousStates.Clear();
         foreach (var info in upses)
         {
             Main.Upses.Add(new UpsViewModel(info, () => Settings));
             _previousStates[info.Profile.Id] = info.State;
-            _previousSnapshots[info.Profile.Id] = info.Snapshot;
         }
 
         Main.Selected = Main.Upses.FirstOrDefault(u => u.Profile.Id == selected) ?? Main.Upses.FirstOrDefault();
@@ -173,30 +172,37 @@ public sealed partial class AppController : IAsyncDisposable
             OnStateChanged(vm, before, info);
         }
 
-        // A state change repeats the latest data; only a new reading can bring new power events.
-        _previousSnapshots.TryGetValue(id, out var previous);
-        if (info.Snapshot is { } snapshot && (previous is null || snapshot.Timestamp != previous.Timestamp || snapshot.IsStale != previous.IsStale))
-        {
-            _previousSnapshots[id] = snapshot;
-            foreach (var kind in UpsEventDetector.Detect(previous, snapshot))
-            {
-                var (key, severity) = kind switch
-                {
-                    UpsEventKind.OnBattery => ("Event_OnBattery", Severity.Caution),
-                    UpsEventKind.OnLine => ("Event_OnLine", Severity.Success),
-                    UpsEventKind.LowBattery => ("Event_LowBattery", Severity.Critical),
-                    UpsEventKind.ReplaceBattery => ("Event_ReplaceBattery", Severity.Caution),
-                    UpsEventKind.Overload => ("Event_Overload", Severity.Critical),
-                    _ => ("Event_ForcedShutdown", Severity.Critical),
-                };
-                var message = Loc.Format(key, vm.ChargeText, vm.RuntimeText);
-                Activity.Add(vm.Title, message, severity);
-                Notify(vm.Title, message, severity >= Severity.Caution);
-            }
-        }
-
         Main.NotifySelectedChanged();
         UpdateTray();
+    }
+
+    /// <summary>Power and connection events, as the engine saw them (in service mode, the service).</summary>
+    private void OnUpsEvent(UpsEvent e)
+    {
+        if (e.Cleared || Find(e.ProfileId) is not { } vm)
+        {
+            return;
+        }
+
+        (string Message, Severity Severity)? entry = e.Kind switch
+        {
+            UpsEventKind.OnBattery => (Loc.Format("Event_OnBattery", vm.ChargeText, vm.RuntimeText), Severity.Caution),
+            UpsEventKind.OnLine => (Loc.Format("Event_OnLine", vm.ChargeText, vm.RuntimeText), Severity.Success),
+            UpsEventKind.LowBattery => (Loc.Format("Event_LowBattery", vm.ChargeText, vm.RuntimeText), Severity.Critical),
+            UpsEventKind.ReplaceBattery => (Loc.Format("Event_ReplaceBattery", vm.ChargeText, vm.RuntimeText), Severity.Caution),
+            UpsEventKind.Overload => (Loc.Format("Event_Overload", vm.ChargeText, vm.RuntimeText), Severity.Critical),
+            UpsEventKind.ForcedShutdown => (Loc.Format("Event_ForcedShutdown", vm.ChargeText, vm.RuntimeText), Severity.Critical),
+            UpsEventKind.ConnectionLost => (Loc.Format("Event_ConnectionLost", e.Detail), Severity.Caution),
+            UpsEventKind.ConnectionRestored => (Loc.Get("Event_Reconnected"), Severity.Success),
+
+            // The countdown has its own window and Activity lines.
+            _ => null,
+        };
+        if (entry is ({ } message, var severity))
+        {
+            Activity.Add(vm.Title, message, severity);
+            Notify(vm.Title, message, important: severity >= Severity.Caution && e.Kind != UpsEventKind.ConnectionRestored);
+        }
     }
 
     private void OnStateChanged(UpsViewModel vm, MonitorState before, UpsInfo info)
@@ -204,15 +210,11 @@ public sealed partial class AppController : IAsyncDisposable
         switch (info.State)
         {
             case MonitorState.Connected when before == MonitorState.Reconnecting:
-                Activity.Add(vm.Title, Loc.Get("Event_Reconnected"), Severity.Success);
-                Notify(vm.Title, Loc.Get("Event_Reconnected"), important: false);
+            case MonitorState.Reconnecting when before == MonitorState.Connected:
+                // Reported by the engine as ConnectionRestored / ConnectionLost events.
                 break;
             case MonitorState.Connected:
                 Activity.Add(vm.Title, Loc.Format("Event_Connected", info.ServerVersionShort ?? info.Profile.Host), Severity.Success);
-                break;
-            case MonitorState.Reconnecting when before == MonitorState.Connected:
-                Activity.Add(vm.Title, Loc.Format("Event_ConnectionLost", info.LastError), Severity.Caution);
-                Notify(vm.Title, Loc.Format("Event_ConnectionLost", info.LastError), important: true);
                 break;
             case MonitorState.Faulted when info.LastError == EngineClient.ServiceUnreachableMessage:
                 // Said once for all UPSes by OnServiceConnectionChanged.
@@ -675,6 +677,19 @@ public sealed partial class AppController : IAsyncDisposable
     {
         var window = new VariablesWindow(new VariablesViewModel(ups, _engine)) { Owner = _mainWindow };
         window.Show();
+    }
+
+    public void OpenHistory()
+    {
+        if (_historyWindow is { IsLoaded: true })
+        {
+            _historyWindow.Activate();
+            return;
+        }
+
+        _historyWindow = new HistoryWindow(new HistoryViewModel(_engine)) { Owner = _mainWindow is { IsVisible: true } ? _mainWindow : null };
+        _historyWindow.Closed += (_, _) => _historyWindow = null;
+        _historyWindow.Show();
     }
 
     public void OpenAbout() => new AboutWindow { Owner = _mainWindow }.ShowDialog();

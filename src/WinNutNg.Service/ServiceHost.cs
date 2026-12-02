@@ -88,7 +88,9 @@ public sealed partial class ServiceHost : IAsyncDisposable
             LogSettingsUnreadable(_log, loadError);
         }
 
-        _engine = new MonitoringEngine(_settings.Ups, _settings.Power, _loggers, _options.Engine);
+        var engineOptions = _options.Engine ?? new MonitoringEngineOptions();
+        _engine = new MonitoringEngine(_settings.Ups, _settings.Power, _loggers,
+            engineOptions with { HistoryDirectory = engineOptions.HistoryDirectory ?? DataDirectory });
         _server = new EngineServer(_engine, new EngineServerOptions
         {
             PipeName = _options.PipeName ?? ServiceProtocol.PipeName,

@@ -4,6 +4,15 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- Outage history. Every time a UPS runs on battery, WinNUT-ng records when the outage started and ended, the lowest charge and runtime, any shutdown countdown, and what happened to the computer:
+  - **⋯ → Outage history** lists the outages with filters by UPS and length, and totals for the last 30 days and 12 months.
+  - **Export…** saves them as CSV.
+  - The history is kept for 5 years in `history.jsonl` in the data folder (the service's, in service mode). An outage cut short by a shutdown or crash is finished at the next start.
+
+### Changed
+- A copy started with its own `WINNUTNG_HOME` folder runs beside the normal one instead of handing over to it.
+
 ## [3.0.0-beta.1] - 2026-12-02
 
 ### Added

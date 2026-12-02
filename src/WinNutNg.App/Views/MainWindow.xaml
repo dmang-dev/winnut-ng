@@ -49,6 +49,9 @@
                             <MenuItem Header="{loc:Tr Action_Reconnect}" Command="{Binding ReconnectCommand}">
                                 <MenuItem.Icon><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" /></MenuItem.Icon>
                             </MenuItem>
+                            <MenuItem Header="{loc:Tr Action_History}" Command="{Binding OpenHistoryCommand}">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource Icon}" Text="&#xE81C;" /></MenuItem.Icon>
+                            </MenuItem>
                             <MenuItem Header="{loc:Tr Action_OpenLogs}" Command="{Binding OpenLogFolderCommand}">
                                 <MenuItem.Icon><TextBlock Style="{StaticResource Icon}" Text="&#xE8B7;" /></MenuItem.Icon>
                             </MenuItem>
