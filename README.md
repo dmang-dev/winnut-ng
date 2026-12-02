@@ -42,10 +42,10 @@ On first start, WinNUT-ng looks for WinNUT-Client 2.x settings and offers to imp
 
 The releases aren't code-signed, so the first time you run the MSI or the exe, Windows SmartScreen may block it with **Windows protected your PC**. To run it anyway, click **More info**, check that the file name is the one you downloaded, and click **Run anyway**.
 
-To check that a download wasn't changed on its way to you, compare its SHA-256 hash with the one listed in the release notes. In PowerShell, in the folder you downloaded to, with the file name and hash from the release notes:
+To check that a download wasn't changed on its way to you, compare its SHA-256 hash with the one listed in the release notes. Run this in PowerShell in the folder you downloaded to, with the file name of your download and `<sha256>` replaced by its hash from the release notes:
 
 ```powershell
-(Get-FileHash .\WinNUT-ng-3.0.0-alpha.2-x64.msi).Hash -eq '08e2740de6f2cdafb4ce2f5f123e12704ef47d9fd071440c114b00318756ef17'
+(Get-FileHash .\WinNUT-ng-<version>-x64.msi).Hash -eq '<sha256>'
 ```
 
 `True` means the file is exactly what was published. If you get `False`, delete the file and download it again.
