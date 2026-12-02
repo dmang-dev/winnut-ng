@@ -273,7 +273,8 @@ public sealed partial class SettingsViewModel : ObservableObject
         {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
             await using var probe = await NutClient.ConnectAsync(
-                profile.ToClientOptions() with { AllowUntrustedCertificate = true }, cts.Token);
+                // Drop any old pin: this probe exists to read a certificate that doesn't match it.
+                profile.ToClientOptions() with { AllowUntrustedCertificate = true, PinnedCertificateSha256 = null }, cts.Token);
             return probe.ServerCertificateSha256;
         }
 #pragma warning disable CA1031 // Only a convenience; the real error was already reported.

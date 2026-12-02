@@ -214,30 +214,34 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
         }
     }
 
-    private bool ValidateServerCertificate(object sender, X509Certificate? certificate, X509Chain? chain, SslPolicyErrors errors)
-    {
-        if (errors == SslPolicyErrors.None)
-        {
-            return true;
-        }
+    private bool ValidateServerCertificate(object sender, X509Certificate? certificate, X509Chain? chain, SslPolicyErrors errors) =>
+        IsCertificateAcceptable(
+            errors,
+            certificate?.GetCertHashString(HashAlgorithmName.SHA256),
+            Options.PinnedCertificateSha256,
+            Options.AllowUntrustedCertificate);
 
-        if (certificate is null)
+    /// <summary>
+    /// The certificate policy. A pin, when set, is the only thing that counts: the certificate must match it, even if
+    /// it would pass normal validation and even if untrusted certificates are allowed. Without a pin, the certificate
+    /// must pass normal validation unless <paramref name="allowUntrusted"/> is set.
+    /// </summary>
+    internal static bool IsCertificateAcceptable(SslPolicyErrors errors, string? certificateSha256, string? pinnedSha256, bool allowUntrusted)
+    {
+        if (string.IsNullOrWhiteSpace(certificateSha256))
         {
             return false;
         }
 
-        if (!string.IsNullOrWhiteSpace(Options.PinnedCertificateSha256))
+        if (!string.IsNullOrWhiteSpace(pinnedSha256))
         {
-            var pin = Options.PinnedCertificateSha256.Replace(":", string.Empty, StringComparison.Ordinal)
+            var pin = pinnedSha256.Replace(":", string.Empty, StringComparison.Ordinal)
                 .Replace(" ", string.Empty, StringComparison.Ordinal)
                 .Replace("-", string.Empty, StringComparison.Ordinal);
-            if (string.Equals(pin, certificate.GetCertHashString(HashAlgorithmName.SHA256), StringComparison.OrdinalIgnoreCase))
-            {
-                return true;
-            }
+            return string.Equals(pin, certificateSha256, StringComparison.OrdinalIgnoreCase);
         }
 
-        return Options.AllowUntrustedCertificate;
+        return errors == SslPolicyErrors.None || allowUntrusted;
     }
 
     private async Task<IReadOnlyDictionary<string, string>> ListNameValuesAsync(

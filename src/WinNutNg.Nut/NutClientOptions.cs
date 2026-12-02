@@ -29,11 +29,16 @@ public sealed record NutClientOptions
     public string? TlsServerName { get; init; }
 
     /// <summary>
-    /// SHA-256 thumbprint (hex) of a certificate to trust even if it fails normal validation. Lets you trust a
-    /// specific self-signed upsd certificate without trusting every certificate.
+    /// SHA-256 thumbprint (hex; colons, spaces and dashes are ignored) of the only certificate to accept. When set,
+    /// any other certificate is refused, even one that a trusted CA signed and even with
+    /// <see cref="AllowUntrustedCertificate"/> on. The certificate does not need to pass normal validation, so this is
+    /// how to trust one specific self-signed upsd certificate.
     /// </summary>
     public string? PinnedCertificateSha256 { get; init; }
 
-    /// <summary>Accept any server certificate. Encrypts traffic but does not authenticate the server.</summary>
+    /// <summary>
+    /// Accept any server certificate when no pin is set. Encrypts traffic but does not authenticate the server.
+    /// Ignored when <see cref="PinnedCertificateSha256"/> is set.
+    /// </summary>
     public bool AllowUntrustedCertificate { get; init; }
 }

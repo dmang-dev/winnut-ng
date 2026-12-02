@@ -1,3 +1,4 @@
+using System.Net.Security;
 using System.Security.Authentication;
 using WinNutNg.Nut;
 using WinNutNg.Testing;
@@ -245,6 +246,47 @@ public sealed class NutClientTests : IAsyncLifetime
             Tls = NutTlsMode.Required,
             TlsServerName = "localhost",
         })));
+    }
+
+    [Fact]
+    public async Task StartTls_rejects_a_certificate_that_does_not_match_the_pin_even_when_untrusted_is_allowed()
+    {
+        _server.Certificate = FakeNutServer.CreateSelfSignedCertificate();
+        using var other = FakeNutServer.CreateSelfSignedCertificate();
+        var wrongPin = other.GetCertHashString(System.Security.Cryptography.HashAlgorithmName.SHA256);
+
+        await Assert.ThrowsAsync<AuthenticationException>(() => NutClient.ConnectAsync(Options(o => o with
+        {
+            Tls = NutTlsMode.Required,
+            TlsServerName = "localhost",
+            PinnedCertificateSha256 = wrongPin,
+            AllowUntrustedCertificate = true,
+        })));
+    }
+
+    private const string Sha = "AB12CD34EF56AB12CD34EF56AB12CD34EF56AB12CD34EF56AB12CD34EF56AB12";
+    private const string OtherSha = "0000000000000000000000000000000000000000000000000000000000000000";
+
+    [Theory]
+    // No pin: normal validation decides, unless untrusted certificates are allowed.
+    [InlineData(SslPolicyErrors.None, Sha, null, false, true)]
+    [InlineData(SslPolicyErrors.RemoteCertificateChainErrors, Sha, null, false, false)]
+    [InlineData(SslPolicyErrors.RemoteCertificateNameMismatch, Sha, null, false, false)]
+    [InlineData(SslPolicyErrors.RemoteCertificateChainErrors, Sha, null, true, true)]
+    // Pin set: only the pinned certificate is accepted, whatever the chain says.
+    [InlineData(SslPolicyErrors.None, Sha, OtherSha, false, false)]
+    [InlineData(SslPolicyErrors.None, Sha, OtherSha, true, false)]
+    [InlineData(SslPolicyErrors.RemoteCertificateChainErrors, Sha, OtherSha, true, false)]
+    [InlineData(SslPolicyErrors.RemoteCertificateChainErrors, Sha, Sha, false, true)]
+    [InlineData(SslPolicyErrors.None, Sha, Sha, false, true)]
+    [InlineData(SslPolicyErrors.None, Sha, "ab:12:cd:34:ef:56:ab:12:cd:34:ef:56:ab:12:cd:34:ef:56:ab:12:cd:34:ef:56:ab:12:cd:34:ef:56:ab:12", false, true)]
+    [InlineData(SslPolicyErrors.None, Sha, "AB12CD34-EF56AB12 CD34EF56AB12CD34EF56AB12CD34EF56AB12CD34EF56AB12", false, true)]
+    // No certificate at all is never acceptable.
+    [InlineData(SslPolicyErrors.RemoteCertificateNotAvailable, null, null, true, false)]
+    [InlineData(SslPolicyErrors.RemoteCertificateNotAvailable, null, Sha, true, false)]
+    public void Certificate_policy(SslPolicyErrors errors, string? certificateSha256, string? pin, bool allowUntrusted, bool expected)
+    {
+        Assert.Equal(expected, NutClient.IsCertificateAcceptable(errors, certificateSha256, pin, allowUntrusted));
     }
 
     [Fact]

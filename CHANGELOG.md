@@ -4,6 +4,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Security
+- A pinned server certificate is now enforced. Before, a different certificate was still accepted if a trusted certificate authority had signed it, or if "allow untrusted certificates" was on. Now only the pinned certificate is accepted. "Test connection" can still read a changed certificate so you can trust it again.
+
 ### Added
 - The README explains how to get past the Windows SmartScreen warning (releases aren't code-signed) and how to check a download against the SHA-256 hash in the release notes.
 
