@@ -218,6 +218,9 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   <data name="Empty_Title" xml:space="preserve">
     <value>No UPS configured yet</value>
   </data>
+  <data name="Event_BeforeShutdown" xml:space="preserve">
+    <value>The countdown has ended; this computer is shutting down.</value>
+  </data>
   <data name="Event_ConnectFailed" xml:space="preserve">
     <value>Could not connect: {0}</value>
   </data>
@@ -263,6 +266,9 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   <data name="Event_ShutdownCancelled" xml:space="preserve">
     <value>Power restored; the shutdown was cancelled.</value>
   </data>
+  <data name="Event_ShutdownCancelledAny" xml:space="preserve">
+    <value>The shutdown was cancelled.</value>
+  </data>
   <data name="Event_ShutdownCancelledByUser" xml:space="preserve">
     <value>Shutdown cancelled. Your own limits stay off for this UPS until mains power returns; low battery and FSD still apply.</value>
   </data>
@@ -274,6 +280,9 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Shutdown condition reached; countdown started.</value>
+  </data>
+  <data name="Event_Test" xml:space="preserve">
+    <value>This is a test from WinNUT-ng.</value>
   </data>
   <data name="Event_TestModeExecuted" xml:space="preserve">
     <value>Test mode: the computer would {0} now. Nothing was done.</value>

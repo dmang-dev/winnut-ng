@@ -30,6 +30,9 @@ public sealed record MonitoringEngineOptions
 
     /// <summary>Runs event actions. Defaults to <see cref="ActionDispatcher.DefaultRunner"/>.</summary>
     public ActionRunner? ActionRunner { get; init; }
+
+    /// <summary>An event as a sentence for <c>{message}</c>; the app gives its translated ones. Defaults to English.</summary>
+    public Func<UpsEvent, string>? DescribeEvent { get; init; }
 }
 
 /// <summary>
@@ -71,9 +74,10 @@ public sealed partial class MonitoringEngine : IUpsEngine
         _actions = new ActionDispatcher(
             () => Power.TestMode || _options.SimulateOnly,
             id => Find(id)?.Profile is { } p ? $"{p.UpsName}@{p.Host}:{p.Port}" : string.Empty,
-            _options.ActionRunner ?? ActionDispatcher.DefaultRunner(_options.RequireTrustedPrograms),
+            _options.ActionRunner ?? ActionDispatcher.DefaultRunner(_options.RequireTrustedPrograms, time: _options.TimeProvider),
             _options.TimeProvider,
-            _loggers.CreateLogger<ActionDispatcher>());
+            _loggers.CreateLogger<ActionDispatcher>(),
+            _options.DescribeEvent);
         _actions.SetActions(actions ?? []);
         _actions.ActionReported += (_, n) => ActionReported?.Invoke(this, n);
 

@@ -296,5 +296,8 @@
   "Action_Skipped": "Action \"{0}\" was skipped: its previous run hasn't finished.",
   "Action_Refused": "Action \"{0}\" was not run: {1}",
   "Action_Failed": "Action \"{0}\" failed: {1}",
-  "Shutdown_Preparing": "Running pre-shutdown commands… The power action follows when they finish."
+  "Shutdown_Preparing": "Running pre-shutdown commands… The power action follows when they finish.",
+  "Event_ShutdownCancelledAny": "The shutdown was cancelled.",
+  "Event_BeforeShutdown": "The countdown has ended; this computer is shutting down.",
+  "Event_Test": "This is a test from WinNUT-ng."
 }

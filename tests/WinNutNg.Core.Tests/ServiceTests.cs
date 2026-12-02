@@ -271,8 +271,7 @@ public sealed class ServiceTests : IAsyncLifetime
     [Fact]
     public async Task Service_runs_actions_and_an_administrator_can_change_them()
     {
-        var action = new EventAction { Name = "Tell me", Events = [UpsEventKind.OnBattery], Program = { Path = @"C:	ools
-otify.cmd" } };
+        var action = new EventAction { Name = "Tell me", Events = [UpsEventKind.OnBattery], Program = { Path = @"C:\tools\notify.cmd" } };
         StartHost(admin: true, actions: [action]);
         var client = await ConnectAsync();
         var notices = new ConcurrentQueue<ActionNotice>();
@@ -286,8 +285,7 @@ otify.cmd" } };
 
         var settings = await client.GetSettingsAsync();
         var copy = Assert.Single(settings.Actions);
-        Assert.Equal(@"C:	ools
-otify.cmd", copy.Program.Path);
+        Assert.Equal(@"C:\tools\notify.cmd", copy.Program.Path);
         copy.Events = [UpsEventKind.ReplaceBattery];
         await client.SetSettingsAsync(settings, new Dictionary<Guid, string>());
 
@@ -426,6 +424,55 @@ otify.cmd", copy.Program.Path);
         again.Ups[0].ProtectedPassword = SecretProtector.Protect("for-a-user");
         await client.SetSettingsAsync(again, new Dictionary<Guid, string>());
         Assert.Null(host.Settings.Ups[0].ProtectedPassword);
+    }
+
+    [Fact]
+    public async Task Webhook_secrets_are_masked_kept_and_replaced_like_passwords()
+    {
+        var action = new EventAction { Name = "Hook", Type = EventActionType.Webhook, Events = [UpsEventKind.OnBattery] };
+        var host = StartHost(admin: true);
+        var client = await ConnectAsync();
+        var settings = await client.GetSettingsAsync();
+        settings.Actions = [action];
+        await client.SetSettingsAsync(settings, new Dictionary<Guid, string>(), new Dictionary<string, string>
+        {
+            [$"{action.Id}:webhook.url"] = "https://hooks.example.test/hook/SECRET-TOKEN",
+            [$"{action.Id}:webhook.headers"] = "Authorization: Bearer SECRET-BEARER",
+        });
+
+        var stored = Assert.Single(host.Settings.Actions).Webhook;
+        Assert.Equal("https://hooks.example.test/hook/SECRET-TOKEN", stored.Url);
+        Assert.Equal("Authorization: Bearer SECRET-BEARER", stored.Headers);
+        Assert.StartsWith("m:", stored.ProtectedUrl, StringComparison.Ordinal);
+        var onDisk = await File.ReadAllTextAsync(Path.Combine(_dataDirectory, "settings.json"));
+        Assert.DoesNotContain("SECRET", onDisk, StringComparison.Ordinal);
+
+        // Read back, both are only marked as stored; sending the markers back keeps them.
+        var again = await client.GetSettingsAsync();
+        var hook = Assert.Single(again.Actions).Webhook;
+        Assert.Equal(ServiceProtocol.StoredPasswordMarker, hook.ProtectedUrl);
+        Assert.Equal(ServiceProtocol.StoredPasswordMarker, hook.ProtectedHeaders);
+        again.Actions[0].Name = "Renamed";
+        await client.SetSettingsAsync(again, new Dictionary<Guid, string>());
+        Assert.Equal("Renamed", host.Settings.Actions[0].Name);
+        Assert.Equal("https://hooks.example.test/hook/SECRET-TOKEN", host.Settings.Actions[0].Webhook.Url);
+
+        // A new URL replaces the old one; the headers, still marked, stay.
+        await client.SetSettingsAsync(again, new Dictionary<Guid, string>(), new Dictionary<string, string>
+        {
+            [$"{action.Id}:webhook.url"] = "https://hooks.example.test/hook/NEW",
+        });
+        Assert.Equal("https://hooks.example.test/hook/NEW", host.Settings.Actions[0].Webhook.Url);
+        Assert.Equal("Authorization: Bearer SECRET-BEARER", host.Settings.Actions[0].Webhook.Headers);
+
+        // An empty value clears it, and so does one encrypted for some user, which the service can't read.
+        again.Actions[0].Webhook.ProtectedHeaders = SecretProtector.Protect("for-a-user");
+        await client.SetSettingsAsync(again, new Dictionary<Guid, string>(), new Dictionary<string, string>
+        {
+            [$"{action.Id}:webhook.url"] = "",
+        });
+        Assert.Null(host.Settings.Actions[0].Webhook.ProtectedUrl);
+        Assert.Null(host.Settings.Actions[0].Webhook.ProtectedHeaders);
     }
 
     [Fact]

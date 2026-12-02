@@ -23,27 +23,46 @@ public sealed partial class ActionDispatcher : IDisposable
     private readonly CancellationTokenSource _stopping = new();
     private readonly Dictionary<(Guid Action, Guid Ups, UpsEventKind Kind), CancellationTokenSource> _waiting = [];
     private readonly HashSet<Guid> _running = [];
+    private readonly Func<UpsEvent, string> _describe;
     private List<EventAction> _actions = [];
 
     /// <param name="testMode">Whether test mode is on now.</param>
     /// <param name="upsId"><c>ups@host:port</c> for a profile id.</param>
-    public ActionDispatcher(Func<bool> testMode, Func<Guid, string> upsId, ActionRunner runner, TimeProvider? time, ILogger log)
+    /// <param name="describe">The event as a sentence, for <c>{message}</c>. Defaults to <see cref="EventSentences.English"/>.</param>
+    public ActionDispatcher(Func<bool> testMode, Func<Guid, string> upsId, ActionRunner runner, TimeProvider? time, ILogger log,
+        Func<UpsEvent, string>? describe = null)
     {
         _testMode = testMode ?? throw new ArgumentNullException(nameof(testMode));
         _upsId = upsId ?? throw new ArgumentNullException(nameof(upsId));
         _runner = runner ?? throw new ArgumentNullException(nameof(runner));
         _time = time ?? TimeProvider.System;
         _log = log ?? throw new ArgumentNullException(nameof(log));
+        _describe = describe ?? EventSentences.English;
     }
 
     /// <summary>Every finished, refused, skipped or simulated run. Raised on a background thread.</summary>
     public event EventHandler<ActionNotice>? ActionReported;
 
-    /// <summary>The runner for the real thing: programs (checked as SYSTEM needs when <paramref name="requireTrustedPrograms"/>).</summary>
-    public static ActionRunner DefaultRunner(bool requireTrustedPrograms) => (action, context, ct) => action.Type switch
+    /// <summary>
+    /// The runner for the real thing: programs (checked as SYSTEM needs when <paramref name="requireTrustedPrograms"/>)
+    /// and webhooks.
+    /// </summary>
+    public static ActionRunner DefaultRunner(bool requireTrustedPrograms, HttpClient? http = null, TimeProvider? time = null) =>
+        (action, context, ct) => action.Type switch
+        {
+            EventActionType.Program => ProgramRunner.RunAsync(action.Program, context, requireTrustedPrograms, ct),
+            EventActionType.Webhook => WebhookSender.SendAsync(action.Webhook, context, http ?? SharedHttp, time, ct),
+            _ => Task.FromResult(new ActionResult(ActionOutcome.Failed, $"{action.Type} actions aren't supported yet.")),
+        };
+
+    // One client for the process, as HttpClient is meant to be used. Headers may carry a UPS's non-ASCII name.
+    private static readonly HttpClient SharedHttp = new(new SocketsHttpHandler
     {
-        EventActionType.Program => ProgramRunner.RunAsync(action.Program, context, requireTrustedPrograms, ct),
-        _ => Task.FromResult(new ActionResult(ActionOutcome.Failed, $"{action.Type} actions aren't supported yet.")),
+        PooledConnectionLifetime = TimeSpan.FromMinutes(5),
+        RequestHeaderEncodingSelector = (_, _) => System.Text.Encoding.UTF8,
+    })
+    {
+        Timeout = Timeout.InfiniteTimeSpan, // each try has its own
     };
 
     /// <summary>Replaces the actions. Runs already waiting carry on with the settings they started with.</summary>
@@ -255,7 +274,7 @@ public sealed partial class ActionDispatcher : IDisposable
         try
         {
             LogRunning(_log, action.Title, e.Kind, e.UpsTitle);
-            result = await _runner(action, new ActionContext(e, _upsId(e.ProfileId), isTest), cancellationToken).ConfigureAwait(false);
+            result = await _runner(action, new ActionContext(e, _upsId(e.ProfileId), isTest, Describe(e)), cancellationToken).ConfigureAwait(false);
         }
 #pragma warning disable CA1031 // An action's failure is reported, never allowed into the engine.
         catch (Exception ex)
@@ -285,6 +304,20 @@ public sealed partial class ActionDispatcher : IDisposable
         }
 
         return Report(new ActionNotice(action.Id, action.Title, e.Kind, e.UpsTitle, result.Outcome, result.Detail));
+    }
+
+    private string Describe(UpsEvent e)
+    {
+        try
+        {
+            return _describe(e);
+        }
+#pragma warning disable CA1031 // A translation problem must not stop the action; say it in English instead.
+        catch (Exception)
+#pragma warning restore CA1031
+        {
+            return EventSentences.English(e);
+        }
     }
 
     private ActionNotice Report(ActionNotice notice)

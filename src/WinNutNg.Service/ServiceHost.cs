@@ -121,10 +121,17 @@ public sealed partial class ServiceHost : IAsyncDisposable
             profile.ProtectedPassword = string.IsNullOrEmpty(profile.ProtectedPassword) ? null : ServiceProtocol.StoredPasswordMarker;
         }
 
+        // Webhook URLs and the like hold tokens: like passwords, only whether one is stored leaves the service.
+        foreach (var secret in copy.Actions.SelectMany(a => a.Secrets()))
+        {
+            secret.Set(string.IsNullOrEmpty(secret.Get()) ? null : ServiceProtocol.StoredPasswordMarker);
+        }
+
         return new ServiceSettings { Ups = copy.Ups, Power = copy.Power, Logging = copy.Logging, Actions = copy.Actions };
     }
 
-    private async Task ApplySettingsAsync(ServiceSettings incoming, IReadOnlyDictionary<Guid, string> passwords)
+    private async Task ApplySettingsAsync(ServiceSettings incoming, IReadOnlyDictionary<Guid, string> passwords,
+        IReadOnlyDictionary<string, string> secrets)
     {
         ArgumentNullException.ThrowIfNull(incoming);
         await _applying.WaitAsync().ConfigureAwait(false);
@@ -145,6 +152,26 @@ public sealed partial class ServiceHost : IAsyncDisposable
                 {
                     // Anything else would be a value encrypted for some user, which the service can't read.
                     profile.ProtectedPassword = null;
+                }
+            }
+
+            foreach (var action in incoming.Actions ?? [])
+            {
+                var before = current.Actions.FirstOrDefault(a => a.Id == action.Id)?.Secrets();
+                foreach (var secret in action.Secrets())
+                {
+                    if (secrets.TryGetValue(secret.Key(action.Id), out var plain))
+                    {
+                        secret.Set(string.IsNullOrEmpty(plain) ? null : SecretProtector.ProtectForMachine(plain));
+                    }
+                    else if (secret.Get() == ServiceProtocol.StoredPasswordMarker)
+                    {
+                        secret.Set(before?.FirstOrDefault(s => s.Name == secret.Name)?.Get());
+                    }
+                    else
+                    {
+                        secret.Set(null);
+                    }
                 }
             }
 

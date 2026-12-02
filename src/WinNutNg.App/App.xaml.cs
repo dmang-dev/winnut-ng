@@ -85,6 +85,7 @@ public partial class App : Application
                 // Never shut down the developer's machine from the debugger.
                 SimulateOnly = Debugger.IsAttached && AppController.IsDebugBuild,
                 HistoryDirectory = AppPaths.RoamingDataDirectory,
+                DescribeEvent = EventText.Describe,
             }, settings.Actions);
         _controller = new AppController(store, settings, _loggers, engine);
         if (settingsOnly)

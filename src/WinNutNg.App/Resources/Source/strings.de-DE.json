@@ -296,5 +296,8 @@
   "Action_Skipped": "Aktion „{0}“ wurde übersprungen: Der vorige Lauf ist noch nicht fertig.",
   "Action_Refused": "Aktion „{0}“ wurde nicht ausgeführt: {1}",
   "Action_Failed": "Aktion „{0}“ ist fehlgeschlagen: {1}",
-  "Shutdown_Preparing": "Befehle vor dem Herunterfahren laufen … Die Energieaktion folgt, sobald sie fertig sind."
+  "Shutdown_Preparing": "Befehle vor dem Herunterfahren laufen … Die Energieaktion folgt, sobald sie fertig sind.",
+  "Event_ShutdownCancelledAny": "Das Herunterfahren wurde abgebrochen.",
+  "Event_BeforeShutdown": "Der Countdown ist abgelaufen; dieser Computer wird heruntergefahren.",
+  "Event_Test": "Dies ist ein Test von WinNUT-ng."
 }

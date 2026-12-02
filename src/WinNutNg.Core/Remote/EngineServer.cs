@@ -17,8 +17,8 @@ public sealed class EngineServerOptions
     /// <summary>The settings to show an administrator, with passwords replaced by <see cref="ServiceProtocol.StoredPasswordMarker"/>.</summary>
     public required Func<ServiceSettings> GetSettings { get; init; }
 
-    /// <summary>Saves and applies settings from an administrator, with any passwords that were typed in.</summary>
-    public required Func<ServiceSettings, IReadOnlyDictionary<Guid, string>, Task> ApplySettingsAsync { get; init; }
+    /// <summary>Saves and applies settings from an administrator, with any passwords and action secrets that were typed in.</summary>
+    public required Func<ServiceSettings, IReadOnlyDictionary<Guid, string>, IReadOnlyDictionary<string, string>, Task> ApplySettingsAsync { get; init; }
 
     /// <summary>Whether the client may change settings. Defaults to an elevated member of Administrators (or SYSTEM).</summary>
     public Func<NamedPipeServerStream, bool>? IsAdministrator { get; init; }
@@ -301,7 +301,7 @@ public sealed partial class EngineServer : IAsyncDisposable
             case ServiceProtocol.Ops.SetSettings:
                 RequireAdministrator(client);
                 var s = Require<SetSettingsRequest>(request);
-                await _options.ApplySettingsAsync(s.Settings, s.Passwords ?? []).ConfigureAwait(false);
+                await _options.ApplySettingsAsync(s.Settings, s.Passwords ?? [], s.Secrets ?? []).ConfigureAwait(false);
                 return null;
             default:
                 throw new NotSupportedException($"Unknown request '{op}'.");

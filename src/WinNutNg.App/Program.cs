@@ -15,7 +15,8 @@ public static class Program
     {
         if (Has(args, "--service"))
         {
-            ServiceBase.Run(new WinNutService(AppController.Version));
+            // SYSTEM has no language setting of its own: {message} follows the machine's display language.
+            ServiceBase.Run(new WinNutService(AppController.Version, Localization.EventText.Describe));
             return 0;
         }
 
@@ -26,6 +27,7 @@ public static class Program
             {
                 Version = AppController.Version,
                 SecureDataDirectory = !AppPaths.IsOverridden,
+                Engine = new WinNutNg.Core.Engine.MonitoringEngineOptions { DescribeEvent = Localization.EventText.Describe },
             });
             host.Start();
             Thread.Sleep(Timeout.Infinite);

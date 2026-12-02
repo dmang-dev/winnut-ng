@@ -29,7 +29,7 @@ public sealed class EventAction
     /// <summary>The UPSes whose events count. Empty means every UPS.</summary>
     public List<Guid> Ups { get; set; } = [];
 
-    /// <summary>Wait this long first; 0 runs it at once.</summary>
+    /// <summary>Wait this long first; 0 runs it at once. Ignored for <see cref="UpsEventKind.BeforeShutdown"/>.</summary>
     public int DelaySeconds { get; set; }
 
     /// <summary>Call off a waiting run if the event clears first (power back before the delay is up).</summary>
@@ -39,6 +39,18 @@ public sealed class EventAction
     public bool RunInTestMode { get; set; }
 
     public ProgramActionSettings Program { get; set; } = new();
+
+    public WebhookActionSettings Webhook { get; set; } = new();
+
+    /// <summary>
+    /// The encrypted fields, by name, so the service and the app can pass them around without knowing each type: the
+    /// service shows them as "(stored)" and takes new ones in plain text, keyed <c>{Id}:{name}</c>.
+    /// </summary>
+    public IReadOnlyList<ActionSecret> Secrets() =>
+    [
+        new("webhook.url", () => Webhook.ProtectedUrl, v => Webhook.ProtectedUrl = v),
+        new("webhook.headers", () => Webhook.ProtectedHeaders, v => Webhook.ProtectedHeaders = v),
+    ];
 
     /// <summary>The default for <see cref="RunInTestMode"/>: a program changes this computer, a message only informs.</summary>
     public static bool DefaultRunInTestMode(EventActionType type) => type != EventActionType.Program;
@@ -53,6 +65,53 @@ public sealed class EventAction
         DelaySeconds = Math.Clamp(DelaySeconds, 0, 86_400);
         Program ??= new();
         Program.Normalize();
+        Webhook ??= new();
+        Webhook.Normalize();
+    }
+}
+
+/// <summary>One encrypted field of an action: its name, and how to read and replace the stored (encrypted) value.</summary>
+public sealed record ActionSecret(string Name, Func<string?> Get, Action<string?> Set)
+{
+    public string Key(Guid actionId) => $"{actionId}:{Name}";
+}
+
+public sealed class WebhookActionSettings
+{
+    /// <summary>The URL, encrypted like the NUT password: webhook URLs often carry their token.</summary>
+    public string? ProtectedUrl { get; set; }
+
+    /// <summary>"POST" or "GET".</summary>
+    public string Method { get; set; } = "POST";
+
+    public string ContentType { get; set; } = "application/json";
+
+    /// <summary>Template for the body (POST only); see <see cref="ActionTemplate"/>.</summary>
+    public string Body { get; set; } = string.Empty;
+
+    /// <summary>Extra headers, one <c>Name: value</c> per line, encrypted: an Authorization header holds a token.</summary>
+    public string? ProtectedHeaders { get; set; }
+
+    /// <summary>The URL in plain text (decrypted for this user or the machine). Setting it encrypts for this user.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? Url
+    {
+        get => Settings.SecretProtector.Unprotect(ProtectedUrl);
+        set => ProtectedUrl = Settings.SecretProtector.Protect(value?.Trim());
+    }
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? Headers
+    {
+        get => Settings.SecretProtector.Unprotect(ProtectedHeaders);
+        set => ProtectedHeaders = Settings.SecretProtector.Protect(value);
+    }
+
+    internal void Normalize()
+    {
+        Method = string.Equals(Method, "GET", StringComparison.OrdinalIgnoreCase) ? "GET" : "POST";
+        ContentType = string.IsNullOrWhiteSpace(ContentType) ? "application/json" : ContentType.Trim();
+        Body ??= string.Empty;
     }
 }
 

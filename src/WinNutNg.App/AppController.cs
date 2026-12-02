@@ -629,9 +629,30 @@ public sealed partial class AppController : IAsyncDisposable
             profile.ProtectedPassword = null;
         }
 
+        // The same for webhook URLs and other action secrets.
+        var secrets = new Dictionary<string, string>();
+        foreach (var action in saved.Actions)
+        {
+            foreach (var secret in action.Secrets())
+            {
+                if (secret.Get() is null or ServiceProtocol.StoredPasswordMarker)
+                {
+                    continue;
+                }
+
+                if (SecretProtector.Unprotect(secret.Get()) is { } plain)
+                {
+                    secrets[secret.Key(action.Id)] = plain;
+                }
+
+                secret.Set(null);
+            }
+        }
+
         try
         {
-            await client.SetSettingsAsync(new ServiceSettings { Ups = saved.Ups, Power = saved.Power, Logging = saved.Logging, Actions = saved.Actions }, passwords);
+            await client.SetSettingsAsync(new ServiceSettings { Ups = saved.Ups, Power = saved.Power, Logging = saved.Logging, Actions = saved.Actions },
+                passwords, secrets);
         }
         catch (ServiceRequestException ex)
         {

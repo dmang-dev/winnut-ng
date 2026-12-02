@@ -104,8 +104,12 @@ public sealed class ServiceSettings
     public List<WinNutNg.Core.Actions.EventAction> Actions { get; set; } = [];
 }
 
-/// <summary>Settings to save, with the passwords that were typed in, in plain text, keyed by profile id.</summary>
-internal sealed record SetSettingsRequest(ServiceSettings Settings, Dictionary<Guid, string> Passwords);
+/// <summary>
+/// Settings to save, with the passwords that were typed in, in plain text, keyed by profile id, and the action secrets
+/// (webhook URLs and the like) keyed by <see cref="WinNutNg.Core.Actions.ActionSecret.Key"/>.
+/// </summary>
+internal sealed record SetSettingsRequest(ServiceSettings Settings, Dictionary<Guid, string> Passwords,
+    Dictionary<string, string>? Secrets = null);
 
 internal sealed record ProfileRequest(Guid Id);
 

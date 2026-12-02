@@ -9,24 +9,30 @@ namespace WinNutNg.Core.Actions;
 /// <summary>What a program is told about the event, through environment variables.</summary>
 /// <param name="UpsId"><c>ups@host:port</c>.</param>
 /// <param name="IsTest">Test mode, or the Test button.</param>
-public sealed record ActionContext(UpsEvent Event, string UpsId, bool IsTest)
+/// <param name="Message">The event as a sentence, as the Activity list says it.</param>
+public sealed record ActionContext(UpsEvent Event, string UpsId, bool IsTest, string Message = "")
 {
-    public IReadOnlyDictionary<string, string> Environment()
+    /// <summary>The values templates and programs get, by placeholder name. Numbers use the invariant culture.</summary>
+    public IReadOnlyDictionary<string, string> Values()
     {
         var snapshot = Event.Snapshot;
-        return new Dictionary<string, string>
+        return new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
-            ["WINNUTNG_EVENT"] = Event.Kind.ToString(),
-            ["WINNUTNG_UPS"] = Event.UpsTitle,
-            ["WINNUTNG_UPS_ID"] = UpsId,
-            ["WINNUTNG_STATUS"] = snapshot?.Variables.GetValueOrDefault("ups.status") ?? string.Empty,
-            ["WINNUTNG_CHARGE"] = snapshot?.BatteryCharge?.ToString(CultureInfo.InvariantCulture) ?? string.Empty,
-            ["WINNUTNG_RUNTIME"] = snapshot?.BatteryRuntime is { } r ? Math.Round(r.TotalSeconds).ToString(CultureInfo.InvariantCulture) : string.Empty,
-            ["WINNUTNG_TIME"] = Event.Time.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture),
-            ["WINNUTNG_DETAIL"] = Event.Detail ?? string.Empty,
-            ["WINNUTNG_TEST"] = IsTest ? "1" : "0",
+            ["event"] = Event.Kind.ToString(),
+            ["ups"] = Event.UpsTitle,
+            ["ups_id"] = UpsId,
+            ["status"] = snapshot?.Variables.GetValueOrDefault("ups.status") ?? string.Empty,
+            ["charge"] = snapshot?.BatteryCharge?.ToString(CultureInfo.InvariantCulture) ?? string.Empty,
+            ["runtime"] = snapshot?.BatteryRuntime is { } r ? Math.Round(r.TotalSeconds).ToString(CultureInfo.InvariantCulture) : string.Empty,
+            ["time"] = Event.Time.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture),
+            ["detail"] = Event.Detail ?? string.Empty,
+            ["message"] = Message,
+            ["test"] = IsTest ? "true" : "false",
         };
     }
+
+    public IReadOnlyDictionary<string, string> Environment() =>
+        Values().ToDictionary(v => "WINNUTNG_" + v.Key.ToUpperInvariant(), v => v.Key == "test" ? (IsTest ? "1" : "0") : v.Value);
 }
 
 public sealed record ActionResult(ActionOutcome Outcome, string? Detail = null);

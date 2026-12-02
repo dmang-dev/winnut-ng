@@ -149,10 +149,13 @@ public sealed partial class EngineClient : IUpsEngine
     /// <summary>
     /// Saves settings in the service. A profile whose <see cref="UpsProfile.ProtectedPassword"/> is
     /// <see cref="ServiceProtocol.StoredPasswordMarker"/> keeps its password; one listed in <paramref name="passwords"/>
-    /// gets that one; any other has none. Administrators only.
+    /// gets that one; any other has none. Action secrets work the same way, keyed by
+    /// <see cref="WinNutNg.Core.Actions.ActionSecret.Key"/> in <paramref name="secrets"/>. Administrators only.
     /// </summary>
-    public Task SetSettingsAsync(ServiceSettings settings, IReadOnlyDictionary<Guid, string> passwords, CancellationToken cancellationToken = default) =>
-        RequestAsync(ServiceProtocol.Ops.SetSettings, new SetSettingsRequest(settings, new Dictionary<Guid, string>(passwords)), cancellationToken);
+    public Task SetSettingsAsync(ServiceSettings settings, IReadOnlyDictionary<Guid, string> passwords,
+        IReadOnlyDictionary<string, string>? secrets = null, CancellationToken cancellationToken = default) =>
+        RequestAsync(ServiceProtocol.Ops.SetSettings, new SetSettingsRequest(settings, new Dictionary<Guid, string>(passwords),
+            secrets is null ? null : new Dictionary<string, string>(secrets)), cancellationToken);
 
     private async Task<Envelope> RequestAsync(string op, object? data = null, CancellationToken cancellationToken = default)
     {

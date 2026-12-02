@@ -8,11 +8,14 @@ public sealed class WinNutService : ServiceBase
     private static readonly TimeSpan StopTimeout = TimeSpan.FromSeconds(15);
 
     private readonly string _version;
+    private readonly Func<WinNutNg.Core.Engine.UpsEvent, string>? _describeEvent;
     private ServiceHost? _host;
 
-    public WinNutService(string version)
+    /// <param name="describeEvent">Words an event for <c>{message}</c> in actions; English if not given.</param>
+    public WinNutService(string version, Func<WinNutNg.Core.Engine.UpsEvent, string>? describeEvent = null)
     {
         _version = version;
+        _describeEvent = describeEvent;
         ServiceName = ServiceHost.ServiceName;
         CanHandlePowerEvent = true;
         CanShutdown = true;
@@ -21,7 +24,11 @@ public sealed class WinNutService : ServiceBase
 
     protected override void OnStart(string[] args)
     {
-        _host = new ServiceHost(new ServiceHostOptions { Version = _version });
+        _host = new ServiceHost(new ServiceHostOptions
+        {
+            Version = _version,
+            Engine = new WinNutNg.Core.Engine.MonitoringEngineOptions { DescribeEvent = _describeEvent },
+        });
         _host.Start();
     }
 

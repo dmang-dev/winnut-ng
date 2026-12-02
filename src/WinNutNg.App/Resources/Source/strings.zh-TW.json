@@ -296,5 +296,8 @@
   "Action_Skipped": "已略過動作「{0}」：上一次執行尚未結束。",
   "Action_Refused": "未執行動作「{0}」：{1}",
   "Action_Failed": "動作「{0}」失敗：{1}",
-  "Shutdown_Preparing": "正在執行關機前命令… 命令完成後將執行電源操作。"
+  "Shutdown_Preparing": "正在執行關機前命令… 命令完成後將執行電源操作。",
+  "Event_ShutdownCancelledAny": "關機已取消。",
+  "Event_BeforeShutdown": "倒數計時已結束，這台電腦正在關機。",
+  "Event_Test": "這是來自 WinNUT-ng 的測試。"
 }
