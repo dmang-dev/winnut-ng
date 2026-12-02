@@ -42,6 +42,8 @@ public sealed class EventAction
 
     public WebhookActionSettings Webhook { get; set; } = new();
 
+    public EmailActionSettings Email { get; set; } = new();
+
     /// <summary>
     /// The encrypted fields, by name, so the service and the app can pass them around without knowing each type: the
     /// service shows them as "(stored)" and takes new ones in plain text, keyed <c>{Id}:{name}</c>.
@@ -50,6 +52,7 @@ public sealed class EventAction
     [
         new("webhook.url", () => Webhook.ProtectedUrl, v => Webhook.ProtectedUrl = v),
         new("webhook.headers", () => Webhook.ProtectedHeaders, v => Webhook.ProtectedHeaders = v),
+        new("email.password", () => Email.ProtectedPassword, v => Email.ProtectedPassword = v),
     ];
 
     /// <summary>The default for <see cref="RunInTestMode"/>: a program changes this computer, a message only informs.</summary>
@@ -67,6 +70,8 @@ public sealed class EventAction
         Program.Normalize();
         Webhook ??= new();
         Webhook.Normalize();
+        Email ??= new();
+        Email.Normalize();
     }
 }
 
@@ -111,6 +116,63 @@ public sealed class WebhookActionSettings
     {
         Method = string.Equals(Method, "GET", StringComparison.OrdinalIgnoreCase) ? "GET" : "POST";
         ContentType = string.IsNullOrWhiteSpace(ContentType) ? "application/json" : ContentType.Trim();
+        Body ??= string.Empty;
+    }
+}
+
+/// <summary>How to protect the connection to the mail server. TLS from the first byte (port 465) isn't supported.</summary>
+public enum EmailSecurity
+{
+    /// <summary>Upgrade with STARTTLS (port 587); fail if the server doesn't offer it.</summary>
+    StartTls,
+
+    /// <summary>Plain text, for a relay on the LAN (port 25).</summary>
+    None,
+}
+
+public sealed class EmailActionSettings
+{
+    public const int DefaultPort = 587;
+
+    public string Server { get; set; } = string.Empty;
+
+    public int Port { get; set; } = DefaultPort;
+
+    public EmailSecurity Security { get; set; } = EmailSecurity.StartTls;
+
+    /// <summary>Empty sends without signing in, as a LAN relay usually wants.</summary>
+    public string UserName { get; set; } = string.Empty;
+
+    /// <summary>The password, encrypted like the NUT password.</summary>
+    public string? ProtectedPassword { get; set; }
+
+    public string From { get; set; } = string.Empty;
+
+    public List<string> To { get; set; } = [];
+
+    /// <summary>Templates; see <see cref="ActionTemplate"/>. Nothing is escaped: the mail is plain text.</summary>
+    public string Subject { get; set; } = "{ups}: {event}";
+
+    public string Body { get; set; } = "{message}";
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? Password
+    {
+        get => Settings.SecretProtector.Unprotect(ProtectedPassword);
+        set => ProtectedPassword = Settings.SecretProtector.Protect(value);
+    }
+
+    internal void Normalize()
+    {
+        Server = (Server ?? string.Empty).Trim();
+        Port = Port is > 0 and <= 65535 ? Port : DefaultPort;
+        UserName = (UserName ?? string.Empty).Trim();
+        From = (From ?? string.Empty).Trim();
+
+        // "a@example.com, b@example.com" typed into one line still means two people.
+        To = [.. (To ?? []).SelectMany(t => (t ?? string.Empty).Split([',', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            .Distinct(StringComparer.OrdinalIgnoreCase)];
+        Subject ??= string.Empty;
         Body ??= string.Empty;
     }
 }

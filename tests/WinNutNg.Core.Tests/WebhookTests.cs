@@ -223,7 +223,7 @@ public sealed class WebhookTests : IDisposable
     {
         var action = new EventAction { Type = EventActionType.Webhook };
         var secrets = action.Secrets();
-        Assert.Equal(["webhook.url", "webhook.headers"], secrets.Select(s => s.Name));
+        Assert.Equal(["webhook.url", "webhook.headers", "email.password"], secrets.Select(s => s.Name));
         Assert.Equal($"{action.Id}:webhook.url", secrets[0].Key(action.Id));
 
         secrets[0].Set("u");
