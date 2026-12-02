@@ -12,7 +12,7 @@ Issue numbers like #46 refer to nutdotnet/WinNUT-Client unless stated otherwise.
 
 ## Where things stand
 
-- **Released:** [3.0.0-alpha.2](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.0.0-alpha.2), with x64 and ARM64 MSIs and portable builds. CI builds, tests and drafts releases from tags.
+- **Released:** [3.0.0-alpha.3](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.0.0-alpha.3), with x64 and ARM64 MSIs and portable builds. CI builds, tests and drafts releases from tags.
 - **Has:**
   - several UPSes
   - an async NUT client with reconnect
@@ -23,7 +23,7 @@ Issue numbers like #46 refer to nutdotnet/WinNUT-Client unless stated otherwise.
   - a variables browser
   - 2.3+ settings import
   - seven languages
-- **Done since alpha.2, not yet released:** a pinned certificate is now enforced (`32ab770`), and the whole [alpha.3 roadmap](#300-alpha3-make-shutdown-decisions-trustworthy). See [CHANGELOG.md](CHANGELOG.md).
+- **In alpha.3:** a pinned certificate is enforced, and the whole [alpha.3 roadmap](#300-alpha3-make-shutdown-decisions-trustworthy) is done. See [CHANGELOG.md](CHANGELOG.md).
 - **Decided:** releases stay unsigned. Azure Artifact Signing and SignPath were tried on other projects and weren't viable. The README covers SmartScreen and checking hashes instead.
 
 ## The landscape
@@ -131,7 +131,7 @@ All of these were confirmed by reading our code. Problems 1–6 and 9–11 are f
 
 ### 3.0.0-alpha.3: make shutdown decisions trustworthy
 
-**Status:** done, not yet released.
+**Status:** released.
 
 The point of this release is that the tool never shuts down when it shouldn't, and always does when it should.
 
