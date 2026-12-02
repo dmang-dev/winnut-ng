@@ -23,7 +23,7 @@ namespace WinNutNg.App;
 public sealed partial class AppController : IAsyncDisposable
 {
     /// <summary>GitHub repository checked for new releases. Only releases newer than this build are offered.</summary>
-    public const string UpdateRepository = "nutdotnet/WinNUT-Client";
+    public const string UpdateRepository = "dmang-dev/winnut-ng";
 
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20) };
 

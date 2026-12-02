@@ -1,3 +1,4 @@
+using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using WinNutNg.Core.Platform;
@@ -144,5 +145,68 @@ public sealed class SettingsTests : IDisposable
     public void Compares_versions_semver_style(string a, string b, int expected)
     {
         Assert.Equal(expected, UpdateChecker.CompareVersions(a, b));
+    }
+
+    [Theory]
+    [InlineData("3.0.0-alpha.1", true)]
+    [InlineData("3.0.0-alpha.1+be9360c", true)]
+    [InlineData("3.0.0", false)]
+    [InlineData("3.0.0+build-7", false)]
+    public void Recognises_prereleases(string version, bool expected)
+    {
+        Assert.Equal(expected, UpdateChecker.IsPrerelease(version));
+    }
+
+    private const string ReleasesJson = """
+        [
+          { "tag_name": "v3.0.0-alpha.2", "name": "WinNUT-ng 3.0.0-alpha.2", "html_url": "https://example.test/a2", "prerelease": true, "draft": false },
+          { "tag_name": "v3.0.0-alpha.3", "name": "draft", "html_url": "https://example.test/a3", "prerelease": true, "draft": true },
+          { "tag_name": "v3.0.0-alpha.1", "name": "WinNUT-ng 3.0.0-alpha.1", "html_url": "https://example.test/a1", "prerelease": true, "draft": false }
+        ]
+        """;
+
+    [Fact]
+    public async Task Offers_the_next_prerelease_to_someone_already_on_a_prerelease()
+    {
+        using var http = new HttpClient(new StubHandler(ReleasesJson));
+        var update = await new UpdateChecker(http, "owner/repo").CheckAsync("3.0.0-alpha.1+abc", includePrereleases: false);
+
+        Assert.NotNull(update);
+        Assert.Equal("3.0.0-alpha.2", update.Version);
+        Assert.True(update.IsPrerelease);
+    }
+
+    [Fact]
+    public async Task Does_not_offer_prereleases_to_a_stable_install_unless_asked()
+    {
+        using var http = new HttpClient(new StubHandler(ReleasesJson));
+        var checker = new UpdateChecker(http, "owner/repo");
+
+        Assert.Null(await checker.CheckAsync("2.3.9492", includePrereleases: false));
+        Assert.Equal("3.0.0-alpha.2", (await checker.CheckAsync("2.3.9492", includePrereleases: true))?.Version);
+    }
+
+    [Fact]
+    public async Task Asks_the_configured_repository()
+    {
+        var handler = new StubHandler("[]");
+        using var http = new HttpClient(handler);
+        await new UpdateChecker(http, "dmang-dev/winnut-ng").CheckAsync("3.0.0-alpha.1", includePrereleases: false);
+
+        Assert.Equal("https://api.github.com/repos/dmang-dev/winnut-ng/releases?per_page=30", handler.LastRequest?.ToString());
+    }
+
+    private sealed class StubHandler(string json) : HttpMessageHandler
+    {
+        public Uri? LastRequest { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            LastRequest = request.RequestUri;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(json, Encoding.UTF8, "application/json"),
+            });
+        }
     }
 }

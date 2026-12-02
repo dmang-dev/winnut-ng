@@ -12,8 +12,8 @@
 
     <Icon Id="WinNutIcon" SourceFile="..\src\WinNutNg.App\Assets\WinNut.ico" />
     <Property Id="ARPPRODUCTICON" Value="WinNutIcon" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/nutdotnet/WinNUT-Client" />
-    <Property Id="ARPHELPLINK" Value="https://github.com/nutdotnet/WinNUT-Client/issues" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/dmang-dev/winnut-ng" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/dmang-dev/winnut-ng/issues" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="WinNUT-ng" />

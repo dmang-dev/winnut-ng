@@ -10,8 +10,14 @@ public sealed record UpdateInfo(string Version, string Name, Uri Page, bool IsPr
 /// <summary>Looks for a newer release on GitHub. Sends no user data, only an anonymous API request.</summary>
 public sealed class UpdateChecker(HttpClient http, string repository)
 {
+    /// <summary>
+    /// Returns the newest release above <paramref name="currentVersion"/>, or null. Prereleases are offered when
+    /// <paramref name="includePrereleases"/> is set or when the running version is itself a prerelease, so someone
+    /// on an alpha still hears about the next alpha.
+    /// </summary>
     public async Task<UpdateInfo?> CheckAsync(string currentVersion, bool includePrereleases, CancellationToken cancellationToken = default)
     {
+        includePrereleases |= IsPrerelease(currentVersion);
         using var request = new HttpRequestMessage(HttpMethod.Get, new Uri($"https://api.github.com/repos/{repository}/releases?per_page=30"));
         request.Headers.UserAgent.Add(new ProductInfoHeaderValue("WinNUT-ng", "3"));
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
@@ -26,6 +32,14 @@ public sealed class UpdateChecker(HttpClient http, string repository)
             .OrderByDescending(r => r.TagName!, Comparer<string>.Create(CompareVersions))
             .Select(r => new UpdateInfo(r.TagName!.TrimStart('v', 'V'), r.Name ?? r.TagName!, r.HtmlUrl!, r.Prerelease, r.PublishedAt))
             .FirstOrDefault();
+    }
+
+    /// <summary>True for SemVer prereleases such as "3.0.0-alpha.1" (build metadata after '+' is ignored).</summary>
+    public static bool IsPrerelease(string version)
+    {
+        ArgumentNullException.ThrowIfNull(version);
+        var plus = version.IndexOf('+', StringComparison.Ordinal);
+        return (plus >= 0 ? version[..plus] : version).Contains('-', StringComparison.Ordinal);
     }
 
     /// <summary>Compares SemVer-style versions ("v3.1.0", "3.1.0-beta.2"); a release sorts above its prereleases.</summary>
