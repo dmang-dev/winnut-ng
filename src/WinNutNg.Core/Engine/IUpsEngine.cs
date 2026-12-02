@@ -27,6 +27,9 @@ public sealed record UpsInfo(
 
 public enum PowerActionOutcome
 {
+    /// <summary>The countdown has ended; waiting for pre-shutdown programs before the action. One of the others follows.</summary>
+    Preparing,
+
     /// <summary>Test mode (or a debug build under the debugger): the action was only logged.</summary>
     Simulated,
 

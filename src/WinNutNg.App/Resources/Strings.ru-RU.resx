@@ -760,6 +760,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Shutdown_Now_Sleep" xml:space="preserve">
     <value>Спящий режим сейчас</value>
   </data>
+  <data name="Shutdown_Preparing" xml:space="preserve">
+    <value>Выполняются команды перед выключением… Действие питания последует, когда они завершатся.</value>
+  </data>
   <data name="Shutdown_SaveWork" xml:space="preserve">
     <value>Сохраните свою работу. Обратный отсчёт остановится сам, если питание от сети восстановится.</value>
   </data>

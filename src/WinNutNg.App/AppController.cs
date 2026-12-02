@@ -420,6 +420,10 @@ public sealed partial class AppController : IAsyncDisposable
         var pending = notice.Pending;
         switch (notice.Outcome)
         {
+            case PowerActionOutcome.Preparing:
+                _shutdownWindow?.ViewModel.MarkPreparing();
+                Activity.Add(pending.UpsTitle, Loc.Get("Shutdown_Preparing"), Severity.Caution);
+                break;
             case PowerActionOutcome.Simulated:
                 _shutdownWindow?.ViewModel.MarkExecuted();
                 var simulated = Loc.Format("Event_TestModeExecuted", Loc.Get("PowerVerb_" + notice.Action));

@@ -760,6 +760,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Shutdown_Now_Sleep" xml:space="preserve">
     <value>立即睡眠</value>
   </data>
+  <data name="Shutdown_Preparing" xml:space="preserve">
+    <value>正在运行关机前命令… 命令完成后将执行电源操作。</value>
+  </data>
   <data name="Shutdown_SaveWork" xml:space="preserve">
     <value>请保存你的工作。若市电恢复，倒计时将自动停止。</value>
   </data>

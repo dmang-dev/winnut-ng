@@ -760,6 +760,9 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Shutdown_Now_Sleep" xml:space="preserve">
     <value>Jetzt Energie sparen</value>
   </data>
+  <data name="Shutdown_Preparing" xml:space="preserve">
+    <value>Befehle vor dem Herunterfahren laufen … Die Energieaktion folgt, sobald sie fertig sind.</value>
+  </data>
   <data name="Shutdown_SaveWork" xml:space="preserve">
     <value>Speichern Sie Ihre Arbeit. Der Countdown endet automatisch, sobald die Netzspannung zurückkehrt.</value>
   </data>

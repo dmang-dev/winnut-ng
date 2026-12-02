@@ -760,6 +760,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Shutdown_Now_Sleep" xml:space="preserve">
     <value>Сон зараз</value>
   </data>
+  <data name="Shutdown_Preparing" xml:space="preserve">
+    <value>Виконуються команди перед вимкненням… Дія живлення відбудеться, коли вони завершаться.</value>
+  </data>
   <data name="Shutdown_SaveWork" xml:space="preserve">
     <value>Збережіть свою роботу. Відлік зупиниться сам, якщо живлення від мережі відновиться.</value>
   </data>

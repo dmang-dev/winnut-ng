@@ -224,6 +224,35 @@ public sealed class ServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Power_action_waits_for_the_pre_shutdown_program()
+    {
+        var order = new ConcurrentQueue<string>();
+        var action = new EventAction { Name = "Save the VMs", Events = [UpsEventKind.BeforeShutdown], Program = { Path = @"C:\tools\save.cmd" } };
+        var engine = new MonitoringEngine([Profile()], new PowerSettings { CountdownSeconds = 1 }, options: EngineOptions() with
+        {
+            ExecutePowerAction = (_, _) => order.Enqueue("power action"),
+            ActionRunner = async (a, context, ct) =>
+            {
+                order.Enqueue("program started");
+                await Task.Delay(500, ct);
+                order.Enqueue("program finished");
+                return new ActionResult(ActionOutcome.Succeeded);
+            },
+        }, actions: [action]);
+        _cleanup.Add(engine);
+        var outcomes = new ConcurrentQueue<PowerActionOutcome>();
+        engine.PowerActionReported += (_, n) => outcomes.Enqueue(n.Outcome);
+        engine.Start();
+        await Until(() => engine.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "connected");
+
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
+        await Until(() => order.Contains("power action"), "the power action");
+
+        Assert.Equal(["program started", "program finished", "power action"], order);
+        Assert.Equal([PowerActionOutcome.Preparing, PowerActionOutcome.Executing], outcomes);
+    }
+
+    [Fact]
     public async Task Apps_get_the_service_events()
     {
         StartHost();

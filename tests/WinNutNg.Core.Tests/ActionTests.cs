@@ -183,6 +183,64 @@ public sealed class ActionDispatcherTests : IDisposable
     }
 
     [Fact]
+    public async Task Before_shutdown_waits_only_for_programs_that_ask_and_ignores_delays()
+    {
+        var finish = new TaskCompletionSource<ActionResult>();
+        var waited = Action(UpsEventKind.BeforeShutdown, delay: 300);
+        var notWaited = Action(UpsEventKind.BeforeShutdown);
+        notWaited.Program.WaitForIt = false;
+        var webhook = Action(UpsEventKind.BeforeShutdown, type: EventActionType.Webhook);
+        _result = a => a == waited ? finish.Task : Task.FromResult(new ActionResult(ActionOutcome.Succeeded));
+        _sut.SetActions([waited, notWaited, webhook]);
+
+        var e = Event(UpsEventKind.BeforeShutdown);
+        _sut.OnEvent(e); // the engine's ordinary event: not how these run
+        await Settle();
+        Assert.Empty(_runs);
+
+        var (count, done) = _sut.RunBeforeShutdown(e);
+
+        Assert.Equal(1, count);
+        await Until(() => _runs.Count == 3);
+        Assert.False(done.IsCompleted);
+        finish.SetResult(new ActionResult(ActionOutcome.Failed, "exit code 1"));
+        await done.WaitAsync(TimeSpan.FromSeconds(5));
+    }
+
+    [Fact]
+    public async Task Before_shutdown_wait_ends_at_the_time_limit()
+    {
+        var hung = Action(UpsEventKind.BeforeShutdown);
+        hung.Program.TimeLimitSeconds = 60;
+        _result = _ => new TaskCompletionSource<ActionResult>().Task; // never finishes
+        _sut.SetActions([hung]);
+
+        var (count, done) = _sut.RunBeforeShutdown(Event(UpsEventKind.BeforeShutdown));
+        Assert.Equal(1, count);
+        await Until(() => _runs.Count == 1);
+
+        _time.Advance(TimeSpan.FromSeconds(59));
+        await Settle();
+        Assert.False(done.IsCompleted);
+        _time.Advance(TimeSpan.FromSeconds(1));
+        await done.WaitAsync(TimeSpan.FromSeconds(5));
+    }
+
+    [Fact]
+    public async Task Before_shutdown_in_test_mode_waits_for_nothing_that_only_logs()
+    {
+        _testMode = true;
+        _sut.SetActions([Action(UpsEventKind.BeforeShutdown)]);
+
+        var (count, done) = _sut.RunBeforeShutdown(Event(UpsEventKind.BeforeShutdown));
+
+        Assert.Equal(0, count);
+        Assert.True(done.IsCompleted);
+        await Until(() => _notices.Any(n => n.Outcome == ActionOutcome.Simulated));
+        Assert.Empty(_runs);
+    }
+
+    [Fact]
     public async Task Test_button_runs_at_once_and_says_it_is_a_test()
     {
         var action = Action(UpsEventKind.OnBattery, delay: 600);

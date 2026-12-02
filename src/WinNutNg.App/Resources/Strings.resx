@@ -760,6 +760,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Shutdown_Now_Sleep" xml:space="preserve">
     <value>Sleep now</value>
   </data>
+  <data name="Shutdown_Preparing" xml:space="preserve">
+    <value>Running pre-shutdown commands… The power action follows when they finish.</value>
+  </data>
   <data name="Shutdown_SaveWork" xml:space="preserve">
     <value>Save your work. The countdown stops by itself if mains power returns.</value>
   </data>

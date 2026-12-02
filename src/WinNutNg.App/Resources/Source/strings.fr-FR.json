@@ -295,5 +295,6 @@
   "Action_Simulated": "Mode test : l'action « {0} » serait exécutée maintenant. Rien n'a été fait.",
   "Action_Skipped": "L'action « {0} » a été ignorée : son exécution précédente n'est pas terminée.",
   "Action_Refused": "L'action « {0} » n'a pas été exécutée : {1}",
-  "Action_Failed": "L'action « {0} » a échoué : {1}"
+  "Action_Failed": "L'action « {0} » a échoué : {1}",
+  "Shutdown_Preparing": "Exécution des commandes avant l'arrêt… L'action d'alimentation suivra quand elles seront terminées."
 }

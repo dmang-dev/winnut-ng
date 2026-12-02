@@ -295,5 +295,6 @@
   "Action_Simulated": "Test mode: action \"{0}\" would run now. Nothing was done.",
   "Action_Skipped": "Action \"{0}\" was skipped: its previous run hasn't finished.",
   "Action_Refused": "Action \"{0}\" was not run: {1}",
-  "Action_Failed": "Action \"{0}\" failed: {1}"
+  "Action_Failed": "Action \"{0}\" failed: {1}",
+  "Shutdown_Preparing": "Running pre-shutdown commands… The power action follows when they finish."
 }

@@ -295,5 +295,6 @@
   "Action_Simulated": "测试模式：操作“{0}”此时会运行。未执行任何操作。",
   "Action_Skipped": "已跳过操作“{0}”：上一次运行尚未结束。",
   "Action_Refused": "未运行操作“{0}”：{1}",
-  "Action_Failed": "操作“{0}”失败：{1}"
+  "Action_Failed": "操作“{0}”失败：{1}",
+  "Shutdown_Preparing": "正在运行关机前命令… 命令完成后将执行电源操作。"
 }

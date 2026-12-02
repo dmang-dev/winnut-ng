@@ -295,5 +295,6 @@
   "Action_Simulated": "Testmodus: Aktion „{0}“ würde jetzt ausgeführt. Es wurde nichts getan.",
   "Action_Skipped": "Aktion „{0}“ wurde übersprungen: Der vorige Lauf ist noch nicht fertig.",
   "Action_Refused": "Aktion „{0}“ wurde nicht ausgeführt: {1}",
-  "Action_Failed": "Aktion „{0}“ ist fehlgeschlagen: {1}"
+  "Action_Failed": "Aktion „{0}“ ist fehlgeschlagen: {1}",
+  "Shutdown_Preparing": "Befehle vor dem Herunterfahren laufen … Die Energieaktion folgt, sobald sie fertig sind."
 }

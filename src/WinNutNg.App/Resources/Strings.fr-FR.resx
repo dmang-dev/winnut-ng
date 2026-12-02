@@ -760,6 +760,9 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Shutdown_Now_Sleep" xml:space="preserve">
     <value>Mettre en veille maintenant</value>
   </data>
+  <data name="Shutdown_Preparing" xml:space="preserve">
+    <value>Exécution des commandes avant l'arrêt… L'action d'alimentation suivra quand elles seront terminées.</value>
+  </data>
   <data name="Shutdown_SaveWork" xml:space="preserve">
     <value>Enregistrez votre travail. Le compte à rebours s'arrête de lui-même si le courant secteur revient.</value>
   </data>

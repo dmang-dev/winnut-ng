@@ -48,6 +48,13 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private string _reason = string.Empty;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(DoneText))]
+    private bool _preparing;
+
+    /// <summary>What the window says once the countdown is over.</summary>
+    public string DoneText => Loc.Get(Preparing ? "Shutdown_Preparing" : "Shutdown_TestModeDone");
+
     public bool IsTestMode => _settings.TestMode;
 
     public string Heading => _settings.Action switch
@@ -107,8 +114,16 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
         }
     }
 
+    /// <summary>The countdown is over and pre-shutdown programs are running; the power action follows.</summary>
+    public void MarkPreparing()
+    {
+        MarkExecuted();
+        Preparing = true;
+    }
+
     public void MarkExecuted()
     {
+        Preparing = false;
         Executed = true;
         Remaining = "0:00";
         Progress = 1;

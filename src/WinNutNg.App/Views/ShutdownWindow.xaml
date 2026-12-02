@@ -27,7 +27,7 @@
         <ProgressBar Value="{Binding Progress, Mode=OneWay}" Maximum="1" Height="8" Foreground="{StaticResource CriticalBrush}" />
         <TextBlock Text="{Binding SaveWorkText}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,12,0,0"
                    Visibility="{Binding Executed, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
-        <TextBlock Text="{loc:Tr Shutdown_TestModeDone}" TextWrapping="Wrap" Margin="0,12,0,0" FontWeight="SemiBold"
+        <TextBlock Text="{Binding DoneText}" TextWrapping="Wrap" Margin="0,12,0,0" FontWeight="SemiBold"
                    Visibility="{Binding Executed, Converter={StaticResource VisibleWhen}}" />
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">

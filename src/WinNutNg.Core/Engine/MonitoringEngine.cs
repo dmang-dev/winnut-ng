@@ -358,12 +358,13 @@ public sealed partial class MonitoringEngine : IUpsEngine
         }
     }
 
-    private void Raise(UpsEventKind kind, Guid profileId, string title, UpsSnapshot? snapshot, string? detail = null, bool cleared = false)
+    private UpsEvent Raise(UpsEventKind kind, Guid profileId, string title, UpsSnapshot? snapshot, string? detail = null, bool cleared = false)
     {
         var e = new UpsEvent(kind, profileId, title, _time.GetUtcNow(), snapshot, detail, cleared);
         _recorder?.OnEvent(e);
         EventRaised?.Invoke(this, e);
         _actions.OnEvent(e);
+        return e;
     }
 
     private void Report(PowerActionNotice notice)
@@ -375,7 +376,20 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private async Task ExecuteAsync(PendingShutdown pending)
     {
         var power = Power;
-        Raise(UpsEventKind.BeforeShutdown, pending.ProfileId, pending.UpsTitle, Find(pending.ProfileId)?.Latest, pending.Trigger.ToString());
+        var before = Raise(UpsEventKind.BeforeShutdown, pending.ProfileId, pending.UpsTitle, Find(pending.ProfileId)?.Latest,
+            pending.Trigger.ToString());
+
+        // The pre-shutdown programs ("command file"): wait for the ones that asked, up to their time limit, then go ahead
+        // whatever they did. A failure is reported by the dispatcher and never stops the power action.
+        var (count, done) = _actions.RunBeforeShutdown(before);
+        if (count > 0)
+        {
+            LogPreShutdown(_log, count);
+            Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.Preparing));
+            await done.ConfigureAwait(false);
+            power = Power;
+        }
+
         if (power.TestMode || _options.SimulateOnly)
         {
             LogSimulated(_log, power.Action, pending.UpsTitle);
@@ -409,6 +423,9 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
     [LoggerMessage(LogLevel.Information, "System resumed; restarting monitors")]
     private static partial void LogResume(ILogger logger);
+
+    [LoggerMessage(LogLevel.Warning, "Running {Count} pre-shutdown programs before the power action")]
+    private static partial void LogPreShutdown(ILogger logger, int count);
 
     [LoggerMessage(LogLevel.Warning, "Test mode: would {Action} now because of {Ups}")]
     private static partial void LogSimulated(ILogger logger, PowerAction action, string ups);

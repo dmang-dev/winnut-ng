@@ -74,12 +74,13 @@ public sealed partial class ActionDispatcher : IDisposable
                 CallOff(e.ProfileId, kind);
             }
 
-            if (e.Cleared || _stopping.IsCancellationRequested)
+            // BeforeShutdown actions are run by the engine through RunBeforeShutdown, which it waits on.
+            if (e.Cleared || e.Kind == UpsEventKind.BeforeShutdown || _stopping.IsCancellationRequested)
             {
                 return;
             }
 
-            matching = [.. _actions.Where(a => a.Enabled && a.Events.Contains(e.Kind) && (a.Ups.Count == 0 || a.Ups.Contains(e.ProfileId)))];
+            matching = Matching(e);
         }
 
         foreach (var action in matching)
@@ -87,6 +88,47 @@ public sealed partial class ActionDispatcher : IDisposable
             _ = ScheduleAsync(action, e);
         }
     }
+
+    /// <summary>
+    /// Starts the <see cref="UpsEventKind.BeforeShutdown"/> actions at once, ignoring any delay. Returns how many the
+    /// power action should wait for (programs with "wait for it" that will really run) and a task that ends when they
+    /// have finished, or after their time limit, never more than <see cref="MaxBeforeShutdownWait"/>.
+    /// </summary>
+    public (int Count, Task Done) RunBeforeShutdown(UpsEvent e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        List<EventAction> matching;
+        lock (_sync)
+        {
+            if (_stopping.IsCancellationRequested)
+            {
+                return (0, Task.CompletedTask);
+            }
+
+            matching = Matching(e);
+        }
+
+        var waits = new List<Task>();
+        var testMode = _testMode();
+        foreach (var action in matching)
+        {
+            var run = RunUnlessTestModeAsync(action, e);
+            if (action is { Type: EventActionType.Program, Program.WaitForIt: true } && (!testMode || action.RunInTestMode))
+            {
+                var limit = TimeSpan.FromSeconds(Math.Min(action.Program.TimeLimitSeconds, MaxBeforeShutdownWait.TotalSeconds));
+                waits.Add(run.WaitAsync(limit, _time));
+            }
+        }
+
+        return (waits.Count, Task.WhenAll(waits).ContinueWith(_ => { }, CancellationToken.None,
+            TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default));
+    }
+
+    /// <summary>The longest the power action waits for pre-shutdown programs, whatever their time limit.</summary>
+    public static TimeSpan MaxBeforeShutdownWait { get; } = TimeSpan.FromMinutes(10);
+
+    private List<EventAction> Matching(UpsEvent e) =>
+        [.. _actions.Where(a => a.Enabled && a.Events.Contains(e.Kind) && (a.Ups.Count == 0 || a.Ups.Contains(e.ProfileId)))];
 
     /// <summary>Runs one action now with this event, ignoring its delay and test mode setting. For the Test button.</summary>
     public Task<ActionNotice> RunNowAsync(EventAction action, UpsEvent e, CancellationToken cancellationToken = default)
@@ -183,14 +225,19 @@ public sealed partial class ActionDispatcher : IDisposable
             }
         }
 
-        if (_testMode() && !action.RunInTestMode)
+        await RunUnlessTestModeAsync(action, e).ConfigureAwait(false);
+    }
+
+    private Task<ActionNotice> RunUnlessTestModeAsync(EventAction action, UpsEvent e)
+    {
+        var testMode = _testMode();
+        if (testMode && !action.RunInTestMode)
         {
             LogSimulated(_log, action.Title, e.Kind, e.UpsTitle);
-            Report(new ActionNotice(action.Id, action.Title, e.Kind, e.UpsTitle, ActionOutcome.Simulated));
-            return;
+            return Task.FromResult(Report(new ActionNotice(action.Id, action.Title, e.Kind, e.UpsTitle, ActionOutcome.Simulated)));
         }
 
-        await RunAsync(action, e, _testMode(), _stopping.Token).ConfigureAwait(false);
+        return RunAsync(action, e, testMode, _stopping.Token);
     }
 
     private async Task<ActionNotice> RunAsync(EventAction action, UpsEvent e, bool isTest, CancellationToken cancellationToken)

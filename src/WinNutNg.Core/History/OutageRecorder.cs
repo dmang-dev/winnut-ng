@@ -165,7 +165,7 @@ public sealed partial class OutageRecorder : IDisposable
         ArgumentNullException.ThrowIfNull(notice);
         lock (_sync)
         {
-            if (_disposed || _open.Count == 0)
+            if (_disposed || _open.Count == 0 || notice.Outcome == PowerActionOutcome.Preparing)
             {
                 return;
             }
