@@ -14,6 +14,8 @@
     <ProductVersion Condition="'$(ProductVersion)' == ''">$([System.Text.RegularExpressions.Regex]::Match('$(Version)', '^\d+\.\d+\.\d+').Value)</ProductVersion>
     <OutputName>WinNUT-ng-$(Version)-$(Platform.ToLowerInvariant())</OutputName>
     <DefineConstants>PublishDir=$(PublishDir);ProductVersion=$(ProductVersion)</DefineConstants>
+    <!-- ICE61 objects to AllowSameVersionUpgrades, which prereleases need (see MajorUpgrade in Package.wxs). -->
+    <SuppressIces>ICE61</SuppressIces>
   </PropertyGroup>
 
   <ItemGroup>
