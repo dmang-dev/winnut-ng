@@ -334,7 +334,10 @@ public sealed partial class AppController : IAsyncDisposable
     private async Task ExecutePowerActionAsync(PowerSettings power)
     {
         // Close our sessions cleanly first so upsd sees this client leave, but never let that delay the shutdown much.
-        await Task.WhenAny(Task.WhenAll(Main.Upses.Select(u => u.Monitor.StopAsync())), Task.Delay(TimeSpan.FromSeconds(3)));
+        // A timeout or a failed stop is ignored: shutting down matters more than a tidy goodbye.
+        await Task.WhenAll(Main.Upses.Select(u => u.Monitor.StopAsync()))
+            .WaitAsync(TimeSpan.FromSeconds(3))
+            .ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
         try
         {
             PowerActions.Execute(power.Action, power.ForceCloseApplications);
