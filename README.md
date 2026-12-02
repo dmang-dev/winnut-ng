@@ -31,12 +31,24 @@ The release builds are self-contained, so you don't need to install .NET.
 
 ## Installing
 
-Download from the releases page:
+Download from the [releases page](https://github.com/dmang-dev/winnut-ng/releases):
 
 - **`WinNUT-ng-<version>-x64.msi`** (or `-arm64.msi`): installs for all users under Program Files and adds a Start menu shortcut. Upgrades replace older versions in place.
 - **`…-portable.zip`**: a single `WinNUT-ng.exe` that you can run from anywhere.
 
 On first start, WinNUT-ng looks for WinNUT-Client 2.x settings and offers to import them. It imports the server, port, UPS name, credentials, shutdown limits and countdown, gauge ranges, and the start-up, tray and logging options.
+
+### "Windows protected your PC"
+
+The releases aren't code-signed, so the first time you run the MSI or the exe, Windows SmartScreen may block it with **Windows protected your PC**. To run it anyway, click **More info**, check that the file name is the one you downloaded, and click **Run anyway**.
+
+To check that a download wasn't changed on its way to you, compare its SHA-256 hash with the one listed in the release notes. In PowerShell, in the folder you downloaded to, with the file name and hash from the release notes:
+
+```powershell
+(Get-FileHash .\WinNUT-ng-3.0.0-alpha.2-x64.msi).Hash -eq '08e2740de6f2cdafb4ce2f5f123e12704ef47d9fd071440c114b00318756ef17'
+```
+
+`True` means the file is exactly what was published. If you get `False`, delete the file and download it again.
 
 ## Using it
 
