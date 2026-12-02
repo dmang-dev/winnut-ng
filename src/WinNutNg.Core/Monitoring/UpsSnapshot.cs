@@ -55,6 +55,15 @@ public sealed record UpsSnapshot
 
     public double? RealPowerNominal { get; init; }
 
+    /// <summary>When the monitor first saw this UPS on battery in the current outage; null while on mains.</summary>
+    public DateTimeOffset? OnBatterySince { get; init; }
+
+    /// <summary>
+    /// FSD was already set, with the UPS on mains, when monitoring started, and hasn't cleared since. Such a flag is
+    /// most likely left over from an earlier event, so it isn't acted on unless the UPS goes on battery.
+    /// </summary>
+    public bool ForcedShutdownAtStart { get; init; }
+
     public bool IsOnBattery => Status.Has(UpsStatusCodes.OnBattery);
 
     public bool IsOnline => Status.Has(UpsStatusCodes.Online);

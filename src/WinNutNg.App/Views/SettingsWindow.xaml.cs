@@ -57,5 +57,8 @@ public partial class SettingsWindow : Window
         Close();
     }
 
+    // The window isn't modal, so IsCancel alone wouldn't close it (and Esc wouldn't either).
+    private void OnCancel(object sender, RoutedEventArgs e) => Close();
+
     private void OnOpenLogs(object sender, RoutedEventArgs e) => AppController.OpenLogFolder();
 }

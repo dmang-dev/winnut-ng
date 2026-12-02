@@ -167,6 +167,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
     <value>Сервер обслуговує:
 {0}</value>
   </data>
+  <data name="Discover_NeedsLogin" xml:space="preserve">
+    <value>Сервер почав список ДБЖ, але так і не завершив його. Деякі сервери, наприклад UniFi UPS Tower, показують його лише після входу: введіть ім'я користувача й пароль і спробуйте ще раз.</value>
+  </data>
   <data name="Discover_None" xml:space="preserve">
     <value>Сервер відповів, але не повідомив жодного ДБЖ.</value>
   </data>
@@ -241,6 +244,12 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   </data>
   <data name="Event_ShutdownCancelled" xml:space="preserve">
     <value>Живлення відновлено; вимкнення скасовано.</value>
+  </data>
+  <data name="Event_ShutdownCancelledByUser" xml:space="preserve">
+    <value>Вимкнення скасовано. Ваші власні пороги для цього ДБЖ не діють, доки не відновиться живлення від мережі; низький заряд і FSD і далі враховуються.</value>
+  </data>
+  <data name="Event_ShutdownCancelledServerBack" xml:space="preserve">
+    <value>Сервер NUT знову відповідає; вимкнення скасовано.</value>
   </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Умову вимкнення досягнуто; відлік розпочато.</value>
@@ -430,23 +439,41 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Power_Immediate" xml:space="preserve">
     <value>Діяти негайно, без відліку</value>
   </data>
+  <data name="Power_LimitOff_Help" xml:space="preserve">
+    <value>Значення 0 вимикає поріг.</value>
+  </data>
   <data name="Power_LowBatteryFlag" xml:space="preserve">
     <value>Сам ДБЖ повідомляє про низький заряд батареї</value>
+  </data>
+  <data name="Power_OnBatteryLimit" xml:space="preserve">
+    <value>ДБЖ працює від батареї щонайменше</value>
   </data>
   <data name="Power_RespectFsd" xml:space="preserve">
     <value>Сервер NUT наказує примусове вимкнення (FSD)</value>
   </data>
   <data name="Power_RespectFsd_Help" xml:space="preserve">
-    <value>Надсилається головним сервером NUT перед відключенням живлення. Залишайте ввімкненим, якщо не впевнені, що потрібно вимкнути.</value>
+    <value>Надсилається головним сервером NUT перед відключенням живлення. Залишайте ввімкненим, якщо не впевнені, що потрібно вимкнути. Прапорець FSD, уже встановлений під час живлення від мережі на момент запуску WinNUT-ng, вважається залишком минулої події й ігнорується.</value>
   </data>
   <data name="Power_RuntimeFloor" xml:space="preserve">
     <value>Час роботи, що залишився, не більший за</value>
+  </data>
+  <data name="Power_ServerLost" xml:space="preserve">
+    <value>Вимкнути, якщо сервер мовчить щонайменше</value>
+  </data>
+  <data name="Power_ServerLost_Help" xml:space="preserve">
+    <value>Лише якщо ДБЖ працював від батареї, коли його сервер NUT перестав відповідати або його дані застаріли. Як DEADTIME в upsmon. 0 вимикає цю функцію.</value>
   </data>
   <data name="Power_TestMode" xml:space="preserve">
     <value>Тестовий режим: виконати відлік, але нічого не вимикати</value>
   </data>
   <data name="Power_TestMode_Help" xml:space="preserve">
     <value>Дозволяє безпечно перевірити пороги, наприклад, висмикнувши вилку ДБЖ.</value>
+  </data>
+  <data name="Power_TrustEstimates" xml:space="preserve">
+    <value>Ураховувати також заряд і час роботи, оцінені WinNUT-ng</value>
+  </data>
+  <data name="Power_TrustEstimates_Help" xml:space="preserve">
+    <value>Використовуються, коли ДБЖ їх не повідомляє. Оцінка за напругою батареї може сильно помилятися, тому без цього параметра вона ніколи не спричиняє вимкнення.</value>
   </data>
   <data name="Power_When_Help" xml:space="preserve">
     <value>Поки ДБЖ, що живить цей комп’ютер, працює від батареї, діяти, якщо виконується будь-яка з умов:</value>
@@ -462,6 +489,12 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   </data>
   <data name="Reason_Runtime" xml:space="preserve">
     <value>{0} працює від батареї, залишилось {1}, що не більше за ваш поріг {2}.</value>
+  </data>
+  <data name="Reason_ServerLost" xml:space="preserve">
+    <value>{0} працював від батареї, коли його сервер NUT перестав відповідати, і мовчить уже {1}.</value>
+  </data>
+  <data name="Reason_TimeOnBattery" xml:space="preserve">
+    <value>{0} працює від батареї вже {1} — це ваш поріг. Заряд: {2} %.</value>
   </data>
   <data name="Registration_No" xml:space="preserve">
     <value>Ні</value>
@@ -489,6 +522,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   </data>
   <data name="Section_Logging" xml:space="preserve">
     <value>Журналювання</value>
+  </data>
+  <data name="Section_ServerLost" xml:space="preserve">
+    <value>Якщо сервер недоступний</value>
   </data>
   <data name="Section_Startup" xml:space="preserve">
     <value>Запуск і вікно</value>
@@ -571,6 +607,12 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Shutdown_SaveWork" xml:space="preserve">
     <value>Збережіть свою роботу. Відлік зупиниться сам, якщо живлення від мережі відновиться.</value>
   </data>
+  <data name="Shutdown_SaveWork_Fsd" xml:space="preserve">
+    <value>Збережіть свою роботу. Примусове вимкнення відбудеться, навіть якщо живлення від мережі відновиться.</value>
+  </data>
+  <data name="Shutdown_SaveWork_ServerLost" xml:space="preserve">
+    <value>Збережіть свою роботу. Відлік зупиниться сам, якщо сервер знову відповість.</value>
+  </data>
   <data name="Shutdown_TestModeBanner" xml:space="preserve">
     <value>Тестовий режим увімкнено: після завершення відліку нічого не станеться.</value>
   </data>
@@ -652,6 +694,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Tray_Open" xml:space="preserve">
     <value>Відкрити WinNUT-ng</value>
   </data>
+  <data name="Unit_Minutes" xml:space="preserve">
+    <value>хвилин</value>
+  </data>
   <data name="Unit_Seconds" xml:space="preserve">
     <value>секунд</value>
   </data>
@@ -675,6 +720,11 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Для кожного ДБЖ потрібна назва (скористайтеся «Знайти», щоб переглянути список).</value>
+  </data>
+  <data name="Variables_ClipboardBusy" xml:space="preserve">
+    <value>Не вдалося скопіювати: буфер обміну зайнятий іншою програмою. Спробуйте ще раз за мить.
+
+{0}</value>
   </data>
   <data name="Variables_Copy_Tip" xml:space="preserve">
     <value>Копіювати вибрані рядки (або всі) як текст із табуляціями</value>

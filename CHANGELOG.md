@@ -8,7 +8,29 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 - A pinned server certificate is now enforced. Before, a different certificate was still accepted if a trusted certificate authority had signed it, or if "allow untrusted certificates" was on. Now only the pinned certificate is accepted. "Test connection" can still read a changed certificate so you can trust it again.
 
 ### Added
+- A **time on battery** limit: shut down after the UPS has been on battery for a set number of minutes. This is the dependable trigger for UPSes that don't report runtime.
+- **If the server is lost**, an optional fail-safe like upsmon's `DEADTIME`, off by default. If the UPS was on battery when its server stopped answering, or its data went stale, a countdown starts after the time you set. It is cancelled if the server answers again.
+- A **Cancel** button in the countdown for the limits you set yourself (charge, runtime, time on battery, server lost). After a cancel, those limits stay quiet for that UPS until mains power returns. The low-battery flag and FSD still apply and can't be cancelled; if either arrives during a countdown, the Cancel button goes away.
+- An **Also act on charge and runtime that WinNUT-ng estimated** option, off by default.
+- Settings from WinNUT-Client 2.2 and older, which were kept in the registry, are imported on first run, like the 2.3 `user.config`.
 - The README explains how to get past the Windows SmartScreen warning (releases aren't code-signed) and how to check a download against the SHA-256 hash in the release notes.
+
+### Changed
+- A limit of 0 now turns that limit off. Before, a UPS reporting 0 % or 0 s while on battery triggered a shutdown at once.
+- Charge and runtime that WinNUT-ng estimated from battery voltage no longer trigger a shutdown unless you turn the new option on.
+- A forced shutdown (FSD) countdown is cancelled if the server clears the flag while the UPS is on mains. Mains power alone still doesn't cancel it.
+- Errors point at the fix. ACCESS-DENIED mentions Synology's "Permitted DiskStation Devices" list, and an unknown UPS name mentions Discover and Synology's `ups` name.
+- **Discover** and **Test connection** log in first when a username is set, since some servers (the UniFi UPS Tower) only list their UPSes to a logged-in user. A list that never ends now says to enter credentials.
+- The "Start with Windows" entry is rewritten on every start, so it follows the app if it moves.
+
+### Fixed
+- An FSD flag that was already set, with the UPS on mains, when WinNUT-ng started was acted on. A flag left over from an earlier event could shut the PC down every time it started. It is now ignored unless the UPS goes on battery or the flag appears while WinNUT-ng is watching.
+- A failed login was shown only until the first successful poll. The warning now stays.
+- An error in one event handler was treated as a lost connection and forced a reconnect.
+- After sleep or a clock change without a resume event from Windows, the old connection was kept. A poll that comes back much later than planned now reconnects at once, without a "connection lost" notification.
+- A brief DATA-STALE from the driver is retried for up to two seconds before the data is marked stale.
+- **Cancel** in Settings, and the Esc key, did nothing.
+- Copy in the Variables window showed the error report when another program held the clipboard, which is common over Remote Desktop. It now says the clipboard is busy. Export likewise gives a plain message for a file it can't write.
 
 ## [3.0.0-alpha.2] - 2026-12-02
 

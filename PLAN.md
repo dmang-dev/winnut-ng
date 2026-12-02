@@ -23,7 +23,7 @@ Issue numbers like #46 refer to nutdotnet/WinNUT-Client unless stated otherwise.
   - a variables browser
   - 2.3+ settings import
   - seven languages
-- **Fixed since alpha.2:** a pinned certificate is now enforced (`32ab770`). See [CHANGELOG.md](CHANGELOG.md).
+- **Done since alpha.2, not yet released:** a pinned certificate is now enforced (`32ab770`), and the whole [alpha.3 roadmap](#300-alpha3-make-shutdown-decisions-trustworthy). See [CHANGELOG.md](CHANGELOG.md).
 - **Decided:** releases stay unsigned. Azure Artifact Signing and SignPath were tried on other projects and weren't viable. The README covers SmartScreen and checking hashes instead.
 
 ## The landscape
@@ -73,18 +73,18 @@ These are the themes from the upstream issues, pull requests and discussions, ro
 
 | Need | Evidence | Status |
 |---|---|---|
-| Reconnect reliably after sleep, a network drop or a server restart, without a stream of toasts | #162 (41 comments), #104, #27, #65, #223, #233; the largest cluster | **Covered:** async, retries without limit, suspend/resume handling. To add: notice a jump in wall-clock time, since Windows doesn't always send Resume (#27, #162). |
+| Reconnect reliably after sleep, a network drop or a server restart, without a stream of toasts | #162 (41 comments), #104, #27, #65, #223, #233; the largest cluster | **Covered:** async, retries without limit, suspend/resume handling, and a reconnect when wall-clock time jumps, since Windows doesn't always send Resume (#27, #162). |
 | Run as a Windows service (works with nobody logged in) | #46 (oldest open request), #55, #63, #243, discussion #161 | **Gap** |
-| Shut down after N minutes on battery | #92, #55, discussions #146, #158, #240 | **Gap** |
+| Shut down after N minutes on battery | #92, #55, discussions #146, #158, #240 | **Covered** (alpha.3) |
 | Run scripts or commands on events (an upssched equivalent) | #92 ("a frequent user request"), #68, discussion #236 | **Gap** |
-| Never shut down because a value is missing or wrong | #195 / PR #217, #55, #136, #116 | **Mostly covered:** missing or negative values never trigger, and the UI shows "—". Risks are listed under [Known problems](#known-problems-in-winnut-ng). |
+| Never shut down because a value is missing or wrong | #195 / PR #217, #55, #136, #116 | **Covered** (alpha.3): missing or negative values never trigger, the UI shows "—", a limit of 0 is off, and estimated values count only if you opt in. |
 | Correct watts: override nominal VA, watts or power factor per UPS | #41, #69 ("a popular issue"), #120, #150, PR #241 | **Partial:** the estimate chain prefers measured power. No manual override. |
 | Redundant power supplies: shut down only when *both* UPSes are low | #90, CapSpock's client, Eneru | **Gap:** today any UPS powering the PC triggers a shutdown. |
 | Outage history and CSV export | #245; competitors have charts | **Gap** |
-| Clear help for common setup mistakes (Synology allow list, wrong UPS name) | #79–#83, #96, #73, #194, #239 | **Partial:** Discover exists. Error messages don't point at the fix. |
+| Clear help for common setup mistakes (Synology allow list, wrong UPS name) | #79–#83, #96, #73, #194, #239 | **Covered** (alpha.3): errors point at the fix, and Discover logs in first. A setup wizard could still help. |
 | Move settings to another PC | #121, #224, gawindx#176 | **Gap:** settings.json can be copied, but its password only decrypts for the account that saved it. |
-| A Cancel button in the countdown, and the primary's time left | #244 | **Partial:** the countdown cancels itself on mains. No explicit Cancel. |
-| Fail-safe when the NUT server disappears during an outage (like upsmon's `DEADTIME`) | Discussion #240 | **Gap** |
+| A Cancel button in the countdown, and the primary's time left | #244 | **Mostly covered** (alpha.3): Cancel for the user's own limits. The primary's time left isn't shown. |
+| Fail-safe when the NUT server disappears during an outage (like upsmon's `DEADTIME`) | Discussion #240 | **Covered** (alpha.3), off by default |
 | Language choice and more languages | #118, #246 (Arabic offer) | **Partial:** 7 languages and a language setting. See [Translations](#translations). |
 | Locale-safe parsing | #123, #128, #45, #3, #5 | **Covered:** invariant parsing, and the tray tooltip is cut to the shell limit. |
 | Up-to-date install guides and WinGet | Discussion #213; guides still point to 2021 builds | **Gap** |
@@ -110,26 +110,28 @@ These are the themes from the upstream issues, pull requests and discussions, ro
 
 ## Known problems in WinNUT-ng
 
-All of these were confirmed by reading our code.
+All of these were confirmed by reading our code. Problems 1–6 and 9–11 are fixed for alpha.3, with tests; 7, 8 and 12 remain.
 
-| # | Problem | Where | Severity |
-|---|---|---|---|
-| 1 | FSD is acted on even when the UPS is online, and a pending FSD shutdown is never cancelled. A stale FSD flag (#55) could shut the PC down every time it starts. | `ShutdownPolicy.Evaluate` / `ShouldCancel` | High |
-| 2 | Charge and runtime *estimated* from battery voltage can trigger a shutdown. A UPS with a strange voltage curve could shut the PC down early. | `ShutdownPolicy`, `UpsSnapshot` | Medium |
-| 3 | A limit of 0 doesn't mean "off". A UPS that reports runtime 0 while on battery triggers immediately (#195 wants 0 = disabled). | `ShutdownPolicy` | Medium |
-| 4 | The "login failed" warning is cleared by the first good poll, so the user never sees it. | `UpsMonitor.cs:161` | Medium |
-| 5 | An exception in a `SnapshotReceived` handler is treated as a connection failure and forces a reconnect. | `UpsMonitor.cs:182–191` | Medium |
-| 6 | Settings from 2.2 and older (stored in the registry) aren't imported. Only the 2.3+ `user.config` is. | `LegacySettingsImporter` | Medium |
-| 7 | Reads have no limit on line length or list size. A broken or hostile server could use unbounded memory. | `NutClient.ReadLineCoreAsync` | Low |
-| 8 | `Dispose` can dispose the command lock while a command is still running. | `NutClient.Dispose` | Low |
-| 9 | Discover has no retry with credentials, so the UniFi `LIST UPS` (#239) times out with a generic error. | `SettingsViewModel.Discover` | Low |
-| 10 | Copy in the Variables window doesn't catch a locked clipboard (`0x800401D0` under RDP, #198). | `VariablesWindow.OnCopy` | Low |
-| 11 | The "Start with Windows" entry is written only when settings are saved, so a moved exe leaves a stale path (#67). | `AppController.ApplySettingsAsync` | Low |
-| 12 | The command timeout doesn't cover waiting for the command lock. Coco.Nut's timeout does. | `NutClient.SendCoreAsync` | Low |
+| # | Problem | Where | Severity | Status |
+|---|---|---|---|---|
+| 1 | FSD is acted on even when the UPS is online, and a pending FSD shutdown is never cancelled. A stale FSD flag (#55) could shut the PC down every time it starts. | `ShutdownPolicy.Evaluate` / `ShouldCancel` | High | Fixed |
+| 2 | Charge and runtime *estimated* from battery voltage can trigger a shutdown. A UPS with a strange voltage curve could shut the PC down early. | `ShutdownPolicy`, `UpsSnapshot` | Medium | Fixed |
+| 3 | A limit of 0 doesn't mean "off". A UPS that reports runtime 0 while on battery triggers immediately (#195 wants 0 = disabled). | `ShutdownPolicy` | Medium | Fixed |
+| 4 | The "login failed" warning is cleared by the first good poll, so the user never sees it. | `UpsMonitor.cs:161` | Medium | Fixed |
+| 5 | An exception in a `SnapshotReceived` handler is treated as a connection failure and forces a reconnect. | `UpsMonitor.cs:182–191` | Medium | Fixed |
+| 6 | Settings from 2.2 and older (stored in the registry) aren't imported. Only the 2.3+ `user.config` is. | `LegacySettingsImporter` | Medium | Fixed |
+| 7 | Reads have no limit on line length or list size. A broken or hostile server could use unbounded memory. | `NutClient.ReadLineCoreAsync` | Low | Open |
+| 8 | `Dispose` can dispose the command lock while a command is still running. | `NutClient.Dispose` | Low | Open |
+| 9 | Discover has no retry with credentials, so the UniFi `LIST UPS` (#239) times out with a generic error. | `SettingsViewModel.Discover` | Low | Fixed |
+| 10 | Copy in the Variables window doesn't catch a locked clipboard (`0x800401D0` under RDP, #198). | `VariablesWindow.OnCopy` | Low | Fixed |
+| 11 | The "Start with Windows" entry is written only when settings are saved, so a moved exe leaves a stale path (#67). | `AppController.ApplySettingsAsync` | Low | Fixed |
+| 12 | The command timeout doesn't cover waiting for the command lock. Coco.Nut's timeout does. | `NutClient.SendCoreAsync` | Low | Open |
 
 ## Roadmap
 
 ### 3.0.0-alpha.3: make shutdown decisions trustworthy
+
+**Status:** done, not yet released.
 
 The point of this release is that the tool never shuts down when it shouldn't, and always does when it should.
 

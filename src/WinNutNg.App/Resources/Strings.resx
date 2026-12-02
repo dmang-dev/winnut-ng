@@ -167,6 +167,9 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
     <value>The server serves:
 {0}</value>
   </data>
+  <data name="Discover_NeedsLogin" xml:space="preserve">
+    <value>The server started the list of UPSes but never finished it. Some servers, such as the UniFi UPS Tower, only list them after you log in: enter the username and password, then try again.</value>
+  </data>
   <data name="Discover_None" xml:space="preserve">
     <value>The server answered but lists no UPS.</value>
   </data>
@@ -241,6 +244,12 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="Event_ShutdownCancelled" xml:space="preserve">
     <value>Power restored; the shutdown was cancelled.</value>
+  </data>
+  <data name="Event_ShutdownCancelledByUser" xml:space="preserve">
+    <value>Shutdown cancelled. Your own limits stay off for this UPS until mains power returns; low battery and FSD still apply.</value>
+  </data>
+  <data name="Event_ShutdownCancelledServerBack" xml:space="preserve">
+    <value>The NUT server is answering again; the shutdown was cancelled.</value>
   </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Shutdown condition reached; countdown started.</value>
@@ -430,23 +439,41 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Power_Immediate" xml:space="preserve">
     <value>Act immediately, without a countdown</value>
   </data>
+  <data name="Power_LimitOff_Help" xml:space="preserve">
+    <value>Set a limit to 0 to turn it off.</value>
+  </data>
   <data name="Power_LowBatteryFlag" xml:space="preserve">
     <value>The UPS itself reports low battery</value>
+  </data>
+  <data name="Power_OnBatteryLimit" xml:space="preserve">
+    <value>The UPS has been on battery for</value>
   </data>
   <data name="Power_RespectFsd" xml:space="preserve">
     <value>The NUT server orders a forced shutdown (FSD)</value>
   </data>
   <data name="Power_RespectFsd_Help" xml:space="preserve">
-    <value>Sent by the NUT primary when it is about to cut power. Leave on unless you know you need it off.</value>
+    <value>Sent by the NUT primary when it is about to cut power. Leave on unless you know you need it off. An FSD flag that is already set while on mains when WinNUT-ng starts is ignored as left over.</value>
   </data>
   <data name="Power_RuntimeFloor" xml:space="preserve">
     <value>Remaining runtime is at or below</value>
+  </data>
+  <data name="Power_ServerLost" xml:space="preserve">
+    <value>Shut down when the server is silent for</value>
+  </data>
+  <data name="Power_ServerLost_Help" xml:space="preserve">
+    <value>Only if the UPS was on battery when its NUT server stopped answering, or its data went stale. Like upsmon's DEADTIME. 0 turns this off.</value>
   </data>
   <data name="Power_TestMode" xml:space="preserve">
     <value>Test mode: go through the countdown but never actually shut down</value>
   </data>
   <data name="Power_TestMode_Help" xml:space="preserve">
     <value>Use this to check your thresholds safely, for example by pulling the UPS plug.</value>
+  </data>
+  <data name="Power_TrustEstimates" xml:space="preserve">
+    <value>Also act on charge and runtime that WinNUT-ng estimated</value>
+  </data>
+  <data name="Power_TrustEstimates_Help" xml:space="preserve">
+    <value>Used when the UPS doesn't report them. An estimate from battery voltage can be far off, so it never triggers a shutdown unless this is on.</value>
   </data>
   <data name="Power_When_Help" xml:space="preserve">
     <value>While a UPS that powers this computer is on battery, act when any of these is true:</value>
@@ -462,6 +489,12 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Reason_Runtime" xml:space="preserve">
     <value>{0} is on battery with {1} left, at or below your limit of {2}.</value>
+  </data>
+  <data name="Reason_ServerLost" xml:space="preserve">
+    <value>{0} was on battery when its NUT server stopped answering, and it has been silent for {1}.</value>
+  </data>
+  <data name="Reason_TimeOnBattery" xml:space="preserve">
+    <value>{0} has been on battery for {1}, the limit you set. The charge is {2} %.</value>
   </data>
   <data name="Registration_No" xml:space="preserve">
     <value>No</value>
@@ -489,6 +522,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Section_Logging" xml:space="preserve">
     <value>Logging</value>
+  </data>
+  <data name="Section_ServerLost" xml:space="preserve">
+    <value>If the server is lost</value>
   </data>
   <data name="Section_Startup" xml:space="preserve">
     <value>Startup and window</value>
@@ -571,6 +607,12 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Shutdown_SaveWork" xml:space="preserve">
     <value>Save your work. The countdown stops by itself if mains power returns.</value>
   </data>
+  <data name="Shutdown_SaveWork_Fsd" xml:space="preserve">
+    <value>Save your work. A forced shutdown goes ahead even if mains power returns.</value>
+  </data>
+  <data name="Shutdown_SaveWork_ServerLost" xml:space="preserve">
+    <value>Save your work. The countdown stops by itself if the server answers again.</value>
+  </data>
   <data name="Shutdown_TestModeBanner" xml:space="preserve">
     <value>Test mode is on: nothing will actually happen when the countdown ends.</value>
   </data>
@@ -652,6 +694,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Tray_Open" xml:space="preserve">
     <value>Open WinNUT-ng</value>
   </data>
+  <data name="Unit_Minutes" xml:space="preserve">
+    <value>minutes</value>
+  </data>
   <data name="Unit_Seconds" xml:space="preserve">
     <value>seconds</value>
   </data>
@@ -675,6 +720,11 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Every UPS needs a UPS name (use Discover to list them).</value>
+  </data>
+  <data name="Variables_ClipboardBusy" xml:space="preserve">
+    <value>Couldn't copy: another program is using the clipboard. Try again in a moment.
+
+{0}</value>
   </data>
   <data name="Variables_Copy_Tip" xml:space="preserve">
     <value>Copy the selected rows (or all) as tab-separated text</value>

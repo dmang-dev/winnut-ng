@@ -32,11 +32,16 @@ public sealed class UpsMonitorTests : IAsyncLifetime
         await _server.DisposeAsync();
     }
 
-    private UpsMonitor StartMonitor(Action<UpsProfile>? configure = null)
+    private UpsMonitor StartMonitor(Action<UpsProfile>? configure = null, TimeProvider? time = null, Action<UpsMonitor>? tune = null)
     {
         var profile = new UpsProfile { Host = "127.0.0.1", Port = _server.Port, UpsName = "ups", PollIntervalSeconds = 0.05 };
         configure?.Invoke(profile);
-        _monitor = new UpsMonitor(profile) { InitialRetryDelay = TimeSpan.FromMilliseconds(100) };
+        _monitor = new UpsMonitor(profile, timeProvider: time)
+        {
+            InitialRetryDelay = TimeSpan.FromMilliseconds(100),
+            StaleRetryDelay = TimeSpan.FromMilliseconds(20),
+        };
+        tune?.Invoke(_monitor);
         _monitor.SnapshotReceived += (_, s) => _snapshots.Enqueue(s);
         _monitor.StateChanged += (_, s) => _states.Enqueue(s);
         _monitor.Start();
@@ -123,8 +128,86 @@ public sealed class UpsMonitorTests : IAsyncLifetime
             p.Password = "wrong";
         });
 
-        await Until(() => _snapshots.Count >= 2, "snapshots");
+        await Until(() => _snapshots.Count >= 3, "snapshots");
         Assert.False(monitor.IsLoggedIn);
+        Assert.Contains("rejected user 'mon'", monitor.LastError, StringComparison.Ordinal); // not wiped by good polls
+    }
+
+    [Fact]
+    public async Task A_throwing_subscriber_does_not_break_the_connection()
+    {
+        var monitor = StartMonitor();
+        monitor.SnapshotReceived += (_, _) => throw new InvalidOperationException("bug in a handler");
+
+        await Until(() => _snapshots.Count >= 5, "five snapshots");
+
+        Assert.Equal(MonitorState.Connected, monitor.State);
+        Assert.Equal(1, _server.ConnectionCount);
+    }
+
+    [Fact]
+    public async Task Tracks_time_on_battery()
+    {
+        StartMonitor();
+        await Until(() => !_snapshots.IsEmpty, "first snapshot");
+        Assert.Null(_monitor!.Latest!.OnBatterySince);
+
+        _ups.Set("ups.status", "OB DISCHRG");
+        await Until(() => _monitor.Latest!.OnBatterySince is not null, "on battery");
+        var since = _monitor.Latest!.OnBatterySince;
+        _snapshots.Clear();
+        await Until(() => _snapshots.Count >= 3, "more snapshots");
+        Assert.Equal(since, _monitor.Latest!.OnBatterySince);
+
+        _ups.Set("ups.status", "OL CHRG");
+        await Until(() => _monitor.Latest!.IsOnline, "back on mains");
+        Assert.Null(_monitor.Latest!.OnBatterySince);
+    }
+
+    [Fact]
+    public async Task Flags_an_fsd_that_was_already_set_on_mains_until_it_clears()
+    {
+        _ups.Set("ups.status", "OL FSD");
+        StartMonitor();
+        await Until(() => !_snapshots.IsEmpty, "first snapshot");
+        Assert.True(_monitor!.Latest!.ForcedShutdownAtStart);
+
+        _ups.Set("ups.status", "OL");
+        await Until(() => !_monitor.Latest!.ForcedShutdownAtStart, "flag cleared");
+
+        _ups.Set("ups.status", "OL FSD");   // set again while we watch: real
+        await Until(() => _monitor.Latest!.Status.Has(WinNutNg.Nut.UpsStatusCodes.ForcedShutdown), "FSD again");
+        Assert.False(_monitor.Latest!.ForcedShutdownAtStart);
+    }
+
+    [Fact]
+    public async Task Reconnects_quietly_when_the_clock_jumps()
+    {
+        var clock = new ShiftableTimeProvider();
+        var monitor = StartMonitor(time: clock);
+        await Until(() => monitor.State == MonitorState.Connected, "connected");
+
+        clock.Offset = TimeSpan.FromHours(2); // as after sleep with no resume event
+        await Until(() => _server.ConnectionCount >= 2, "a new connection");
+        await Until(() => !_snapshots.IsEmpty && _snapshots.Last().Timestamp > DateTimeOffset.UtcNow.AddHours(1), "a snapshot after it");
+
+        Assert.DoesNotContain(MonitorState.Reconnecting, _states);
+        Assert.Equal(MonitorState.Connected, monitor.State);
+    }
+
+    [Fact]
+    public async Task Brief_stale_data_is_retried_before_it_is_reported()
+    {
+        StartMonitor(tune: m => m.StaleRetryDelay = TimeSpan.FromSeconds(1));
+        await Until(() => !_snapshots.IsEmpty, "first snapshot");
+
+        _ups.DataStale = true;
+        await Task.Delay(100);
+        _ups.DataStale = false;
+        _snapshots.Clear();
+        await Until(() => _snapshots.Count >= 5, "more snapshots");
+
+        Assert.DoesNotContain(_snapshots, s => s.IsStale);
     }
 
     [Fact]
@@ -168,4 +251,12 @@ public sealed class UpsMonitorTests : IAsyncLifetime
         Assert.Equal(MonitorState.Stopped, monitor.State);
         Assert.Contains("LOGOUT", _server.ReceivedCommands);
     }
+}
+
+/// <summary>The system clock plus an offset that a test can move, to fake a jump in wall-clock time.</summary>
+internal sealed class ShiftableTimeProvider : TimeProvider
+{
+    public TimeSpan Offset { get; set; }
+
+    public override DateTimeOffset GetUtcNow() => base.GetUtcNow() + Offset;
 }

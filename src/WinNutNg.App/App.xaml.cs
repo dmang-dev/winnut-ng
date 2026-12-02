@@ -114,15 +114,11 @@ public partial class App : Application
 
     private AppSettings? TryImportLegacySettings()
     {
+        // 2.3 keeps a user.config; 2.2 and older used the registry. Prefer the newer one.
         var legacy = LegacySettingsImporter.FindLegacyConfig();
-        if (legacy is null)
-        {
-            return null;
-        }
-
         try
         {
-            var imported = LegacySettingsImporter.Import(legacy);
+            var imported = (legacy is null ? null : LegacySettingsImporter.Import(legacy)) ?? ImportRegistry();
             if (imported is null)
             {
                 return null;
@@ -137,7 +133,20 @@ public partial class App : Application
         }
         catch (Exception ex) when (ex is System.Xml.XmlException or IOException or UnauthorizedAccessException)
         {
-            LogImportFailed(_log!, ex, legacy);
+            LogImportFailed(_log!, ex, legacy ?? "registry");
+            return null;
+        }
+    }
+
+    private AppSettings? ImportRegistry()
+    {
+        try
+        {
+            return LegacySettingsImporter.ImportRegistry();
+        }
+        catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException)
+        {
+            LogImportFailed(_log!, ex, @"HKCU\SOFTWARE\WinNUT");
             return null;
         }
     }

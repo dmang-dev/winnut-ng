@@ -119,3 +119,28 @@ public class SnapshotAndEstimatorTests
         Assert.Equal(UpsStatusCodes.Online, s.Status.Flags);
     }
 }
+
+public class ErrorTextTests
+{
+    private static string Describe(NutErrorCode code, string? username = null) =>
+        ErrorText.Describe(new NutException(code, "LIST VAR ups", "ERR " + code), new Settings.UpsProfile { UpsName = "ups", Username = username });
+
+    [Fact]
+    public void Access_denied_points_at_the_synology_allow_list()
+    {
+        Assert.Contains("Permitted DiskStation Devices", Describe(NutErrorCode.AccessDenied), StringComparison.Ordinal);
+        Assert.Contains("refused this computer", Describe(NutErrorCode.AccessDenied), StringComparison.Ordinal);
+
+        var withUser = Describe(NutErrorCode.AccessDenied, "monuser");
+        Assert.Contains("rejected user 'monuser'", withUser, StringComparison.Ordinal);
+        Assert.Contains("Permitted DiskStation Devices", withUser, StringComparison.Ordinal);
+
+        Assert.DoesNotContain("DiskStation", Describe(NutErrorCode.InvalidPassword, "monuser"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Unknown_ups_suggests_discover()
+    {
+        Assert.Contains("Discover", Describe(NutErrorCode.UnknownUps), StringComparison.Ordinal);
+    }
+}

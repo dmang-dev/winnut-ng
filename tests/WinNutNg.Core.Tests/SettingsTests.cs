@@ -122,6 +122,56 @@ public sealed class SettingsTests : IDisposable
     }
 
     [Fact]
+    public void Imports_winnut_client_2_2_registry_settings()
+    {
+        var protectedPw = Convert.ToBase64String(
+            ProtectedData.Protect(Encoding.Unicode.GetBytes("reg pw"), null, DataProtectionScope.CurrentUser));
+
+        // As 2.2 left them: DWORDs for numbers, "True"/"False" strings for flags, DPAPI or plain credentials.
+        var imported = LegacySettingsImporter.FromRegistryValues(new Dictionary<string, object?>
+        {
+            ["ServerAddress"] = "nas.local",
+            ["Port"] = 3494,
+            ["UPSName"] = "ups",
+            ["Delay"] = 2000,
+            ["NutLogin"] = "monuser",
+            ["NutPassword"] = protectedPw,
+            ["AutoReconnect"] = "True",
+            ["ShutdownLimitBatteryCharge"] = 40,
+            ["ShutdownLimitUPSRemainTime"] = 300,
+            ["Follow_FSD"] = "True",
+            ["TypeOfStop"] = 1,
+            ["DelayToShutdown"] = 20,
+            ["StartWithWindows"] = "False",
+            ["FrequencySupply"] = 50,          // no counterpart: ignored
+            ["LastDateVerification"] = "01/01/0001 00:00:00",
+        });
+
+        Assert.NotNull(imported);
+        var ups = Assert.Single(imported.Ups);
+        Assert.Equal("nas.local", ups.Host);
+        Assert.Equal(3494, ups.Port);
+        Assert.Equal(2, ups.PollIntervalSeconds);
+        Assert.Equal("monuser", ups.Username);
+        Assert.Equal("reg pw", ups.Password);
+        Assert.True(ups.AutoReconnect);
+        Assert.Equal(40, imported.Power.BatteryChargeFloorPercent);
+        Assert.Equal(300, imported.Power.RuntimeFloorSeconds);
+        Assert.True(imported.Power.RespectForcedShutdown);
+        Assert.Equal(PowerAction.Sleep, imported.Power.Action);
+        Assert.Equal(20, imported.Power.CountdownSeconds);
+        Assert.False(imported.General.StartWithWindows);
+        Assert.True(imported.Display.AutoScaleGauges);
+    }
+
+    [Fact]
+    public void Unconfigured_registry_settings_are_not_imported()
+    {
+        Assert.Null(LegacySettingsImporter.FromRegistryValues(new Dictionary<string, object?> { ["ServerAddress"] = "nutserver host" }));
+        Assert.Null(LegacySettingsImporter.FromRegistryValues(new Dictionary<string, object?>()));
+    }
+
+    [Fact]
     public void Unconfigured_legacy_install_is_not_imported()
     {
         var file = Path.Combine(_dir, "user.config");

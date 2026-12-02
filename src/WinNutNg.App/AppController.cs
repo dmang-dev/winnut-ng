@@ -54,7 +54,7 @@ public sealed partial class AppController : IAsyncDisposable
         _coordinator = new ShutdownCoordinator(() => Settings.Power, logger: loggers.CreateLogger<ShutdownCoordinator>());
         _coordinator.CountdownStarted += (_, p) => _dispatcher.BeginInvoke(() => OnCountdownStarted(p));
         _coordinator.CountdownChanged += (_, p) => _dispatcher.BeginInvoke(() => _shutdownWindow?.ViewModel.Pending = p);
-        _coordinator.CountdownCancelled += (_, p) => _dispatcher.BeginInvoke(() => OnCountdownCancelled(p));
+        _coordinator.CountdownCancelled += (_, c) => _dispatcher.BeginInvoke(() => OnCountdownCancelled(c));
         _coordinator.ExecuteRequested += (_, p) => _dispatcher.BeginInvoke(() => OnExecuteRequested(p));
     }
 
@@ -80,6 +80,10 @@ public sealed partial class AppController : IAsyncDisposable
         BuildMonitors();
         UpdateTray();
         SystemEvents.PowerModeChanged += OnPowerModeChanged;
+        if (Settings.General.StartWithWindows)
+        {
+            SyncStartupEntry();
+        }
 
         if (showWindow || Settings.Ups.Count == 0)
         {
@@ -117,6 +121,7 @@ public sealed partial class AppController : IAsyncDisposable
         {
             vm.Monitor.SnapshotReceived -= OnSnapshot;
             vm.Monitor.StateChanged -= OnMonitorStateChanged;
+            _coordinator.ReportMonitorStopped(vm.Profile.Id);
         }
 
         await Task.WhenAll(upses.Select(u => u.Monitor.StopAsync()));
@@ -167,6 +172,18 @@ public sealed partial class AppController : IAsyncDisposable
     private void OnMonitorStateChanged(object? sender, MonitorState state)
     {
         var monitor = (UpsMonitor)sender!;
+
+        // Like OnSnapshot, tell the coordinator on the monitor thread.
+        switch (state)
+        {
+            case MonitorState.Reconnecting or MonitorState.Faulted:
+                _coordinator.ReportConnectionLost(monitor.Profile, monitor.Latest);
+                break;
+            case MonitorState.Stopped:
+                _coordinator.ReportMonitorStopped(monitor.Profile.Id);
+                break;
+        }
+
         _dispatcher.BeginInvoke(() =>
         {
             var vm = Find(monitor.Profile.Id);
@@ -306,10 +323,17 @@ public sealed partial class AppController : IAsyncDisposable
         Notify(pending.UpsTitle, vm.Reason, important: true);
     }
 
-    private void OnCountdownCancelled(PendingShutdown pending)
+    private void OnCountdownCancelled(ShutdownCancellation cancellation)
     {
-        Activity.Add(pending.UpsTitle, Loc.Get("Event_ShutdownCancelled"), Severity.Success);
-        Notify(pending.UpsTitle, Loc.Get("Event_ShutdownCancelled"), important: false);
+        var message = Loc.Get(cancellation.Reason switch
+        {
+            ShutdownCancelReason.User => "Event_ShutdownCancelledByUser",
+            ShutdownCancelReason.ServerReachable => "Event_ShutdownCancelledServerBack",
+            _ => "Event_ShutdownCancelled",
+        });
+        var pending = cancellation.Pending;
+        Activity.Add(pending.UpsTitle, message, cancellation.Reason == ShutdownCancelReason.User ? Severity.Caution : Severity.Success);
+        Notify(pending.UpsTitle, message, important: false);
         _shutdownWindow?.ForceClose();
         _shutdownWindow = null;
     }
@@ -457,13 +481,12 @@ public sealed partial class AppController : IAsyncDisposable
 
     #endregion
 
-    public async Task ApplySettingsAsync(AppSettings updated)
+    /// <summary>
+    /// Writes or removes the "Start with Windows" entry. Called on every start too, so the entry follows the exe when
+    /// it is moved or a portable build is unpacked somewhere new (#67).
+    /// </summary>
+    private void SyncStartupEntry()
     {
-        var languageChanged = updated.General.Language != Settings.General.Language;
-        Settings = updated;
-        Settings.General.SelectedUps = Main.Selected?.Profile.Id;
-        _store.Save(Settings);
-
         try
         {
             if (Environment.ProcessPath is { } exe)
@@ -475,6 +498,16 @@ public sealed partial class AppController : IAsyncDisposable
         {
             Activity.Add("WinNUT-ng", ex.Message, Severity.Caution);
         }
+    }
+
+    public async Task ApplySettingsAsync(AppSettings updated)
+    {
+        var languageChanged = updated.General.Language != Settings.General.Language;
+        Settings = updated;
+        Settings.General.SelectedUps = Main.Selected?.Profile.Id;
+        _store.Save(Settings);
+
+        SyncStartupEntry();
 
         App.ApplyTheme(Settings.General.Theme);
         await TearDownMonitorsAsync();

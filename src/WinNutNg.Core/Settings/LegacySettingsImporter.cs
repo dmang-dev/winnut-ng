@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Xml;
 using System.Xml.Linq;
 using Microsoft.Extensions.Logging;
+using Microsoft.Win32;
 using WinNutNg.Core.Platform;
 
 namespace WinNutNg.Core.Settings;
@@ -10,6 +11,45 @@ namespace WinNutNg.Core.Settings;
 public static class LegacySettingsImporter
 {
     private const string PlaceholderHost = "nutserver host";
+
+    /// <summary>Where 2.2 and older kept their settings, one subkey per section.</summary>
+    private const string RegistryRoot = @"SOFTWARE\WinNUT";
+
+    /// <summary>2.2 registry value names and the 2.3 <c>user.config</c> names they became (from upstream's UpgradableParams).</summary>
+    private static readonly Dictionary<string, string> RegistryNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["ServerAddress"] = "NUT_ServerAddress",
+        ["Port"] = "NUT_ServerPort",
+        ["UPSName"] = "NUT_UPSName",
+        ["Delay"] = "NUT_PollIntervalMsec",
+        ["NutLogin"] = "NUT_Username",
+        ["NutPassword"] = "NUT_Password",
+        ["AutoReconnect"] = "NUT_AutoReconnect",
+        ["MinInputVoltage"] = "CAL_VoltInMin",
+        ["MaxInputVoltage"] = "CAL_VoltInMax",
+        ["MinInputFrequency"] = "CAL_FreqInMin",
+        ["MaxInputFrequency"] = "CAL_FreqInMax",
+        ["MinOutputVoltage"] = "CAL_VoltOutMin",
+        ["MaxOutputVoltage"] = "CAL_VoltOutMax",
+        ["MinBattVoltage"] = "CAL_BattVMin",
+        ["MaxBattVoltage"] = "CAL_BattVMax",
+        ["MinimizeToTray"] = "MinimizeToTray",
+        ["MinimizeOnStart"] = "MinimizeOnStart",
+        ["CloseToTray"] = "CloseToTray",
+        ["StartWithWindows"] = "StartWithWindows",
+        ["UseLogFile"] = "LG_LogToFile",
+        ["Log Level"] = "LG_LogLevel",
+        ["ShutdownLimitBatteryCharge"] = "PW_BattChrgFloor",
+        ["ShutdownLimitUPSRemainTime"] = "PW_RuntimeFloor",
+        ["ImmediateStopAction"] = "PW_Immediate",
+        ["Follow_FSD"] = "PW_RespectFSD",
+        ["TypeOfStop"] = "PW_StopType",
+        ["DelayToShutdown"] = "PW_StopDelaySec",
+        ["AllowExtendedShutdownDelay"] = "PW_UserExtendStopTimer",
+        ["ExtendedShutdownDelay"] = "PW_ExtendDelaySec",
+        ["VerifyUpdateAtStart"] = "UP_CheckAtStart",
+        ["StableOrDevBranch"] = "UP_Branch",
+    };
 
     /// <summary>Finds the newest WinNUT-Client 2.x <c>user.config</c>, or null if there is none.</summary>
     public static string? FindLegacyConfig(string? localAppData = null)
@@ -58,6 +98,61 @@ public static class LegacySettingsImporter
             values[name] = protectedValue is not null ? SecretProtector.UnprotectLegacy(protectedValue.Value) : value.Value;
         }
 
+        return FromValues(values);
+    }
+
+    /// <summary>
+    /// Imports the settings of WinNUT-Client 2.2 and older from <c>HKCU\SOFTWARE\WinNUT</c>. Returns null if there are
+    /// none, or they never had a server configured.
+    /// </summary>
+    public static AppSettings? ImportRegistry()
+    {
+        using var root = Registry.CurrentUser.OpenSubKey(RegistryRoot);
+        if (root is null)
+        {
+            return null;
+        }
+
+        var values = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
+        foreach (var section in root.GetSubKeyNames())
+        {
+            using var key = root.OpenSubKey(section);
+            if (key is null)
+            {
+                continue;
+            }
+
+            foreach (var name in key.GetValueNames())
+            {
+                values[name] = key.GetValue(name);
+            }
+        }
+
+        return FromRegistryValues(values);
+    }
+
+    /// <summary>Converts 2.2 registry values (section subkeys flattened; names are unique across them).</summary>
+    internal static AppSettings? FromRegistryValues(IReadOnlyDictionary<string, object?> registryValues)
+    {
+        var values = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (oldName, value) in registryValues)
+        {
+            if (!RegistryNames.TryGetValue(oldName, out var newName) || value is null)
+            {
+                continue;
+            }
+
+            var text = Convert.ToString(value, CultureInfo.InvariantCulture) ?? string.Empty;
+
+            // Credentials were DPAPI-protected strings, or plain text in early versions: upstream tries both too.
+            values[newName] = oldName is "NutLogin" or "NutPassword" ? SecretProtector.UnprotectLegacy(text) : text;
+        }
+
+        return FromValues(values);
+    }
+
+    private static AppSettings? FromValues(Dictionary<string, string> values)
+    {
         var host = Get("NUT_ServerAddress");
         if (string.IsNullOrWhiteSpace(host) || host == PlaceholderHost)
         {
@@ -130,7 +225,13 @@ public static class LegacySettingsImporter
         string? Get(string key) => values.TryGetValue(key, out var v) ? v : null;
         int Int(string key, int fallback) =>
             int.TryParse(Get(key), NumberStyles.Integer, CultureInfo.InvariantCulture, out var v) ? v : fallback;
-        bool Bool(string key, bool fallback) => bool.TryParse(Get(key), out var v) ? v : fallback;
+        bool Bool(string key, bool fallback) => Get(key) switch
+        {
+            { } s when bool.TryParse(s, out var v) => v,
+            "1" => true,
+            "0" => false,
+            _ => fallback,
+        };
         static string? NullIfEmpty(string? s) => string.IsNullOrEmpty(s) ? null : s;
     }
 }

@@ -31,11 +31,67 @@ public class ShutdownPolicyTests
     [InlineData("OB DISCHRG", 30.0, 2000.0, ShutdownTrigger.ChargeBelowThreshold)]
     [InlineData("OB DISCHRG", 80.0, 120.0, ShutdownTrigger.RuntimeBelowThreshold)]
     [InlineData("OB LB", 80.0, 2000.0, ShutdownTrigger.LowBatteryFlag)]
-    [InlineData("OL FSD", 100.0, 3000.0, ShutdownTrigger.ForcedShutdown)]
+    [InlineData("OL FSD", 100.0, 3000.0, ShutdownTrigger.ForcedShutdown)] // appeared while watching
     [InlineData("OB", null, null, ShutdownTrigger.None)]                 // nothing to judge by
+    [InlineData("OB", 0.0, 0.0, ShutdownTrigger.None)]                   // 0 is not "at or below" a limit that is off
     public void Evaluates_thresholds(string status, double? charge, double? runtime, ShutdownTrigger expected)
     {
-        Assert.Equal(expected, ShutdownPolicy.Evaluate(Snap(status, charge, runtime), Defaults));
+        var settings = charge == 0 ? new PowerSettings { BatteryChargeFloorPercent = 0, RuntimeFloorSeconds = 0 } : Defaults;
+        Assert.Equal(expected, ShutdownPolicy.Evaluate(Snap(status, charge, runtime), settings));
+    }
+
+    [Fact]
+    public void Fsd_already_set_on_mains_at_start_is_ignored_until_the_ups_goes_on_battery()
+    {
+        var leftOver = Snap("OL FSD", 100, 3000) with { ForcedShutdownAtStart = true };
+        Assert.Equal(ShutdownTrigger.None, ShutdownPolicy.Evaluate(leftOver, Defaults));
+
+        var onBattery = Snap("OB FSD", 100, 3000) with { ForcedShutdownAtStart = true };
+        Assert.Equal(ShutdownTrigger.ForcedShutdown, ShutdownPolicy.Evaluate(onBattery, Defaults));
+    }
+
+    [Fact]
+    public void A_limit_of_zero_is_off()
+    {
+        var settings = new PowerSettings { BatteryChargeFloorPercent = 0, RuntimeFloorSeconds = 0 };
+
+        Assert.Equal(ShutdownTrigger.None, ShutdownPolicy.Evaluate(Snap("OB DISCHRG", 0, 0), settings));
+        Assert.Equal(ShutdownTrigger.LowBatteryFlag, ShutdownPolicy.Evaluate(Snap("OB LB", 0, 0), settings));
+    }
+
+    [Fact]
+    public void Estimated_values_only_count_when_trusted()
+    {
+        var estimated = Snap("OB DISCHRG", 10, 30) with { BatteryChargeEstimated = true, BatteryRuntimeEstimated = true };
+
+        Assert.Equal(ShutdownTrigger.None, ShutdownPolicy.Evaluate(estimated, Defaults));
+        Assert.Equal(ShutdownTrigger.ChargeBelowThreshold,
+            ShutdownPolicy.Evaluate(estimated, new PowerSettings { TrustEstimatedValues = true }));
+        Assert.Equal(ShutdownTrigger.RuntimeBelowThreshold,
+            ShutdownPolicy.Evaluate(estimated with { BatteryChargeEstimated = false, BatteryCharge = 90 }, new PowerSettings { TrustEstimatedValues = true }));
+    }
+
+    [Theory]
+    [InlineData(10, 9.9, ShutdownTrigger.None)]
+    [InlineData(10, 10, ShutdownTrigger.TimeOnBattery)]
+    [InlineData(0, 600, ShutdownTrigger.None)]          // off
+    public void Time_on_battery(int limitMinutes, double minutesOnBattery, ShutdownTrigger expected)
+    {
+        var snap = Snap("OB DISCHRG", 90, 3000);
+        snap = snap with { OnBatterySince = snap.Timestamp - TimeSpan.FromMinutes(minutesOnBattery) };
+
+        Assert.Equal(expected, ShutdownPolicy.Evaluate(snap, new PowerSettings { OnBatteryLimitMinutes = limitMinutes }));
+    }
+
+    [Fact]
+    public void Only_the_users_own_limits_can_be_cancelled_by_hand()
+    {
+        Assert.False(ShutdownPolicy.CanBeCancelledByUser(ShutdownTrigger.ForcedShutdown));
+        Assert.False(ShutdownPolicy.CanBeCancelledByUser(ShutdownTrigger.LowBatteryFlag));
+        Assert.True(ShutdownPolicy.CanBeCancelledByUser(ShutdownTrigger.ChargeBelowThreshold));
+        Assert.True(ShutdownPolicy.CanBeCancelledByUser(ShutdownTrigger.RuntimeBelowThreshold));
+        Assert.True(ShutdownPolicy.CanBeCancelledByUser(ShutdownTrigger.TimeOnBattery));
+        Assert.True(ShutdownPolicy.CanBeCancelledByUser(ShutdownTrigger.ServerLost));
     }
 
     [Fact]
@@ -57,8 +113,10 @@ public class ShutdownPolicyTests
     public void Returning_power_cancels_unless_forced()
     {
         Assert.True(ShutdownPolicy.ShouldCancel(Snap("OL CHRG"), ShutdownTrigger.ChargeBelowThreshold));
-        Assert.False(ShutdownPolicy.ShouldCancel(Snap("OL CHRG"), ShutdownTrigger.ForcedShutdown));
+        Assert.False(ShutdownPolicy.ShouldCancel(Snap("OL CHRG FSD"), ShutdownTrigger.ForcedShutdown));
+        Assert.True(ShutdownPolicy.ShouldCancel(Snap("OL CHRG"), ShutdownTrigger.ForcedShutdown)); // the flag cleared
         Assert.False(ShutdownPolicy.ShouldCancel(Snap("OB"), ShutdownTrigger.ChargeBelowThreshold));
+        Assert.False(ShutdownPolicy.ShouldCancel(Snap("OL") with { IsStale = true }, ShutdownTrigger.ChargeBelowThreshold));
     }
 }
 
@@ -75,7 +133,7 @@ public class ShutdownCoordinatorTests
         _sut = new ShutdownCoordinator(() => _settings, _time);
         _sut.CountdownStarted += (_, p) => _events.Add($"started:{p.Trigger}");
         _sut.CountdownChanged += (_, _) => _events.Add("changed");
-        _sut.CountdownCancelled += (_, _) => _events.Add("cancelled");
+        _sut.CountdownCancelled += (_, c) => _events.Add($"cancelled:{c.Reason}");
         _sut.ExecuteRequested += (_, _) => _events.Add("execute");
     }
 
@@ -105,18 +163,136 @@ public class ShutdownCoordinatorTests
         Feed("OL CHRG", 21);
         _time.Advance(TimeSpan.FromMinutes(5));
 
-        Assert.Equal(["started:ChargeBelowThreshold", "cancelled"], _events);
+        Assert.Equal(["started:ChargeBelowThreshold", "cancelled:PowerRestored"], _events);
         Assert.Null(_sut.Pending);
     }
 
     [Fact]
     public void Forced_shutdown_is_not_cancelled_by_mains_power()
     {
+        Feed("OB FSD", 100);
         Feed("OL FSD", 100);
-        Feed("OL", 100);
         _time.Advance(TimeSpan.FromSeconds(30));
 
         Assert.Equal(["started:ForcedShutdown", "execute"], _events);
+    }
+
+    [Fact]
+    public void Forced_shutdown_is_cancelled_when_the_flag_clears_on_mains()
+    {
+        Feed("OL FSD", 100);
+        _time.Advance(TimeSpan.FromSeconds(10));
+        Feed("OL", 100);
+        _time.Advance(TimeSpan.FromMinutes(1));
+
+        Assert.Equal(["started:ForcedShutdown", "cancelled:PowerRestored"], _events);
+    }
+
+    [Fact]
+    public void User_cancel_silences_own_limits_until_mains_returns_but_not_low_battery()
+    {
+        Feed("OB", 20);
+        Assert.True(_sut.Pending!.CanCancel);
+        Assert.True(_sut.Cancel());
+        Assert.False(_sut.Cancel());
+
+        Feed("OB", 15);                 // still below the limit: stays quiet
+        _time.Advance(TimeSpan.FromMinutes(1));
+        Feed("OB LB", 10);              // the UPS itself says it's dying: act
+        Assert.Equal(["started:ChargeBelowThreshold", "cancelled:User", "started:LowBatteryFlag"], _events);
+        Assert.False(_sut.Pending!.CanCancel);
+        Assert.False(_sut.Cancel());
+    }
+
+    [Fact]
+    public void Low_battery_during_a_cancellable_countdown_takes_it_over()
+    {
+        Feed("OB", 20);
+        _time.Advance(TimeSpan.FromSeconds(10));
+        Feed("OB LB", 15);
+        _time.Advance(TimeSpan.FromSeconds(20));
+
+        Assert.Equal(["started:ChargeBelowThreshold", "changed", "execute"], _events); // same deadline
+        Assert.Equal(ShutdownTrigger.LowBatteryFlag, _sut.Pending!.Trigger);
+        Assert.False(_sut.Cancel());
+    }
+
+    [Fact]
+    public void After_mains_returns_the_limits_apply_again()
+    {
+        Feed("OB", 20);
+        _sut.Cancel();
+        Feed("OL CHRG", 25);
+        Feed("OB", 20);
+
+        Assert.Equal(["started:ChargeBelowThreshold", "cancelled:User", "started:ChargeBelowThreshold"], _events);
+    }
+
+    [Fact]
+    public void Server_lost_on_battery_starts_a_countdown_after_the_grace_period()
+    {
+        _settings.ServerLostSeconds = 60;
+        var last = ShutdownPolicyTests.Snap("OB DISCHRG", 80);
+        _sut.Evaluate(_ups, last);
+
+        _sut.ReportConnectionLost(_ups, last);
+        _sut.ReportConnectionLost(_ups, last); // repeated reports don't restart the grace period
+        _time.Advance(TimeSpan.FromSeconds(59));
+        Assert.Empty(_events);
+
+        _time.Advance(TimeSpan.FromSeconds(1));
+        Assert.Equal(["started:ServerLost"], _events);
+        _time.Advance(TimeSpan.FromSeconds(30));
+        Assert.Equal(["started:ServerLost", "execute"], _events);
+    }
+
+    [Fact]
+    public void Stale_data_on_battery_counts_as_server_lost()
+    {
+        _settings.ServerLostSeconds = 60;
+        Feed("OB DISCHRG", 80);
+        _sut.Evaluate(_ups, ShutdownPolicyTests.Snap("OB DISCHRG", 80) with { IsStale = true });
+        _time.Advance(TimeSpan.FromSeconds(60));
+
+        Assert.Equal(["started:ServerLost"], _events);
+    }
+
+    [Fact]
+    public void Server_answering_again_disarms_the_fail_safe_or_cancels_its_countdown()
+    {
+        _settings.ServerLostSeconds = 60;
+        var last = ShutdownPolicyTests.Snap("OB DISCHRG", 80);
+
+        _sut.ReportConnectionLost(_ups, last);
+        _time.Advance(TimeSpan.FromSeconds(30));
+        Feed("OB DISCHRG", 80);         // back before the grace period ended
+        _time.Advance(TimeSpan.FromMinutes(5));
+        Assert.Empty(_events);
+
+        _sut.ReportConnectionLost(_ups, last);
+        _time.Advance(TimeSpan.FromSeconds(60));
+        Feed("OB DISCHRG", 79);         // back during the countdown
+        _time.Advance(TimeSpan.FromMinutes(5));
+        Assert.Equal(["started:ServerLost", "cancelled:ServerReachable"], _events);
+    }
+
+    [Fact]
+    public void Server_lost_needs_the_option_on_battery_and_a_running_monitor()
+    {
+        var onBattery = ShutdownPolicyTests.Snap("OB DISCHRG", 80);
+
+        _sut.ReportConnectionLost(_ups, onBattery);                              // option off
+        _time.Advance(TimeSpan.FromMinutes(10));
+
+        _settings.ServerLostSeconds = 60;
+        _sut.ReportConnectionLost(_ups, ShutdownPolicyTests.Snap("OL", 100));    // was on mains: a server reboot
+        _time.Advance(TimeSpan.FromMinutes(10));
+
+        _sut.ReportConnectionLost(_ups, onBattery);
+        _sut.ReportMonitorStopped(_ups.Id);                                       // sleep or disconnect
+        _time.Advance(TimeSpan.FromMinutes(10));
+
+        Assert.Empty(_events);
     }
 
     [Fact]

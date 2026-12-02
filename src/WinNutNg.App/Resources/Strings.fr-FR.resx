@@ -167,6 +167,9 @@ WinNUT-ng continue de fonctionner et de surveiller. Les détails se trouvent dan
     <value>Le serveur gère :
 {0}</value>
   </data>
+  <data name="Discover_NeedsLogin" xml:space="preserve">
+    <value>Le serveur a commencé la liste des onduleurs sans jamais la terminer. Certains serveurs, comme l'UniFi UPS Tower, ne la donnent qu'après connexion : saisissez le nom d'utilisateur et le mot de passe, puis réessayez.</value>
+  </data>
   <data name="Discover_None" xml:space="preserve">
     <value>Le serveur a répondu mais n'indique aucun onduleur.</value>
   </data>
@@ -241,6 +244,12 @@ WinNUT-ng continue de fonctionner et de surveiller. Les détails se trouvent dan
   </data>
   <data name="Event_ShutdownCancelled" xml:space="preserve">
     <value>Alimentation rétablie ; l'arrêt a été annulé.</value>
+  </data>
+  <data name="Event_ShutdownCancelledByUser" xml:space="preserve">
+    <value>Arrêt annulé. Vos propres limites restent désactivées pour cet onduleur jusqu'au retour du courant secteur ; la batterie faible et le FSD s'appliquent toujours.</value>
+  </data>
+  <data name="Event_ShutdownCancelledServerBack" xml:space="preserve">
+    <value>Le serveur NUT répond de nouveau ; l'arrêt a été annulé.</value>
   </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Condition d'arrêt atteinte ; compte à rebours lancé.</value>
@@ -430,23 +439,41 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Power_Immediate" xml:space="preserve">
     <value>Agir immédiatement, sans compte à rebours</value>
   </data>
+  <data name="Power_LimitOff_Help" xml:space="preserve">
+    <value>Une limite à 0 la désactive.</value>
+  </data>
   <data name="Power_LowBatteryFlag" xml:space="preserve">
     <value>L'onduleur signale lui-même une batterie faible</value>
+  </data>
+  <data name="Power_OnBatteryLimit" xml:space="preserve">
+    <value>L'onduleur est sur batterie depuis</value>
   </data>
   <data name="Power_RespectFsd" xml:space="preserve">
     <value>Le serveur NUT ordonne un arrêt forcé (FSD)</value>
   </data>
   <data name="Power_RespectFsd_Help" xml:space="preserve">
-    <value>Envoyé par le serveur NUT principal lorsqu'il s'apprête à couper l'alimentation. Laissez activé sauf si vous savez qu'il faut le désactiver.</value>
+    <value>Envoyé par le serveur NUT principal lorsqu'il s'apprête à couper l'alimentation. Laissez activé sauf si vous savez qu'il faut le désactiver. Un indicateur FSD déjà présent sur secteur au démarrage de WinNUT-ng est considéré comme un reste et ignoré.</value>
   </data>
   <data name="Power_RuntimeFloor" xml:space="preserve">
     <value>L'autonomie restante est inférieure ou égale à</value>
+  </data>
+  <data name="Power_ServerLost" xml:space="preserve">
+    <value>Arrêter quand le serveur ne répond plus depuis</value>
+  </data>
+  <data name="Power_ServerLost_Help" xml:space="preserve">
+    <value>Seulement si l'onduleur était sur batterie quand son serveur NUT a cessé de répondre ou que ses données sont devenues périmées. Comme DEADTIME dans upsmon. 0 désactive cette option.</value>
   </data>
   <data name="Power_TestMode" xml:space="preserve">
     <value>Mode test : effectuer le compte à rebours sans jamais arrêter réellement</value>
   </data>
   <data name="Power_TestMode_Help" xml:space="preserve">
     <value>Permet de vérifier vos seuils sans risque, par exemple en débranchant l'onduleur.</value>
+  </data>
+  <data name="Power_TrustEstimates" xml:space="preserve">
+    <value>Tenir compte aussi de la charge et de l'autonomie estimées par WinNUT-ng</value>
+  </data>
+  <data name="Power_TrustEstimates_Help" xml:space="preserve">
+    <value>Utilisées quand l'onduleur ne les fournit pas. Une estimation tirée de la tension de la batterie peut être très fausse : elle ne déclenche donc un arrêt que si cette option est activée.</value>
   </data>
   <data name="Power_When_Help" xml:space="preserve">
     <value>Tant qu'un onduleur alimentant cet ordinateur est sur batterie, agir dès que l'une de ces conditions est remplie :</value>
@@ -462,6 +489,12 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   </data>
   <data name="Reason_Runtime" xml:space="preserve">
     <value>{0} est sur batterie avec {1} d'autonomie restante, inférieure ou égale à votre limite de {2}.</value>
+  </data>
+  <data name="Reason_ServerLost" xml:space="preserve">
+    <value>{0} était sur batterie quand son serveur NUT a cessé de répondre, et il est muet depuis {1}.</value>
+  </data>
+  <data name="Reason_TimeOnBattery" xml:space="preserve">
+    <value>{0} est sur batterie depuis {1}, la limite que vous avez fixée. La charge est de {2} %.</value>
   </data>
   <data name="Registration_No" xml:space="preserve">
     <value>Non</value>
@@ -489,6 +522,9 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   </data>
   <data name="Section_Logging" xml:space="preserve">
     <value>Journalisation</value>
+  </data>
+  <data name="Section_ServerLost" xml:space="preserve">
+    <value>Si le serveur est perdu</value>
   </data>
   <data name="Section_Startup" xml:space="preserve">
     <value>Démarrage et fenêtre</value>
@@ -571,6 +607,12 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Shutdown_SaveWork" xml:space="preserve">
     <value>Enregistrez votre travail. Le compte à rebours s'arrête de lui-même si le courant secteur revient.</value>
   </data>
+  <data name="Shutdown_SaveWork_Fsd" xml:space="preserve">
+    <value>Enregistrez votre travail. Un arrêt forcé a lieu même si le courant secteur revient.</value>
+  </data>
+  <data name="Shutdown_SaveWork_ServerLost" xml:space="preserve">
+    <value>Enregistrez votre travail. Le compte à rebours s'arrête de lui-même si le serveur répond de nouveau.</value>
+  </data>
   <data name="Shutdown_TestModeBanner" xml:space="preserve">
     <value>Le mode test est activé : rien ne se passera à la fin du compte à rebours.</value>
   </data>
@@ -652,6 +694,9 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Tray_Open" xml:space="preserve">
     <value>Ouvrir WinNUT-ng</value>
   </data>
+  <data name="Unit_Minutes" xml:space="preserve">
+    <value>minutes</value>
+  </data>
   <data name="Unit_Seconds" xml:space="preserve">
     <value>secondes</value>
   </data>
@@ -675,6 +720,11 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Chaque onduleur nécessite un nom d'onduleur (utilisez Détecter pour les lister).</value>
+  </data>
+  <data name="Variables_ClipboardBusy" xml:space="preserve">
+    <value>Copie impossible : un autre programme utilise le presse-papiers. Réessayez dans un instant.
+
+{0}</value>
   </data>
   <data name="Variables_Copy_Tip" xml:space="preserve">
     <value>Copier les lignes sélectionnées (ou toutes) en texte séparé par des tabulations</value>

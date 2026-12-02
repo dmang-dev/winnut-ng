@@ -37,7 +37,15 @@ public partial class VariablesWindow : Window
     private void OnCopy(object sender, RoutedEventArgs e)
     {
         var rows = Grid.SelectedItems.Count > 0 ? Grid.SelectedItems.Cast<VariableRow>() : _vm.View.Cast<VariableRow>();
-        Clipboard.SetText(VariablesViewModel.ToTsv(rows));
+        try
+        {
+            Clipboard.SetText(VariablesViewModel.ToTsv(rows));
+        }
+        catch (System.Runtime.InteropServices.ExternalException ex)
+        {
+            // Another program (often an RDP session) holds the clipboard: CLIPBRD_E_CANT_OPEN.
+            MessageBox.Show(this, Loc.Format("Variables_ClipboardBusy", ex.Message), Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
     }
 
     private void OnExport(object sender, RoutedEventArgs e)
@@ -47,9 +55,18 @@ public partial class VariablesWindow : Window
             FileName = $"{_vm.Ups.Profile.UpsName}-variables-{DateTime.Now:yyyyMMdd-HHmm}.csv",
             Filter = "CSV (*.csv)|*.csv",
         };
-        if (dialog.ShowDialog(this) == true)
+        if (dialog.ShowDialog(this) != true)
+        {
+            return;
+        }
+
+        try
         {
             File.WriteAllText(dialog.FileName, _vm.ToCsv(), new System.Text.UTF8Encoding(true));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show(this, ex.Message, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 }

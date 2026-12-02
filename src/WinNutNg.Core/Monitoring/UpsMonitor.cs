@@ -28,6 +28,10 @@ public sealed partial class UpsMonitor : IAsyncDisposable
     private CancellationTokenSource? _cts;
     private Task? _loop;
     private volatile NutClient? _client;
+    private string? _loginWarning;
+    private DateTimeOffset? _onBatterySince;
+    private bool _seenFirstSnapshot;
+    private bool _forcedShutdownAtStart;
 
     public UpsMonitor(UpsProfile profile, ILogger? logger = null, TimeProvider? timeProvider = null)
     {
@@ -59,6 +63,17 @@ public sealed partial class UpsMonitor : IAsyncDisposable
     internal TimeSpan InitialRetryDelay { get; set; } = TimeSpan.FromSeconds(5);
 
     internal TimeSpan MaxRetryDelay { get; set; } = TimeSpan.FromSeconds(60);
+
+    /// <summary>How long to wait before asking again after DATA-STALE, which drivers often clear within a second.</summary>
+    internal TimeSpan StaleRetryDelay { get; set; } = TimeSpan.FromSeconds(1);
+
+    internal int StaleRetries { get; set; } = 2;
+
+    /// <summary>
+    /// A poll that returns this much later than planned means the PC slept or the clock jumped; the connection is
+    /// probably dead even if Windows sent no resume event (#27, #162), so reconnect at once.
+    /// </summary>
+    internal TimeSpan ClockJumpTolerance { get; set; } = TimeSpan.FromSeconds(30);
 
     public event EventHandler<UpsSnapshot>? SnapshotReceived;
 
@@ -136,17 +151,27 @@ public sealed partial class UpsMonitor : IAsyncDisposable
     {
         var retryDelay = InitialRetryDelay;
         var firstAttempt = true;
+        _onBatterySince = null;
+        _seenFirstSnapshot = false;
+        _forcedShutdownAtStart = false;
 
+        var quietReconnect = false;
         while (!ct.IsCancellationRequested)
         {
-            SetState(firstAttempt ? MonitorState.Connecting : MonitorState.Reconnecting);
+            if (!quietReconnect)
+            {
+                SetState(firstAttempt ? MonitorState.Connecting : MonitorState.Reconnecting);
+            }
+
             firstAttempt = false;
+            quietReconnect = false;
             NutClient? client = null;
             try
             {
                 LogConnecting(Profile.Title, Profile.Host, Profile.Port);
                 client = await NutClient.ConnectAsync(Profile.ToClientOptions(), ct).ConfigureAwait(false);
                 ServerVersion = await TryAsync(client.GetServerVersionAsync, ct).ConfigureAwait(false);
+                _loginWarning = null;
                 await AuthenticateAsync(client, ct).ConfigureAwait(false);
                 _client = client;
 
@@ -156,9 +181,11 @@ public sealed partial class UpsMonitor : IAsyncDisposable
                     UpsSnapshot snapshot;
                     try
                     {
-                        var variables = await client.ListVariablesAsync(Profile.UpsName, ct).ConfigureAwait(false);
-                        snapshot = UpsSnapshot.FromVariables(Profile.UpsName, variables, _time.GetUtcNow());
-                        LastError = null;
+                        var variables = await ListWithStaleRetryAsync(client, ct).ConfigureAwait(false);
+                        snapshot = Annotate(UpsSnapshot.FromVariables(Profile.UpsName, variables, _time.GetUtcNow()));
+
+                        // A failed login doesn't stop monitoring, but the user must keep seeing that it failed.
+                        LastError = _loginWarning;
                     }
                     catch (NutException ex) when (ex.Code is NutErrorCode.DataStale or NutErrorCode.DriverNotConnected)
                     {
@@ -179,13 +206,29 @@ public sealed partial class UpsMonitor : IAsyncDisposable
                     }
 
                     Latest = snapshot;
-                    SnapshotReceived?.Invoke(this, snapshot);
-                    await Task.Delay(TimeSpan.FromSeconds(Profile.PollIntervalSeconds), _time, ct).ConfigureAwait(false);
+                    Raise(SnapshotReceived, snapshot);
+
+                    var interval = TimeSpan.FromSeconds(Profile.PollIntervalSeconds);
+                    var before = _time.GetUtcNow();
+                    await Task.Delay(interval, _time, ct).ConfigureAwait(false);
+                    var late = _time.GetUtcNow() - before - interval;
+                    if (late > ClockJumpTolerance)
+                    {
+                        throw new ClockJumpedException(late);
+                    }
                 }
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
                 break;
+            }
+            catch (ClockJumpedException jump)
+            {
+                // Not a failure: reconnect straight away, without a backoff or an error for the user.
+                // It stays "Connected" unless the reconnect fails, so there is no "connection lost" toast for it.
+                LogClockJumped(Profile.Title, jump.Late.TotalSeconds);
+                retryDelay = InitialRetryDelay;
+                quietReconnect = true;
             }
 #pragma warning disable CA1031 // Any failure means "reconnect"; it is logged and shown to the user.
             catch (Exception ex)
@@ -243,8 +286,68 @@ public sealed partial class UpsMonitor : IAsyncDisposable
         catch (NutException ex) when (ex.Code != NutErrorCode.UnknownUps && ex.Code != NutErrorCode.ProtocolViolation)
         {
             // Monitoring still works without a login, so keep going but tell the user.
-            LastError = ErrorText.Describe(ex, Profile);
+            LastError = _loginWarning = ErrorText.Describe(ex, Profile);
             LogLoginFailed(Profile.Title, ex.Code);
+        }
+    }
+
+    private async Task<IReadOnlyDictionary<string, string>> ListWithStaleRetryAsync(NutClient client, CancellationToken ct)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            try
+            {
+                return await client.ListVariablesAsync(Profile.UpsName, ct).ConfigureAwait(false);
+            }
+            catch (NutException ex) when (ex.Code == NutErrorCode.DataStale && attempt < StaleRetries)
+            {
+                await Task.Delay(StaleRetryDelay, _time, ct).ConfigureAwait(false);
+            }
+        }
+    }
+
+    /// <summary>Adds what only the history of this monitor knows: how long on battery, and whether FSD is left over.</summary>
+    private UpsSnapshot Annotate(UpsSnapshot snapshot)
+    {
+        var fsd = snapshot.Status.Has(UpsStatusCodes.ForcedShutdown);
+        if (!_seenFirstSnapshot)
+        {
+            _seenFirstSnapshot = true;
+            _forcedShutdownAtStart = fsd && !snapshot.IsOnBattery;
+            if (_forcedShutdownAtStart)
+            {
+                LogStaleFsd(Profile.Title);
+            }
+        }
+        else if (!fsd)
+        {
+            _forcedShutdownAtStart = false;
+        }
+
+        _onBatterySince = snapshot.IsOnBattery ? _onBatterySince ?? snapshot.Timestamp : null;
+        return snapshot with { OnBatterySince = _onBatterySince, ForcedShutdownAtStart = _forcedShutdownAtStart };
+    }
+
+    /// <summary>Calls each handler on its own, so one that throws can't break the connection or starve the others.</summary>
+    private void Raise<T>(EventHandler<T>? handlers, T args)
+    {
+        if (handlers is null)
+        {
+            return;
+        }
+
+        foreach (var handler in handlers.GetInvocationList().Cast<EventHandler<T>>())
+        {
+            try
+            {
+                handler(this, args);
+            }
+#pragma warning disable CA1031 // A subscriber's bug must not look like a connection failure.
+            catch (Exception ex)
+#pragma warning restore CA1031
+            {
+                LogHandlerFailed(ex, Profile.Title);
+            }
         }
     }
 
@@ -268,7 +371,7 @@ public sealed partial class UpsMonitor : IAsyncDisposable
         }
 
         State = state;
-        StateChanged?.Invoke(this, state);
+        Raise(StateChanged, state);
     }
 
     public async ValueTask DisposeAsync() => await StopAsync().ConfigureAwait(false);
@@ -287,4 +390,18 @@ public sealed partial class UpsMonitor : IAsyncDisposable
 
     [LoggerMessage(LogLevel.Warning, "{Ups}: server reports {Code}")]
     private partial void LogStale(string ups, NutErrorCode code);
+
+    [LoggerMessage(LogLevel.Information, "{Ups}: poll came back {Seconds:0} s late (sleep or clock change); reconnecting")]
+    private partial void LogClockJumped(string ups, double seconds);
+
+    [LoggerMessage(LogLevel.Warning, "{Ups}: FSD is already set while on mains; ignoring it unless the UPS goes on battery")]
+    private partial void LogStaleFsd(string ups);
+
+    [LoggerMessage(LogLevel.Error, "{Ups}: an event handler failed")]
+    private partial void LogHandlerFailed(Exception ex, string ups);
+
+    private sealed class ClockJumpedException(TimeSpan late) : Exception
+    {
+        public TimeSpan Late { get; } = late;
+    }
 }

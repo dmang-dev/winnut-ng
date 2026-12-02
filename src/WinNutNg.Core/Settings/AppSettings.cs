@@ -44,6 +44,8 @@ public sealed class AppSettings
 
         Power.BatteryChargeFloorPercent = Math.Clamp(Power.BatteryChargeFloorPercent, 0, 100);
         Power.RuntimeFloorSeconds = Math.Clamp(Power.RuntimeFloorSeconds, 0, 86_400);
+        Power.OnBatteryLimitMinutes = Math.Clamp(Power.OnBatteryLimitMinutes, 0, 1_440);
+        Power.ServerLostSeconds = Math.Clamp(Power.ServerLostSeconds, 0, 3_600);
         Power.CountdownSeconds = Math.Clamp(Power.CountdownSeconds, 0, 3_600);
         Power.ExtensionSeconds = Math.Clamp(Power.ExtensionSeconds, 0, 3_600);
         return this;
@@ -116,11 +118,26 @@ public sealed class UpsProfile
 
 public sealed class PowerSettings
 {
-    /// <summary>Shut down when the battery charge falls to this percentage while on battery.</summary>
+    /// <summary>Shut down when the battery charge falls to this percentage while on battery. 0 turns this off.</summary>
     public int BatteryChargeFloorPercent { get; set; } = 30;
 
-    /// <summary>Shut down when the remaining runtime falls to this many seconds while on battery.</summary>
+    /// <summary>Shut down when the remaining runtime falls to this many seconds while on battery. 0 turns this off.</summary>
     public int RuntimeFloorSeconds { get; set; } = 120;
+
+    /// <summary>Shut down once the UPS has been on battery for this many minutes. 0 turns this off.</summary>
+    public int OnBatteryLimitMinutes { get; set; }
+
+    /// <summary>
+    /// Let charge and runtime that WinNUT-ng estimated (because the UPS doesn't report them) trigger a shutdown.
+    /// Off by default: an estimate from battery voltage can be far off.
+    /// </summary>
+    public bool TrustEstimatedValues { get; set; }
+
+    /// <summary>
+    /// Fail-safe, like upsmon's DEADTIME: if the UPS was last seen on battery and the server stays unreachable, or its
+    /// data stale, for this many seconds, shut down. 0 turns this off.
+    /// </summary>
+    public int ServerLostSeconds { get; set; }
 
     /// <summary>Shut down when the UPS itself reports low battery (OB LB), as NUT's upsmon does.</summary>
     public bool ShutdownOnLowBatteryFlag { get; set; } = true;

@@ -29,8 +29,8 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ExtendText))]
-    [NotifyCanExecuteChangedFor(nameof(ExtendCommand))]
+    [NotifyPropertyChangedFor(nameof(ExtendText), nameof(CanCancel), nameof(SaveWorkText))]
+    [NotifyCanExecuteChangedFor(nameof(ExtendCommand), nameof(CancelCommand))]
     private PendingShutdown _pending;
 
     [ObservableProperty]
@@ -40,7 +40,8 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
     private double _progress;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(ExtendCommand), nameof(ExecuteNowCommand))]
+    [NotifyPropertyChangedFor(nameof(CanCancel))]
+    [NotifyCanExecuteChangedFor(nameof(ExtendCommand), nameof(ExecuteNowCommand), nameof(CancelCommand))]
     private bool _executed;
 
     [ObservableProperty]
@@ -66,6 +67,17 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
 
     public bool CanExtend => Pending.CanExtend && !Executed;
 
+    /// <summary>Only the limits the user set can be called off; FSD and the UPS's low-battery flag can't.</summary>
+    public bool CanCancel => Pending.CanCancel && !Executed;
+
+    /// <summary>The footnote: what stops this countdown by itself.</summary>
+    public string SaveWorkText => Loc.Get(Pending.Trigger switch
+    {
+        ShutdownTrigger.ForcedShutdown => "Shutdown_SaveWork_Fsd",
+        ShutdownTrigger.ServerLost => "Shutdown_SaveWork_ServerLost",
+        _ => "Shutdown_SaveWork",
+    });
+
     private bool CanAct => !Executed;
 
     public event EventHandler? CloseRequested;
@@ -75,6 +87,9 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
 
     [RelayCommand(CanExecute = nameof(CanAct))]
     private void ExecuteNow() => _coordinator.ExecuteNow();
+
+    [RelayCommand(CanExecute = nameof(CanCancel))]
+    private void Cancel() => _coordinator.Cancel();
 
     [RelayCommand]
     private void Close() => CloseRequested?.Invoke(this, EventArgs.Empty);
@@ -111,6 +126,10 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
             ShutdownTrigger.ChargeBelowThreshold => Loc.Format("Reason_Charge", Pending.UpsTitle, charge, _settings.BatteryChargeFloorPercent),
             ShutdownTrigger.RuntimeBelowThreshold => Loc.Format("Reason_Runtime", Pending.UpsTitle, runtime,
                 UpsViewModel.FormatDuration(TimeSpan.FromSeconds(_settings.RuntimeFloorSeconds))),
+            ShutdownTrigger.TimeOnBattery => Loc.Format("Reason_TimeOnBattery", Pending.UpsTitle,
+                UpsViewModel.FormatDuration(TimeSpan.FromMinutes(_settings.OnBatteryLimitMinutes)), charge),
+            ShutdownTrigger.ServerLost => Loc.Format("Reason_ServerLost", Pending.UpsTitle,
+                UpsViewModel.FormatDuration(TimeSpan.FromSeconds(_settings.ServerLostSeconds))),
             _ => string.Empty,
         };
     }

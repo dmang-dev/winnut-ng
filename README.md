@@ -15,9 +15,9 @@ What changed in each release is in [CHANGELOG.md](CHANGELOG.md).
 | UPSes | One | Any number. Each one can be marked as powering this computer or as monitored only. |
 | Encryption | None | STARTTLS, with optional certificate pinning (SHA-256) |
 | Look | WinForms, fixed light theme | WPF Fluent with light/dark/system themes, per-monitor DPI, and a tray icon that shows charge and state |
-| Shutdown triggers | Charge or runtime below a limit, forced shutdown (FSD) | The same, plus the UPS's own low-battery flag. A trigger from any UPS that powers this computer counts. |
+| Shutdown triggers | Charge or runtime below a limit, forced shutdown (FSD) | The same, plus the UPS's own low-battery flag, a time-on-battery limit, and an optional fail-safe for when the server is lost during an outage. A trigger from any UPS that powers this computer counts. |
 | Test mode | – | The whole countdown runs but nothing is shut down. Use it to check your limits safely. |
-| Settings | `user.config` | `settings.json`, written atomically. The password is encrypted with DPAPI for your Windows account. 2.x settings are imported on first run. |
+| Settings | `user.config` (2.3) or the registry (2.2 and older) | `settings.json`, written atomically. The password is encrypted with DPAPI for your Windows account. 2.x settings are imported on first run. |
 | Connection | Synchronous, can freeze the UI | Asynchronous, with timeouts and automatic reconnect (exponential backoff) |
 | NUT `LOGIN` | – | Optional, so the NUT primary waits for this computer before it cuts power |
 | Variables | List | Searchable list with descriptions from the server. Copy or export as CSV/TSV. |
@@ -38,7 +38,7 @@ Download from the [releases page](https://github.com/dmang-dev/winnut-ng/release
 - **`WinNUT-ng-<version>-x64.msi`** (or `-arm64.msi`): installs for all users under Program Files and adds a Start menu shortcut. Upgrades replace older versions in place.
 - **`…-portable.zip`**: a single `WinNUT-ng.exe` that you can run from anywhere.
 
-On first start, WinNUT-ng looks for WinNUT-Client 2.x settings and offers to import them. It imports the server, port, UPS name, credentials, shutdown limits and countdown, gauge ranges, and the start-up, tray and logging options.
+On first start, WinNUT-ng looks for WinNUT-Client 2.x settings (the 2.3 `user.config`, or the registry for 2.2 and older) and offers to import them. It imports the server, port, UPS name, credentials, shutdown limits and countdown, gauge ranges, and the start-up, tray and logging options.
 
 ### "Windows protected your PC"
 
@@ -56,13 +56,18 @@ To check that a download wasn't changed on its way to you, compare its SHA-256 h
 
 1. Open **Settings → UPSes**, enter the NUT server's host name and port (3493 by default), and click **Discover** to list the UPS names on that server. Then click **Test connection**.
 2. Leave **This computer is powered by this UPS** on for the UPS that feeds this PC. Turn it off for UPSes you only want to watch.
-3. Under **Shutdown**, set when to act (charge %, runtime, low-battery flag, FSD) and what to do (shut down, sleep or hibernate). Turn on **Test mode**, pull the UPS plug, and watch the countdown. Turn test mode off when you're satisfied.
+3. Under **Shutdown**, set when to act (charge %, runtime, time on battery, low-battery flag, FSD) and what to do (shut down, sleep or hibernate). Turn on **Test mode**, pull the UPS plug, and watch the countdown. Turn test mode off when you're satisfied.
 
 The shutdown logic, in short:
 
 - Only UPSes marked as powering this computer can trigger anything.
-- A limit is checked only while that UPS is on battery. If mains power returns during the countdown, the countdown is cancelled, unless the trigger was a forced shutdown (FSD) from the server.
+- A limit is checked only while that UPS is on battery. Set a limit to 0 to turn it off.
+- Charge and runtime that WinNUT-ng had to estimate, because the UPS doesn't report them, count only if you turn on **Also act on charge and runtime that WinNUT-ng estimated**.
+- If mains power returns during the countdown, the countdown is cancelled. A forced shutdown (FSD) is the exception: it is cancelled only if the server clears the flag.
+- An FSD flag that is already set, with the UPS on mains, when WinNUT-ng starts is treated as left over from an earlier event and ignored, unless the UPS goes on battery.
+- **If the server is lost** (off by default): when the UPS was on battery and its server stops answering, or its data goes stale, for the time you set, WinNUT-ng starts a countdown. It is cancelled if the server answers again.
 - The countdown window stays on top. **Postpone** adds the configured extension once. **Shut down now** (or **Sleep now** / **Hibernate now**) skips the rest of the countdown.
+- **Cancel** appears for the limits you set yourself (charge, runtime, time on battery, server lost). After you cancel, those limits stay quiet for that UPS until mains power returns. The UPS's low-battery flag and FSD still apply, and they can't be cancelled.
 
 ### Credentials and `LOGIN`
 

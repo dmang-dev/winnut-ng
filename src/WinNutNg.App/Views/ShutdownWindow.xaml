@@ -25,12 +25,14 @@
         <TextBlock Text="{Binding Remaining}" FontSize="64" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,14,0,4"
                    FontFamily="Segoe UI Variable Display, Segoe UI" />
         <ProgressBar Value="{Binding Progress, Mode=OneWay}" Maximum="1" Height="8" Foreground="{StaticResource CriticalBrush}" />
-        <TextBlock Text="{loc:Tr Shutdown_SaveWork}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,12,0,0"
+        <TextBlock Text="{Binding SaveWorkText}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,12,0,0"
                    Visibility="{Binding Executed, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
         <TextBlock Text="{loc:Tr Shutdown_TestModeDone}" TextWrapping="Wrap" Margin="0,12,0,0" FontWeight="SemiBold"
                    Visibility="{Binding Executed, Converter={StaticResource VisibleWhen}}" />
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="{loc:Tr Action_Cancel}" Command="{Binding CancelCommand}" MinWidth="100" Margin="0,0,8,0"
+                    Visibility="{Binding CanCancel, Converter={StaticResource VisibleWhen}}" />
             <Button Content="{Binding ExtendText}" Command="{Binding ExtendCommand}" MinWidth="120" Margin="0,0,8,0"
                     Visibility="{Binding Pending.CanExtend, Converter={StaticResource VisibleWhen}}" />
             <Button Content="{Binding ActNowText}" Command="{Binding ExecuteNowCommand}" MinWidth="120" Style="{DynamicResource AccentButtonStyle}"

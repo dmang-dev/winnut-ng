@@ -134,7 +134,9 @@ public sealed partial class SettingsViewModel : ObservableObject
                 ? "✓ " + Loc.Format("Test_Tls", client.ServerCertificateSha256)
                 : "• " + Loc.Get("Test_Plain"));
 
-            var devices = await client.ListUpsAsync(cts.Token);
+            // Some servers (UniFi UPS Tower) only list their UPSes to an authenticated user.
+            var authenticated = await TryAuthenticateAsync(client, profile, lines, cts.Token);
+            var devices = await ListUpsAsync(client, profile, cts.Token);
             ReplaceDiscovered(devices);
             if (devices.Any(d => d.Name == profile.UpsName))
             {
@@ -146,11 +148,10 @@ public sealed partial class SettingsViewModel : ObservableObject
                 lines.Add("✗ " + Loc.Format("Test_UpsMissing", profile.UpsName, string.Join(", ", devices.Select(d => d.Name))));
             }
 
-            if (!string.IsNullOrEmpty(profile.Username) && ok)
+            if (authenticated && ok)
             {
                 try
                 {
-                    await client.AuthenticateAsync(profile.Username, profile.Password, cts.Token);
                     await client.LoginAsync(profile.UpsName, cts.Token);
                     lines.Add("✓ " + Loc.Format("Test_LoginOk", profile.Username));
                 }
@@ -196,7 +197,8 @@ public sealed partial class SettingsViewModel : ObservableObject
         {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
             await using var client = await NutClient.ConnectAsync(profile.ToClientOptions(), cts.Token);
-            var devices = await client.ListUpsAsync(cts.Token);
+            await TryAuthenticateAsync(client, profile, lines: null, cts.Token);
+            var devices = await ListUpsAsync(client, profile, cts.Token);
             ReplaceDiscovered(devices);
             TestSucceeded = devices.Count > 0;
             TestResult = devices.Count == 0
@@ -256,6 +258,38 @@ public sealed partial class SettingsViewModel : ObservableObject
     {
         Working.Ups = Profiles.Select(p => p.Model).ToList();
         return Working.Normalize();
+    }
+
+    private static async Task<bool> TryAuthenticateAsync(NutClient client, UpsProfile profile, List<string>? lines, CancellationToken ct)
+    {
+        if (string.IsNullOrEmpty(profile.Username))
+        {
+            return false;
+        }
+
+        try
+        {
+            await client.AuthenticateAsync(profile.Username, profile.Password, ct);
+            return true;
+        }
+        catch (NutException ex)
+        {
+            lines?.Add("✗ " + ErrorText.Describe(ex, profile));
+            return false;
+        }
+    }
+
+    private static async Task<IReadOnlyList<UpsDevice>> ListUpsAsync(NutClient client, UpsProfile profile, CancellationToken ct)
+    {
+        try
+        {
+            return await client.ListUpsAsync(ct);
+        }
+        catch (TimeoutException) when (string.IsNullOrEmpty(profile.Username))
+        {
+            // The list started but never ended: the UniFi behaviour for anonymous clients (#239).
+            throw new TimeoutException(Loc.Get("Discover_NeedsLogin"));
+        }
     }
 
     private void ReplaceDiscovered(IReadOnlyList<UpsDevice> devices)

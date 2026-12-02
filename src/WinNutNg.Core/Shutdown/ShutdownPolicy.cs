@@ -11,6 +11,12 @@ public enum ShutdownTrigger
     LowBatteryFlag,
     ChargeBelowThreshold,
     RuntimeBelowThreshold,
+
+    /// <summary>The UPS has been on battery for longer than the configured limit.</summary>
+    TimeOnBattery,
+
+    /// <summary>The UPS was on battery when its server stopped answering, and it stayed silent too long.</summary>
+    ServerLost,
 }
 
 /// <summary>Decides from one snapshot whether this computer must shut down. Pure, so it is easy to test.</summary>
@@ -26,7 +32,11 @@ public static class ShutdownPolicy
             return ShutdownTrigger.None;
         }
 
-        if (settings.RespectForcedShutdown && snapshot.Status.Has(UpsStatusCodes.ForcedShutdown))
+        // An FSD flag that was already set while on mains when monitoring started is most likely stale (#55): acting on
+        // it would shut the PC down every time it starts. One that appears while we watch, or comes with OB, is real.
+        if (settings.RespectForcedShutdown
+            && snapshot.Status.Has(UpsStatusCodes.ForcedShutdown)
+            && (snapshot.IsOnBattery || !snapshot.ForcedShutdownAtStart))
         {
             return ShutdownTrigger.ForcedShutdown;
         }
@@ -41,14 +51,27 @@ public static class ShutdownPolicy
             return ShutdownTrigger.LowBatteryFlag;
         }
 
-        if (snapshot.BatteryCharge is { } charge && charge <= settings.BatteryChargeFloorPercent)
+        if (settings.BatteryChargeFloorPercent > 0
+            && snapshot.BatteryCharge is { } charge
+            && (!snapshot.BatteryChargeEstimated || settings.TrustEstimatedValues)
+            && charge <= settings.BatteryChargeFloorPercent)
         {
             return ShutdownTrigger.ChargeBelowThreshold;
         }
 
-        if (snapshot.BatteryRuntime is { } runtime && runtime.TotalSeconds <= settings.RuntimeFloorSeconds)
+        if (settings.RuntimeFloorSeconds > 0
+            && snapshot.BatteryRuntime is { } runtime
+            && (!snapshot.BatteryRuntimeEstimated || settings.TrustEstimatedValues)
+            && runtime.TotalSeconds <= settings.RuntimeFloorSeconds)
         {
             return ShutdownTrigger.RuntimeBelowThreshold;
+        }
+
+        if (settings.OnBatteryLimitMinutes > 0
+            && snapshot.OnBatterySince is { } since
+            && snapshot.Timestamp - since >= TimeSpan.FromMinutes(settings.OnBatteryLimitMinutes))
+        {
+            return ShutdownTrigger.TimeOnBattery;
         }
 
         return ShutdownTrigger.None;
@@ -59,10 +82,23 @@ public static class ShutdownPolicy
     {
         ArgumentNullException.ThrowIfNull(snapshot);
 
-        // A forced shutdown from the NUT primary is not undone by power returning; the primary is going down too.
-        return activeTrigger != ShutdownTrigger.ForcedShutdown
-               && !snapshot.IsStale
-               && snapshot.IsOnline
-               && !snapshot.IsOnBattery;
+        if (snapshot.IsStale || !snapshot.IsOnline || snapshot.IsOnBattery)
+        {
+            return false;
+        }
+
+        // Mains power alone doesn't undo a forced shutdown: the primary is going down and may still cut the power.
+        // Only the flag clearing does.
+        return activeTrigger != ShutdownTrigger.ForcedShutdown || !snapshot.Status.Has(UpsStatusCodes.ForcedShutdown);
     }
+
+    /// <summary>
+    /// Whether the user may call off a countdown for this trigger. The limits they set themselves can be; FSD and the
+    /// UPS's own low-battery flag mean the power is about to go regardless.
+    /// </summary>
+    public static bool CanBeCancelledByUser(ShutdownTrigger trigger) => trigger
+        is ShutdownTrigger.ChargeBelowThreshold
+        or ShutdownTrigger.RuntimeBelowThreshold
+        or ShutdownTrigger.TimeOnBattery
+        or ShutdownTrigger.ServerLost;
 }

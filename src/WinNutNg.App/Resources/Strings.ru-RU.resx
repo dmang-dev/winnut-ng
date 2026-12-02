@@ -167,6 +167,9 @@ WinNUT-ng продолжает работать и вести мониторин
     <value>Сервер предоставляет:
 {0}</value>
   </data>
+  <data name="Discover_NeedsLogin" xml:space="preserve">
+    <value>Сервер начал список ИБП, но так и не закончил его. Некоторые серверы, например UniFi UPS Tower, показывают его только после входа: введите имя пользователя и пароль и повторите попытку.</value>
+  </data>
   <data name="Discover_None" xml:space="preserve">
     <value>Сервер ответил, но не сообщил ни одного ИБП.</value>
   </data>
@@ -241,6 +244,12 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Event_ShutdownCancelled" xml:space="preserve">
     <value>Питание восстановлено, выключение отменено.</value>
+  </data>
+  <data name="Event_ShutdownCancelledByUser" xml:space="preserve">
+    <value>Выключение отменено. Ваши собственные пределы для этого ИБП не действуют, пока не вернётся питание от сети; низкий заряд и FSD по-прежнему учитываются.</value>
+  </data>
+  <data name="Event_ShutdownCancelledServerBack" xml:space="preserve">
+    <value>Сервер NUT снова отвечает, выключение отменено.</value>
   </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Условие выключения выполнено, начат обратный отсчёт.</value>
@@ -430,23 +439,41 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Power_Immediate" xml:space="preserve">
     <value>Выполнять сразу, без обратного отсчёта</value>
   </data>
+  <data name="Power_LimitOff_Help" xml:space="preserve">
+    <value>Значение 0 отключает предел.</value>
+  </data>
   <data name="Power_LowBatteryFlag" xml:space="preserve">
     <value>Сам ИБП сообщает о низком заряде батареи</value>
+  </data>
+  <data name="Power_OnBatteryLimit" xml:space="preserve">
+    <value>ИБП работает от батареи не меньше</value>
   </data>
   <data name="Power_RespectFsd" xml:space="preserve">
     <value>Сервер NUT приказывает принудительно выключить питание (FSD)</value>
   </data>
   <data name="Power_RespectFsd_Help" xml:space="preserve">
-    <value>Отправляется основным сервером NUT перед отключением питания. Оставьте включённым, если не уверены, что это нужно отключить.</value>
+    <value>Отправляется основным сервером NUT перед отключением питания. Оставьте включённым, если не уверены, что это нужно отключить. Флаг FSD, уже установленный при питании от сети в момент запуска WinNUT-ng, считается оставшимся от прошлого события и не учитывается.</value>
   </data>
   <data name="Power_RuntimeFloor" xml:space="preserve">
     <value>Оставшееся время работы не больше</value>
+  </data>
+  <data name="Power_ServerLost" xml:space="preserve">
+    <value>Выключить, если сервер молчит не меньше</value>
+  </data>
+  <data name="Power_ServerLost_Help" xml:space="preserve">
+    <value>Только если ИБП работал от батареи, когда его сервер NUT перестал отвечать или его данные устарели. Как DEADTIME в upsmon. 0 отключает эту функцию.</value>
   </data>
   <data name="Power_TestMode" xml:space="preserve">
     <value>Тестовый режим: выполнять обратный отсчёт, но не выключать компьютер</value>
   </data>
   <data name="Power_TestMode_Help" xml:space="preserve">
     <value>Позволяет безопасно проверить пороговые значения, например отключив ИБП от сети.</value>
+  </data>
+  <data name="Power_TrustEstimates" xml:space="preserve">
+    <value>Учитывать также заряд и время работы, оценённые WinNUT-ng</value>
+  </data>
+  <data name="Power_TrustEstimates_Help" xml:space="preserve">
+    <value>Используются, когда ИБП их не сообщает. Оценка по напряжению батареи может сильно ошибаться, поэтому без этого параметра она никогда не вызывает выключение.</value>
   </data>
   <data name="Power_When_Help" xml:space="preserve">
     <value>Когда ИБП, питающий этот компьютер, работает от батареи, действовать при выполнении любого из условий:</value>
@@ -462,6 +489,12 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Reason_Runtime" xml:space="preserve">
     <value>{0} работает от батареи, осталось: {1} — не больше заданного предела {2}.</value>
+  </data>
+  <data name="Reason_ServerLost" xml:space="preserve">
+    <value>{0} работал от батареи, когда его сервер NUT перестал отвечать, и молчит уже {1}.</value>
+  </data>
+  <data name="Reason_TimeOnBattery" xml:space="preserve">
+    <value>{0} работает от батареи уже {1} — это заданный вами предел. Заряд: {2} %.</value>
   </data>
   <data name="Registration_No" xml:space="preserve">
     <value>Нет</value>
@@ -489,6 +522,9 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Section_Logging" xml:space="preserve">
     <value>Журнал</value>
+  </data>
+  <data name="Section_ServerLost" xml:space="preserve">
+    <value>Если сервер недоступен</value>
   </data>
   <data name="Section_Startup" xml:space="preserve">
     <value>Запуск и окно</value>
@@ -571,6 +607,12 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Shutdown_SaveWork" xml:space="preserve">
     <value>Сохраните свою работу. Обратный отсчёт остановится сам, если питание от сети восстановится.</value>
   </data>
+  <data name="Shutdown_SaveWork_Fsd" xml:space="preserve">
+    <value>Сохраните свою работу. Принудительное выключение произойдёт, даже если питание от сети восстановится.</value>
+  </data>
+  <data name="Shutdown_SaveWork_ServerLost" xml:space="preserve">
+    <value>Сохраните свою работу. Обратный отсчёт остановится сам, если сервер снова ответит.</value>
+  </data>
   <data name="Shutdown_TestModeBanner" xml:space="preserve">
     <value>Тестовый режим включён: по окончании обратного отсчёта ничего не произойдёт.</value>
   </data>
@@ -652,6 +694,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Tray_Open" xml:space="preserve">
     <value>Открыть WinNUT-ng</value>
   </data>
+  <data name="Unit_Minutes" xml:space="preserve">
+    <value>мин</value>
+  </data>
   <data name="Unit_Seconds" xml:space="preserve">
     <value>с</value>
   </data>
@@ -675,6 +720,11 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Для каждого ИБП нужно имя (список можно получить кнопкой «Найти»).</value>
+  </data>
+  <data name="Variables_ClipboardBusy" xml:space="preserve">
+    <value>Не удалось скопировать: буфер обмена занят другой программой. Повторите попытку чуть позже.
+
+{0}</value>
   </data>
   <data name="Variables_Copy_Tip" xml:space="preserve">
     <value>Копировать выбранные строки (или все) как текст с табуляцией</value>
