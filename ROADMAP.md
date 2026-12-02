@@ -6,7 +6,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 |---|---|---|
 | 3.0.0-alpha.3 | Make shutdown decisions trustworthy | Released |
 | 3.0.0-alpha.4 | Harden the NUT client | Released |
-| 3.0.0-beta.1 | Windows service mode | In progress |
+| 3.0.0-beta.1 | Windows service mode | Released |
 | 3.0.0-beta.2 | Event actions and outage history | Planned |
 | 3.0.0 | Per-UPS power policy | Planned |
 
@@ -31,7 +31,7 @@ The last known problems in PLAN.md (7, 8 and 12):
 - Make disposing a connection safe while a command is still running.
 - Let the command timeout cover waiting for the command lock.
 
-## 3.0.0-beta.1: Windows service mode
+## 3.0.0-beta.1: Windows service mode (released)
 
 The biggest gap among Windows NUT clients and the most requested feature (upstream #46).
 

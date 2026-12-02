@@ -4,8 +4,10 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.0.0-beta.1] - 2026-12-02
+
 ### Added
-- Groundwork for Windows service mode (beta.1, upstream #46). The same exe runs as the service with `--service`:
+- Windows service mode (upstream #46). The same exe runs as the service with `--service`:
   - It monitors, decides and carries out the power action for the whole computer, with settings in `%ProgramData%\WinNUT-ng` (Administrators and SYSTEM only) and the password encrypted for the machine.
   - When the service is installed, the app in each session connects to it over a named pipe and shows its data and countdown.
   - Any local user can postpone, or cancel their own limits. Changing settings opens an elevated settings window.
@@ -96,7 +98,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.4...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-beta.1...HEAD
+[3.0.0-beta.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.4...v3.0.0-beta.1
 [3.0.0-alpha.4]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.3...v3.0.0-alpha.4
 [3.0.0-alpha.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.2...v3.0.0-alpha.3
 [3.0.0-alpha.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.1...v3.0.0-alpha.2
