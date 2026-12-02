@@ -101,6 +101,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v7
         with:
+          pattern: WinNUT-ng-*
           path: dist
           merge-multiple: true
 
