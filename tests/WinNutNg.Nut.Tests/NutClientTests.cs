@@ -229,7 +229,7 @@ public sealed class NutClientTests : IAsyncLifetime
         var client = await NutClient.ConnectAsync(Options(o => o with { CommandTimeout = TimeSpan.FromSeconds(10) }));
         var running = client.GetServerVersionAsync();
         await Task.Delay(50);
-        var waiting = client.GetProtocolVersionAsync();
+        var waiting = Enumerable.Range(0, 8).Select(_ => client.GetProtocolVersionAsync()).ToList();
         await Task.Delay(100);
 
         var clock = System.Diagnostics.Stopwatch.StartNew();
@@ -237,7 +237,12 @@ public sealed class NutClientTests : IAsyncLifetime
         client.Dispose();
 
         await Assert.ThrowsAnyAsync<IOException>(() => running);
-        await Assert.ThrowsAnyAsync<IOException>(() => waiting);
+        foreach (var w in waiting)
+        {
+            // Never ObjectDisposedException: these were already under way when the client was disposed.
+            await Assert.ThrowsAnyAsync<IOException>(() => w);
+        }
+
         Assert.True(clock.Elapsed < TimeSpan.FromSeconds(2), $"took {clock.Elapsed}");
         await Assert.ThrowsAsync<ObjectDisposedException>(() => client.GetServerVersionAsync());
         await client.DisposeAsync();

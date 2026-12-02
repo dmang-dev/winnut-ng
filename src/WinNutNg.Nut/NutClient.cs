@@ -316,6 +316,14 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
             throw new TimeoutException(
                 $"'{NutException.Redact(command)}' waited more than {Options.CommandTimeout.TotalSeconds:0.#} s for earlier commands to finish.");
         }
+
+        // Dispose may have come while this caller waited, and a command ending because of it may have let the gate go
+        // before this wait saw the cancellation.
+        if (_disposed)
+        {
+            Exit();
+            throw Closed(null);
+        }
     }
 
     private void Exit()
@@ -332,6 +340,12 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
     /// <summary>Writes one command and reads its reply. The caller must hold <see cref="_gate"/>.</summary>
     private async Task<Reply> SendCoreAsync(string command, bool isList, CancellationToken cancellationToken)
     {
+        // This command was already under way: report a Dispose from another thread as a closed connection.
+        if (_disposed)
+        {
+            throw Closed(null);
+        }
+
         ThrowIfUnusable();
 
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, _closing.Token);
