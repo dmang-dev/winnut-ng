@@ -16,6 +16,7 @@ What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes 
 | Encryption | None | STARTTLS, with optional certificate pinning (SHA-256) |
 | Look | WinForms, fixed light theme | WPF Fluent with light/dark/system themes, per-monitor DPI, and a tray icon that shows charge and state |
 | Shutdown triggers | Charge or runtime below a limit, forced shutdown (FSD) | The same, plus the UPS's own low-battery flag, a time-on-battery limit, and an optional fail-safe for when the server is lost during an outage. A trigger from any UPS that powers this computer counts. |
+| Windows service | – | Optional (beta.1, in progress). The service monitors and shuts down even when nobody is logged on; the app in each session shows its data and countdown. See [Service mode](#service-mode). |
 | Test mode | – | The whole countdown runs but nothing is shut down. Use it to check your limits safely. |
 | Settings | `user.config` (2.3) or the registry (2.2 and older) | `settings.json`, written atomically. The password is encrypted with DPAPI for your Windows account. 2.x settings are imported on first run. |
 | Connection | Synchronous, can freeze the UI | Asynchronous, with timeouts and automatic reconnect (exponential backoff) |
@@ -35,7 +36,7 @@ The release builds are self-contained, so you don't need to install .NET.
 
 Download from the [releases page](https://github.com/dmang-dev/winnut-ng/releases):
 
-- **`WinNUT-ng-<version>-x64.msi`** (or `-arm64.msi`): installs for all users under Program Files and adds a Start menu shortcut. Upgrades replace older versions in place.
+- **`WinNUT-ng-<version>-x64.msi`** (or `-arm64.msi`): installs for all users under Program Files and adds a Start menu shortcut. Upgrades replace older versions in place and keep the features you chose. On the **Custom Setup** page you can also pick **Windows service** (see [Service mode](#service-mode)).
 - **`…-portable.zip`**: a single `WinNUT-ng.exe` that you can run from anywhere.
 
 On first start, WinNUT-ng looks for WinNUT-Client 2.x settings (the 2.3 `user.config`, or the registry for 2.2 and older) and offers to import them. It imports the server, port, UPS name, credentials, shutdown limits and countdown, gauge ranges, and the start-up, tray and logging options.
@@ -77,12 +78,29 @@ Read-only monitoring usually works without a username. To have the NUT primary w
 
 Turn on **Encrypt the connection (STARTTLS)** when `upsd` has `CERTFILE` configured. If the server uses a self-signed certificate, click **Test connection** and then **Trust this certificate**. This pins its SHA-256 fingerprint, and connections to a server that presents any other certificate are refused.
 
+### Service mode
+
+Without the service, WinNUT-ng runs as a tray app for the user who is logged on, and it can only shut the computer down while that user is logged on. With the **Windows service** feature from the MSI:
+
+- The `WinNUT-ng` service (`WinNUT-ng.Service.exe`, LocalSystem, automatic delayed start) does the monitoring, the shutdown decisions and the power action, whether or not anyone is logged on. It waits for valid data from the server before deciding anything.
+- The app starts at logon for every user and connects to the service. Every session shows the same data and the same countdown. Anyone logged on can postpone a countdown, or cancel one triggered by the limits you set; low battery and FSD can't be cancelled.
+- The service's settings (UPSes, shutdown, logging) are machine-wide. **Settings** asks for administrator rights to change them. The first time, it offers the UPSes you had set up in the tray app. Theme, language and notifications stay per user.
+
+To install the service without the setup wizard:
+
+```powershell
+msiexec /i WinNUT-ng-<version>-x64.msi SERVICE=1
+```
+
+To remove the service later, run the MSI again (or **Change** in Installed apps), choose **Change**, and turn the feature off. The app then goes back to tray mode, using the settings it had before.
+
 ### Files
 
 | What | Where |
 |---|---|
 | Settings | `%APPDATA%\WinNUT-ng\settings.json` |
 | Logs | `%LOCALAPPDATA%\WinNUT-ng\logs\` |
+| Service settings and logs (service mode) | `%ProgramData%\WinNUT-ng\`, readable by Administrators and SYSTEM only. The password is encrypted with DPAPI for the machine. |
 
 Set the environment variable `WINNUTNG_HOME` to a folder to keep both settings and logs there instead. This is useful for a portable copy or for testing.
 
@@ -91,9 +109,12 @@ Set the environment variable `WINNUTNG_HOME` to a folder to keep both settings a
 | Option | Effect |
 |---|---|
 | `--minimized` | Start in the tray without showing the window. |
-| `--autostart` | Used by the "Start with Windows" entry. Same as `--minimized`. |
+| `--autostart` | Used by the "Start with Windows" entries. Same as `--minimized`. |
+| `--service` | Run as the Windows service. Only the Service Control Manager should use this. |
+| `--service-settings` | Open only the service's settings window. The app starts itself this way, elevated, from **Settings** in service mode. |
+| `--service-console` | Run the service's work in a normal process, for development. With `WINNUTNG_PIPE` set (to the same name for the app), the app connects to it instead of an installed service. |
 
-Starting WinNUT-ng a second time brings the running copy to the front.
+Starting WinNUT-ng a second time brings the running copy to the front, unless it was started with `--autostart`.
 
 ## Building
 
@@ -156,7 +177,8 @@ $env:WINNUTNG_HOME = "$env:TEMP\winnut-ng-test"; dotnet run --project src/WinNut
 | Path | Contents |
 |---|---|
 | `src/WinNutNg.Nut` | Async NUT protocol client (`net10.0`, no Windows dependencies): commands, quoting, error codes, STARTTLS |
-| `src/WinNutNg.Core` | Monitoring loop and reconnect, snapshots and power estimates, event detection, shutdown policy and countdown, settings, 2.x import, power actions |
+| `src/WinNutNg.Core` | Monitoring loop and reconnect, snapshots and power estimates, event detection, shutdown policy and countdown, the engine that runs them, the service pipe (server and client), settings, 2.x import, power actions |
+| `src/WinNutNg.Service` | The Windows service host: machine-wide settings, the locked-down data folder, and the pipe the apps connect to. Runs inside `WinNUT-ng.exe --service`. |
 | `src/WinNutNg.App` | WPF app (MVVM with CommunityToolkit.Mvvm): windows, gauges, tray icon, notifications, localisation |
 | `tests/` | xUnit tests for the protocol client and the core logic, run against an in-process fake NUT server |
 | `tools/FakeUpsd` | The simulated `upsd` described above |

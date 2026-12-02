@@ -3,10 +3,27 @@ using System.Text;
 
 namespace WinNutNg.Core.Settings;
 
-/// <summary>Encrypts secrets with Windows DPAPI, readable only by the same Windows user.</summary>
+/// <summary>
+/// Encrypts secrets with Windows DPAPI. By default only the same Windows user can read them. The service keeps its
+/// settings with machine scope instead (<see cref="ProtectForMachine"/>), which any account on this computer could
+/// decrypt, so that file is readable by Administrators and SYSTEM only.
+/// </summary>
 public static class SecretProtector
 {
+    private const string MachinePrefix = "m:";
+
     private static readonly byte[] Entropy = "WinNUT-ng/secret/v1"u8.ToArray();
+
+    public static string? ProtectForMachine(string? secret)
+    {
+        if (string.IsNullOrEmpty(secret))
+        {
+            return null;
+        }
+
+        var bytes = ProtectedData.Protect(Encoding.UTF8.GetBytes(secret), Entropy, DataProtectionScope.LocalMachine);
+        return MachinePrefix + Convert.ToBase64String(bytes);
+    }
 
     public static string? Protect(string? secret)
     {
@@ -29,7 +46,12 @@ public static class SecretProtector
 
         try
         {
-            var bytes = ProtectedData.Unprotect(Convert.FromBase64String(protectedValue), Entropy, DataProtectionScope.CurrentUser);
+            // Base64 never contains ':', so the prefix can't be mistaken for user-scope data.
+            var machine = protectedValue.StartsWith(MachinePrefix, StringComparison.Ordinal);
+            var bytes = ProtectedData.Unprotect(
+                Convert.FromBase64String(machine ? protectedValue[MachinePrefix.Length..] : protectedValue),
+                Entropy,
+                machine ? DataProtectionScope.LocalMachine : DataProtectionScope.CurrentUser);
             return Encoding.UTF8.GetString(bytes);
         }
         catch (Exception ex) when (ex is CryptographicException or FormatException)

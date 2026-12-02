@@ -251,6 +251,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Event_ShutdownCancelledServerBack" xml:space="preserve">
     <value>Сервер NUT снова отвечает, выключение отменено.</value>
   </data>
+  <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
+    <value>Потеряно соединение со службой WinNUT-ng, которая ведёт обратный отсчёт. Проверьте, что служба работает.</value>
+  </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Условие выключения выполнено, начат обратный отсчёт.</value>
   </data>
@@ -549,6 +552,21 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Security_Tls" xml:space="preserve">
     <value>Зашифровано (TLS)</value>
+  </data>
+  <data name="Service_Connected" xml:space="preserve">
+    <value>Подключено к службе WinNUT-ng ({0}).</value>
+  </data>
+  <data name="Service_Mode" xml:space="preserve">
+    <value>Режим службы: служба WinNUT-ng следит за ИБП и выключает этот компьютер. Это окно показывает то, что она видит.</value>
+  </data>
+  <data name="Service_NeedsAdmin" xml:space="preserve">
+    <value>Для изменения настроек службы нужны права администратора.</value>
+  </data>
+  <data name="Service_RequestFailed" xml:space="preserve">
+    <value>Службе WinNUT-ng не удалось это сделать: {0}</value>
+  </data>
+  <data name="Service_Unreachable" xml:space="preserve">
+    <value>Служба WinNUT-ng недоступна. Запустите её в оснастке «Службы» (services.msc). Пока она не работает, за ИБП никто не следит.</value>
   </data>
   <data name="Settings_Add" xml:space="preserve">
     <value>Добавить</value>

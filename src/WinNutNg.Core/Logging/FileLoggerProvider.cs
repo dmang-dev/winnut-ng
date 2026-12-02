@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text;
 using Microsoft.Extensions.Logging;
 
-namespace WinNutNg.App.Logging;
+namespace WinNutNg.Core.Logging;
 
 /// <summary>Writes one log file per day and deletes files older than the retention period.</summary>
 public sealed class FileLoggerProvider : ILoggerProvider

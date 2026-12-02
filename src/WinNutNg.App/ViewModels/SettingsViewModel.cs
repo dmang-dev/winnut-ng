@@ -339,6 +339,9 @@ public sealed class UpsProfileViewModel(UpsProfile model) : ObservableObject
 
     public string? Password { get => Model.Password; set => Set(Model.Password, value, (m, v) => m.Password = v); }
 
+    /// <summary>The service keeps a password for this UPS that isn't shown here (service mode).</summary>
+    public bool HasStoredPassword => Model.ProtectedPassword == WinNutNg.Core.Remote.ServiceProtocol.StoredPasswordMarker;
+
     public bool UseTls { get => Model.UseTls; set => Set(Model.UseTls, value, (m, v) => m.UseTls = v); }
 
     public bool AllowUntrustedCertificate

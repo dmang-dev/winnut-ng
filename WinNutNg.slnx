@@ -3,6 +3,7 @@
     <Project Path="src/WinNutNg.App/WinNutNg.App.csproj" />
     <Project Path="src/WinNutNg.Core/WinNutNg.Core.csproj" />
     <Project Path="src/WinNutNg.Nut/WinNutNg.Nut.csproj" />
+    <Project Path="src/WinNutNg.Service/WinNutNg.Service.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/WinNutNg.Core.Tests/WinNutNg.Core.Tests.csproj" />

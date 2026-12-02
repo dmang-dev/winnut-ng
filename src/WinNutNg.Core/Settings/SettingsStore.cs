@@ -83,4 +83,13 @@ public static class AppPaths
         HomeOverride ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppFolderName);
 
     public static string LogDirectory => Path.Combine(LocalDataDirectory, "logs");
+
+    /// <summary>The service's settings and logs: <c>%ProgramData%\WinNUT-ng</c>, or <c>service</c> under the override.</summary>
+    public static string MachineDataDirectory =>
+        HomeOverride is { } home
+            ? Path.Combine(home, "service")
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), AppFolderName);
+
+    /// <summary>True when <see cref="HomeOverrideVariable"/> redirects the data folders (portable use, testing).</summary>
+    public static bool IsOverridden => HomeOverride is not null;
 }

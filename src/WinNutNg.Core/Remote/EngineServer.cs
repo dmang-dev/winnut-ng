@@ -1,0 +1,450 @@
+using System.IO.Pipes;
+using System.Security.AccessControl;
+using System.Security.Principal;
+using System.Text.Json;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using WinNutNg.Core.Engine;
+
+namespace WinNutNg.Core.Remote;
+
+public sealed class EngineServerOptions
+{
+    public string PipeName { get; init; } = ServiceProtocol.PipeName;
+
+    public string ServiceVersion { get; init; } = "0.0.0";
+
+    /// <summary>The settings to show an administrator, with passwords replaced by <see cref="ServiceProtocol.StoredPasswordMarker"/>.</summary>
+    public required Func<ServiceSettings> GetSettings { get; init; }
+
+    /// <summary>Saves and applies settings from an administrator, with any passwords that were typed in.</summary>
+    public required Func<ServiceSettings, IReadOnlyDictionary<Guid, string>, Task> ApplySettingsAsync { get; init; }
+
+    /// <summary>Whether the client may change settings. Defaults to an elevated member of Administrators (or SYSTEM).</summary>
+    public Func<NamedPipeServerStream, bool>? IsAdministrator { get; init; }
+
+    /// <summary>Who may connect. Defaults to <see cref="EngineServer.DefaultSecurity"/>.</summary>
+    public PipeSecurity? Security { get; init; }
+}
+
+/// <summary>
+/// Serves an <see cref="IUpsEngine"/> to the apps in each user session over a named pipe. Anyone logged on locally can
+/// watch and postpone or cancel a countdown, as at the console; only an administrator can read or change settings.
+/// </summary>
+public sealed partial class EngineServer : IAsyncDisposable
+{
+    private static readonly TimeSpan HelloTimeout = TimeSpan.FromSeconds(10);
+
+    private readonly IUpsEngine _engine;
+    private readonly EngineServerOptions _options;
+    private readonly ILogger _log;
+    private readonly CancellationTokenSource _stopping = new();
+    private readonly Lock _clientsLock = new();
+    private readonly List<Client> _clients = [];
+    private Task? _accepting;
+
+    public EngineServer(IUpsEngine engine, EngineServerOptions options, ILogger? logger = null)
+    {
+        _engine = engine ?? throw new ArgumentNullException(nameof(engine));
+        _options = options ?? throw new ArgumentNullException(nameof(options));
+        _log = logger ?? NullLogger.Instance;
+
+        _engine.UpsChanged += (_, info) => Broadcast(ServiceProtocol.Ops.Ups, UpsInfoDto.Of(info));
+        _engine.Reconfigured += (_, _) => Broadcast(ServiceProtocol.Ops.Reconfigured, EngineStateDto.Of(_engine));
+        _engine.CountdownStarted += (_, p) => Broadcast(ServiceProtocol.Ops.CountdownStarted, p);
+        _engine.CountdownChanged += (_, p) => Broadcast(ServiceProtocol.Ops.CountdownChanged, p);
+        _engine.CountdownCancelled += (_, c) => Broadcast(ServiceProtocol.Ops.CountdownCancelled, new CancellationDto(c.Pending, c.Reason));
+        _engine.PowerActionReported += (_, n) => Broadcast(ServiceProtocol.Ops.PowerAction, n);
+    }
+
+    public int ClientCount
+    {
+        get
+        {
+            lock (_clientsLock)
+            {
+                return _clients.Count;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Local users may connect and send; Administrators, SYSTEM and the account serving the pipe have full control.
+    /// Nobody else may create an instance of the pipe, so another process can't pose as the service, and the network is
+    /// shut out entirely.
+    /// </summary>
+    public static PipeSecurity DefaultSecurity()
+    {
+        var security = new PipeSecurity();
+        using (var self = WindowsIdentity.GetCurrent())
+        {
+            // Needed to create the second and later instances. The service runs as SYSTEM, so this matters for a test
+            // or console run.
+            security.AddAccessRule(new PipeAccessRule(self.User!, PipeAccessRights.FullControl, AccessControlType.Allow));
+        }
+
+        security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.NetworkSid, null),
+            PipeAccessRights.FullControl, AccessControlType.Deny));
+        security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null),
+            PipeAccessRights.FullControl, AccessControlType.Allow));
+        security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null),
+            PipeAccessRights.FullControl, AccessControlType.Allow));
+        security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.AuthenticatedUserSid, null),
+            PipeAccessRights.ReadData | PipeAccessRights.WriteData | PipeAccessRights.ReadAttributes
+            | PipeAccessRights.ReadPermissions | PipeAccessRights.Synchronize, AccessControlType.Allow));
+        return security;
+    }
+
+    public void Start()
+    {
+        // Create the first instance now, so a failure (someone else holds the name) surfaces to the caller.
+        var first = CreatePipe(first: true);
+        _accepting = Task.Run(async () =>
+        {
+            try
+            {
+                await AcceptLoopAsync(first, _stopping.Token).ConfigureAwait(false);
+            }
+#pragma warning disable CA1031 // Logged: without this, apps would silently stop being able to connect.
+            catch (Exception ex) when (ex is not OperationCanceledException)
+#pragma warning restore CA1031
+            {
+                LogAcceptLoopFailed(_log, ex);
+            }
+        });
+        LogListening(_log, _options.PipeName);
+    }
+
+    private NamedPipeServerStream CreatePipe(bool first) =>
+        NamedPipeServerStreamAcl.Create(
+            _options.PipeName,
+            PipeDirection.InOut,
+            NamedPipeServerStream.MaxAllowedServerInstances,
+            PipeTransmissionMode.Byte,
+            PipeOptions.Asynchronous | (first ? PipeOptions.FirstPipeInstance : PipeOptions.None),
+            inBufferSize: 0,
+            outBufferSize: 0,
+            _options.Security ?? DefaultSecurity());
+
+    private async Task AcceptLoopAsync(NamedPipeServerStream next, CancellationToken ct)
+    {
+        while (true)
+        {
+            try
+            {
+                await next.WaitForConnectionAsync(ct).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                await next.DisposeAsync().ConfigureAwait(false);
+                return;
+            }
+            catch (IOException ex)
+            {
+                // A client that connected and vanished at once; try again with a fresh instance.
+                LogAcceptFailed(_log, ex);
+                await next.DisposeAsync().ConfigureAwait(false);
+                next = await CreatePipeWithRetryAsync(ct).ConfigureAwait(false);
+                continue;
+            }
+
+            var connected = next;
+            _ = Task.Run(() => ServeAsync(connected, ct), CancellationToken.None);
+            LogAccepted(_log);
+            try
+            {
+                next = await CreatePipeWithRetryAsync(ct).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+        }
+    }
+
+    private async Task<NamedPipeServerStream> CreatePipeWithRetryAsync(CancellationToken ct)
+    {
+        while (true)
+        {
+            try
+            {
+                return CreatePipe(first: false);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                LogAcceptFailed(_log, ex);
+                await Task.Delay(TimeSpan.FromSeconds(1), ct).ConfigureAwait(false);
+            }
+        }
+    }
+
+    private async Task ServeAsync(NamedPipeServerStream pipe, CancellationToken ct)
+    {
+        Client? client = null;
+        await using var channel = new LineChannel(pipe);
+        try
+        {
+            // The client speaks first. Windows lets the server check who the client is only after reading from it.
+            using (var helloTimeout = CancellationTokenSource.CreateLinkedTokenSource(ct))
+            {
+                helloTimeout.CancelAfter(HelloTimeout);
+                var first = await channel.ReadLineAsync(helloTimeout.Token).ConfigureAwait(false);
+                if (first is null || Parse(first) is not { Op: ServiceProtocol.Ops.Hello } hello)
+                {
+                    return;
+                }
+
+                client = new Client(channel, IsAdministrator(pipe));
+                lock (_clientsLock)
+                {
+                    _clients.Add(client);
+                }
+
+                // Events from now on are held back until the client has this state.
+                client.Open(Envelope.Serialize(hello.Id, ServiceProtocol.Ops.Hello,
+                    new HelloDto(ServiceProtocol.Version, _options.ServiceVersion, client.IsAdministrator, EngineStateDto.Of(_engine))));
+            }
+
+            LogClientConnected(_log, client.IsAdministrator);
+            while (await channel.ReadLineAsync(ct).ConfigureAwait(false) is { } line)
+            {
+                if (Parse(line) is { Id: { } id, Op: { } op } request)
+                {
+                    _ = Task.Run(() => HandleAsync(client, id, op, request), CancellationToken.None);
+                }
+            }
+        }
+        catch (Exception ex) when (ex is IOException or OperationCanceledException or InvalidDataException or ObjectDisposedException)
+        {
+            // The client left, sent garbage or the service is stopping.
+        }
+#pragma warning disable CA1031 // One bad connection must never take the service down.
+        catch (Exception ex)
+#pragma warning restore CA1031
+        {
+            LogServeFailed(_log, ex);
+        }
+        finally
+        {
+            if (client is not null)
+            {
+                lock (_clientsLock)
+                {
+                    _clients.Remove(client);
+                }
+
+                LogClientDisconnected(_log);
+            }
+        }
+    }
+
+    private async Task HandleAsync(Client client, int id, string op, Envelope request)
+    {
+        string reply;
+        try
+        {
+            var result = await DispatchAsync(client, op, request).ConfigureAwait(false);
+            reply = Envelope.Serialize(id, op, result);
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            reply = Envelope.Serialize(id, op, error: ServiceProtocol.Errors.Denied, message: ex.Message);
+        }
+        catch (NotSupportedException ex)
+        {
+            reply = Envelope.Serialize(id, op, error: ServiceProtocol.Errors.Unknown, message: ex.Message);
+        }
+#pragma warning disable CA1031 // Any failure goes back to the client that asked; the service keeps running.
+        catch (Exception ex)
+#pragma warning restore CA1031
+        {
+            LogRequestFailed(_log, ex, op);
+            reply = Envelope.Serialize(id, op, error: ServiceProtocol.Errors.Failed, message: ex.Message);
+        }
+
+        client.Send(reply);
+    }
+
+    private async Task<object?> DispatchAsync(Client client, string op, Envelope request)
+    {
+        switch (op)
+        {
+            case ServiceProtocol.Ops.Start:
+                await _engine.StartMonitorAsync(Require<ProfileRequest>(request).Id).ConfigureAwait(false);
+                return null;
+            case ServiceProtocol.Ops.Stop:
+                await _engine.StopMonitorAsync(Require<ProfileRequest>(request).Id).ConfigureAwait(false);
+                return null;
+            case ServiceProtocol.Ops.Reconnect:
+                await _engine.ReconnectAsync(Require<ProfileRequest>(request).Id).ConfigureAwait(false);
+                return null;
+            case ServiceProtocol.Ops.Extend:
+                return await _engine.ExtendAsync().ConfigureAwait(false);
+            case ServiceProtocol.Ops.Cancel:
+                LogCancelledByClient(_log);
+                return await _engine.CancelCountdownAsync().ConfigureAwait(false);
+            case ServiceProtocol.Ops.ExecuteNow:
+                await _engine.ExecuteNowAsync().ConfigureAwait(false);
+                return null;
+            case ServiceProtocol.Ops.Descriptions:
+                var d = Require<DescriptionsRequest>(request);
+                return await _engine.GetDescriptionsAsync(d.Id, d.Names).ConfigureAwait(false);
+            case ServiceProtocol.Ops.GetSettings:
+                RequireAdministrator(client);
+                return _options.GetSettings();
+            case ServiceProtocol.Ops.SetSettings:
+                RequireAdministrator(client);
+                var s = Require<SetSettingsRequest>(request);
+                await _options.ApplySettingsAsync(s.Settings, s.Passwords ?? []).ConfigureAwait(false);
+                return null;
+            default:
+                throw new NotSupportedException($"Unknown request '{op}'.");
+        }
+    }
+
+    private static T Require<T>(Envelope request) where T : class =>
+        request.Read<T>() ?? throw new InvalidDataException("The request has no data.");
+
+    private static void RequireAdministrator(Client client)
+    {
+        if (!client.IsAdministrator)
+        {
+            throw new UnauthorizedAccessException("Changing the service's settings needs administrator rights.");
+        }
+    }
+
+    private bool IsAdministrator(NamedPipeServerStream pipe)
+    {
+        if (_options.IsAdministrator is { } check)
+        {
+            return check(pipe);
+        }
+
+        var result = false;
+        try
+        {
+            pipe.RunAsClient(() =>
+            {
+                // Without elevation the token carries Administrators only as a deny-only group, so this is false.
+                using var identity = WindowsIdentity.GetCurrent(TokenAccessLevels.Query);
+                result = identity.IsSystem || new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
+            });
+        }
+#pragma warning disable CA1031 // Whatever went wrong, the answer is "not an administrator".
+        catch (Exception ex)
+#pragma warning restore CA1031
+        {
+            LogIdentityFailed(_log, ex);
+            result = false;
+        }
+
+        return result;
+    }
+
+    private static Envelope? Parse(string line)
+    {
+        try
+        {
+            return JsonSerializer.Deserialize<Envelope>(line, ServiceProtocol.Json);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private void Broadcast(string op, object data)
+    {
+        var line = Envelope.Serialize(null, op, data);
+        List<Client> clients;
+        lock (_clientsLock)
+        {
+            clients = [.. _clients];
+        }
+
+        foreach (var client in clients)
+        {
+            client.Send(line);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await _stopping.CancelAsync().ConfigureAwait(false);
+        if (_accepting is not null)
+        {
+            await _accepting.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+        }
+
+        _stopping.Dispose();
+    }
+
+    /// <summary>A connected app. Holds events back until it has been sent the state they apply to.</summary>
+    private sealed class Client(LineChannel channel, bool isAdministrator)
+    {
+        private readonly Lock _gate = new();
+        private List<string>? _backlog = [];
+
+        public bool IsAdministrator { get; } = isAdministrator;
+
+        public void Open(string hello)
+        {
+            lock (_gate)
+            {
+                channel.TrySend(hello);
+                foreach (var line in _backlog!)
+                {
+                    channel.TrySend(line);
+                }
+
+                _backlog = null;
+            }
+        }
+
+        public void Send(string line)
+        {
+            lock (_gate)
+            {
+                if (_backlog is not null)
+                {
+                    _backlog.Add(line);
+                }
+                else
+                {
+                    // A full queue means the app stopped reading; it misses this update and catches up on the next.
+                    channel.TrySend(line);
+                }
+            }
+        }
+    }
+
+    [LoggerMessage(LogLevel.Information, "Listening on pipe {PipeName}")]
+    private static partial void LogListening(ILogger logger, string pipeName);
+
+    [LoggerMessage(LogLevel.Critical, "Stopped accepting apps on the pipe")]
+    private static partial void LogAcceptLoopFailed(ILogger logger, Exception ex);
+
+    [LoggerMessage(LogLevel.Trace, "Pipe connection accepted")]
+    private static partial void LogAccepted(ILogger logger);
+
+    [LoggerMessage(LogLevel.Debug, "App connected (administrator: {IsAdministrator})")]
+    private static partial void LogClientConnected(ILogger logger, bool isAdministrator);
+
+    [LoggerMessage(LogLevel.Debug, "App disconnected")]
+    private static partial void LogClientDisconnected(ILogger logger);
+
+    [LoggerMessage(LogLevel.Information, "A user cancelled the countdown from their session")]
+    private static partial void LogCancelledByClient(ILogger logger);
+
+    [LoggerMessage(LogLevel.Warning, "Could not accept a pipe connection")]
+    private static partial void LogAcceptFailed(ILogger logger, Exception ex);
+
+    [LoggerMessage(LogLevel.Error, "Serving an app failed")]
+    private static partial void LogServeFailed(ILogger logger, Exception ex);
+
+    [LoggerMessage(LogLevel.Warning, "Could not tell who the app runs as; treating it as a standard user")]
+    private static partial void LogIdentityFailed(ILogger logger, Exception ex);
+
+    [LoggerMessage(LogLevel.Error, "Request {Op} failed")]
+    private static partial void LogRequestFailed(ILogger logger, Exception ex, string op);
+}

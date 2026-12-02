@@ -28,6 +28,9 @@ public enum ShutdownCancelReason
 
     /// <summary>The user pressed Cancel.</summary>
     User,
+
+    /// <summary>The app lost its connection to the WinNUT-ng service, which runs the countdown.</summary>
+    ServiceStopped,
 }
 
 public sealed record ShutdownCancellation(PendingShutdown Pending, ShutdownCancelReason Reason);

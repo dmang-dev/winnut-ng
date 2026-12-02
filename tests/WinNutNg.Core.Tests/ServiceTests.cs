@@ -1,0 +1,368 @@
+using System.Collections.Concurrent;
+using System.Text.Json;
+using Microsoft.Extensions.Logging.Abstractions;
+using WinNutNg.Core.Engine;
+using WinNutNg.Core.Monitoring;
+using WinNutNg.Core.Platform;
+using WinNutNg.Core.Remote;
+using WinNutNg.Core.Settings;
+using WinNutNg.Core.Shutdown;
+using WinNutNg.Service;
+using WinNutNg.Testing;
+
+namespace WinNutNg.Core.Tests;
+
+/// <summary>The engine on its own, and the service host serving it to apps over a real named pipe.</summary>
+public sealed class ServiceTests : IAsyncLifetime
+{
+    private static readonly TimeSpan Wait = TimeSpan.FromSeconds(15);
+
+    private readonly FakeNutServer _nut = new();
+    private readonly string _dataDirectory = Path.Combine(Path.GetTempPath(), "winnutng-tests", Guid.NewGuid().ToString("N"));
+    private readonly string _pipeName = "WinNUT-ng-test-" + Guid.NewGuid().ToString("N");
+    private readonly ConcurrentQueue<(PowerAction Action, bool Force)> _executed = new();
+    private readonly List<IAsyncDisposable> _cleanup = [];
+    private FakeUps _ups = null!;
+
+    public Task InitializeAsync()
+    {
+        _ups = _nut.AddUps("ups").WithTypicalVariables();
+        _nut.Start();
+        return Task.CompletedTask;
+    }
+
+    public async Task DisposeAsync()
+    {
+        foreach (var item in Enumerable.Reverse(_cleanup))
+        {
+            await item.DisposeAsync();
+        }
+
+        await _nut.DisposeAsync();
+        try
+        {
+            Directory.Delete(_dataDirectory, recursive: true);
+        }
+        catch (IOException)
+        {
+        }
+    }
+
+    private UpsProfile Profile() => new() { Host = "127.0.0.1", Port = _nut.Port, UpsName = "ups", PollIntervalSeconds = 0.05 };
+
+    private MonitoringEngineOptions EngineOptions() => new()
+    {
+        ExecutePowerAction = (action, force) => _executed.Enqueue((action, force)),
+        StopTimeoutBeforeAction = TimeSpan.FromMilliseconds(200),
+    };
+
+    private static async Task Until(Func<bool> condition, string what)
+    {
+        using var cts = new CancellationTokenSource(Wait);
+        while (!condition())
+        {
+            if (cts.IsCancellationRequested)
+            {
+                Assert.Fail($"Timed out waiting for: {what}");
+            }
+
+            await Task.Delay(20);
+        }
+    }
+
+    private ServiceHost StartHost(PowerSettings? power = null, bool admin = false, Action<UpsProfile>? configure = null)
+    {
+        var profile = Profile();
+        configure?.Invoke(profile);
+        Directory.CreateDirectory(_dataDirectory);
+        new SettingsStore(Path.Combine(_dataDirectory, "settings.json")).Save(new AppSettings
+        {
+            Ups = [profile],
+            Power = power ?? new PowerSettings(),
+        });
+
+        var host = new ServiceHost(new ServiceHostOptions
+        {
+            DataDirectory = _dataDirectory,
+            SecureDataDirectory = false,
+            PipeName = _pipeName,
+            Version = "9.9.9-test",
+            Engine = EngineOptions(),
+            IsAdministrator = _ => admin,
+            Loggers = NullLoggerFactory.Instance,
+        });
+        host.Start();
+        _cleanup.Add(host);
+        return host;
+    }
+
+    private async Task<EngineClient> ConnectAsync()
+    {
+        var client = new EngineClient(_pipeName, requireService: false);
+        _cleanup.Add(client);
+        client.Start();
+        await Until(() => client.IsConnected, "the app to connect to the service");
+        return client;
+    }
+
+    [Fact]
+    public async Task Engine_reports_data_and_carries_out_the_power_action()
+    {
+        var engine = new MonitoringEngine([Profile()], new PowerSettings { CountdownSeconds = 1 }, options: EngineOptions());
+        _cleanup.Add(engine);
+        var changes = new ConcurrentQueue<UpsInfo>();
+        var notices = new ConcurrentQueue<PowerActionNotice>();
+        engine.UpsChanged += (_, i) => changes.Enqueue(i);
+        engine.PowerActionReported += (_, n) => notices.Enqueue(n);
+        engine.Start();
+
+        await Until(() => changes.Any(i => i is { State: MonitorState.Connected, Snapshot.BatteryCharge: 100 }), "connected with data");
+
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
+        await Until(() => !_executed.IsEmpty, "the power action");
+
+        Assert.Equal((PowerAction.Shutdown, true), _executed.Single());
+        var notice = Assert.Single(notices);
+        Assert.Equal(PowerActionOutcome.Executing, notice.Outcome);
+        Assert.Equal(ShutdownTrigger.LowBatteryFlag, notice.Pending.Trigger);
+    }
+
+    [Fact]
+    public async Task Engine_in_test_mode_only_reports_the_action()
+    {
+        var engine = new MonitoringEngine([Profile()], new PowerSettings { CountdownSeconds = 1, TestMode = true }, options: EngineOptions());
+        _cleanup.Add(engine);
+        var notices = new ConcurrentQueue<PowerActionNotice>();
+        engine.PowerActionReported += (_, n) => notices.Enqueue(n);
+        engine.Start();
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
+
+        await Until(() => !notices.IsEmpty, "the simulated action");
+
+        Assert.Equal(PowerActionOutcome.Simulated, notices.Single().Outcome);
+        Assert.Empty(_executed);
+    }
+
+    [Fact]
+    public async Task Engine_apply_replaces_the_ups_list()
+    {
+        var engine = new MonitoringEngine([Profile()], new PowerSettings(), options: EngineOptions());
+        _cleanup.Add(engine);
+        var reconfigured = 0;
+        engine.Reconfigured += (_, _) => Interlocked.Increment(ref reconfigured);
+        engine.Start();
+
+        var second = Profile();
+        second.DisplayName = "Second";
+        await engine.ApplyAsync([Profile(), second], new PowerSettings { BatteryChargeFloorPercent = 50 });
+
+        Assert.Equal(1, reconfigured);
+        Assert.Equal(2, engine.Upses.Count);
+        Assert.Equal(50, engine.Power.BatteryChargeFloorPercent);
+        await Until(() => engine.Upses.All(u => u.State == MonitorState.Connected), "both connected");
+    }
+
+    [Fact]
+    public async Task App_sees_the_service_state_and_live_updates()
+    {
+        StartHost();
+        var client = await ConnectAsync();
+
+        Assert.Equal("9.9.9-test", client.ServiceVersion);
+        Assert.False(client.IsAdministrator);
+        await Until(() => client.Upses is [{ State: MonitorState.Connected, Snapshot.BatteryCharge: 100 }], "data over the pipe");
+
+        _ups.Set("battery.charge", "77");
+        await Until(() => client.Upses[0].Snapshot?.BatteryCharge == 77, "an update over the pipe");
+
+        // Passwords never go to an app.
+        Assert.Null(client.Upses[0].Profile.ProtectedPassword);
+    }
+
+    [Fact]
+    public async Task Every_app_sees_the_countdown_and_any_user_can_cancel_their_own_limits()
+    {
+        var host = StartHost(new PowerSettings { BatteryChargeFloorPercent = 30, CountdownSeconds = 600 });
+        var first = await ConnectAsync();
+        var second = await ConnectAsync();
+        var started = new ConcurrentQueue<PendingShutdown>();
+        var cancelled = new ConcurrentQueue<ShutdownCancellation>();
+        first.CountdownStarted += (_, p) => started.Enqueue(p);
+        second.CountdownStarted += (_, p) => started.Enqueue(p);
+        second.CountdownCancelled += (_, c) => cancelled.Enqueue(c);
+
+        _ups.Set("ups.status", "OB DISCHRG").Set("battery.charge", "20");
+        await Until(() => started.Count == 2, "both apps to see the countdown");
+        Assert.All(started, p => Assert.Equal(ShutdownTrigger.ChargeBelowThreshold, p.Trigger));
+        Assert.NotNull(first.Pending);
+
+        Assert.True(await first.ExtendAsync());
+        Assert.True(await first.CancelCountdownAsync());
+
+        await Until(() => !cancelled.IsEmpty, "the other app to hear about the cancel");
+        Assert.Equal(ShutdownCancelReason.User, cancelled.Single().Reason);
+        Assert.Null(host.Engine.Pending);
+        Assert.Empty(_executed);
+    }
+
+    [Fact]
+    public async Task App_that_connects_mid_countdown_is_told_about_it()
+    {
+        StartHost(new PowerSettings { BatteryChargeFloorPercent = 30, CountdownSeconds = 600 });
+        _ups.Set("ups.status", "OB DISCHRG").Set("battery.charge", "20");
+        var early = await ConnectAsync();
+        await Until(() => early.Pending is not null, "the countdown");
+
+        var late = new EngineClient(_pipeName, requireService: false);
+        _cleanup.Add(late);
+        var started = new ConcurrentQueue<PendingShutdown>();
+        late.CountdownStarted += (_, p) => started.Enqueue(p);
+        late.Start();
+
+        await Until(() => !started.IsEmpty, "the late app to get the countdown");
+        Assert.Equal(early.Pending, late.Pending);
+    }
+
+    [Fact]
+    public async Task Settings_need_an_administrator()
+    {
+        StartHost();
+        var client = await ConnectAsync();
+
+        var get = await Assert.ThrowsAsync<ServiceRequestException>(() => client.GetSettingsAsync());
+        var set = await Assert.ThrowsAsync<ServiceRequestException>(() => client.SetSettingsAsync(new ServiceSettings(), new Dictionary<Guid, string>()));
+
+        Assert.True(get.IsDenied);
+        Assert.True(set.IsDenied);
+    }
+
+    [Fact]
+    public async Task Administrator_changes_settings_and_the_password_is_kept_for_the_machine()
+    {
+        var host = StartHost(admin: true);
+        var client = await ConnectAsync();
+        var reconfigured = 0;
+        client.Reconfigured += (_, _) => Interlocked.Increment(ref reconfigured);
+        var settings = await client.GetSettingsAsync();
+        var id = settings.Ups[0].Id;
+        Assert.Null(settings.Ups[0].ProtectedPassword);
+
+        settings.Ups[0].DisplayName = "Rack";
+        settings.Ups[0].Username = "monuser";
+        settings.Power.BatteryChargeFloorPercent = 45;
+        await client.SetSettingsAsync(settings, new Dictionary<Guid, string> { [id] = "secret" });
+
+        await Until(() => reconfigured > 0 && client.Upses is [{ Profile.DisplayName: "Rack" }], "the new settings to reach the app");
+        Assert.Equal(45, client.Power.BatteryChargeFloorPercent);
+        Assert.Equal("secret", host.Settings.Ups[0].Password);
+        var onDisk = await File.ReadAllTextAsync(Path.Combine(_dataDirectory, "settings.json"));
+        Assert.Contains("\"protectedPassword\": \"m:", onDisk, StringComparison.Ordinal);
+        Assert.DoesNotContain("secret", onDisk, StringComparison.Ordinal);
+
+        // Read back, the password is only marked as stored; sending the marker back keeps it.
+        var again = await client.GetSettingsAsync();
+        Assert.Equal(ServiceProtocol.StoredPasswordMarker, again.Ups[0].ProtectedPassword);
+        again.Power.BatteryChargeFloorPercent = 40;
+        await client.SetSettingsAsync(again, new Dictionary<Guid, string>());
+        Assert.Equal("secret", host.Settings.Ups[0].Password);
+
+        // Anything else, such as a value encrypted for some user, clears it.
+        again.Ups[0].ProtectedPassword = SecretProtector.Protect("for-a-user");
+        await client.SetSettingsAsync(again, new Dictionary<Guid, string>());
+        Assert.Null(host.Settings.Ups[0].ProtectedPassword);
+    }
+
+    [Fact]
+    public async Task App_reports_the_service_gone_and_reconnects_when_it_returns()
+    {
+        var host = StartHost(new PowerSettings { BatteryChargeFloorPercent = 30, CountdownSeconds = 600 });
+        var client = await ConnectAsync();
+        var cancelled = new ConcurrentQueue<ShutdownCancellation>();
+        client.CountdownCancelled += (_, c) => cancelled.Enqueue(c);
+        _ups.Set("ups.status", "OB DISCHRG").Set("battery.charge", "20");
+        await Until(() => client.Pending is not null, "the countdown");
+
+        _cleanup.Remove(host);
+        await host.DisposeAsync();
+
+        await Until(() => !cancelled.IsEmpty, "the app to notice");
+        Assert.False(client.IsConnected);
+        Assert.Equal(ShutdownCancelReason.ServiceStopped, cancelled.Single().Reason);
+        Assert.All(client.Upses, u => Assert.Equal(EngineClient.ServiceUnreachableMessage, u.LastError));
+        await Assert.ThrowsAsync<ServiceRequestException>(() => client.ExtendAsync());
+
+        StartHost();
+        await Until(() => client.IsConnected, "the app to reconnect");
+    }
+
+    [Fact]
+    public async Task Garbage_and_overlong_lines_are_dropped_without_hurting_others()
+    {
+        StartHost();
+        var good = await ConnectAsync();
+
+        await using (var raw = new System.IO.Pipes.NamedPipeClientStream(".", _pipeName,
+            System.IO.Pipes.PipeAccessRights.ReadData | System.IO.Pipes.PipeAccessRights.WriteData,
+            System.IO.Pipes.PipeOptions.Asynchronous, System.Security.Principal.TokenImpersonationLevel.Identification,
+            HandleInheritability.None))
+        {
+            await raw.ConnectAsync(5_000);
+            var junk = System.Text.Encoding.UTF8.GetBytes(new string('x', ServiceProtocol.MaxLineLength + 10));
+            try
+            {
+                await raw.WriteAsync(junk);
+            }
+            catch (IOException)
+            {
+                // The service may hang up before we finish.
+            }
+        }
+
+        _ups.Set("battery.charge", "55");
+        await Until(() => good.Upses[0].Snapshot?.BatteryCharge == 55, "the good app to keep getting updates");
+    }
+
+    [Fact]
+    public void Snapshot_survives_the_wire()
+    {
+        var variables = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["ups.status"] = "OB DISCHRG",
+            ["battery.voltage"] = "24.1",
+            ["battery.runtime"] = "900",
+            ["ups.load"] = "40",
+            ["ups.realpower.nominal"] = "900",
+        };
+        var original = UpsSnapshot.FromVariables("ups", variables, DateTimeOffset.UtcNow) with
+        {
+            IsStale = true,
+            OnBatterySince = DateTimeOffset.UtcNow.AddMinutes(-3),
+            ForcedShutdownAtStart = true,
+        };
+
+        var json = JsonSerializer.Serialize(SnapshotDto.Of(original), ServiceProtocol.Json);
+        var copy = JsonSerializer.Deserialize<SnapshotDto>(json, ServiceProtocol.Json)!.ToSnapshot();
+
+        Assert.Equal(original.BatteryCharge, copy.BatteryCharge);
+        Assert.True(copy.BatteryChargeEstimated);
+        Assert.Equal(original.BatteryRuntime, copy.BatteryRuntime);
+        Assert.Equal(original.OutputPower, copy.OutputPower);
+        Assert.Equal(original.Status.Flags, copy.Status.Flags);
+        Assert.Equal(original.OnBatterySince, copy.OnBatterySince);
+        Assert.True(copy.IsStale);
+        Assert.True(copy.ForcedShutdownAtStart);
+    }
+
+    [Fact]
+    public void Machine_secrets_are_marked_and_read_back()
+    {
+        var machine = SecretProtector.ProtectForMachine("pw")!;
+        var user = SecretProtector.Protect("pw")!;
+
+        Assert.StartsWith("m:", machine, StringComparison.Ordinal);
+        Assert.DoesNotContain(':', user);
+        Assert.Equal("pw", SecretProtector.Unprotect(machine));
+        Assert.Equal("pw", SecretProtector.Unprotect(user));
+        Assert.Null(SecretProtector.Unprotect(ServiceProtocol.StoredPasswordMarker));
+    }
+}

@@ -243,5 +243,11 @@
   "Power_TrustEstimates_Help": "在 UPS 未回報這些數值時使用。依電池電壓得出的估算可能偏差很大，因此除非開啟此選項，估算值絕不會觸發關機。",
   "Section_ServerLost": "伺服器失去聯繫時",
   "Power_ServerLost": "伺服器無回應達此時間後關機",
-  "Power_ServerLost_Help": "僅當 UPS 在其 NUT 伺服器停止回應或資料過期時正使用電池供電。類似 upsmon 的 DEADTIME。設為 0 即關閉。"
+  "Power_ServerLost_Help": "僅當 UPS 在其 NUT 伺服器停止回應或資料過期時正使用電池供電。類似 upsmon 的 DEADTIME。設為 0 即關閉。",
+  "Service_Mode": "服務模式：WinNUT-ng 服務負責監控 UPS 並關閉這部電腦。此視窗顯示它看到的狀況。",
+  "Service_Connected": "已連線到 WinNUT-ng 服務（{0}）。",
+  "Service_Unreachable": "無法連線 WinNUT-ng 服務。請在「服務」(services.msc) 中啟動它。在它執行之前，沒有任何程式監控 UPS。",
+  "Service_NeedsAdmin": "變更服務設定需要系統管理員權限。",
+  "Service_RequestFailed": "WinNUT-ng 服務無法完成此操作：{0}",
+  "Event_ShutdownCancelledServiceStopped": "與負責倒數的 WinNUT-ng 服務失去連線。請檢查服務是否正在執行。"
 }

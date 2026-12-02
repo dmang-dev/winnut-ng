@@ -1,10 +1,13 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Extensions.Logging;
 using WinNutNg.App.Localization;
-using WinNutNg.App.Logging;
+using WinNutNg.Core.Logging;
 using WinNutNg.App.Services;
+using WinNutNg.Core.Engine;
+using WinNutNg.Core.Remote;
 using WinNutNg.Core.Settings;
 
 namespace WinNutNg.App;
@@ -23,12 +26,29 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        _instance = new SingleInstance();
-        if (!_instance.IsFirst)
+        // The elevated copy that only edits the service's settings runs next to the normal one.
+        var settingsOnly = e.Args.Any(a => a.Equals("--service-settings", StringComparison.OrdinalIgnoreCase));
+        var pipeIndex = Array.FindIndex(e.Args, a => a.Equals("--pipe", StringComparison.OrdinalIgnoreCase));
+        if (pipeIndex >= 0 && pipeIndex + 1 < e.Args.Length)
         {
-            _instance.SignalFirstInstance();
-            Shutdown();
-            return;
+            Environment.SetEnvironmentVariable(ServiceProtocol.PipeNameVariable, e.Args[pipeIndex + 1]);
+        }
+
+        if (!settingsOnly)
+        {
+            _instance = new SingleInstance();
+            if (!_instance.IsFirst)
+            {
+                // Started at logon twice (the user's own "Start with Windows" and the service install's entry for
+                // everyone): stay quiet. Started by hand: bring the running copy forward.
+                if (!e.Args.Any(a => a.Equals("--autostart", StringComparison.OrdinalIgnoreCase)))
+                {
+                    _instance.SignalFirstInstance();
+                }
+
+                Shutdown();
+                return;
+            }
         }
 
         var store = new SettingsStore();
@@ -49,7 +69,7 @@ public partial class App : Application
         LogStarting(_log, AppController.Version, Environment.OSVersion.VersionString);
         HookCrashHandlers();
 
-        if (firstRun && TryImportLegacySettings() is { } imported)
+        if (firstRun && !settingsOnly && TryImportLegacySettings() is { } imported)
         {
             settings = imported;
             store.Save(settings);
@@ -57,13 +77,26 @@ public partial class App : Application
 
         ApplyTheme(settings.General.Theme);
 
-        _controller = new AppController(store, settings, _loggers);
+        IUpsEngine engine = settingsOnly || ServiceMode.IsInstalled
+            ? new EngineClient(requireService: !ServiceMode.IsPipeOverridden, logger: _loggers.CreateLogger<EngineClient>())
+            : new MonitoringEngine(settings.Ups, settings.Power, _loggers, new MonitoringEngineOptions
+            {
+                // Never shut down the developer's machine from the debugger.
+                SimulateOnly = Debugger.IsAttached && AppController.IsDebugBuild,
+            });
+        _controller = new AppController(store, settings, _loggers, engine);
+        if (settingsOnly)
+        {
+            _ = _controller.RunSettingsOnlyAsync();
+            return;
+        }
+
         if (store.LoadError is { } loadError)
         {
             _controller.Main.SettingsWarning = loadError;
         }
 
-        _instance.ListenForActivation(() => Dispatcher.BeginInvoke(_controller.ShowMainWindow));
+        _instance!.ListenForActivation(() => Dispatcher.BeginInvoke(_controller.ShowMainWindow));
 
         // Started with Windows (--autostart) or asked to (--minimized): go straight to the tray.
         var startHidden = settings.General.StartMinimized

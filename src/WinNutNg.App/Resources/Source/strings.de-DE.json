@@ -243,5 +243,11 @@
   "Power_TrustEstimates_Help": "Wird verwendet, wenn die USV diese Werte nicht meldet. Eine Schätzung aus der Akkuspannung kann stark abweichen und löst deshalb nur bei aktivierter Option ein Herunterfahren aus.",
   "Section_ServerLost": "Wenn der Server nicht erreichbar ist",
   "Power_ServerLost": "Herunterfahren, wenn der Server nicht antwortet seit",
-  "Power_ServerLost_Help": "Nur wenn die USV im Akkubetrieb war, als ihr NUT-Server nicht mehr antwortete oder seine Daten veralteten. Wie DEADTIME bei upsmon. 0 schaltet dies aus."
+  "Power_ServerLost_Help": "Nur wenn die USV im Akkubetrieb war, als ihr NUT-Server nicht mehr antwortete oder seine Daten veralteten. Wie DEADTIME bei upsmon. 0 schaltet dies aus.",
+  "Service_Mode": "Dienstmodus: Der WinNUT-ng-Dienst überwacht die USV und fährt diesen Computer herunter. Dieses Fenster zeigt, was er sieht.",
+  "Service_Connected": "Mit dem WinNUT-ng-Dienst verbunden ({0}).",
+  "Service_Unreachable": "Der WinNUT-ng-Dienst ist nicht erreichbar. Starten Sie ihn unter Dienste (services.msc). Bis dahin überwacht nichts die USV.",
+  "Service_NeedsAdmin": "Zum Ändern der Diensteinstellungen sind Administratorrechte nötig.",
+  "Service_RequestFailed": "Der WinNUT-ng-Dienst konnte das nicht ausführen: {0}",
+  "Event_ShutdownCancelledServiceStopped": "Die Verbindung zum WinNUT-ng-Dienst, der den Countdown ausführt, ist verloren. Prüfen Sie, ob der Dienst läuft."
 }

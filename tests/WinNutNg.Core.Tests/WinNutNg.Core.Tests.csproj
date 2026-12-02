@@ -16,6 +16,7 @@
   <ItemGroup>
     <Using Include="Xunit" />
     <ProjectReference Include="..\..\src\WinNutNg.Core\WinNutNg.Core.csproj" />
+    <ProjectReference Include="..\..\src\WinNutNg.Service\WinNutNg.Service.csproj" />
     <ProjectReference Include="..\WinNutNg.Testing\WinNutNg.Testing.csproj" />
   </ItemGroup>
 </Project>

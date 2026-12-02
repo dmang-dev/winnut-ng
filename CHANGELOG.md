@@ -4,6 +4,16 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- Groundwork for Windows service mode (beta.1, upstream #46). The same exe runs as the service with `--service`:
+  - It monitors, decides and carries out the power action for the whole computer, with settings in `%ProgramData%\WinNUT-ng` (Administrators and SYSTEM only) and the password encrypted for the machine.
+  - When the service is installed, the app in each session connects to it over a named pipe and shows its data and countdown.
+  - Any local user can postpone, or cancel their own limits. Changing settings opens an elevated settings window.
+- The MSI has a setup wizard. On its **Custom Setup** page, **Windows service** (off by default, or `SERVICE=1` on the msiexec command line) installs the service:
+  - It runs from `WinNUT-ng.Service.exe` as LocalSystem, with automatic delayed start, after TCP/IP, and restarts after a failure.
+  - The app starts at logon for every user.
+- [RESEARCH.md](RESEARCH.md): the findings behind PLAN.md and ROADMAP.md, in one place.
+
 ## [3.0.0-alpha.4] - 2026-12-02
 
 ### Added

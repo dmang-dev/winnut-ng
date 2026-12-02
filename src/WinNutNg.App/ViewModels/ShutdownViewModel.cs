@@ -3,6 +3,7 @@ using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using WinNutNg.App.Localization;
+using WinNutNg.Core.Engine;
 using WinNutNg.Core.Platform;
 using WinNutNg.Core.Settings;
 using WinNutNg.Core.Shutdown;
@@ -12,14 +13,14 @@ namespace WinNutNg.App.ViewModels;
 /// <summary>Drives the countdown window.</summary>
 public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
 {
-    private readonly ShutdownCoordinator _coordinator;
+    private readonly IUpsEngine _engine;
     private readonly PowerSettings _settings;
     private readonly Func<Guid, UpsViewModel?> _findUps;
     private readonly DispatcherTimer _tick;
 
-    public ShutdownViewModel(ShutdownCoordinator coordinator, PowerSettings settings, PendingShutdown pending, Func<Guid, UpsViewModel?> findUps)
+    public ShutdownViewModel(IUpsEngine engine, PowerSettings settings, PendingShutdown pending, Func<Guid, UpsViewModel?> findUps)
     {
-        _coordinator = coordinator;
+        _engine = engine;
         _settings = settings;
         _findUps = findUps;
         Pending = pending;
@@ -83,16 +84,28 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
     public event EventHandler? CloseRequested;
 
     [RelayCommand(CanExecute = nameof(CanExtend))]
-    private void Extend() => _coordinator.Extend();
+    private Task ExtendAsync() => SafelyAsync(_engine.ExtendAsync);
 
     [RelayCommand(CanExecute = nameof(CanAct))]
-    private void ExecuteNow() => _coordinator.ExecuteNow();
+    private Task ExecuteNowAsync() => SafelyAsync(_engine.ExecuteNowAsync);
 
     [RelayCommand(CanExecute = nameof(CanCancel))]
-    private void Cancel() => _coordinator.Cancel();
+    private Task CancelAsync() => SafelyAsync(_engine.CancelCountdownAsync);
 
     [RelayCommand]
     private void Close() => CloseRequested?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>Lost contact with the service: it runs the countdown and tells every app when it ends.</summary>
+    private static async Task SafelyAsync(Func<Task> action)
+    {
+        try
+        {
+            await action();
+        }
+        catch (Core.Remote.ServiceRequestException)
+        {
+        }
+    }
 
     public void MarkExecuted()
     {

@@ -1,0 +1,167 @@
+using System.Text.Json;
+using WinNutNg.Core.Engine;
+using WinNutNg.Core.Monitoring;
+using WinNutNg.Core.Settings;
+using WinNutNg.Core.Shutdown;
+
+namespace WinNutNg.Core.Remote;
+
+/// <summary>
+/// The named-pipe protocol between the WinNUT-ng service and the apps in each user session: one JSON object per line,
+/// UTF-8. The client sends requests (<see cref="Envelope.Id"/> and <see cref="Envelope.Op"/>); the server answers with
+/// the same id, and pushes events (an <see cref="Envelope.Op"/> without an id) to every client.
+/// </summary>
+public static class ServiceProtocol
+{
+    /// <summary>Overrides the pipe name, so tests and a console run don't clash with an installed service.</summary>
+    public const string PipeNameVariable = "WINNUTNG_PIPE";
+
+    public const string DefaultPipeName = "WinNUT-ng";
+
+    /// <summary>Bump when a change would confuse the other side; the client refuses a server it doesn't understand.</summary>
+    public const int Version = 1;
+
+    /// <summary>Stands in for a stored password in settings sent to a client; the password itself never leaves the service.</summary>
+    public const string StoredPasswordMarker = "(stored)";
+
+    /// <summary>The longest line either side accepts. Settings with many UPSes stay far below this.</summary>
+    public const int MaxLineLength = 1024 * 1024;
+
+    public static string PipeName =>
+        Environment.GetEnvironmentVariable(PipeNameVariable) is { Length: > 0 } name ? name : DefaultPipeName;
+
+    internal static readonly JsonSerializerOptions Json = new(SettingsStore.JsonOptions) { WriteIndented = false };
+
+    internal static class Ops
+    {
+        // Events, server to client.
+        public const string Hello = "hello";
+        public const string Ups = "ups";
+        public const string Reconfigured = "reconfigured";
+        public const string CountdownStarted = "countdownStarted";
+        public const string CountdownChanged = "countdownChanged";
+        public const string CountdownCancelled = "countdownCancelled";
+        public const string PowerAction = "powerAction";
+
+        // Requests, client to server.
+        public const string Start = "start";
+        public const string Stop = "stop";
+        public const string Reconnect = "reconnect";
+        public const string Extend = "extend";
+        public const string Cancel = "cancel";
+        public const string ExecuteNow = "executeNow";
+        public const string Descriptions = "descriptions";
+        public const string GetSettings = "getSettings";
+        public const string SetSettings = "setSettings";
+    }
+
+    internal static class Errors
+    {
+        public const string Denied = "denied";
+        public const string Failed = "failed";
+        public const string Unknown = "unknown";
+    }
+}
+
+internal sealed class Envelope
+{
+    public int? Id { get; set; }
+
+    public string? Op { get; set; }
+
+    public JsonElement? Data { get; set; }
+
+    /// <summary>On a failed request: one of <see cref="ServiceProtocol.Errors"/>.</summary>
+    public string? Error { get; set; }
+
+    public string? Message { get; set; }
+
+    public T? Read<T>() => Data is { } d ? d.Deserialize<T>(ServiceProtocol.Json) : default;
+
+    public static string Serialize(int? id, string? op, object? data = null, string? error = null, string? message = null) =>
+        JsonSerializer.Serialize(new Envelope
+        {
+            Id = id,
+            Op = op,
+            Data = data is null ? null : JsonSerializer.SerializeToElement(data, ServiceProtocol.Json),
+            Error = error,
+            Message = message,
+        }, ServiceProtocol.Json);
+}
+
+/// <summary>The machine-wide part of the settings that the service owns.</summary>
+public sealed class ServiceSettings
+{
+    public List<UpsProfile> Ups { get; set; } = [];
+
+    public PowerSettings Power { get; set; } = new();
+
+    public LoggingSettings Logging { get; set; } = new();
+}
+
+/// <summary>Settings to save, with the passwords that were typed in, in plain text, keyed by profile id.</summary>
+internal sealed record SetSettingsRequest(ServiceSettings Settings, Dictionary<Guid, string> Passwords);
+
+internal sealed record ProfileRequest(Guid Id);
+
+internal sealed record DescriptionsRequest(Guid Id, List<string> Names);
+
+internal sealed record CancellationDto(PendingShutdown Pending, ShutdownCancelReason Reason);
+
+internal sealed record HelloDto(int ProtocolVersion, string ServiceVersion, bool IsAdministrator, EngineStateDto State);
+
+internal sealed record EngineStateDto(List<UpsInfoDto> Upses, PowerSettings Power, PendingShutdown? Pending)
+{
+    public static EngineStateDto Of(IUpsEngine engine) =>
+        new([.. engine.Upses.Select(UpsInfoDto.Of)], engine.Power, engine.Pending);
+}
+
+internal sealed record SnapshotDto(
+    string UpsName,
+    DateTimeOffset Timestamp,
+    Dictionary<string, string> Variables,
+    bool IsStale,
+    DateTimeOffset? OnBatterySince,
+    bool ForcedShutdownAtStart)
+{
+    public static SnapshotDto Of(UpsSnapshot s) =>
+        new(s.UpsName, s.Timestamp, new Dictionary<string, string>(s.Variables, StringComparer.Ordinal), s.IsStale,
+            s.OnBatterySince, s.ForcedShutdownAtStart);
+
+    /// <summary>Everything else in a snapshot is derived from the variables, so rebuilding it gives the same values.</summary>
+    public UpsSnapshot ToSnapshot() =>
+        UpsSnapshot.FromVariables(UpsName, Variables, Timestamp) with
+        {
+            IsStale = IsStale,
+            OnBatterySince = OnBatterySince,
+            ForcedShutdownAtStart = ForcedShutdownAtStart,
+        };
+}
+
+internal sealed record UpsInfoDto(
+    UpsProfile Profile,
+    MonitorState State,
+    SnapshotDto? Snapshot,
+    string? LastError,
+    string? ServerVersionShort,
+    bool IsEncrypted,
+    bool IsLoggedIn)
+{
+    public static UpsInfoDto Of(UpsInfo i)
+    {
+        var profile = i.Profile.Clone();
+        profile.ProtectedPassword = null;
+        return new(profile, i.State, i.Snapshot is { } s ? SnapshotDto.Of(s) : null, i.LastError, i.ServerVersionShort,
+            i.IsEncrypted, i.IsLoggedIn);
+    }
+
+    public UpsInfo ToInfo() => new(Profile, State, Snapshot?.ToSnapshot(), LastError, ServerVersionShort, IsEncrypted, IsLoggedIn);
+}
+
+/// <summary>The service refused or failed a request.</summary>
+public sealed class ServiceRequestException(string code, string message) : Exception(message)
+{
+    public string Code { get; } = code;
+
+    public bool IsDenied => Code == ServiceProtocol.Errors.Denied;
+}

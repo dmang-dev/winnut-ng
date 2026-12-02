@@ -243,5 +243,11 @@
   "Power_TrustEstimates_Help": "Used when the UPS doesn't report them. An estimate from battery voltage can be far off, so it never triggers a shutdown unless this is on.",
   "Section_ServerLost": "If the server is lost",
   "Power_ServerLost": "Shut down when the server is silent for",
-  "Power_ServerLost_Help": "Only if the UPS was on battery when its NUT server stopped answering, or its data went stale. Like upsmon's DEADTIME. 0 turns this off."
+  "Power_ServerLost_Help": "Only if the UPS was on battery when its NUT server stopped answering, or its data went stale. Like upsmon's DEADTIME. 0 turns this off.",
+  "Service_Mode": "Service mode: the WinNUT-ng service monitors the UPS and shuts this computer down. This window shows what it sees.",
+  "Service_Connected": "Connected to the WinNUT-ng service ({0}).",
+  "Service_Unreachable": "Can't reach the WinNUT-ng service. Start it in Services (services.msc). Until it runs, nothing watches the UPS.",
+  "Service_NeedsAdmin": "Changing the service's settings needs administrator rights.",
+  "Service_RequestFailed": "The WinNUT-ng service couldn't do that: {0}",
+  "Event_ShutdownCancelledServiceStopped": "Lost the connection to the WinNUT-ng service, which runs the countdown. Check that the service is running."
 }

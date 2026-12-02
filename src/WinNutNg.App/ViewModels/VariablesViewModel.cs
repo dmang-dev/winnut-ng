@@ -4,6 +4,7 @@ using System.Text;
 using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using WinNutNg.Core.Engine;
 using WinNutNg.Core.Monitoring;
 
 namespace WinNutNg.App.ViewModels;
@@ -24,9 +25,12 @@ public sealed partial class VariablesViewModel : ObservableObject
 {
     private readonly Dictionary<string, VariableRow> _byName = new(StringComparer.Ordinal);
 
-    public VariablesViewModel(UpsViewModel ups)
+    private readonly IUpsEngine _engine;
+
+    public VariablesViewModel(UpsViewModel ups, IUpsEngine engine)
     {
         Ups = ups;
+        _engine = engine;
         View = CollectionViewSource.GetDefaultView(Rows);
         View.SortDescriptions.Add(new SortDescription(nameof(VariableRow.Name), ListSortDirection.Ascending));
         View.Filter = o => o is VariableRow r && (string.IsNullOrWhiteSpace(Filter)
@@ -93,7 +97,7 @@ public sealed partial class VariablesViewModel : ObservableObject
         try
         {
             var missing = Rows.Where(r => r.Description.Length == 0).Select(r => r.Name).ToList();
-            var descriptions = await Ups.Monitor.GetDescriptionsAsync(missing);
+            var descriptions = await _engine.GetDescriptionsAsync(Ups.Profile.Id, missing);
             foreach (var (name, description) in descriptions)
             {
                 if (_byName.TryGetValue(name, out var row) && description != "Description unavailable")

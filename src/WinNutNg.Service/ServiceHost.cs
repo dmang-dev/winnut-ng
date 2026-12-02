@@ -1,0 +1,199 @@
+using System.IO.Pipes;
+using Microsoft.Extensions.Logging;
+using WinNutNg.Core.Engine;
+using WinNutNg.Core.Logging;
+using WinNutNg.Core.Remote;
+using WinNutNg.Core.Settings;
+
+namespace WinNutNg.Service;
+
+public sealed class ServiceHostOptions
+{
+    /// <summary>Holds settings.json and the logs. Defaults to <see cref="AppPaths.MachineDataDirectory"/>.</summary>
+    public string? DataDirectory { get; init; }
+
+    /// <summary>Lock the data folder down to Administrators and SYSTEM. Off for tests and a console run.</summary>
+    public bool SecureDataDirectory { get; init; } = true;
+
+    public string? PipeName { get; init; }
+
+    public string Version { get; init; } = "0.0.0";
+
+    public MonitoringEngineOptions? Engine { get; init; }
+
+    public Func<NamedPipeServerStream, bool>? IsAdministrator { get; init; }
+
+    /// <summary>Use these loggers instead of writing log files.</summary>
+    public ILoggerFactory? Loggers { get; init; }
+}
+
+/// <summary>
+/// Everything the service runs: machine-wide settings, the <see cref="MonitoringEngine"/> and the pipe the apps in each
+/// session connect to. Separate from <see cref="WinNutService"/> so it can run in a console or a test.
+/// </summary>
+public sealed partial class ServiceHost : IAsyncDisposable
+{
+    /// <summary>The Windows service name, also used by the app to tell whether the service is installed.</summary>
+    public const string ServiceName = "WinNUT-ng";
+
+    private readonly ServiceHostOptions _options;
+    private readonly SemaphoreSlim _applying = new(1, 1);
+    private readonly bool _ownsLoggers;
+    private SettingsStore _store = null!;
+    private AppSettings _settings = new();
+    private ILoggerFactory _loggers;
+    private ILogger _log;
+    private MonitoringEngine? _engine;
+    private EngineServer? _server;
+
+    public ServiceHost(ServiceHostOptions? options = null)
+    {
+        _options = options ?? new ServiceHostOptions();
+        _loggers = _options.Loggers ?? Microsoft.Extensions.Logging.Abstractions.NullLoggerFactory.Instance;
+        _ownsLoggers = _options.Loggers is null;
+        _log = _loggers.CreateLogger("WinNUT-ng.Service");
+    }
+
+    public string DataDirectory => _options.DataDirectory ?? AppPaths.MachineDataDirectory;
+
+    public IUpsEngine Engine => _engine ?? throw new InvalidOperationException("The service hasn't started.");
+
+    public AppSettings Settings => _settings;
+
+    public void Start()
+    {
+        var note = _options.SecureDataDirectory ? MachineFolder.Secure(DataDirectory) : null;
+        Directory.CreateDirectory(DataDirectory);
+
+        _store = new SettingsStore(Path.Combine(DataDirectory, "settings.json"));
+        _settings = _store.Load();
+
+        if (_ownsLoggers && _settings.Logging.LogToFile)
+        {
+            _loggers = LoggerFactory.Create(builder => builder
+                .SetMinimumLevel(LogLevel.Trace)
+                .AddProvider(new FileLoggerProvider(Path.Combine(DataDirectory, "logs"), () => _settings.Logging.MinimumLevel,
+                    _settings.Logging.RetainDays)));
+            _log = _loggers.CreateLogger("WinNUT-ng.Service");
+        }
+
+        LogStarting(_log, _options.Version, _settings.Ups.Count);
+        if (note is not null)
+        {
+            LogFolderSetAside(_log, note);
+        }
+
+        if (_store.LoadError is { } loadError)
+        {
+            LogSettingsUnreadable(_log, loadError);
+        }
+
+        _engine = new MonitoringEngine(_settings.Ups, _settings.Power, _loggers, _options.Engine);
+        _server = new EngineServer(_engine, new EngineServerOptions
+        {
+            PipeName = _options.PipeName ?? ServiceProtocol.PipeName,
+            ServiceVersion = _options.Version,
+            GetSettings = GetSettingsForClient,
+            ApplySettingsAsync = ApplySettingsAsync,
+            IsAdministrator = _options.IsAdministrator,
+        }, _loggers.CreateLogger<EngineServer>());
+
+        // Listen first: if another copy already serves the pipe, fail before monitoring twice.
+        _server.Start();
+
+        // The monitors wait for valid data before anything is decided, so starting before the network is up is safe:
+        // they keep retrying, and a UPS nobody has heard from can't trigger a shutdown.
+        _engine.Start();
+    }
+
+    public Task SuspendAsync() => _engine?.SuspendAsync() ?? Task.CompletedTask;
+
+    public void Resume() => _engine?.Resume();
+
+    private ServiceSettings GetSettingsForClient()
+    {
+        var copy = SettingsStore.Clone(_settings);
+        foreach (var profile in copy.Ups)
+        {
+            profile.ProtectedPassword = string.IsNullOrEmpty(profile.ProtectedPassword) ? null : ServiceProtocol.StoredPasswordMarker;
+        }
+
+        return new ServiceSettings { Ups = copy.Ups, Power = copy.Power, Logging = copy.Logging };
+    }
+
+    private async Task ApplySettingsAsync(ServiceSettings incoming, IReadOnlyDictionary<Guid, string> passwords)
+    {
+        ArgumentNullException.ThrowIfNull(incoming);
+        await _applying.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            var current = _settings;
+            foreach (var profile in incoming.Ups ?? [])
+            {
+                if (passwords.TryGetValue(profile.Id, out var password))
+                {
+                    profile.ProtectedPassword = SecretProtector.ProtectForMachine(password);
+                }
+                else if (profile.ProtectedPassword == ServiceProtocol.StoredPasswordMarker)
+                {
+                    profile.ProtectedPassword = current.Ups.FirstOrDefault(p => p.Id == profile.Id)?.ProtectedPassword;
+                }
+                else
+                {
+                    // Anything else would be a value encrypted for some user, which the service can't read.
+                    profile.ProtectedPassword = null;
+                }
+            }
+
+            var updated = SettingsStore.Clone(current);
+            updated.Ups = incoming.Ups ?? [];
+            updated.Power = incoming.Power ?? new PowerSettings();
+            updated.Logging = incoming.Logging ?? new LoggingSettings();
+            updated.Normalize();
+            _store.Save(updated);
+            _settings = updated;
+            LogSettingsChanged(_log, updated.Ups.Count);
+
+            await _engine!.ApplyAsync(updated.Ups, updated.Power).ConfigureAwait(false);
+        }
+        finally
+        {
+            _applying.Release();
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        LogStopping(_log);
+        if (_server is not null)
+        {
+            await _server.DisposeAsync().ConfigureAwait(false);
+        }
+
+        if (_engine is not null)
+        {
+            await _engine.DisposeAsync().ConfigureAwait(false);
+        }
+
+        _applying.Dispose();
+        if (_ownsLoggers)
+        {
+            _loggers.Dispose();
+        }
+    }
+
+    [LoggerMessage(LogLevel.Information, "WinNUT-ng service {Version} starting with {Count} UPS")]
+    private static partial void LogStarting(ILogger logger, string version, int count);
+
+    [LoggerMessage(LogLevel.Information, "WinNUT-ng service stopping")]
+    private static partial void LogStopping(ILogger logger);
+
+    [LoggerMessage(LogLevel.Warning, "{Note}")]
+    private static partial void LogFolderSetAside(ILogger logger, string note);
+
+    [LoggerMessage(LogLevel.Error, "{Error}")]
+    private static partial void LogSettingsUnreadable(ILogger logger, string error);
+
+    [LoggerMessage(LogLevel.Information, "Settings changed by an administrator; now {Count} UPS")]
+    private static partial void LogSettingsChanged(ILogger logger, int count);
+}

@@ -243,5 +243,11 @@
   "Power_TrustEstimates_Help": "Utilisées quand l'onduleur ne les fournit pas. Une estimation tirée de la tension de la batterie peut être très fausse : elle ne déclenche donc un arrêt que si cette option est activée.",
   "Section_ServerLost": "Si le serveur est perdu",
   "Power_ServerLost": "Arrêter quand le serveur ne répond plus depuis",
-  "Power_ServerLost_Help": "Seulement si l'onduleur était sur batterie quand son serveur NUT a cessé de répondre ou que ses données sont devenues périmées. Comme DEADTIME dans upsmon. 0 désactive cette option."
+  "Power_ServerLost_Help": "Seulement si l'onduleur était sur batterie quand son serveur NUT a cessé de répondre ou que ses données sont devenues périmées. Comme DEADTIME dans upsmon. 0 désactive cette option.",
+  "Service_Mode": "Mode service : le service WinNUT-ng surveille l'onduleur et arrête cet ordinateur. Cette fenêtre montre ce qu'il voit.",
+  "Service_Connected": "Connecté au service WinNUT-ng ({0}).",
+  "Service_Unreachable": "Impossible de joindre le service WinNUT-ng. Démarrez-le dans Services (services.msc). Tant qu'il ne tourne pas, rien ne surveille l'onduleur.",
+  "Service_NeedsAdmin": "Modifier les paramètres du service nécessite les droits d'administrateur.",
+  "Service_RequestFailed": "Le service WinNUT-ng n'a pas pu le faire : {0}",
+  "Event_ShutdownCancelledServiceStopped": "Connexion perdue avec le service WinNUT-ng, qui gère le compte à rebours. Vérifiez que le service fonctionne."
 }

@@ -6,7 +6,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 |---|---|---|
 | 3.0.0-alpha.3 | Make shutdown decisions trustworthy | Released |
 | 3.0.0-alpha.4 | Harden the NUT client | Released |
-| 3.0.0-beta.1 | Windows service mode | Planned |
+| 3.0.0-beta.1 | Windows service mode | In progress |
 | 3.0.0-beta.2 | Event actions and outage history | Planned |
 | 3.0.0 | Per-UPS power policy | Planned |
 

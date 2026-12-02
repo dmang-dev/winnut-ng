@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using WinNutNg.App.Controls;
 using WinNutNg.App.Localization;
 using WinNutNg.App.Services;
+using WinNutNg.Core.Engine;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Settings;
 using WinNutNg.Nut;
@@ -17,22 +18,22 @@ public enum Severity
     Critical,
 }
 
-/// <summary>Display state for one UPS. Lives on the UI thread; call <see cref="Refresh"/> after the monitor changes.</summary>
-public sealed partial class UpsViewModel(UpsMonitor monitor, Func<AppSettings> settings) : ObservableObject
+/// <summary>Display state for one UPS. Lives on the UI thread; call <see cref="Update"/> when the engine reports a change.</summary>
+public sealed partial class UpsViewModel(UpsInfo info, Func<AppSettings> settings) : ObservableObject
 {
-    public UpsMonitor Monitor { get; } = monitor;
+    public UpsInfo Info { get; private set; } = info;
 
-    public UpsProfile Profile => Monitor.Profile;
+    public UpsProfile Profile => Info.Profile;
 
     public string Title => Profile.Title;
 
     public string Endpoint => $"{Profile.UpsName}@{Profile.Host}:{Profile.Port.ToString(CultureInfo.InvariantCulture)}";
 
-    public MonitorState State { get; private set; }
+    public MonitorState State => Info.State;
 
-    public UpsSnapshot? Snapshot { get; private set; }
+    public UpsSnapshot? Snapshot => Info.Snapshot;
 
-    public string? LastError { get; private set; }
+    public string? LastError => Info.LastError;
 
     public bool IsConnected => State == MonitorState.Connected;
 
@@ -213,13 +214,13 @@ public sealed partial class UpsViewModel(UpsMonitor monitor, Func<AppSettings> s
 
     public string Firmware => Snapshot?.Firmware ?? "—";
 
-    public string ServerText => Monitor.ServerVersionShort ?? "—";
+    public string ServerText => Info.ServerVersionShort ?? "—";
 
-    public string SecurityText => !IsConnected ? "—" : Monitor.IsEncrypted ? Loc.Get("Security_Tls") : Loc.Get("Security_Plain");
+    public string SecurityText => !IsConnected ? "—" : Info.IsEncrypted ? Loc.Get("Security_Tls") : Loc.Get("Security_Plain");
 
     public string RegistrationText => !IsConnected
         ? "—"
-        : Monitor.IsLoggedIn ? Loc.Get("Registration_Yes") : Loc.Get("Registration_No");
+        : Info.IsLoggedIn ? Loc.Get("Registration_Yes") : Loc.Get("Registration_No");
 
     public string PowerMethodText => Snapshot?.PowerMethod is { } m and not PowerMethod.Unavailable
         ? Loc.Get("PowerMethod_" + m)
@@ -236,13 +237,11 @@ public sealed partial class UpsViewModel(UpsMonitor monitor, Func<AppSettings> s
 
     #endregion
 
-    public void Refresh()
+    public void Update(UpsInfo info)
     {
-        State = Monitor.State;
-        Snapshot = Monitor.Latest;
-        LastError = Monitor.LastError;
+        Info = info;
 
-        // Everything is derived from the three fields above; tell bindings to re-read all of it.
+        // Everything is derived from Info; tell bindings to re-read all of it.
         OnPropertyChanged(string.Empty);
     }
 

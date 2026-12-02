@@ -8,8 +8,10 @@ using WinNutNg.App.Localization;
 using WinNutNg.App.Services;
 using WinNutNg.App.ViewModels;
 using WinNutNg.App.Views;
+using WinNutNg.Core.Engine;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
+using WinNutNg.Core.Remote;
 using WinNutNg.Core.Settings;
 using WinNutNg.Core.Shutdown;
 using WinNutNg.Core.Updates;
@@ -17,8 +19,9 @@ using WinNutNg.Core.Updates;
 namespace WinNutNg.App;
 
 /// <summary>
-/// Owns the running pieces: one <see cref="UpsMonitor"/> per configured UPS, the shutdown coordinator, the tray
-/// icon and the windows. Monitor and coordinator events arrive on background threads and are marshalled here.
+/// Owns the tray icon and the windows, and shows what the <see cref="IUpsEngine"/> reports. In tray mode the engine
+/// runs in this process; in service mode it is the WinNUT-ng service, reached through an <see cref="EngineClient"/>.
+/// Engine events arrive on background threads and are marshalled here.
 /// </summary>
 public sealed partial class AppController : IAsyncDisposable
 {
@@ -31,7 +34,9 @@ public sealed partial class AppController : IAsyncDisposable
     private readonly SettingsStore _store;
     private readonly ILoggerFactory _loggers;
     private readonly ILogger _log;
-    private readonly ShutdownCoordinator _coordinator;
+    private readonly IUpsEngine _engine;
+    private readonly List<UpsProfile> _userUps;
+    private readonly PowerSettings _userPower;
     private readonly Dictionary<Guid, UpsSnapshot?> _previousSnapshots = [];
     private readonly Dictionary<Guid, MonitorState> _previousStates = [];
     private TrayIconService? _tray;
@@ -39,9 +44,11 @@ public sealed partial class AppController : IAsyncDisposable
     private ShutdownWindow? _shutdownWindow;
     private SettingsWindow? _settingsWindow;
     private bool _exiting;
+    private bool _settingsOnly;
+    private Task? _savingSettings;
     private bool _suspended;
 
-    public AppController(SettingsStore store, AppSettings settings, ILoggerFactory loggers)
+    public AppController(SettingsStore store, AppSettings settings, ILoggerFactory loggers, IUpsEngine engine)
     {
         _dispatcher = Dispatcher.CurrentDispatcher;
         _store = store;
@@ -51,14 +58,29 @@ public sealed partial class AppController : IAsyncDisposable
         Activity = new ActivityLog(loggers.CreateLogger("Activity"));
         Main = new MainViewModel(this, Activity);
 
-        _coordinator = new ShutdownCoordinator(() => Settings.Power, logger: loggers.CreateLogger<ShutdownCoordinator>());
-        _coordinator.CountdownStarted += (_, p) => _dispatcher.BeginInvoke(() => OnCountdownStarted(p));
-        _coordinator.CountdownChanged += (_, p) => _dispatcher.BeginInvoke(() => _shutdownWindow?.ViewModel.Pending = p);
-        _coordinator.CountdownCancelled += (_, c) => _dispatcher.BeginInvoke(() => OnCountdownCancelled(c));
-        _coordinator.ExecuteRequested += (_, p) => _dispatcher.BeginInvoke(() => OnExecuteRequested(p));
+        // In service mode the UPS list and power settings come from the service; the user's own stay in their file.
+        _userUps = settings.Ups;
+        _userPower = settings.Power;
+
+        _engine = engine;
+        _engine.UpsChanged += (_, info) => _dispatcher.BeginInvoke(() => OnUpsChanged(info));
+        _engine.Reconfigured += (_, _) => _dispatcher.BeginInvoke(RebuildUpses);
+        _engine.CountdownStarted += (_, p) => _dispatcher.BeginInvoke(() => OnCountdownStarted(p));
+        _engine.CountdownChanged += (_, p) => _dispatcher.BeginInvoke(() => _shutdownWindow?.ViewModel.Pending = p);
+        _engine.CountdownCancelled += (_, c) => _dispatcher.BeginInvoke(() => OnCountdownCancelled(c));
+        _engine.PowerActionReported += (_, n) => _dispatcher.BeginInvoke(() => OnPowerAction(n));
+        if (_engine is EngineClient client)
+        {
+            client.ConnectionChanged += (_, _) => _dispatcher.BeginInvoke(OnServiceConnectionChanged);
+        }
     }
 
     public AppSettings Settings { get; private set; }
+
+    /// <summary>The WinNUT-ng service does the monitoring; this app only shows it.</summary>
+    public bool IsServiceMode => _engine is EngineClient;
+
+    public IUpsEngine Engine => _engine;
 
     public MainViewModel Main { get; }
 
@@ -77,9 +99,18 @@ public sealed partial class AppController : IAsyncDisposable
         _mainWindow.Closing += OnMainWindowClosing;
         _mainWindow.StateChanged += OnMainWindowStateChanged;
 
-        BuildMonitors();
-        UpdateTray();
-        SystemEvents.PowerModeChanged += OnPowerModeChanged;
+        RebuildUpses();
+        if (_engine is MonitoringEngine local)
+        {
+            local.Start();
+            SystemEvents.PowerModeChanged += OnPowerModeChanged;
+        }
+        else if (_engine is EngineClient client)
+        {
+            Activity.Add("WinNUT-ng", Loc.Get("Service_Mode"));
+            client.Start();
+        }
+
         if (Settings.General.StartWithWindows)
         {
             SyncStartupEntry();
@@ -96,152 +127,151 @@ public sealed partial class AppController : IAsyncDisposable
         }
     }
 
-    #region Monitors
+    #region UPSes
 
-    private void BuildMonitors()
+    /// <summary>Recreates the view models from the engine's UPS list, after start or a settings change.</summary>
+    private void RebuildUpses()
     {
-        foreach (var profile in Settings.Ups)
+        var selected = Main.Selected?.Profile.Id ?? Settings.General.SelectedUps;
+        var upses = _engine.Upses;
+        if (IsServiceMode)
         {
-            var monitor = new UpsMonitor(profile, _loggers.CreateLogger($"Ups.{profile.UpsName}"));
-            var vm = new UpsViewModel(monitor, () => Settings);
-            monitor.SnapshotReceived += OnSnapshot;
-            monitor.StateChanged += OnMonitorStateChanged;
-            Main.Upses.Add(vm);
-            monitor.Start();
+            Settings.Ups = [.. upses.Select(u => u.Profile)];
+            Settings.Power = _engine.Power;
         }
 
-        Main.Selected = Main.Upses.FirstOrDefault(u => u.Profile.Id == Settings.General.SelectedUps) ?? Main.Upses.FirstOrDefault();
-    }
-
-    private async Task TearDownMonitorsAsync()
-    {
-        var upses = Main.Upses.ToList();
         Main.Upses.Clear();
-        foreach (var vm in upses)
-        {
-            vm.Monitor.SnapshotReceived -= OnSnapshot;
-            vm.Monitor.StateChanged -= OnMonitorStateChanged;
-            _coordinator.ReportMonitorStopped(vm.Profile.Id);
-        }
-
-        await Task.WhenAll(upses.Select(u => u.Monitor.StopAsync()));
         _previousSnapshots.Clear();
         _previousStates.Clear();
+        foreach (var info in upses)
+        {
+            Main.Upses.Add(new UpsViewModel(info, () => Settings));
+            _previousStates[info.Profile.Id] = info.State;
+            _previousSnapshots[info.Profile.Id] = info.Snapshot;
+        }
+
+        Main.Selected = Main.Upses.FirstOrDefault(u => u.Profile.Id == selected) ?? Main.Upses.FirstOrDefault();
+        Main.NotifySelectedChanged();
+        UpdateTray();
     }
 
-    private void OnSnapshot(object? sender, UpsSnapshot snapshot)
+    private void OnUpsChanged(UpsInfo info)
     {
-        var monitor = (UpsMonitor)sender!;
-
-        // Evaluate shutdown on the monitor thread so a busy UI can never delay it.
-        _coordinator.Evaluate(monitor.Profile, snapshot);
-        _dispatcher.BeginInvoke(() => OnSnapshotUi(monitor, snapshot));
-    }
-
-    private void OnSnapshotUi(UpsMonitor monitor, UpsSnapshot snapshot)
-    {
-        var vm = Find(monitor.Profile.Id);
+        var vm = Find(info.Profile.Id);
         if (vm is null)
         {
             return;
         }
 
-        vm.Refresh();
-        _previousSnapshots.TryGetValue(monitor.Profile.Id, out var previous);
-        foreach (var kind in UpsEventDetector.Detect(previous, snapshot))
+        vm.Update(info);
+        var id = info.Profile.Id;
+        _previousStates.TryGetValue(id, out var before);
+        if (info.State != before)
         {
-            var (key, severity) = kind switch
-            {
-                UpsEventKind.OnBattery => ("Event_OnBattery", Severity.Caution),
-                UpsEventKind.OnLine => ("Event_OnLine", Severity.Success),
-                UpsEventKind.LowBattery => ("Event_LowBattery", Severity.Critical),
-                UpsEventKind.ReplaceBattery => ("Event_ReplaceBattery", Severity.Caution),
-                UpsEventKind.Overload => ("Event_Overload", Severity.Critical),
-                _ => ("Event_ForcedShutdown", Severity.Critical),
-            };
-            var message = Loc.Format(key, vm.ChargeText, vm.RuntimeText);
-            Activity.Add(vm.Title, message, severity);
-            Notify(vm.Title, message, severity >= Severity.Caution);
+            _previousStates[id] = info.State;
+            OnStateChanged(vm, before, info);
         }
 
-        _previousSnapshots[monitor.Profile.Id] = snapshot;
+        // A state change repeats the latest data; only a new reading can bring new power events.
+        _previousSnapshots.TryGetValue(id, out var previous);
+        if (info.Snapshot is { } snapshot && (previous is null || snapshot.Timestamp != previous.Timestamp || snapshot.IsStale != previous.IsStale))
+        {
+            _previousSnapshots[id] = snapshot;
+            foreach (var kind in UpsEventDetector.Detect(previous, snapshot))
+            {
+                var (key, severity) = kind switch
+                {
+                    UpsEventKind.OnBattery => ("Event_OnBattery", Severity.Caution),
+                    UpsEventKind.OnLine => ("Event_OnLine", Severity.Success),
+                    UpsEventKind.LowBattery => ("Event_LowBattery", Severity.Critical),
+                    UpsEventKind.ReplaceBattery => ("Event_ReplaceBattery", Severity.Caution),
+                    UpsEventKind.Overload => ("Event_Overload", Severity.Critical),
+                    _ => ("Event_ForcedShutdown", Severity.Critical),
+                };
+                var message = Loc.Format(key, vm.ChargeText, vm.RuntimeText);
+                Activity.Add(vm.Title, message, severity);
+                Notify(vm.Title, message, severity >= Severity.Caution);
+            }
+        }
+
         Main.NotifySelectedChanged();
         UpdateTray();
     }
 
-    private void OnMonitorStateChanged(object? sender, MonitorState state)
+    private void OnStateChanged(UpsViewModel vm, MonitorState before, UpsInfo info)
     {
-        var monitor = (UpsMonitor)sender!;
-
-        // Like OnSnapshot, tell the coordinator on the monitor thread.
-        switch (state)
+        switch (info.State)
         {
-            case MonitorState.Reconnecting or MonitorState.Faulted:
-                _coordinator.ReportConnectionLost(monitor.Profile, monitor.Latest);
+            case MonitorState.Connected when before == MonitorState.Reconnecting:
+                Activity.Add(vm.Title, Loc.Get("Event_Reconnected"), Severity.Success);
+                Notify(vm.Title, Loc.Get("Event_Reconnected"), important: false);
                 break;
-            case MonitorState.Stopped:
-                _coordinator.ReportMonitorStopped(monitor.Profile.Id);
+            case MonitorState.Connected:
+                Activity.Add(vm.Title, Loc.Format("Event_Connected", info.ServerVersionShort ?? info.Profile.Host), Severity.Success);
+                break;
+            case MonitorState.Reconnecting when before == MonitorState.Connected:
+                Activity.Add(vm.Title, Loc.Format("Event_ConnectionLost", info.LastError), Severity.Caution);
+                Notify(vm.Title, Loc.Format("Event_ConnectionLost", info.LastError), important: true);
+                break;
+            case MonitorState.Faulted when info.LastError == EngineClient.ServiceUnreachableMessage:
+                // Said once for all UPSes by OnServiceConnectionChanged.
+                break;
+            case MonitorState.Faulted:
+                Activity.Add(vm.Title, Loc.Format("Event_ConnectFailed", info.LastError), Severity.Critical);
+                break;
+            case MonitorState.Stopped when before is MonitorState.Connected && !_exiting && !_suspended:
+                Activity.Add(vm.Title, Loc.Get("Event_Disconnected"));
                 break;
         }
+    }
 
-        _dispatcher.BeginInvoke(() =>
+    private void OnServiceConnectionChanged()
+    {
+        if (_engine is not EngineClient client || _exiting)
         {
-            var vm = Find(monitor.Profile.Id);
-            if (vm is null)
-            {
-                return;
-            }
+            return;
+        }
 
-            vm.Refresh();
-            _previousStates.TryGetValue(monitor.Profile.Id, out var before);
-            _previousStates[monitor.Profile.Id] = state;
-
-            switch (state)
-            {
-                case MonitorState.Connected when before == MonitorState.Reconnecting:
-                    Activity.Add(vm.Title, Loc.Get("Event_Reconnected"), Severity.Success);
-                    Notify(vm.Title, Loc.Get("Event_Reconnected"), important: false);
-                    break;
-                case MonitorState.Connected:
-                    Activity.Add(vm.Title, Loc.Format("Event_Connected", monitor.ServerVersionShort ?? monitor.Profile.Host), Severity.Success);
-                    break;
-                case MonitorState.Reconnecting when before == MonitorState.Connected:
-                    Activity.Add(vm.Title, Loc.Format("Event_ConnectionLost", monitor.LastError), Severity.Caution);
-                    Notify(vm.Title, Loc.Format("Event_ConnectionLost", monitor.LastError), important: true);
-                    break;
-                case MonitorState.Faulted:
-                    Activity.Add(vm.Title, Loc.Format("Event_ConnectFailed", monitor.LastError), Severity.Critical);
-                    break;
-                case MonitorState.Stopped when before is MonitorState.Connected && !_exiting && !_suspended:
-                    Activity.Add(vm.Title, Loc.Get("Event_Disconnected"));
-                    break;
-            }
-
-            Main.NotifySelectedChanged();
-            UpdateTray();
-        });
+        if (client.IsConnected)
+        {
+            Activity.Add("WinNUT-ng", Loc.Format("Service_Connected", client.ServiceVersion ?? "?"), Severity.Success);
+        }
+        else
+        {
+            Activity.Add("WinNUT-ng", Loc.Get("Service_Unreachable"), Severity.Critical);
+            Notify("WinNUT-ng", Loc.Get("Service_Unreachable"), important: true);
+        }
     }
 
     public async Task ToggleConnectionAsync(UpsViewModel ups)
     {
-        if (Main.SelectedIsRunning)
+        try
         {
-            await ups.Monitor.StopAsync();
+            if (Main.SelectedIsRunning)
+            {
+                await _engine.StopMonitorAsync(ups.Profile.Id);
+            }
+            else
+            {
+                await _engine.StartMonitorAsync(ups.Profile.Id);
+            }
         }
-        else
+        catch (ServiceRequestException ex)
         {
-            ups.Monitor.Start();
+            Activity.Add(ups.Title, ex.Message, Severity.Caution);
         }
-
-        ups.Refresh();
-        Main.NotifySelectedChanged();
     }
 
     public async Task ReconnectAsync(UpsViewModel ups)
     {
-        await ups.Monitor.StopAsync();
-        ups.Monitor.Start();
-        ups.Refresh();
+        try
+        {
+            await _engine.ReconnectAsync(ups.Profile.Id);
+        }
+        catch (ServiceRequestException ex)
+        {
+            Activity.Add(ups.Title, ex.Message, Severity.Caution);
+        }
     }
 
     public async Task ReconnectAllAsync()
@@ -281,24 +311,25 @@ public sealed partial class AppController : IAsyncDisposable
         }
     }
 
+    // Tray mode only: the service hears about sleep from Windows itself.
     private void OnPowerModeChanged(object sender, PowerModeChangedEventArgs e)
     {
+        if (_engine is not MonitoringEngine local)
+        {
+            return;
+        }
+
         _dispatcher.BeginInvoke(async () =>
         {
             if (e.Mode == PowerModes.Suspend)
             {
                 _suspended = true;
-                LogSuspend(_log);
-                await Task.WhenAll(Main.Upses.Select(u => u.Monitor.StopAsync()));
+                await local.SuspendAsync();
             }
             else if (e.Mode == PowerModes.Resume && _suspended)
             {
                 _suspended = false;
-                LogResume(_log);
-                foreach (var ups in Main.Upses)
-                {
-                    ups.Monitor.Start();
-                }
+                local.Resume();
             }
         });
     }
@@ -310,13 +341,14 @@ public sealed partial class AppController : IAsyncDisposable
     private void OnCountdownStarted(PendingShutdown pending)
     {
         Activity.Add(pending.UpsTitle, Loc.Get("Event_ShutdownStarted"), Severity.Critical);
-        if (Settings.Power.Immediate)
+        var power = _engine.Power;
+        if (power.Immediate)
         {
             return;
         }
 
         _shutdownWindow?.ForceClose();
-        var vm = new ShutdownViewModel(_coordinator, Settings.Power, pending, Find);
+        var vm = new ShutdownViewModel(_engine, power, pending, Find);
         _shutdownWindow = new ShutdownWindow(vm);
         _shutdownWindow.Show();
         _shutdownWindow.Activate();
@@ -329,57 +361,44 @@ public sealed partial class AppController : IAsyncDisposable
         {
             ShutdownCancelReason.User => "Event_ShutdownCancelledByUser",
             ShutdownCancelReason.ServerReachable => "Event_ShutdownCancelledServerBack",
+            ShutdownCancelReason.ServiceStopped => "Event_ShutdownCancelledServiceStopped",
             _ => "Event_ShutdownCancelled",
         });
         var pending = cancellation.Pending;
-        Activity.Add(pending.UpsTitle, message, cancellation.Reason == ShutdownCancelReason.User ? Severity.Caution : Severity.Success);
+        Activity.Add(pending.UpsTitle, message, cancellation.Reason is ShutdownCancelReason.User or ShutdownCancelReason.ServiceStopped
+            ? Severity.Caution
+            : Severity.Success);
         Notify(pending.UpsTitle, message, important: false);
         _shutdownWindow?.ForceClose();
         _shutdownWindow = null;
     }
 
-    private void OnExecuteRequested(PendingShutdown pending)
+    private void OnPowerAction(PowerActionNotice notice)
     {
-        var power = Settings.Power;
-        _shutdownWindow?.ViewModel.MarkExecuted();
-
-        if (power.TestMode || (Debugger.IsAttached && IsDebugBuild))
+        var pending = notice.Pending;
+        switch (notice.Outcome)
         {
-            var message = Loc.Format("Event_TestModeExecuted", Loc.Get("PowerVerb_" + power.Action));
-            Activity.Add(pending.UpsTitle, message, Severity.Caution);
-            Notify(pending.UpsTitle, message, important: true);
-            return;
-        }
-
-        Activity.Add(pending.UpsTitle, Loc.Format("Event_Executing", Loc.Get("PowerAction_" + power.Action)), Severity.Critical);
-        _ = ExecutePowerActionAsync(power);
-    }
-
-    private async Task ExecutePowerActionAsync(PowerSettings power)
-    {
-        // Close our sessions cleanly first so upsd sees this client leave, but never let that delay the shutdown much.
-        // A timeout or a failed stop is ignored: shutting down matters more than a tidy goodbye.
-        await Task.WhenAll(Main.Upses.Select(u => u.Monitor.StopAsync()))
-            .WaitAsync(TimeSpan.FromSeconds(3))
-            .ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
-        try
-        {
-            PowerActions.Execute(power.Action, power.ForceCloseApplications);
-        }
-#pragma warning disable CA1031 // Last resort: report it; there is nothing else to do.
-        catch (Exception ex)
-#pragma warning restore CA1031
-        {
-            LogPowerActionFailed(_log, ex, power.Action);
-            Activity.Add("WinNUT-ng", Loc.Format("Event_ExecuteFailed", ex.Message), Severity.Critical);
-            MessageBox.Show(Loc.Format("Event_ExecuteFailed", ex.Message), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Error);
+            case PowerActionOutcome.Simulated:
+                _shutdownWindow?.ViewModel.MarkExecuted();
+                var simulated = Loc.Format("Event_TestModeExecuted", Loc.Get("PowerVerb_" + notice.Action));
+                Activity.Add(pending.UpsTitle, simulated, Severity.Caution);
+                Notify(pending.UpsTitle, simulated, important: true);
+                break;
+            case PowerActionOutcome.Executing:
+                _shutdownWindow?.ViewModel.MarkExecuted();
+                Activity.Add(pending.UpsTitle, Loc.Format("Event_Executing", Loc.Get("PowerAction_" + notice.Action)), Severity.Critical);
+                break;
+            case PowerActionOutcome.Failed:
+                Activity.Add("WinNUT-ng", Loc.Format("Event_ExecuteFailed", notice.Error), Severity.Critical);
+                MessageBox.Show(Loc.Format("Event_ExecuteFailed", notice.Error), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Error);
+                break;
         }
     }
 
 #if DEBUG
-    private const bool IsDebugBuild = true;
+    public const bool IsDebugBuild = true;
 #else
-    private const bool IsDebugBuild = false;
+    public const bool IsDebugBuild = false;
 #endif
 
     #endregion
@@ -449,6 +468,12 @@ public sealed partial class AppController : IAsyncDisposable
             return;
         }
 
+        if (_engine is EngineClient client)
+        {
+            _ = OpenServiceSettingsAsync(client, addNew);
+            return;
+        }
+
         var vm = new SettingsViewModel(SettingsStore.Clone(Settings));
         if (addNew || vm.Profiles.Count == 0)
         {
@@ -462,9 +487,174 @@ public sealed partial class AppController : IAsyncDisposable
         _settingsWindow.Activate();
     }
 
+    /// <summary>
+    /// The settings window in service mode. The UPS list, shutdown and logging settings are the service's and need an
+    /// administrator: without elevation, a second copy of the app is started elevated with <c>--service-settings</c>.
+    /// </summary>
+    private async Task OpenServiceSettingsAsync(EngineClient client, bool addNew)
+    {
+        if (!client.IsConnected)
+        {
+            MessageBox.Show(Loc.Get("Service_Unreachable"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+            EndSettingsOnly();
+            return;
+        }
+
+        if (!client.IsAdministrator)
+        {
+            if (_settingsOnly)
+            {
+                MessageBox.Show(Loc.Get("Service_NeedsAdmin"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+                EndSettingsOnly();
+            }
+            else
+            {
+                RelaunchElevatedForSettings();
+            }
+
+            return;
+        }
+
+        ServiceSettings remote;
+        try
+        {
+            remote = await client.GetSettingsAsync();
+        }
+        catch (ServiceRequestException ex)
+        {
+            MessageBox.Show(Loc.Format("Service_RequestFailed", ex.Message), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+            EndSettingsOnly();
+            return;
+        }
+
+        var working = SettingsStore.Clone(Settings);
+        working.Ups = remote.Ups;
+        working.Power = remote.Power;
+        working.Logging = remote.Logging;
+        if (working.Ups.Count == 0 && _userUps.Count > 0)
+        {
+            // A new service: start from the UPSes this user set up in tray mode. Their passwords are encrypted for this
+            // user, so they are decrypted here and sent along when the settings are saved.
+            var copy = SettingsStore.Clone(new AppSettings { Ups = _userUps, Power = _userPower });
+            working.Ups = copy.Ups;
+            working.Power = copy.Power;
+        }
+
+        var vm = new SettingsViewModel(working);
+        if (addNew || vm.Profiles.Count == 0)
+        {
+            vm.AddProfile();
+        }
+
+        _settingsWindow = new SettingsWindow(vm) { Owner = _mainWindow is { IsVisible: true } ? _mainWindow : null };
+        _settingsWindow.Saved += (_, saved) => _savingSettings = ApplyServiceSettingsAsync(client, saved);
+        _settingsWindow.Closed += async (_, _) =>
+        {
+            _settingsWindow = null;
+            if (_savingSettings is { } saving)
+            {
+                await saving;
+            }
+
+            EndSettingsOnly();
+        };
+        _settingsWindow.Show();
+        _settingsWindow.Activate();
+    }
+
+    private async Task ApplyServiceSettingsAsync(EngineClient client, AppSettings saved)
+    {
+        // Passwords typed in here are encrypted for this user; the service needs them in plain text to encrypt for the
+        // machine. A profile still marked as stored keeps the password the service has.
+        var passwords = new Dictionary<Guid, string>();
+        foreach (var profile in saved.Ups)
+        {
+            if (profile.ProtectedPassword is null or ServiceProtocol.StoredPasswordMarker)
+            {
+                continue;
+            }
+
+            if (profile.Password is { Length: > 0 } plain)
+            {
+                passwords[profile.Id] = plain;
+            }
+
+            profile.ProtectedPassword = null;
+        }
+
+        try
+        {
+            await client.SetSettingsAsync(new ServiceSettings { Ups = saved.Ups, Power = saved.Power, Logging = saved.Logging }, passwords);
+        }
+        catch (ServiceRequestException ex)
+        {
+            MessageBox.Show(Loc.Format("Service_RequestFailed", ex.Message), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        // The rest is this user's own.
+        var languageChanged = saved.General.Language != Settings.General.Language;
+        Settings.General = saved.General;
+        Settings.Display = saved.Display;
+        Settings.Updates = saved.Updates;
+        SaveUserSettings();
+        SyncStartupEntry();
+        App.ApplyTheme(Settings.General.Theme);
+        Activity.Add("WinNUT-ng", Loc.Get("Event_SettingsSaved"));
+        if (languageChanged && !_settingsOnly)
+        {
+            MessageBox.Show(Loc.Get("Settings_LanguageRestart"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+    }
+
+    private static void RelaunchElevatedForSettings()
+    {
+        var args = "--service-settings";
+        if (Environment.GetEnvironmentVariable(ServiceProtocol.PipeNameVariable) is { Length: > 0 } pipe)
+        {
+            // An elevated process doesn't inherit this process's environment.
+            args += $" --pipe \"{pipe}\"";
+        }
+
+        try
+        {
+            Process.Start(new ProcessStartInfo(Environment.ProcessPath!, args) { UseShellExecute = true, Verb = "runas" })?.Dispose();
+        }
+        catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223)
+        {
+            // The user said no to the elevation prompt.
+        }
+    }
+
+    /// <summary>
+    /// Runs only the service's settings window, in the elevated copy started by <see cref="RelaunchElevatedForSettings"/>.
+    /// The app exits when the window closes.
+    /// </summary>
+    public async Task RunSettingsOnlyAsync()
+    {
+        _settingsOnly = true;
+        if (_engine is not EngineClient client)
+        {
+            EndSettingsOnly();
+            return;
+        }
+
+        client.Start();
+        await client.WaitForFirstContactAsync(TimeSpan.FromSeconds(5));
+        OpenSettings();
+    }
+
+    private void EndSettingsOnly()
+    {
+        if (_settingsOnly)
+        {
+            _ = ExitAsync();
+        }
+    }
+
     public void OpenVariables(UpsViewModel ups)
     {
-        var window = new VariablesWindow(new VariablesViewModel(ups)) { Owner = _mainWindow };
+        var window = new VariablesWindow(new VariablesViewModel(ups, _engine)) { Owner = _mainWindow };
         window.Show();
     }
 
@@ -477,6 +667,24 @@ public sealed partial class AppController : IAsyncDisposable
     {
         Directory.CreateDirectory(AppPaths.LogDirectory);
         Process.Start(new ProcessStartInfo(AppPaths.LogDirectory) { UseShellExecute = true })?.Dispose();
+    }
+
+    /// <summary>
+    /// Saves this user's own settings. In service mode the UPS list and power settings in memory are the service's;
+    /// the user's file keeps its own, for when the service is removed.
+    /// </summary>
+    private void SaveUserSettings()
+    {
+        if (!IsServiceMode)
+        {
+            _store.Save(Settings);
+            return;
+        }
+
+        var copy = SettingsStore.Clone(Settings);
+        copy.Ups = [.. _userUps.Select(u => u.Clone())];
+        copy.Power = _userPower;
+        _store.Save(copy);
     }
 
     #endregion
@@ -510,9 +718,12 @@ public sealed partial class AppController : IAsyncDisposable
         SyncStartupEntry();
 
         App.ApplyTheme(Settings.General.Theme);
-        await TearDownMonitorsAsync();
-        BuildMonitors();
-        UpdateTray();
+        if (_engine is MonitoringEngine local)
+        {
+            // Raises Reconfigured, which rebuilds the view models.
+            await local.ApplyAsync(Settings.Ups, Settings.Power);
+        }
+
         Activity.Add("WinNUT-ng", Loc.Get("Event_SettingsSaved"));
 
         if (languageChanged)
@@ -528,7 +739,7 @@ public sealed partial class AppController : IAsyncDisposable
             var checker = new UpdateChecker(Http, UpdateRepository);
             var update = await checker.CheckAsync(Version, Settings.Updates.IncludePrereleases);
             Settings.Updates.LastChecked = DateTimeOffset.Now;
-            _store.Save(Settings);
+            SaveUserSettings();
 
             if (update is not null)
             {
@@ -562,7 +773,7 @@ public sealed partial class AppController : IAsyncDisposable
         Settings.General.SelectedUps = Main.Selected?.Profile.Id;
         try
         {
-            _store.Save(Settings);
+            SaveUserSettings();
         }
         catch (IOException ex)
         {
@@ -576,21 +787,11 @@ public sealed partial class AppController : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         SystemEvents.PowerModeChanged -= OnPowerModeChanged;
-        await TearDownMonitorsAsync();
-        _coordinator.Dispose();
+        await _engine.DisposeAsync();
         _tray?.Dispose();
         _tray = null;
         _shutdownWindow?.ForceClose();
     }
-
-    [LoggerMessage(LogLevel.Information, "System is suspending; pausing monitors")]
-    private static partial void LogSuspend(ILogger logger);
-
-    [LoggerMessage(LogLevel.Information, "System resumed; restarting monitors")]
-    private static partial void LogResume(ILogger logger);
-
-    [LoggerMessage(LogLevel.Critical, "Power action {Action} failed")]
-    private static partial void LogPowerActionFailed(ILogger logger, Exception ex, PowerAction action);
 
     [LoggerMessage(LogLevel.Warning, "Update check failed")]
     private static partial void LogUpdateFailed(ILogger logger, Exception ex);

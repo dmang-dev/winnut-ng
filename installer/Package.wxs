@@ -1,4 +1,6 @@
-<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
   <!-- UpgradeCode must never change: it is what lets a newer MSI replace an older install. -->
   <Package Name="WinNUT-ng"
            Manufacturer="NUTDotNet"
@@ -8,7 +10,8 @@
            Compressed="yes">
 
     <!-- MSI versions are numeric, so every 3.0.0-alpha.N is ProductVersion 3.0.0. AllowSameVersionUpgrades makes a
-         newer prerelease replace the older one instead of installing beside it. -->
+         newer prerelease replace the older one instead of installing beside it. An upgrade keeps the features that
+         were chosen before, so a service install stays a service install. -->
     <MajorUpgrade AllowSameVersionUpgrades="yes"
                   DowngradeErrorMessage="A newer version of WinNUT-ng is already installed." />
     <MediaTemplate EmbedCab="yes" />
@@ -17,6 +20,10 @@
     <Property Id="ARPPRODUCTICON" Value="WinNutIcon" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/dmang-dev/winnut-ng" />
     <Property Id="ARPHELPLINK" Value="https://github.com/dmang-dev/winnut-ng/issues" />
+
+    <!-- Welcome, license, feature choice (where "Windows service" is offered), install. -->
+    <ui:WixUI Id="WixUI_FeatureTree" />
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="WinNUT-ng" />
@@ -33,16 +40,63 @@
       </Component>
     </StandardDirectory>
 
-    <Feature Id="Main" Title="WinNUT-ng" Level="1">
+    <!--
+      The service runs the same self-contained exe as the app, with the service switch. MSI ties a service to the key file of
+      its component, so the service gets its own copy under its own name. That also tells the two apart in Task
+      Manager. The cabinet stores the identical file once, so the MSI doesn't grow.
+    -->
+    <Component Id="ServiceExe" Directory="INSTALLFOLDER" Guid="D3543D19-1012-49CE-9602-02125B1924DC">
+      <File Id="ServiceExeFile" Source="$(PublishDir)WinNUT-ng.exe" Name="WinNUT-ng.Service.exe" KeyPath="yes" />
+      <ServiceInstall Id="WinNutService"
+                      Name="WinNUT-ng"
+                      DisplayName="WinNUT-ng"
+                      Description="Watches the UPS through Network UPS Tools and shuts this computer down safely before its battery runs out, whether or not anyone is logged on."
+                      Type="ownProcess"
+                      Start="auto"
+                      ErrorControl="normal"
+                      Account="LocalSystem"
+                      Arguments="--service"
+                      Vital="yes">
+        <!-- Start once networking is up. The service also waits for valid data before deciding anything. -->
+        <ServiceDependency Id="Tcpip" />
+        <util:ServiceConfig FirstFailureActionType="restart"
+                            SecondFailureActionType="restart"
+                            ThirdFailureActionType="restart"
+                            RestartServiceDelayInSeconds="10"
+                            ResetPeriodInDays="1" />
+      </ServiceInstall>
+      <!-- Automatic (delayed start), so it starts after the boot rush. MsiServiceConfig is documented as unreliable, and
+           util:ServiceConfig has no such option, so set the value the Service Control Manager reads. -->
+      <RegistryValue Root="HKLM" Key="SYSTEM\CurrentControlSet\Services\WinNUT-ng" Name="DelayedAutostart" Type="integer" Value="1" />
+      <ServiceControl Id="WinNutServiceControl" Name="WinNUT-ng" Start="install" Stop="both" Remove="uninstall" Wait="yes" />
+    </Component>
+
+    <!-- In service mode the app is the countdown and status window for whoever is logged on, so start it for everyone. -->
+    <Component Id="TrayForEveryone" Directory="INSTALLFOLDER" Guid="314E0432-531A-43D9-A2A4-25E3DD18E944">
+      <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="WinNUT-ng"
+                     Type="string" Value="&quot;[INSTALLFOLDER]WinNUT-ng.exe&quot; --autostart" KeyPath="yes" />
+    </Component>
+
+    <Feature Id="Main" Title="WinNUT-ng" Description="The app: shows your UPS, warns you and counts down before a shutdown."
+             Level="1" AllowAbsent="no" Display="expand">
       <!-- Everything dotnet publish produced (the exe plus satellite resource folders). -->
       <Files Directory="INSTALLFOLDER" Include="$(PublishDir)**">
         <Exclude Files="$(PublishDir)**\*.pdb" />
       </Files>
       <ComponentRef Id="StartMenuShortcut" />
+
+      <!-- Off unless chosen, or SERVICE=1 on the msiexec command line. -->
+      <Feature Id="Service" Title="Windows service"
+               Description="Monitors and shuts this computer down as a Windows service, even when nobody is logged on. The app then shows what the service sees in every session. Changing settings needs an administrator."
+               Level="1000" AllowAdvertise="no">
+        <Level Value="1" Condition="SERVICE = 1" />
+        <ComponentRef Id="ServiceExe" />
+        <ComponentRef Id="TrayForEveryone" />
+      </Feature>
     </Feature>
 
-    <!-- Close a running copy so files can be replaced; settings live in %APPDATA% and are left alone on uninstall. -->
-    <util:CloseApplication xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util"
-                           Id="CloseWinNut" Target="WinNUT-ng.exe" CloseMessage="yes" RebootPrompt="no" />
+    <!-- Close a running copy so files can be replaced; settings live in %APPDATA% and %ProgramData% and are left alone
+         on uninstall. -->
+    <util:CloseApplication Id="CloseWinNut" Target="WinNUT-ng.exe" CloseMessage="yes" RebootPrompt="no" />
   </Package>
 </Wix>

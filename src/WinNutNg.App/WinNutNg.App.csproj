@@ -7,6 +7,8 @@
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>WinNutNg.App</RootNamespace>
     <AssemblyName>WinNUT-ng</AssemblyName>
+    <!-- Program.Main picks between the app and the service. -->
+    <StartupObject>WinNutNg.App.Program</StartupObject>
     <ApplicationIcon>Assets\WinNut.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -23,6 +25,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\WinNutNg.Core\WinNutNg.Core.csproj" />
+    <ProjectReference Include="..\WinNutNg.Service\WinNutNg.Service.csproj" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="Microsoft.Extensions.Logging" />
   </ItemGroup>

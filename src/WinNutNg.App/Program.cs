@@ -1,0 +1,42 @@
+using System.ServiceProcess;
+using WinNutNg.Core.Settings;
+using WinNutNg.Service;
+
+namespace WinNutNg.App;
+
+/// <summary>
+/// One exe for both roles: <c>--service</c> runs the Windows service (started by the Service Control Manager), anything
+/// else the app. Keeping one self-contained exe avoids shipping the .NET runtime twice.
+/// </summary>
+public static class Program
+{
+    [STAThread]
+    public static int Main(string[] args)
+    {
+        if (Has(args, "--service"))
+        {
+            ServiceBase.Run(new WinNutService(AppController.Version));
+            return 0;
+        }
+
+        if (Has(args, "--service-console"))
+        {
+            // The service's work without the Service Control Manager, for development. Runs until the process is ended.
+            var host = new ServiceHost(new ServiceHostOptions
+            {
+                Version = AppController.Version,
+                SecureDataDirectory = !AppPaths.IsOverridden,
+            });
+            host.Start();
+            Thread.Sleep(Timeout.Infinite);
+            GC.KeepAlive(host);
+            return 0;
+        }
+
+        var app = new App();
+        app.InitializeComponent();
+        return app.Run();
+    }
+
+    private static bool Has(string[] args, string flag) => args.Any(a => a.Equals(flag, StringComparison.OrdinalIgnoreCase));
+}

@@ -30,16 +30,21 @@ public partial class SettingsWindow : Window
         }
     }
 
+    // Shown, as dots, for a password the service keeps but doesn't hand out. Left as is, the stored password stays.
+    private const string StoredPasswordPlaceholder = "\u2022stored\u2022";
+
     private void SyncPasswordBox()
     {
         _syncingPassword = true;
-        PasswordInput.Password = _vm.SelectedProfile?.Password ?? string.Empty;
+        PasswordInput.Password = _vm.SelectedProfile is { HasStoredPassword: true }
+            ? StoredPasswordPlaceholder
+            : _vm.SelectedProfile?.Password ?? string.Empty;
         _syncingPassword = false;
     }
 
     private void OnPasswordChanged(object sender, RoutedEventArgs e)
     {
-        if (!_syncingPassword && _vm.SelectedProfile is { } profile)
+        if (!_syncingPassword && PasswordInput.Password != StoredPasswordPlaceholder && _vm.SelectedProfile is { } profile)
         {
             profile.Password = PasswordInput.Password.Length == 0 ? null : PasswordInput.Password;
         }

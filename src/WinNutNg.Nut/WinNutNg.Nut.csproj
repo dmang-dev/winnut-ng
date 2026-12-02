@@ -6,5 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="WinNutNg.Nut.Tests" />
+    <!-- LineReader, for the service pipe. -->
+    <InternalsVisibleTo Include="WinNutNg.Core" />
   </ItemGroup>
 </Project>
