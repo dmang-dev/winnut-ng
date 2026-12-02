@@ -1,0 +1,148 @@
+using System.Security.Cryptography;
+using System.Text;
+using WinNutNg.Core.Platform;
+using WinNutNg.Core.Settings;
+using WinNutNg.Core.Updates;
+
+namespace WinNutNg.Core.Tests;
+
+public sealed class SettingsTests : IDisposable
+{
+    private readonly string _dir = Path.Combine(Path.GetTempPath(), "winnut-ng-tests", Guid.NewGuid().ToString("N"));
+
+    public SettingsTests() => Directory.CreateDirectory(_dir);
+
+    public void Dispose() => Directory.Delete(_dir, recursive: true);
+
+    [Fact]
+    public void Round_trips_and_never_writes_the_password_in_plain_text()
+    {
+        var store = new SettingsStore(Path.Combine(_dir, "settings.json"));
+        var settings = new AppSettings();
+        var ups = new UpsProfile { Host = "nas.lan", UpsName = "eaton", Username = "monuser", Password = "hunter2 with spaces" };
+        settings.Ups.Add(ups);
+        settings.Power.Action = PowerAction.Hibernate;
+
+        store.Save(settings);
+        var json = File.ReadAllText(store.FilePath);
+        var loaded = store.Load();
+
+        Assert.DoesNotContain("hunter2", json, StringComparison.Ordinal);
+        Assert.Contains("\"hibernate\"", json, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("hunter2 with spaces", loaded.Ups[0].Password);
+        Assert.Equal(ups.Id, loaded.Ups[0].Id);
+        Assert.Equal(PowerAction.Hibernate, loaded.Power.Action);
+    }
+
+    [Fact]
+    public void Clone_is_independent_and_keeps_the_password()
+    {
+        var settings = new AppSettings();
+        settings.Ups.Add(new UpsProfile { Password = "pw" });
+
+        var copy = SettingsStore.Clone(settings);
+        copy.Ups[0].Host = "changed";
+
+        Assert.Equal("localhost", settings.Ups[0].Host);
+        Assert.Equal("pw", copy.Ups[0].Password);
+    }
+
+    [Fact]
+    public void Unreadable_file_is_set_aside_and_defaults_are_used()
+    {
+        var path = Path.Combine(_dir, "settings.json");
+        File.WriteAllText(path, "{ not json");
+        var store = new SettingsStore(path);
+
+        var loaded = store.Load();
+
+        Assert.Empty(loaded.Ups);
+        Assert.NotNull(store.LoadError);
+        Assert.Single(Directory.GetFiles(_dir, "settings.json.unreadable-*"));
+    }
+
+    [Fact]
+    public void Normalize_clamps_nonsense()
+    {
+        var settings = new AppSettings();
+        settings.Ups.Add(new UpsProfile { Port = 0, PollIntervalSeconds = 0.01 });
+        settings.Power.BatteryChargeFloorPercent = 250;
+
+        settings.Normalize();
+
+        Assert.Equal(3493, settings.Ups[0].Port);
+        Assert.Equal(0.5, settings.Ups[0].PollIntervalSeconds);
+        Assert.Equal(100, settings.Power.BatteryChargeFloorPercent);
+    }
+
+    [Fact]
+    public void Imports_winnut_client_2_settings_including_protected_credentials()
+    {
+        var folder = Path.Combine(_dir, "NUTDotNet", "WinNUT-Client.exe_Url_abc123", "2.3.9492.0");
+        Directory.CreateDirectory(folder);
+        var protectedPw = Convert.ToBase64String(
+            ProtectedData.Protect(Encoding.Unicode.GetBytes("legacy pw"), null, DataProtectionScope.CurrentUser));
+        File.WriteAllText(Path.Combine(folder, "user.config"), $"""
+            <?xml version="1.0" encoding="utf-8"?>
+            <configuration>
+              <userSettings>
+                <WinNUT_Client.My.MySettings>
+                  <setting name="NUT_ServerAddress" serializeAs="String"><value>192.168.1.10</value></setting>
+                  <setting name="NUT_ServerPort" serializeAs="String"><value>3493</value></setting>
+                  <setting name="NUT_UPSName" serializeAs="String"><value>apc</value></setting>
+                  <setting name="NUT_PollIntervalMsec" serializeAs="String"><value>5000</value></setting>
+                  <setting name="NUT_Username" serializeAs="Xml"><value><SerializedProtectedString><ProtectedValue>monuser</ProtectedValue></SerializedProtectedString></value></setting>
+                  <setting name="NUT_Password" serializeAs="Xml"><value><SerializedProtectedString><ProtectedValue>{protectedPw}</ProtectedValue></SerializedProtectedString></value></setting>
+                  <setting name="PW_BattChrgFloor" serializeAs="String"><value>45</value></setting>
+                  <setting name="PW_StopType" serializeAs="String"><value>2</value></setting>
+                  <setting name="PW_RespectFSD" serializeAs="String"><value>True</value></setting>
+                  <setting name="CAL_VoltInMin" serializeAs="String"><value>100</value></setting>
+                  <setting name="CAL_VoltInMax" serializeAs="String"><value>140</value></setting>
+                </WinNUT_Client.My.MySettings>
+              </userSettings>
+            </configuration>
+            """);
+
+        var path = LegacySettingsImporter.FindLegacyConfig(_dir);
+        var imported = LegacySettingsImporter.Import(path!);
+
+        Assert.NotNull(imported);
+        var ups = Assert.Single(imported.Ups);
+        Assert.Equal("192.168.1.10", ups.Host);
+        Assert.Equal("apc", ups.UpsName);
+        Assert.Equal(5, ups.PollIntervalSeconds);
+        Assert.Equal("monuser", ups.Username);
+        Assert.Equal("legacy pw", ups.Password);
+        Assert.Equal(45, imported.Power.BatteryChargeFloorPercent);
+        Assert.Equal(PowerAction.Hibernate, imported.Power.Action);
+        Assert.True(imported.Power.RespectForcedShutdown);
+        Assert.False(imported.Display.AutoScaleGauges);
+        Assert.Equal(100, imported.Display.InputVoltageMin);
+    }
+
+    [Fact]
+    public void Unconfigured_legacy_install_is_not_imported()
+    {
+        var file = Path.Combine(_dir, "user.config");
+        File.WriteAllText(file, """
+            <configuration><userSettings><WinNUT_Client.My.MySettings>
+              <setting name="NUT_ServerAddress" serializeAs="String"><value>nutserver host</value></setting>
+            </WinNUT_Client.My.MySettings></userSettings></configuration>
+            """);
+
+        Assert.Null(LegacySettingsImporter.Import(file));
+    }
+
+    [Theory]
+    [InlineData("3.0.0", "2.3.9492", 1)]
+    [InlineData("v3.0.0", "3.0.0", 0)]
+    [InlineData("3.0.0", "3.0.0-beta.2", 1)]
+    [InlineData("3.0.0-beta.10", "3.0.0-beta.2", 1)]
+    [InlineData("3.0.0-alpha.1", "3.0.0-beta", -1)]
+    [InlineData("3.1", "3.0.9", 1)]
+    [InlineData("2.3.9492", "3.0.0-alpha.1", -1)]
+    public void Compares_versions_semver_style(string a, string b, int expected)
+    {
+        Assert.Equal(expected, UpdateChecker.CompareVersions(a, b));
+    }
+}

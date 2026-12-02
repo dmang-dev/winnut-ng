@@ -1,0 +1,157 @@
+# WinNUT-ng
+
+A Windows client for [Network UPS Tools](https://networkupstools.org/) (NUT). It watches one or more UPSes through a NUT server (`upsd`), shows their state, and shuts this computer down safely before the battery runs out.
+
+WinNUT-ng is a rewrite of [WinNUT-Client](https://github.com/nutdotnet/WinNUT-Client) in C# on .NET 10 with a WPF Fluent interface. It keeps the 2.x features, can import 2.x settings, and adds the items listed below.
+
+> **Status:** 3.0.0-alpha. It is tested against a simulated `upsd` (see [Trying it without a UPS](#trying-it-without-a-ups)). Before you rely on it, run it in test mode against your own NUT server.
+
+## What's new compared with WinNUT-Client 2.x
+
+| | 2.x | WinNUT-ng |
+|---|---|---|
+| UPSes | One | Any number. Each one can be marked as powering this computer or as monitored only. |
+| Encryption | None | STARTTLS, with optional certificate pinning (SHA-256) |
+| Look | WinForms, fixed light theme | WPF Fluent with light/dark/system themes, per-monitor DPI, and a tray icon that shows charge and state |
+| Shutdown triggers | Charge or runtime below a limit, forced shutdown (FSD) | The same, plus the UPS's own low-battery flag. A trigger from any UPS that powers this computer counts. |
+| Test mode | – | The whole countdown runs but nothing is shut down. Use it to check your limits safely. |
+| Settings | `user.config` | `settings.json`, written atomically. The password is encrypted with DPAPI for your Windows account. 2.x settings are imported on first run. |
+| Connection | Synchronous, can freeze the UI | Asynchronous, with timeouts and automatic reconnect (exponential backoff) |
+| NUT `LOGIN` | – | Optional, so the NUT primary waits for this computer before it cuts power |
+| Variables | List | Searchable list with descriptions from the server. Copy or export as CSV/TSV. |
+| Logs | Single file | One file per day, deleted after a set number of days |
+| Languages | en, de, fr, ru, uk, zh-CN, zh-TW | Same set |
+
+## Requirements
+
+- Windows 10 or 11 (x64 or ARM64)
+- A NUT server you can reach over the network: a NAS, a Raspberry Pi, a Linux box, or a pfSense/OPNsense router running `upsd`
+
+The release builds are self-contained, so you don't need to install .NET.
+
+## Installing
+
+Download from the releases page:
+
+- **`WinNUT-ng-<version>-x64.msi`** (or `-arm64.msi`): installs for all users under Program Files and adds a Start menu shortcut. Upgrades replace older versions in place.
+- **`…-portable.zip`**: a single `WinNUT-ng.exe` that you can run from anywhere.
+
+On first start, WinNUT-ng looks for WinNUT-Client 2.x settings and offers to import them. It imports the server, port, UPS name, credentials, shutdown limits and countdown, gauge ranges, and the start-up, tray and logging options.
+
+## Using it
+
+1. Open **Settings → UPSes**, enter the NUT server's host name and port (3493 by default), and click **Discover** to list the UPS names on that server. Then click **Test connection**.
+2. Leave **This computer is powered by this UPS** on for the UPS that feeds this PC. Turn it off for UPSes you only want to watch.
+3. Under **Shutdown**, set when to act (charge %, runtime, low-battery flag, FSD) and what to do (shut down, sleep or hibernate). Turn on **Test mode**, pull the UPS plug, and watch the countdown. Turn test mode off when you're satisfied.
+
+The shutdown logic, in short:
+
+- Only UPSes marked as powering this computer can trigger anything.
+- A limit is checked only while that UPS is on battery. If mains power returns during the countdown, the countdown is cancelled, unless the trigger was a forced shutdown (FSD) from the server.
+- The countdown window stays on top. **Postpone** adds the configured extension once. **Shut down now** (or **Sleep now** / **Hibernate now**) skips the rest of the countdown.
+
+### Credentials and `LOGIN`
+
+Read-only monitoring usually works without a username. To have the NUT primary wait for this computer during a forced shutdown, add a user in `upsd.users` with `upsmon secondary`, enter it in WinNUT-ng, and turn on **Register with the server as a powered client (LOGIN)**.
+
+### Encryption
+
+Turn on **Encrypt the connection (STARTTLS)** when `upsd` has `CERTFILE` configured. If the server uses a self-signed certificate, click **Test connection** and then **Trust this certificate**. This pins its SHA-256 fingerprint, and connections to a server that presents any other certificate are refused.
+
+### Files
+
+| What | Where |
+|---|---|
+| Settings | `%APPDATA%\WinNUT-ng\settings.json` |
+| Logs | `%LOCALAPPDATA%\WinNUT-ng\logs\` |
+
+Set the environment variable `WINNUTNG_HOME` to a folder to keep both settings and logs there instead. This is useful for a portable copy or for testing.
+
+### Command line
+
+| Option | Effect |
+|---|---|
+| `--minimized` | Start in the tray without showing the window. |
+| `--autostart` | Used by the "Start with Windows" entry. Same as `--minimized`. |
+
+Starting WinNUT-ng a second time brings the running copy to the front.
+
+## Building
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+```powershell
+dotnet build WinNutNg.slnx
+```
+
+```powershell
+dotnet test WinNutNg.slnx
+```
+
+```powershell
+dotnet run --project src/WinNutNg.App
+```
+
+To build a release and the MSI:
+
+```powershell
+dotnet publish src/WinNutNg.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o artifacts/publish/win-x64
+```
+
+```powershell
+dotnet build installer -c Release -p:Platform=x64
+```
+
+The MSI ends up in `installer/bin/x64/Release/`. CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) builds and tests every push. For a `v*` tag it also produces x64 and ARM64 MSIs and portable zips, and attaches them to a draft GitHub release.
+
+## Trying it without a UPS
+
+`tools/FakeUpsd` is a small simulated `upsd` with two UPSes: `ups` (an APC Back-UPS) and `rack` (an Eaton 5P).
+
+```powershell
+dotnet run --project tools/FakeUpsd -- --port 3493 --outage-after 20 --restore-after 90 --drain 2
+```
+
+In WinNUT-ng, add a UPS with host `127.0.0.1` and UPS name `ups`. While FakeUpsd runs, you can type these commands into its console:
+
+| Command | Effect |
+|---|---|
+| `ob` / `ol` | Switch to battery / back to mains |
+| `lb` | Raise the low-battery flag |
+| `fsd` | Send a forced shutdown |
+| `charge 25`, `load 60` | Set the battery charge or the load |
+| `stale` / `fresh` | Simulate the driver losing and regaining the UPS |
+| `drop` | Drop all client connections |
+| `quit` | Stop the server |
+
+Other options: `--user mon --password secret` requires credentials, and `--tls` serves STARTTLS with a throwaway certificate whose fingerprint is printed at startup.
+
+To keep your own settings out of the way while testing:
+
+```powershell
+$env:WINNUTNG_HOME = "$env:TEMP\winnut-ng-test"; dotnet run --project src/WinNutNg.App
+```
+
+## Project layout
+
+| Path | Contents |
+|---|---|
+| `src/WinNutNg.Nut` | Async NUT protocol client (`net10.0`, no Windows dependencies): commands, quoting, error codes, STARTTLS |
+| `src/WinNutNg.Core` | Monitoring loop and reconnect, snapshots and power estimates, event detection, shutdown policy and countdown, settings, 2.x import, power actions |
+| `src/WinNutNg.App` | WPF app (MVVM with CommunityToolkit.Mvvm): windows, gauges, tray icon, notifications, localisation |
+| `tests/` | xUnit tests for the protocol client and the core logic, run against an in-process fake NUT server |
+| `tools/FakeUpsd` | The simulated `upsd` described above |
+| `installer/` | WiX v5 MSI project |
+
+## Translations
+
+The source of truth for UI text is `src/WinNutNg.App/Resources/Source/strings.<culture>.json`, where `strings.en.json` is English. To add or fix a string:
+
+1. Edit the JSON files. Every language needs the same keys and the same `{0}` placeholders.
+2. Run `python tools/make_resx.py`. It checks the files and regenerates the `.resx` resources. CI fails if they're out of date.
+
+To add a language, copy `strings.en.json` to `strings.<culture>.json`, translate it, and add the culture to `Loc.AvailableLanguages` in `src/WinNutNg.App/Localization/Loc.cs`.
+
+## License
+
+GPL-3.0-or-later, like the original WinNUT and WinNUT-Client. See [LICENSE.txt](LICENSE.txt).

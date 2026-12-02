@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WinNutNg.App/WinNutNg.App.csproj" />
+    <Project Path="src/WinNutNg.Core/WinNutNg.Core.csproj" />
+    <Project Path="src/WinNutNg.Nut/WinNutNg.Nut.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WinNutNg.Core.Tests/WinNutNg.Core.Tests.csproj" />
+    <Project Path="tests/WinNutNg.Nut.Tests/WinNutNg.Nut.Tests.csproj" />
+    <Project Path="tests/WinNutNg.Testing/WinNutNg.Testing.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/FakeUpsd/FakeUpsd.csproj" />
+  </Folder>
+</Solution>

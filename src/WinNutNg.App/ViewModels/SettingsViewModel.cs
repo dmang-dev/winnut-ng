@@ -1,0 +1,348 @@
+using System.Collections.ObjectModel;
+using System.Security.Authentication;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.Logging;
+using WinNutNg.App.Localization;
+using WinNutNg.Core.Monitoring;
+using WinNutNg.Core.Platform;
+using WinNutNg.Core.Settings;
+using WinNutNg.Nut;
+
+namespace WinNutNg.App.ViewModels;
+
+public sealed record Choice<T>(T Value, string Label);
+
+/// <summary>Edits a private copy of the settings; nothing changes until the window is saved.</summary>
+public sealed partial class SettingsViewModel : ObservableObject
+{
+    public SettingsViewModel(AppSettings working)
+    {
+        Working = working;
+        foreach (var profile in working.Ups)
+        {
+            Profiles.Add(new UpsProfileViewModel(profile));
+        }
+
+        SelectedProfile = Profiles.FirstOrDefault();
+    }
+
+    public AppSettings Working { get; }
+
+    public ObservableCollection<UpsProfileViewModel> Profiles { get; } = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSelection))]
+    [NotifyCanExecuteChangedFor(nameof(RemoveProfileCommand), nameof(TestConnectionCommand), nameof(DiscoverCommand))]
+    private UpsProfileViewModel? _selectedProfile;
+
+    public bool HasSelection => SelectedProfile is not null;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(TestConnectionCommand), nameof(DiscoverCommand))]
+    private bool _isBusy;
+
+    [ObservableProperty]
+    private string? _testResult;
+
+    [ObservableProperty]
+    private bool? _testSucceeded;
+
+    /// <summary>Thumbprint of an untrusted certificate seen during the last test, offered for pinning.</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(TrustCertificateCommand))]
+    private string? _untrustedCertificate;
+
+    public ObservableCollection<string> DiscoveredUps { get; } = [];
+
+    public PowerSettings Power => Working.Power;
+
+    public DisplaySettings Display => Working.Display;
+
+    public GeneralSettings General => Working.General;
+
+    public LoggingSettings Logging => Working.Logging;
+
+    public UpdateSettings Updates => Working.Updates;
+
+    public IReadOnlyList<Choice<PowerAction>> PowerActions { get; } =
+    [
+        new(PowerAction.Shutdown, Loc.Get("PowerAction_Shutdown")),
+        new(PowerAction.Hibernate, Loc.Get("PowerAction_Hibernate")),
+        new(PowerAction.Sleep, Loc.Get("PowerAction_Sleep")),
+    ];
+
+    public IReadOnlyList<Choice<AppTheme>> Themes { get; } =
+    [
+        new(AppTheme.System, Loc.Get("Theme_System")),
+        new(AppTheme.Light, Loc.Get("Theme_Light")),
+        new(AppTheme.Dark, Loc.Get("Theme_Dark")),
+    ];
+
+    public IReadOnlyList<Choice<string>> Languages { get; } =
+        [new(string.Empty, Loc.Get("Language_System")), .. Loc.AvailableLanguages.Select(l => new Choice<string>(l.Culture, l.Name))];
+
+    public IReadOnlyList<Choice<LogLevel>> LogLevels { get; } =
+    [
+        new(LogLevel.Debug, Loc.Get("LogLevel_Debug")),
+        new(LogLevel.Information, Loc.Get("LogLevel_Information")),
+        new(LogLevel.Warning, Loc.Get("LogLevel_Warning")),
+        new(LogLevel.Error, Loc.Get("LogLevel_Error")),
+    ];
+
+    [RelayCommand]
+    public void AddProfile()
+    {
+        var vm = new UpsProfileViewModel(new UpsProfile { PowersThisComputer = Profiles.Count == 0 });
+        Profiles.Add(vm);
+        SelectedProfile = vm;
+    }
+
+    [RelayCommand(CanExecute = nameof(HasSelection))]
+    private void RemoveProfile()
+    {
+        if (SelectedProfile is null)
+        {
+            return;
+        }
+
+        var index = Profiles.IndexOf(SelectedProfile);
+        Profiles.Remove(SelectedProfile);
+        SelectedProfile = Profiles.Count == 0 ? null : Profiles[Math.Min(index, Profiles.Count - 1)];
+    }
+
+    private bool CanTalkToServer => SelectedProfile is not null && !IsBusy;
+
+    [RelayCommand(CanExecute = nameof(CanTalkToServer))]
+    private async Task TestConnectionAsync()
+    {
+        var profile = SelectedProfile!.Model;
+        IsBusy = true;
+        TestResult = Loc.Get("Test_Running");
+        TestSucceeded = null;
+        UntrustedCertificate = null;
+        var lines = new List<string>();
+        var ok = true;
+
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+            await using var client = await NutClient.ConnectAsync(profile.ToClientOptions(), cts.Token);
+            var version = await client.GetServerVersionAsync(cts.Token);
+            lines.Add("✓ " + Loc.Format("Test_Connected", version));
+            lines.Add(client.IsEncrypted
+                ? "✓ " + Loc.Format("Test_Tls", client.ServerCertificateSha256)
+                : "• " + Loc.Get("Test_Plain"));
+
+            var devices = await client.ListUpsAsync(cts.Token);
+            ReplaceDiscovered(devices);
+            if (devices.Any(d => d.Name == profile.UpsName))
+            {
+                lines.Add("✓ " + Loc.Format("Test_UpsFound", profile.UpsName));
+            }
+            else
+            {
+                ok = false;
+                lines.Add("✗ " + Loc.Format("Test_UpsMissing", profile.UpsName, string.Join(", ", devices.Select(d => d.Name))));
+            }
+
+            if (!string.IsNullOrEmpty(profile.Username) && ok)
+            {
+                try
+                {
+                    await client.AuthenticateAsync(profile.Username, profile.Password, cts.Token);
+                    await client.LoginAsync(profile.UpsName, cts.Token);
+                    lines.Add("✓ " + Loc.Format("Test_LoginOk", profile.Username));
+                }
+                catch (NutException ex)
+                {
+                    ok = false;
+                    lines.Add("✗ " + ErrorText.Describe(ex, profile));
+                }
+            }
+        }
+        catch (AuthenticationException ex)
+        {
+            ok = false;
+            lines.Add("✗ " + ErrorText.Describe(ex, profile));
+            UntrustedCertificate = await FetchCertificateThumbprintAsync(profile);
+            if (UntrustedCertificate is not null)
+            {
+                lines.Add(Loc.Format("Test_CertificateSeen", UntrustedCertificate));
+            }
+        }
+#pragma warning disable CA1031 // Reported to the user verbatim.
+        catch (Exception ex)
+#pragma warning restore CA1031
+        {
+            ok = false;
+            lines.Add("✗ " + ErrorText.Describe(ex, profile));
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+
+        TestSucceeded = ok;
+        TestResult = string.Join(Environment.NewLine, lines);
+    }
+
+    [RelayCommand(CanExecute = nameof(CanTalkToServer))]
+    private async Task DiscoverAsync()
+    {
+        var profile = SelectedProfile!.Model;
+        IsBusy = true;
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            await using var client = await NutClient.ConnectAsync(profile.ToClientOptions(), cts.Token);
+            var devices = await client.ListUpsAsync(cts.Token);
+            ReplaceDiscovered(devices);
+            TestSucceeded = devices.Count > 0;
+            TestResult = devices.Count == 0
+                ? Loc.Get("Discover_None")
+                : Loc.Format("Discover_Found", string.Join(Environment.NewLine, devices.Select(d =>
+                    string.IsNullOrEmpty(d.Description) ? "• " + d.Name : $"• {d.Name} — {d.Description}")));
+            if (devices.Count == 1 || (devices.Count > 0 && !devices.Any(d => d.Name == profile.UpsName)))
+            {
+                SelectedProfile!.UpsName = devices[0].Name;
+            }
+        }
+#pragma warning disable CA1031 // Reported to the user verbatim.
+        catch (Exception ex)
+#pragma warning restore CA1031
+        {
+            TestSucceeded = false;
+            TestResult = "✗ " + ErrorText.Describe(ex, profile);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private bool CanTrust => UntrustedCertificate is not null && SelectedProfile is not null;
+
+    [RelayCommand(CanExecute = nameof(CanTrust))]
+    private void TrustCertificate()
+    {
+        SelectedProfile!.PinnedCertificateSha256 = UntrustedCertificate;
+        UntrustedCertificate = null;
+        TestResult += Environment.NewLine + "✓ " + Loc.Get("Test_CertificatePinned");
+    }
+
+    /// <summary>Returns a message describing the first problem, or null when the settings can be saved.</summary>
+    public string? Validate()
+    {
+        foreach (var p in Profiles)
+        {
+            if (string.IsNullOrWhiteSpace(p.Host))
+            {
+                SelectedProfile = p;
+                return Loc.Get("Validate_HostRequired");
+            }
+
+            if (string.IsNullOrWhiteSpace(p.UpsName))
+            {
+                SelectedProfile = p;
+                return Loc.Get("Validate_UpsRequired");
+            }
+        }
+
+        return null;
+    }
+
+    public AppSettings Build()
+    {
+        Working.Ups = Profiles.Select(p => p.Model).ToList();
+        return Working.Normalize();
+    }
+
+    private void ReplaceDiscovered(IReadOnlyList<UpsDevice> devices)
+    {
+        DiscoveredUps.Clear();
+        foreach (var d in devices)
+        {
+            DiscoveredUps.Add(d.Name);
+        }
+    }
+
+    private static async Task<string?> FetchCertificateThumbprintAsync(UpsProfile profile)
+    {
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            await using var probe = await NutClient.ConnectAsync(
+                profile.ToClientOptions() with { AllowUntrustedCertificate = true }, cts.Token);
+            return probe.ServerCertificateSha256;
+        }
+#pragma warning disable CA1031 // Only a convenience; the real error was already reported.
+        catch (Exception)
+#pragma warning restore CA1031
+        {
+            return null;
+        }
+    }
+}
+
+/// <summary>Write-through wrapper so the list title updates while typing.</summary>
+public sealed class UpsProfileViewModel(UpsProfile model) : ObservableObject
+{
+    public UpsProfile Model { get; } = model;
+
+    public string Title => Model.Title;
+
+    public string DisplayName { get => Model.DisplayName; set => Set(Model.DisplayName, value, (m, v) => m.DisplayName = v); }
+
+    public string Host { get => Model.Host; set => Set(Model.Host, value, (m, v) => m.Host = v); }
+
+    public int Port { get => Model.Port; set => Set(Model.Port, value, (m, v) => m.Port = v); }
+
+    public string UpsName { get => Model.UpsName; set => Set(Model.UpsName, value, (m, v) => m.UpsName = v); }
+
+    public string? Username { get => Model.Username; set => Set(Model.Username, value, (m, v) => m.Username = string.IsNullOrWhiteSpace(v) ? null : v); }
+
+    public string? Password { get => Model.Password; set => Set(Model.Password, value, (m, v) => m.Password = v); }
+
+    public bool UseTls { get => Model.UseTls; set => Set(Model.UseTls, value, (m, v) => m.UseTls = v); }
+
+    public bool AllowUntrustedCertificate
+    {
+        get => Model.AllowUntrustedCertificate;
+        set => Set(Model.AllowUntrustedCertificate, value, (m, v) => m.AllowUntrustedCertificate = v);
+    }
+
+    public string? PinnedCertificateSha256
+    {
+        get => Model.PinnedCertificateSha256;
+        set => Set(Model.PinnedCertificateSha256, value, (m, v) => m.PinnedCertificateSha256 = string.IsNullOrWhiteSpace(v) ? null : v.Trim());
+    }
+
+    public double PollIntervalSeconds
+    {
+        get => Model.PollIntervalSeconds;
+        set => Set(Model.PollIntervalSeconds, value, (m, v) => m.PollIntervalSeconds = v);
+    }
+
+    public bool AutoReconnect { get => Model.AutoReconnect; set => Set(Model.AutoReconnect, value, (m, v) => m.AutoReconnect = v); }
+
+    public bool PowersThisComputer
+    {
+        get => Model.PowersThisComputer;
+        set => Set(Model.PowersThisComputer, value, (m, v) => m.PowersThisComputer = v);
+    }
+
+    public bool RegisterAsClient
+    {
+        get => Model.RegisterAsClient;
+        set => Set(Model.RegisterAsClient, value, (m, v) => m.RegisterAsClient = v);
+    }
+
+    private void Set<T>(T current, T value, Action<UpsProfile, T> apply, [System.Runtime.CompilerServices.CallerMemberName] string? name = null)
+    {
+        if (SetProperty(current, value, Model, apply, name))
+        {
+            OnPropertyChanged(nameof(Title));
+        }
+    }
+}

@@ -1,0 +1,27 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <!--
+    Builds WinNUT-ng-<version>-<platform>.msi from an already-published app folder:
+
+      dotnet publish src/WinNutNg.App -c Release -r win-x64 -o artifacts/publish/win-x64
+      dotnet build installer -c Release -p:Platform=x64 -p:PublishDir=../artifacts/publish/win-x64/
+
+    Not part of WinNutNg.slnx so that a plain `dotnet build` does not need the WiX SDK or a publish step.
+  -->
+  <PropertyGroup>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <PublishDir Condition="'$(PublishDir)' == ''">$(MSBuildThisFileDirectory)..\artifacts\publish\win-$(Platform.ToLowerInvariant())\</PublishDir>
+    <!-- MSI versions are numeric only: strip any pre-release suffix from the product version. -->
+    <ProductVersion Condition="'$(ProductVersion)' == ''">$([System.Text.RegularExpressions.Regex]::Match('$(Version)', '^\d+\.\d+\.\d+').Value)</ProductVersion>
+    <OutputName>WinNUT-ng-$(Version)-$(Platform.ToLowerInvariant())</OutputName>
+    <DefineConstants>PublishDir=$(PublishDir);ProductVersion=$(ProductVersion)</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Util.wixext" />
+  </ItemGroup>
+
+  <Target Name="CheckPublishDir" BeforeTargets="Build">
+    <Error Condition="!Exists('$(PublishDir)WinNUT-ng.exe')"
+           Text="No published app in $(PublishDir). Run dotnet publish first (see the comment at the top of this file)." />
+  </Target>
+</Project>

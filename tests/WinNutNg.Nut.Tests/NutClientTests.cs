@@ -1,0 +1,258 @@
+using System.Security.Authentication;
+using WinNutNg.Nut;
+using WinNutNg.Testing;
+
+namespace WinNutNg.Nut.Tests;
+
+public sealed class NutClientTests : IAsyncLifetime
+{
+    private readonly FakeNutServer _server = new();
+    private FakeUps _ups = null!;
+
+    public Task InitializeAsync()
+    {
+        _ups = _server.AddUps("ups", "Office UPS").WithTypicalVariables();
+        _server.AddUps("rack", "Rack \"B\" UPS").WithTypicalVariables("Smart-UPS 3000");
+        _server.Start();
+        return Task.CompletedTask;
+    }
+
+    public Task DisposeAsync() => _server.DisposeAsync().AsTask();
+
+    private NutClientOptions Options(Func<NutClientOptions, NutClientOptions>? tweak = null)
+    {
+        var o = new NutClientOptions { Host = "127.0.0.1", Port = _server.Port, CommandTimeout = TimeSpan.FromSeconds(2) };
+        return tweak is null ? o : tweak(o);
+    }
+
+    [Fact]
+    public async Task Reads_server_and_protocol_versions()
+    {
+        await using var client = await NutClient.ConnectAsync(Options());
+
+        Assert.StartsWith("Network UPS Tools upsd", await client.GetServerVersionAsync());
+        Assert.Equal("1.3", await client.GetProtocolVersionAsync());
+    }
+
+    [Fact]
+    public async Task Lists_ups_with_quoted_descriptions()
+    {
+        await using var client = await NutClient.ConnectAsync(Options());
+
+        var list = await client.ListUpsAsync();
+
+        Assert.Equal([new UpsDevice("rack", "Rack \"B\" UPS"), new UpsDevice("ups", "Office UPS")], list);
+    }
+
+    [Fact]
+    public async Task Lists_all_variables_in_one_round_trip()
+    {
+        _ups.Set("ups.id", "Cabinet \"A\" \\ shelf 2 – Ünïcødé");
+        await using var client = await NutClient.ConnectAsync(Options());
+
+        var vars = await client.ListVariablesAsync("ups");
+
+        Assert.Equal("100", vars["battery.charge"]);
+        Assert.Equal("OL CHRG", vars["ups.status"]);
+        Assert.Equal("Cabinet \"A\" \\ shelf 2 – Ünïcødé", vars["ups.id"]);
+        Assert.Single(_server.ReceivedCommands, c => c.StartsWith("LIST VAR", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task Gets_single_variable_and_description()
+    {
+        await using var client = await NutClient.ConnectAsync(Options());
+
+        Assert.Equal("27.3", await client.GetVariableAsync("ups", "battery.voltage"));
+        Assert.Equal("Battery voltage (V)", await client.GetVariableDescriptionAsync("ups", "battery.voltage"));
+        Assert.Equal("Rack \"B\" UPS", await client.GetUpsDescriptionAsync("rack"));
+    }
+
+    [Fact]
+    public async Task Server_errors_become_typed_exceptions_and_keep_connection_usable()
+    {
+        await using var client = await NutClient.ConnectAsync(Options());
+
+        var missing = await Assert.ThrowsAsync<NutException>(() => client.GetVariableAsync("ups", "no.such.var"));
+        var unknown = await Assert.ThrowsAsync<NutException>(() => client.ListVariablesAsync("nope"));
+
+        Assert.Equal(NutErrorCode.VarNotSupported, missing.Code);
+        Assert.Equal(NutErrorCode.UnknownUps, unknown.Code);
+        Assert.True(client.IsConnected);
+        Assert.Equal("100", await client.GetVariableAsync("ups", "battery.charge"));
+    }
+
+    [Fact]
+    public async Task Data_stale_is_reported()
+    {
+        _ups.DataStale = true;
+        await using var client = await NutClient.ConnectAsync(Options());
+
+        var ex = await Assert.ThrowsAsync<NutException>(() => client.ListVariablesAsync("ups"));
+
+        Assert.Equal(NutErrorCode.DataStale, ex.Code);
+    }
+
+    [Fact]
+    public async Task Authenticates_and_logs_in_with_password_containing_spaces_and_quotes()
+    {
+        _server.Username = "monuser";
+        _server.Password = "correct \"horse\" battery";
+        await using var client = await NutClient.ConnectAsync(Options());
+
+        await client.AuthenticateAsync("monuser", "correct \"horse\" battery");
+        await client.LoginAsync("ups");
+
+        Assert.Equal(1, await client.GetNumLoginsAsync("ups"));
+        Assert.Equal(["127.0.0.1"], await client.ListClientsAsync("ups"));
+    }
+
+    [Fact]
+    public async Task Wrong_password_is_access_denied_and_never_echoed()
+    {
+        _server.Username = "monuser";
+        _server.Password = "right";
+        await using var client = await NutClient.ConnectAsync(Options());
+
+        await client.AuthenticateAsync("monuser", "s3cret-wrong");
+        var ex = await Assert.ThrowsAsync<NutException>(() => client.LoginAsync("ups"));
+
+        Assert.Equal(NutErrorCode.AccessDenied, ex.Code);
+        Assert.DoesNotContain("s3cret", ex.ToString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Password_is_redacted_when_the_password_command_itself_fails()
+    {
+        await using var client = await NutClient.ConnectAsync(Options());
+        await client.AuthenticateAsync("u", "first");
+
+        var ex = await Assert.ThrowsAsync<NutException>(() => client.AuthenticateAsync("u2", "s3cret"));
+
+        // USERNAME fails first here (already set); check the PASSWORD path directly too.
+        Assert.Equal(NutErrorCode.AlreadySetUsername, ex.Code);
+        var direct = new NutException(NutErrorCode.AlreadySetPassword, "PASSWORD s3cret", "ERR ALREADY-SET-PASSWORD");
+        Assert.DoesNotContain("s3cret", direct.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Writes_variables_and_runs_commands_when_authorized()
+    {
+        _server.Username = "admin";
+        _server.Password = "pw";
+        await using var client = await NutClient.ConnectAsync(Options());
+        await client.AuthenticateAsync("admin", "pw");
+
+        await client.SetVariableAsync("ups", "battery.charge.low", "15");
+        await client.RunCommandAsync("ups", "beeper.disable");
+
+        Assert.Equal("15", _ups["battery.charge.low"]);
+        Assert.Equal(["beeper.disable"], _ups.ExecutedCommands);
+        Assert.Contains("beeper.disable", (await client.ListCommandsAsync("ups")).Select(c => c.Name));
+        Assert.Equal("15", (await client.ListWritableVariablesAsync("ups"))["battery.charge.low"]);
+    }
+
+    [Fact]
+    public async Task Unresponsive_server_times_out_and_marks_connection_broken()
+    {
+        _server.Unresponsive = true;
+        await using var client = await NutClient.ConnectAsync(Options(o => o with { CommandTimeout = TimeSpan.FromMilliseconds(300) }));
+
+        await Assert.ThrowsAsync<TimeoutException>(() => client.ListVariablesAsync("ups"));
+
+        Assert.False(client.IsConnected);
+        await Assert.ThrowsAsync<IOException>(() => client.GetServerVersionAsync());
+    }
+
+    [Fact]
+    public async Task Dropped_connection_surfaces_as_io_error()
+    {
+        await using var client = await NutClient.ConnectAsync(Options());
+        await client.GetServerVersionAsync();
+
+        _server.DropAllConnections();
+
+        await Assert.ThrowsAnyAsync<IOException>(() => client.ListVariablesAsync("ups"));
+        Assert.False(client.IsConnected);
+    }
+
+    [Fact]
+    public async Task Connect_to_closed_port_fails_fast()
+    {
+        var port = _server.Port;
+        await _server.DisposeAsync();
+
+        await Assert.ThrowsAnyAsync<Exception>(() =>
+            NutClient.ConnectAsync(new NutClientOptions { Host = "127.0.0.1", Port = port, ConnectTimeout = TimeSpan.FromSeconds(2) }));
+    }
+
+    [Fact]
+    public async Task Concurrent_callers_each_get_their_own_answer()
+    {
+        await using var client = await NutClient.ConnectAsync(Options());
+
+        var tasks = Enumerable.Range(0, 40).Select(i => i % 2 == 0
+            ? client.GetVariableAsync("ups", "battery.voltage")
+            : client.GetVariableAsync("rack", "ups.model"));
+        var results = await Task.WhenAll(tasks);
+
+        for (var i = 0; i < results.Length; i++)
+        {
+            Assert.Equal(i % 2 == 0 ? "27.3" : "Smart-UPS 3000", results[i]);
+        }
+    }
+
+    [Fact]
+    public async Task StartTls_with_untrusted_certificate_allowed_encrypts_the_session()
+    {
+        _server.Certificate = FakeNutServer.CreateSelfSignedCertificate();
+        await using var client = await NutClient.ConnectAsync(Options(o => o with
+        {
+            Tls = NutTlsMode.Required,
+            TlsServerName = "localhost",
+            AllowUntrustedCertificate = true,
+        }));
+
+        Assert.True(client.IsEncrypted);
+        Assert.NotNull(client.ServerCertificateSha256);
+        Assert.Equal("100", await client.GetVariableAsync("ups", "battery.charge"));
+    }
+
+    [Fact]
+    public async Task StartTls_accepts_a_pinned_self_signed_certificate()
+    {
+        _server.Certificate = FakeNutServer.CreateSelfSignedCertificate();
+        var pin = _server.Certificate.GetCertHashString(System.Security.Cryptography.HashAlgorithmName.SHA256);
+        var formatted = string.Join(':', Enumerable.Range(0, pin.Length / 2).Select(i => pin.Substring(i * 2, 2))).ToLowerInvariant();
+
+        await using var client = await NutClient.ConnectAsync(Options(o => o with
+        {
+            Tls = NutTlsMode.Required,
+            TlsServerName = "localhost",
+            PinnedCertificateSha256 = formatted,
+        }));
+
+        Assert.True(client.IsEncrypted);
+    }
+
+    [Fact]
+    public async Task StartTls_rejects_untrusted_certificate_by_default()
+    {
+        _server.Certificate = FakeNutServer.CreateSelfSignedCertificate();
+
+        await Assert.ThrowsAsync<AuthenticationException>(() => NutClient.ConnectAsync(Options(o => o with
+        {
+            Tls = NutTlsMode.Required,
+            TlsServerName = "localhost",
+        })));
+    }
+
+    [Fact]
+    public async Task StartTls_required_but_not_configured_on_server_fails()
+    {
+        var ex = await Assert.ThrowsAsync<NutException>(() =>
+            NutClient.ConnectAsync(Options(o => o with { Tls = NutTlsMode.Required })));
+
+        Assert.Equal(NutErrorCode.FeatureNotConfigured, ex.Code);
+    }
+}

@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About_Credits" xml:space="preserve">
+    <value>Основано на WinNUT (Gawindx) и WinNUT-Client (участники NUTDotNet). Свободное ПО по лицензии GNU GPL v3 или новее.</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Отслеживает состояние ИБП на сервере Network UPS Tools (NUT) и безопасно выключает этот компьютер до разрядки батареи.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>О программе WinNUT-ng</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Версия {0} · .NET {1}</value>
+  </data>
+  <data name="Action_About" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="Action_AddUps" xml:space="preserve">
+    <value>Добавить ИБП</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Action_CheckUpdates" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="Action_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Action_Connect" xml:space="preserve">
+    <value>Подключить</value>
+  </data>
+  <data name="Action_Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="Action_Disconnect" xml:space="preserve">
+    <value>Отключить</value>
+  </data>
+  <data name="Action_Discover" xml:space="preserve">
+    <value>Найти</value>
+  </data>
+  <data name="Action_Discover_Tip" xml:space="preserve">
+    <value>Запросить у сервера список ИБП</value>
+  </data>
+  <data name="Action_Dismiss" xml:space="preserve">
+    <value>Скрыть</value>
+  </data>
+  <data name="Action_Exit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="Action_Export" xml:space="preserve">
+    <value>Экспорт…</value>
+  </data>
+  <data name="Action_More" xml:space="preserve">
+    <value>Ещё</value>
+  </data>
+  <data name="Action_OpenLogs" xml:space="preserve">
+    <value>Открыть папку журналов</value>
+  </data>
+  <data name="Action_Reconnect" xml:space="preserve">
+    <value>Переподключить</value>
+  </data>
+  <data name="Action_ReconnectAll" xml:space="preserve">
+    <value>Переподключить все</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Action_Settings" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="Action_TestConnection" xml:space="preserve">
+    <value>Проверить подключение</value>
+  </data>
+  <data name="Action_TrustCertificate" xml:space="preserve">
+    <value>Доверять этому сертификату</value>
+  </data>
+  <data name="Action_Variables" xml:space="preserve">
+    <value>Переменные</value>
+  </data>
+  <data name="Action_Variables_Tip" xml:space="preserve">
+    <value>Все значения, которые сообщает ИБП</value>
+  </data>
+  <data name="Action_ViewRelease" xml:space="preserve">
+    <value>Открыть релиз</value>
+  </data>
+  <data name="Activity_Empty" xml:space="preserve">
+    <value>Событий пока не было.</value>
+  </data>
+  <data name="Card_Activity" xml:space="preserve">
+    <value>Последние события</value>
+  </data>
+  <data name="Card_Battery" xml:space="preserve">
+    <value>Батарея</value>
+  </data>
+  <data name="Card_Device" xml:space="preserve">
+    <value>Устройство</value>
+  </data>
+  <data name="Chip_Alarm" xml:space="preserve">
+    <value>Тревога</value>
+  </data>
+  <data name="Chip_Boosting" xml:space="preserve">
+    <value>Повышение напряжения</value>
+  </data>
+  <data name="Chip_Calibrating" xml:space="preserve">
+    <value>Калибровка</value>
+  </data>
+  <data name="Chip_Charging" xml:space="preserve">
+    <value>Зарядка</value>
+  </data>
+  <data name="Chip_Discharging" xml:space="preserve">
+    <value>Разрядка</value>
+  </data>
+  <data name="Chip_Eco" xml:space="preserve">
+    <value>Режим Eco</value>
+  </data>
+  <data name="Chip_Overloaded" xml:space="preserve">
+    <value>Перегрузка</value>
+  </data>
+  <data name="Chip_ReplaceBattery" xml:space="preserve">
+    <value>Замените батарею</value>
+  </data>
+  <data name="Chip_Testing" xml:space="preserve">
+    <value>Самотестирование</value>
+  </data>
+  <data name="Chip_Trimming" xml:space="preserve">
+    <value>Понижение напряжения</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Произошла ошибка: {0}
+
+WinNUT-ng продолжает работать и вести мониторинг. Подробности — в папке журналов:
+{1}</value>
+  </data>
+  <data name="Device_Firmware" xml:space="preserve">
+    <value>Микропрограмма</value>
+  </data>
+  <data name="Device_Manufacturer" xml:space="preserve">
+    <value>Производитель</value>
+  </data>
+  <data name="Device_Model" xml:space="preserve">
+    <value>Модель</value>
+  </data>
+  <data name="Device_PowerSource" xml:space="preserve">
+    <value>Измерение мощности</value>
+  </data>
+  <data name="Device_Registered" xml:space="preserve">
+    <value>Зарегистрированный клиент</value>
+  </data>
+  <data name="Device_Security" xml:space="preserve">
+    <value>Подключение</value>
+  </data>
+  <data name="Device_Serial" xml:space="preserve">
+    <value>Серийный номер</value>
+  </data>
+  <data name="Device_Server" xml:space="preserve">
+    <value>ИБП</value>
+  </data>
+  <data name="Device_Version" xml:space="preserve">
+    <value>Сервер NUT</value>
+  </data>
+  <data name="Discover_Found" xml:space="preserve">
+    <value>Сервер предоставляет:
+{0}</value>
+  </data>
+  <data name="Discover_None" xml:space="preserve">
+    <value>Сервер ответил, но не сообщил ни одного ИБП.</value>
+  </data>
+  <data name="Display_AutoScale" xml:space="preserve">
+    <value>Автоматический масштаб шкал</value>
+  </data>
+  <data name="Display_AutoScale_Help" xml:space="preserve">
+    <value>Используются номинальные напряжение и частота, сообщаемые ИБП, поэтому шкалы подходят и для сетей 120 В, и для 230 В. Отключите, чтобы задать диапазоны вручную.</value>
+  </data>
+  <data name="Display_Max" xml:space="preserve">
+    <value>Максимум</value>
+  </data>
+  <data name="Display_Min" xml:space="preserve">
+    <value>Минимум</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} ч {1:00} мин</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} мин {1:00} с</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} с</value>
+  </data>
+  <data name="Empty_Body" xml:space="preserve">
+    <value>Добавьте сервер NUT и ИБП, к которому подключён этот компьютер. WinNUT-ng будет следить за ним и безопасно выключит компьютер до разрядки батареи.</value>
+  </data>
+  <data name="Empty_Title" xml:space="preserve">
+    <value>ИБП ещё не настроен</value>
+  </data>
+  <data name="Event_ConnectFailed" xml:space="preserve">
+    <value>Не удалось подключиться: {0}</value>
+  </data>
+  <data name="Event_Connected" xml:space="preserve">
+    <value>Подключено ({0}).</value>
+  </data>
+  <data name="Event_ConnectionLost" xml:space="preserve">
+    <value>Соединение потеряно: {0}</value>
+  </data>
+  <data name="Event_Disconnected" xml:space="preserve">
+    <value>Отключено.</value>
+  </data>
+  <data name="Event_ExecuteFailed" xml:space="preserve">
+    <value>Не удалось выполнить действие с питанием: {0}</value>
+  </data>
+  <data name="Event_Executing" xml:space="preserve">
+    <value>Выполняется: {0}.</value>
+  </data>
+  <data name="Event_ForcedShutdown" xml:space="preserve">
+    <value>Сервер NUT приказал принудительно выключить питание (FSD).</value>
+  </data>
+  <data name="Event_LowBattery" xml:space="preserve">
+    <value>Низкий заряд батареи: осталось {0} % ({1}).</value>
+  </data>
+  <data name="Event_OnBattery" xml:space="preserve">
+    <value>Сбой питания: работа от батареи ({0} %, {1}).</value>
+  </data>
+  <data name="Event_OnLine" xml:space="preserve">
+    <value>Питание восстановлено. Работа от сети.</value>
+  </data>
+  <data name="Event_Overload" xml:space="preserve">
+    <value>ИБП перегружен.</value>
+  </data>
+  <data name="Event_Reconnected" xml:space="preserve">
+    <value>Соединение восстановлено.</value>
+  </data>
+  <data name="Event_ReplaceBattery" xml:space="preserve">
+    <value>ИБП сообщает, что батарею нужно заменить.</value>
+  </data>
+  <data name="Event_SettingsSaved" xml:space="preserve">
+    <value>Параметры сохранены.</value>
+  </data>
+  <data name="Event_ShutdownCancelled" xml:space="preserve">
+    <value>Питание восстановлено, выключение отменено.</value>
+  </data>
+  <data name="Event_ShutdownStarted" xml:space="preserve">
+    <value>Условие выключения выполнено, начат обратный отсчёт.</value>
+  </data>
+  <data name="Event_TestModeExecuted" xml:space="preserve">
+    <value>Тестовый режим: сейчас компьютер должен был бы {0}. Ничего не выполнено.</value>
+  </data>
+  <data name="Field_AllowUntrusted" xml:space="preserve">
+    <value>Принимать любой сертификат (шифрует, но не проверяет сервер)</value>
+  </data>
+  <data name="Field_AutoReconnect" xml:space="preserve">
+    <value>Автоматически подключаться заново при обрыве соединения</value>
+  </data>
+  <data name="Field_CredentialsHelp" xml:space="preserve">
+    <value>Имя пользователя и пароль необязательны для наблюдения за ИБП. Они нужны для регистрации в качестве клиента (см. ниже). Пароль хранится в зашифрованном виде и доступен только вашей учётной записи Windows.</value>
+  </data>
+  <data name="Field_DisplayName" xml:space="preserve">
+    <value>Отображаемое имя</value>
+  </data>
+  <data name="Field_Host" xml:space="preserve">
+    <value>Сервер</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+  <data name="Field_PinnedCertificate" xml:space="preserve">
+    <value>Доверенный сертификат (отпечаток SHA-256)</value>
+  </data>
+  <data name="Field_PinnedCertificate_Help" xml:space="preserve">
+    <value>Для самоподписанного сертификата upsd. Нажмите «Проверить подключение», чтобы получить его от сервера, затем «Доверять этому сертификату».</value>
+  </data>
+  <data name="Field_PollInterval" xml:space="preserve">
+    <value>Обновлять каждые</value>
+  </data>
+  <data name="Field_Port" xml:space="preserve">
+    <value>Порт</value>
+  </data>
+  <data name="Field_PowersThisComputer" xml:space="preserve">
+    <value>Этот ИБП питает данный компьютер</value>
+  </data>
+  <data name="Field_PowersThisComputer_Help" xml:space="preserve">
+    <value>Только эти ИБП могут вызвать выключение этого компьютера. Отключите для ИБП, за которыми нужно только наблюдать.</value>
+  </data>
+  <data name="Field_RegisterAsClient" xml:space="preserve">
+    <value>Зарегистрироваться на сервере как питаемый клиент (LOGIN)</value>
+  </data>
+  <data name="Field_RegisterAsClient_Help" xml:space="preserve">
+    <value>Требуются имя пользователя и пароль из upsd.users. Тогда основной сервер NUT будет ждать этот компьютер при принудительном выключении.</value>
+  </data>
+  <data name="Field_UpsName" xml:space="preserve">
+    <value>Имя ИБП</value>
+  </data>
+  <data name="Field_UseTls" xml:space="preserve">
+    <value>Шифровать соединение (STARTTLS)</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>Имя пользователя</value>
+  </data>
+  <data name="Gauge_BatteryCharge" xml:space="preserve">
+    <value>Заряд батареи</value>
+  </data>
+  <data name="Gauge_BatteryVoltage" xml:space="preserve">
+    <value>Напряжение батареи</value>
+  </data>
+  <data name="Gauge_InputFrequency" xml:space="preserve">
+    <value>Входная частота</value>
+  </data>
+  <data name="Gauge_InputVoltage" xml:space="preserve">
+    <value>Входное напряжение</value>
+  </data>
+  <data name="Gauge_Load" xml:space="preserve">
+    <value>Нагрузка</value>
+  </data>
+  <data name="Gauge_OutputVoltage" xml:space="preserve">
+    <value>Выходное напряжение</value>
+  </data>
+  <data name="General_CloseToTray" xml:space="preserve">
+    <value>При закрытии окна WinNUT-ng продолжает работать в области уведомлений</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="General_MinimizeToTray" xml:space="preserve">
+    <value>При сворачивании окно скрывается в область уведомлений</value>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>Показывать уведомления о событиях питания</value>
+  </data>
+  <data name="General_StartMinimized" xml:space="preserve">
+    <value>Запускать скрытым в области уведомлений</value>
+  </data>
+  <data name="General_StartWithWindows" xml:space="preserve">
+    <value>Запускать при входе в Windows</value>
+  </data>
+  <data name="General_Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Import_Prompt" xml:space="preserve">
+    <value>Найдены параметры WinNUT-Client 2.x ({0}).
+
+Импортировать их в WinNUT-ng? Учётные данные будут перенесены.</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Как в Windows</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>Обновлено: {0}</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>Отладка (всё)</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>Только ошибки</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>Обычная</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>Предупреждения и ошибки</value>
+  </data>
+  <data name="Logging_Help" xml:space="preserve">
+    <value>Файлы журнала хранятся 14 дней. Изменения параметров записи в файл вступят в силу после перезапуска.</value>
+  </data>
+  <data name="Logging_Level" xml:space="preserve">
+    <value>Детализация</value>
+  </data>
+  <data name="Logging_ToFile" xml:space="preserve">
+    <value>Вести журнал в файле</value>
+  </data>
+  <data name="Note_EstimatedFromVoltage" xml:space="preserve">
+    <value>Оценка по напряжению батареи</value>
+  </data>
+  <data name="PowerAction_Hibernate" xml:space="preserve">
+    <value>Гибернация</value>
+  </data>
+  <data name="PowerAction_Shutdown" xml:space="preserve">
+    <value>Завершение работы</value>
+  </data>
+  <data name="PowerAction_Sleep" xml:space="preserve">
+    <value>Спящий режим</value>
+  </data>
+  <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Оценка: номинальные ВА × нагрузка</value>
+  </data>
+  <data name="PowerMethod_NominalInputTimesLoad" xml:space="preserve">
+    <value>Оценка: номинальный вход × нагрузка</value>
+  </data>
+  <data name="PowerMethod_NominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Оценка: номинальные Вт × нагрузка</value>
+  </data>
+  <data name="PowerMethod_OutputCurrentTimesVoltage" xml:space="preserve">
+    <value>Оценка: выходной ток × напряжение</value>
+  </data>
+  <data name="PowerMethod_OutputRealPower" xml:space="preserve">
+    <value>Измерено (output.realpower)</value>
+  </data>
+  <data name="PowerMethod_Unavailable" xml:space="preserve">
+    <value>Не сообщается</value>
+  </data>
+  <data name="PowerMethod_UpsRealPower" xml:space="preserve">
+    <value>Измерено (ups.realpower)</value>
+  </data>
+  <data name="PowerVerb_Hibernate" xml:space="preserve">
+    <value>перейти в режим гибернации</value>
+  </data>
+  <data name="PowerVerb_Shutdown" xml:space="preserve">
+    <value>завершить работу</value>
+  </data>
+  <data name="PowerVerb_Sleep" xml:space="preserve">
+    <value>перейти в спящий режим</value>
+  </data>
+  <data name="Power_Action" xml:space="preserve">
+    <value>Действие</value>
+  </data>
+  <data name="Power_AllowExtension" xml:space="preserve">
+    <value>Разрешить однократную отсрочку на</value>
+  </data>
+  <data name="Power_ChargeFloor" xml:space="preserve">
+    <value>Заряд батареи не выше</value>
+  </data>
+  <data name="Power_Countdown" xml:space="preserve">
+    <value>Обратный отсчёт</value>
+  </data>
+  <data name="Power_ForceClose" xml:space="preserve">
+    <value>Закрывать приложения, не дожидаясь их</value>
+  </data>
+  <data name="Power_Immediate" xml:space="preserve">
+    <value>Выполнять сразу, без обратного отсчёта</value>
+  </data>
+  <data name="Power_LowBatteryFlag" xml:space="preserve">
+    <value>Сам ИБП сообщает о низком заряде батареи</value>
+  </data>
+  <data name="Power_RespectFsd" xml:space="preserve">
+    <value>Сервер NUT приказывает принудительно выключить питание (FSD)</value>
+  </data>
+  <data name="Power_RespectFsd_Help" xml:space="preserve">
+    <value>Отправляется основным сервером NUT перед отключением питания. Оставьте включённым, если не уверены, что это нужно отключить.</value>
+  </data>
+  <data name="Power_RuntimeFloor" xml:space="preserve">
+    <value>Оставшееся время работы не больше</value>
+  </data>
+  <data name="Power_TestMode" xml:space="preserve">
+    <value>Тестовый режим: выполнять обратный отсчёт, но не выключать компьютер</value>
+  </data>
+  <data name="Power_TestMode_Help" xml:space="preserve">
+    <value>Позволяет безопасно проверить пороговые значения, например отключив ИБП от сети.</value>
+  </data>
+  <data name="Power_When_Help" xml:space="preserve">
+    <value>Когда ИБП, питающий этот компьютер, работает от батареи, действовать при выполнении любого из условий:</value>
+  </data>
+  <data name="Reason_Charge" xml:space="preserve">
+    <value>{0} работает от батареи, заряд {1} % — не выше заданного предела {2} %.</value>
+  </data>
+  <data name="Reason_Fsd" xml:space="preserve">
+    <value>Сервер NUT приказал принудительно выключить питание для {0}.</value>
+  </data>
+  <data name="Reason_LowBattery" xml:space="preserve">
+    <value>{0} сообщает о низком заряде батареи ({1} %, осталось: {2}).</value>
+  </data>
+  <data name="Reason_Runtime" xml:space="preserve">
+    <value>{0} работает от батареи, осталось: {1} — не больше заданного предела {2}.</value>
+  </data>
+  <data name="Registration_No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="Registration_Yes" xml:space="preserve">
+    <value>Да (выполнен вход)</value>
+  </data>
+  <data name="Runtime_Remaining" xml:space="preserve">
+    <value>Осталось: {0}</value>
+  </data>
+  <data name="Runtime_RemainingEstimated" xml:space="preserve">
+    <value>Осталось примерно: {0} (оценка)</value>
+  </data>
+  <data name="Runtime_Unknown" xml:space="preserve">
+    <value>Время работы не сообщается</value>
+  </data>
+  <data name="Section_Appearance" xml:space="preserve">
+    <value>Внешний вид</value>
+  </data>
+  <data name="Section_Countdown" xml:space="preserve">
+    <value>Обратный отсчёт</value>
+  </data>
+  <data name="Section_Gauges" xml:space="preserve">
+    <value>Шкалы</value>
+  </data>
+  <data name="Section_Logging" xml:space="preserve">
+    <value>Журнал</value>
+  </data>
+  <data name="Section_Startup" xml:space="preserve">
+    <value>Запуск и окно</value>
+  </data>
+  <data name="Section_Testing" xml:space="preserve">
+    <value>Проверка</value>
+  </data>
+  <data name="Section_Tls" xml:space="preserve">
+    <value>Безопасность</value>
+  </data>
+  <data name="Section_Updates" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="Section_What" xml:space="preserve">
+    <value>Что делать</value>
+  </data>
+  <data name="Section_When" xml:space="preserve">
+    <value>Когда действовать</value>
+  </data>
+  <data name="Security_Plain" xml:space="preserve">
+    <value>Без шифрования</value>
+  </data>
+  <data name="Security_Tls" xml:space="preserve">
+    <value>Зашифровано (TLS)</value>
+  </data>
+  <data name="Settings_Add" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="Settings_AddUps" xml:space="preserve">
+    <value>Добавить ИБП</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Чтобы сменить язык, перезапустите WinNUT-ng.</value>
+  </data>
+  <data name="Settings_NoUps" xml:space="preserve">
+    <value>ИБП не настроен. Нажмите «Добавить», чтобы настроить.</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Settings_RemoveUps" xml:space="preserve">
+    <value>Удалить выбранный ИБП</value>
+  </data>
+  <data name="Settings_Tab_Connections" xml:space="preserve">
+    <value>ИБП</value>
+  </data>
+  <data name="Settings_Tab_Display" xml:space="preserve">
+    <value>Отображение</value>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>Общие</value>
+  </data>
+  <data name="Settings_Tab_Power" xml:space="preserve">
+    <value>Выключение</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Параметры WinNUT-ng</value>
+  </data>
+  <data name="Shutdown_Extend" xml:space="preserve">
+    <value>Отложить на {0}</value>
+  </data>
+  <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
+    <value>Компьютер перейдёт в режим гибернации</value>
+  </data>
+  <data name="Shutdown_Heading_Shutdown" xml:space="preserve">
+    <value>Компьютер будет выключен</value>
+  </data>
+  <data name="Shutdown_Heading_Sleep" xml:space="preserve">
+    <value>Компьютер перейдёт в спящий режим</value>
+  </data>
+  <data name="Shutdown_Now_Hibernate" xml:space="preserve">
+    <value>Гибернация сейчас</value>
+  </data>
+  <data name="Shutdown_Now_Shutdown" xml:space="preserve">
+    <value>Выключить сейчас</value>
+  </data>
+  <data name="Shutdown_Now_Sleep" xml:space="preserve">
+    <value>Спящий режим сейчас</value>
+  </data>
+  <data name="Shutdown_SaveWork" xml:space="preserve">
+    <value>Сохраните свою работу. Обратный отсчёт остановится сам, если питание от сети восстановится.</value>
+  </data>
+  <data name="Shutdown_TestModeBanner" xml:space="preserve">
+    <value>Тестовый режим включён: по окончании обратного отсчёта ничего не произойдёт.</value>
+  </data>
+  <data name="Shutdown_TestModeDone" xml:space="preserve">
+    <value>Тестовый режим: обратный отсчёт завершён. В обычном режиме действие было бы выполнено сейчас.</value>
+  </data>
+  <data name="State_Connecting" xml:space="preserve">
+    <value>Подключение…</value>
+  </data>
+  <data name="State_Disconnected" xml:space="preserve">
+    <value>Отключено</value>
+  </data>
+  <data name="State_Faulted" xml:space="preserve">
+    <value>Сбой подключения</value>
+  </data>
+  <data name="State_Reconnecting" xml:space="preserve">
+    <value>Переподключение…</value>
+  </data>
+  <data name="Status_Bypass" xml:space="preserve">
+    <value>Работа в обход</value>
+  </data>
+  <data name="Status_ForcedShutdown" xml:space="preserve">
+    <value>Принудительное выключение</value>
+  </data>
+  <data name="Status_LowBattery" xml:space="preserve">
+    <value>Низкий заряд батареи</value>
+  </data>
+  <data name="Status_Off" xml:space="preserve">
+    <value>Выход отключён</value>
+  </data>
+  <data name="Status_OnBattery" xml:space="preserve">
+    <value>От батареи</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>От сети</value>
+  </data>
+  <data name="Status_Stale" xml:space="preserve">
+    <value>Данные устарели</value>
+  </data>
+  <data name="Status_Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Test_CertificatePinned" xml:space="preserve">
+    <value>Сертификат закреплён. Сохраните, чтобы оставить его.</value>
+  </data>
+  <data name="Test_CertificateSeen" xml:space="preserve">
+    <value>Сервер предъявил сертификат SHA-256 {0}.</value>
+  </data>
+  <data name="Test_Connected" xml:space="preserve">
+    <value>Подключено: {0}</value>
+  </data>
+  <data name="Test_LoginOk" xml:space="preserve">
+    <value>Выполнен вход как {0}.</value>
+  </data>
+  <data name="Test_Plain" xml:space="preserve">
+    <value>Соединение не зашифровано.</value>
+  </data>
+  <data name="Test_Running" xml:space="preserve">
+    <value>Проверка…</value>
+  </data>
+  <data name="Test_Tls" xml:space="preserve">
+    <value>Зашифровано по TLS (сертификат SHA-256 {0}).</value>
+  </data>
+  <data name="Test_UpsFound" xml:space="preserve">
+    <value>ИБП «{0}» найден.</value>
+  </data>
+  <data name="Test_UpsMissing" xml:space="preserve">
+    <value>ИБП с именем «{0}» нет. На сервере: {1}</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Как в Windows</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Открыть WinNUT-ng</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>с</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Доступна версия WinNUT-ng {0}.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Не удалось проверить обновления: {0}</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>У вас последняя версия ({0}).</value>
+  </data>
+  <data name="Updates_CheckOnStartup" xml:space="preserve">
+    <value>Проверять новые версии при запуске WinNUT-ng</value>
+  </data>
+  <data name="Updates_Prereleases" xml:space="preserve">
+    <value>Включать предварительные версии</value>
+  </data>
+  <data name="Validate_HostRequired" xml:space="preserve">
+    <value>Для каждого ИБП нужен адрес сервера.</value>
+  </data>
+  <data name="Validate_UpsRequired" xml:space="preserve">
+    <value>Для каждого ИБП нужно имя (список можно получить кнопкой «Найти»).</value>
+  </data>
+  <data name="Variables_Copy_Tip" xml:space="preserve">
+    <value>Копировать выбранные строки (или все) как текст с табуляцией</value>
+  </data>
+  <data name="Variables_Count" xml:space="preserve">
+    <value>Переменных: {0}</value>
+  </data>
+  <data name="Variables_Description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Variables_Descriptions_Tip" xml:space="preserve">
+    <value>Перезагрузить описания с сервера</value>
+  </data>
+  <data name="Variables_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Variables_Title" xml:space="preserve">
+    <value>Переменные — {0}</value>
+  </data>
+  <data name="Variables_Value" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+</root>

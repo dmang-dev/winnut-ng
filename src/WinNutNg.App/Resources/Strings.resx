@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About_Credits" xml:space="preserve">
+    <value>Based on WinNUT by Gawindx and WinNUT-Client by the NUTDotNet contributors. Free software under the GNU GPL v3 or later.</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Monitors UPSes on a Network UPS Tools (NUT) server and shuts this computer down safely before the battery runs out.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>About WinNUT-ng</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version {0} · .NET {1}</value>
+  </data>
+  <data name="Action_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Action_AddUps" xml:space="preserve">
+    <value>Add a UPS</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Action_CheckUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Action_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Action_Connect" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="Action_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Action_Disconnect" xml:space="preserve">
+    <value>Disconnect</value>
+  </data>
+  <data name="Action_Discover" xml:space="preserve">
+    <value>Discover</value>
+  </data>
+  <data name="Action_Discover_Tip" xml:space="preserve">
+    <value>Ask the server which UPSes it serves</value>
+  </data>
+  <data name="Action_Dismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+  <data name="Action_Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Action_Export" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="Action_More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Action_OpenLogs" xml:space="preserve">
+    <value>Open log folder</value>
+  </data>
+  <data name="Action_Reconnect" xml:space="preserve">
+    <value>Reconnect</value>
+  </data>
+  <data name="Action_ReconnectAll" xml:space="preserve">
+    <value>Reconnect all</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Action_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Action_TestConnection" xml:space="preserve">
+    <value>Test connection</value>
+  </data>
+  <data name="Action_TrustCertificate" xml:space="preserve">
+    <value>Trust this certificate</value>
+  </data>
+  <data name="Action_Variables" xml:space="preserve">
+    <value>Variables</value>
+  </data>
+  <data name="Action_Variables_Tip" xml:space="preserve">
+    <value>Every value the UPS reports</value>
+  </data>
+  <data name="Action_ViewRelease" xml:space="preserve">
+    <value>View release</value>
+  </data>
+  <data name="Activity_Empty" xml:space="preserve">
+    <value>Nothing has happened yet.</value>
+  </data>
+  <data name="Card_Activity" xml:space="preserve">
+    <value>Recent events</value>
+  </data>
+  <data name="Card_Battery" xml:space="preserve">
+    <value>Battery</value>
+  </data>
+  <data name="Card_Device" xml:space="preserve">
+    <value>Device</value>
+  </data>
+  <data name="Chip_Alarm" xml:space="preserve">
+    <value>Alarm</value>
+  </data>
+  <data name="Chip_Boosting" xml:space="preserve">
+    <value>Boosting voltage</value>
+  </data>
+  <data name="Chip_Calibrating" xml:space="preserve">
+    <value>Calibrating</value>
+  </data>
+  <data name="Chip_Charging" xml:space="preserve">
+    <value>Charging</value>
+  </data>
+  <data name="Chip_Discharging" xml:space="preserve">
+    <value>Discharging</value>
+  </data>
+  <data name="Chip_Eco" xml:space="preserve">
+    <value>Eco mode</value>
+  </data>
+  <data name="Chip_Overloaded" xml:space="preserve">
+    <value>Overloaded</value>
+  </data>
+  <data name="Chip_ReplaceBattery" xml:space="preserve">
+    <value>Replace battery</value>
+  </data>
+  <data name="Chip_Testing" xml:space="preserve">
+    <value>Self-test</value>
+  </data>
+  <data name="Chip_Trimming" xml:space="preserve">
+    <value>Trimming voltage</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Something went wrong: {0}
+
+WinNUT-ng keeps running and monitoring. Details are in the log folder:
+{1}</value>
+  </data>
+  <data name="Device_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="Device_Manufacturer" xml:space="preserve">
+    <value>Manufacturer</value>
+  </data>
+  <data name="Device_Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Device_PowerSource" xml:space="preserve">
+    <value>Power reading</value>
+  </data>
+  <data name="Device_Registered" xml:space="preserve">
+    <value>Registered client</value>
+  </data>
+  <data name="Device_Security" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="Device_Serial" xml:space="preserve">
+    <value>Serial number</value>
+  </data>
+  <data name="Device_Server" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Device_Version" xml:space="preserve">
+    <value>NUT server</value>
+  </data>
+  <data name="Discover_Found" xml:space="preserve">
+    <value>The server serves:
+{0}</value>
+  </data>
+  <data name="Discover_None" xml:space="preserve">
+    <value>The server answered but lists no UPS.</value>
+  </data>
+  <data name="Display_AutoScale" xml:space="preserve">
+    <value>Scale gauges automatically</value>
+  </data>
+  <data name="Display_AutoScale_Help" xml:space="preserve">
+    <value>Uses the nominal voltage and frequency the UPS reports, so 120 V and 230 V installations both read well. Turn off to set ranges by hand.</value>
+  </data>
+  <data name="Display_Max" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="Display_Min" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} h {1:00} min</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} min {1:00} s</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Empty_Body" xml:space="preserve">
+    <value>Add the NUT server and UPS this computer is plugged into. WinNUT-ng will watch it and shut down safely before the battery runs out.</value>
+  </data>
+  <data name="Empty_Title" xml:space="preserve">
+    <value>No UPS configured yet</value>
+  </data>
+  <data name="Event_ConnectFailed" xml:space="preserve">
+    <value>Could not connect: {0}</value>
+  </data>
+  <data name="Event_Connected" xml:space="preserve">
+    <value>Connected ({0}).</value>
+  </data>
+  <data name="Event_ConnectionLost" xml:space="preserve">
+    <value>Connection lost: {0}</value>
+  </data>
+  <data name="Event_Disconnected" xml:space="preserve">
+    <value>Disconnected.</value>
+  </data>
+  <data name="Event_ExecuteFailed" xml:space="preserve">
+    <value>The power action failed: {0}</value>
+  </data>
+  <data name="Event_Executing" xml:space="preserve">
+    <value>{0} now.</value>
+  </data>
+  <data name="Event_ForcedShutdown" xml:space="preserve">
+    <value>The NUT server ordered a forced shutdown (FSD).</value>
+  </data>
+  <data name="Event_LowBattery" xml:space="preserve">
+    <value>Battery low: {0} % left ({1}).</value>
+  </data>
+  <data name="Event_OnBattery" xml:space="preserve">
+    <value>Power failure: running on battery ({0} %, {1}).</value>
+  </data>
+  <data name="Event_OnLine" xml:space="preserve">
+    <value>Power restored. Running on mains again.</value>
+  </data>
+  <data name="Event_Overload" xml:space="preserve">
+    <value>The UPS is overloaded.</value>
+  </data>
+  <data name="Event_Reconnected" xml:space="preserve">
+    <value>Connection restored.</value>
+  </data>
+  <data name="Event_ReplaceBattery" xml:space="preserve">
+    <value>The UPS reports that its battery needs replacing.</value>
+  </data>
+  <data name="Event_SettingsSaved" xml:space="preserve">
+    <value>Settings saved.</value>
+  </data>
+  <data name="Event_ShutdownCancelled" xml:space="preserve">
+    <value>Power restored; the shutdown was cancelled.</value>
+  </data>
+  <data name="Event_ShutdownStarted" xml:space="preserve">
+    <value>Shutdown condition reached; countdown started.</value>
+  </data>
+  <data name="Event_TestModeExecuted" xml:space="preserve">
+    <value>Test mode: the computer would {0} now. Nothing was done.</value>
+  </data>
+  <data name="Field_AllowUntrusted" xml:space="preserve">
+    <value>Accept any certificate (encrypts, but does not verify the server)</value>
+  </data>
+  <data name="Field_AutoReconnect" xml:space="preserve">
+    <value>Reconnect automatically when the connection drops</value>
+  </data>
+  <data name="Field_CredentialsHelp" xml:space="preserve">
+    <value>Username and password are optional for watching a UPS. They are needed to register as a client (see below). The password is stored encrypted for your Windows account only.</value>
+  </data>
+  <data name="Field_DisplayName" xml:space="preserve">
+    <value>Display name</value>
+  </data>
+  <data name="Field_Host" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Field_PinnedCertificate" xml:space="preserve">
+    <value>Trusted certificate (SHA-256 thumbprint)</value>
+  </data>
+  <data name="Field_PinnedCertificate_Help" xml:space="preserve">
+    <value>For a self-signed upsd certificate. Use "Test connection" to read it from the server, then "Trust this certificate".</value>
+  </data>
+  <data name="Field_PollInterval" xml:space="preserve">
+    <value>Refresh every</value>
+  </data>
+  <data name="Field_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Field_PowersThisComputer" xml:space="preserve">
+    <value>This computer is powered by this UPS</value>
+  </data>
+  <data name="Field_PowersThisComputer_Help" xml:space="preserve">
+    <value>Only these UPSes can trigger a shutdown of this computer. Turn off for UPSes you only want to watch.</value>
+  </data>
+  <data name="Field_RegisterAsClient" xml:space="preserve">
+    <value>Register with the server as a powered client (LOGIN)</value>
+  </data>
+  <data name="Field_RegisterAsClient_Help" xml:space="preserve">
+    <value>Needs a username and password from upsd.users. The NUT primary then waits for this computer during a forced shutdown.</value>
+  </data>
+  <data name="Field_UpsName" xml:space="preserve">
+    <value>UPS name</value>
+  </data>
+  <data name="Field_UseTls" xml:space="preserve">
+    <value>Encrypt the connection (STARTTLS)</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Gauge_BatteryCharge" xml:space="preserve">
+    <value>Battery charge</value>
+  </data>
+  <data name="Gauge_BatteryVoltage" xml:space="preserve">
+    <value>Battery voltage</value>
+  </data>
+  <data name="Gauge_InputFrequency" xml:space="preserve">
+    <value>Input frequency</value>
+  </data>
+  <data name="Gauge_InputVoltage" xml:space="preserve">
+    <value>Input voltage</value>
+  </data>
+  <data name="Gauge_Load" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="Gauge_OutputVoltage" xml:space="preserve">
+    <value>Output voltage</value>
+  </data>
+  <data name="General_CloseToTray" xml:space="preserve">
+    <value>Closing the window keeps WinNUT-ng running in the notification area</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="General_MinimizeToTray" xml:space="preserve">
+    <value>Minimizing hides the window to the notification area</value>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>Show notifications for power events</value>
+  </data>
+  <data name="General_StartMinimized" xml:space="preserve">
+    <value>Start hidden in the notification area</value>
+  </data>
+  <data name="General_StartWithWindows" xml:space="preserve">
+    <value>Start when I sign in to Windows</value>
+  </data>
+  <data name="General_Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Import_Prompt" xml:space="preserve">
+    <value>Settings from WinNUT-Client 2.x were found ({0}).
+
+Import them into WinNUT-ng? Your credentials are carried over.</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Windows default</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>Updated {0}</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>Debug (everything)</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>Errors only</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>Warnings and errors</value>
+  </data>
+  <data name="Logging_Help" xml:space="preserve">
+    <value>Log files are kept for 14 days. Changes to file logging take effect after a restart.</value>
+  </data>
+  <data name="Logging_Level" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="Logging_ToFile" xml:space="preserve">
+    <value>Write a log file</value>
+  </data>
+  <data name="Note_EstimatedFromVoltage" xml:space="preserve">
+    <value>Estimated from battery voltage</value>
+  </data>
+  <data name="PowerAction_Hibernate" xml:space="preserve">
+    <value>Hibernate</value>
+  </data>
+  <data name="PowerAction_Shutdown" xml:space="preserve">
+    <value>Shut down</value>
+  </data>
+  <data name="PowerAction_Sleep" xml:space="preserve">
+    <value>Sleep</value>
+  </data>
+  <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Estimated from rated VA × load</value>
+  </data>
+  <data name="PowerMethod_NominalInputTimesLoad" xml:space="preserve">
+    <value>Estimated from rated input × load</value>
+  </data>
+  <data name="PowerMethod_NominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Estimated from rated watts × load</value>
+  </data>
+  <data name="PowerMethod_OutputCurrentTimesVoltage" xml:space="preserve">
+    <value>Estimated from output current × voltage</value>
+  </data>
+  <data name="PowerMethod_OutputRealPower" xml:space="preserve">
+    <value>Measured (output.realpower)</value>
+  </data>
+  <data name="PowerMethod_Unavailable" xml:space="preserve">
+    <value>Not reported</value>
+  </data>
+  <data name="PowerMethod_UpsRealPower" xml:space="preserve">
+    <value>Measured (ups.realpower)</value>
+  </data>
+  <data name="PowerVerb_Hibernate" xml:space="preserve">
+    <value>hibernate</value>
+  </data>
+  <data name="PowerVerb_Shutdown" xml:space="preserve">
+    <value>shut down</value>
+  </data>
+  <data name="PowerVerb_Sleep" xml:space="preserve">
+    <value>go to sleep</value>
+  </data>
+  <data name="Power_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Power_AllowExtension" xml:space="preserve">
+    <value>Allow postponing once by</value>
+  </data>
+  <data name="Power_ChargeFloor" xml:space="preserve">
+    <value>Battery charge is at or below</value>
+  </data>
+  <data name="Power_Countdown" xml:space="preserve">
+    <value>Count down for</value>
+  </data>
+  <data name="Power_ForceClose" xml:space="preserve">
+    <value>Close applications without waiting for them</value>
+  </data>
+  <data name="Power_Immediate" xml:space="preserve">
+    <value>Act immediately, without a countdown</value>
+  </data>
+  <data name="Power_LowBatteryFlag" xml:space="preserve">
+    <value>The UPS itself reports low battery</value>
+  </data>
+  <data name="Power_RespectFsd" xml:space="preserve">
+    <value>The NUT server orders a forced shutdown (FSD)</value>
+  </data>
+  <data name="Power_RespectFsd_Help" xml:space="preserve">
+    <value>Sent by the NUT primary when it is about to cut power. Leave on unless you know you need it off.</value>
+  </data>
+  <data name="Power_RuntimeFloor" xml:space="preserve">
+    <value>Remaining runtime is at or below</value>
+  </data>
+  <data name="Power_TestMode" xml:space="preserve">
+    <value>Test mode: go through the countdown but never actually shut down</value>
+  </data>
+  <data name="Power_TestMode_Help" xml:space="preserve">
+    <value>Use this to check your thresholds safely, for example by pulling the UPS plug.</value>
+  </data>
+  <data name="Power_When_Help" xml:space="preserve">
+    <value>While a UPS that powers this computer is on battery, act when any of these is true:</value>
+  </data>
+  <data name="Reason_Charge" xml:space="preserve">
+    <value>{0} is on battery and the charge is {1} %, at or below your limit of {2} %.</value>
+  </data>
+  <data name="Reason_Fsd" xml:space="preserve">
+    <value>The NUT server ordered a forced shutdown for {0}.</value>
+  </data>
+  <data name="Reason_LowBattery" xml:space="preserve">
+    <value>{0} reports low battery ({1} %, {2} left).</value>
+  </data>
+  <data name="Reason_Runtime" xml:space="preserve">
+    <value>{0} is on battery with {1} left, at or below your limit of {2}.</value>
+  </data>
+  <data name="Registration_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Registration_Yes" xml:space="preserve">
+    <value>Yes (logged in)</value>
+  </data>
+  <data name="Runtime_Remaining" xml:space="preserve">
+    <value>{0} remaining</value>
+  </data>
+  <data name="Runtime_RemainingEstimated" xml:space="preserve">
+    <value>About {0} remaining (estimated)</value>
+  </data>
+  <data name="Runtime_Unknown" xml:space="preserve">
+    <value>Runtime not reported</value>
+  </data>
+  <data name="Section_Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Section_Countdown" xml:space="preserve">
+    <value>Countdown</value>
+  </data>
+  <data name="Section_Gauges" xml:space="preserve">
+    <value>Gauges</value>
+  </data>
+  <data name="Section_Logging" xml:space="preserve">
+    <value>Logging</value>
+  </data>
+  <data name="Section_Startup" xml:space="preserve">
+    <value>Startup and window</value>
+  </data>
+  <data name="Section_Testing" xml:space="preserve">
+    <value>Testing</value>
+  </data>
+  <data name="Section_Tls" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Section_Updates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Section_What" xml:space="preserve">
+    <value>What to do</value>
+  </data>
+  <data name="Section_When" xml:space="preserve">
+    <value>When to act</value>
+  </data>
+  <data name="Security_Plain" xml:space="preserve">
+    <value>Unencrypted</value>
+  </data>
+  <data name="Security_Tls" xml:space="preserve">
+    <value>Encrypted (TLS)</value>
+  </data>
+  <data name="Settings_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Settings_AddUps" xml:space="preserve">
+    <value>Add a UPS</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Restart WinNUT-ng to switch the language.</value>
+  </data>
+  <data name="Settings_NoUps" xml:space="preserve">
+    <value>No UPS configured. Use Add to set one up.</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Settings_RemoveUps" xml:space="preserve">
+    <value>Remove the selected UPS</value>
+  </data>
+  <data name="Settings_Tab_Connections" xml:space="preserve">
+    <value>UPSes</value>
+  </data>
+  <data name="Settings_Tab_Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Settings_Tab_Power" xml:space="preserve">
+    <value>Shutdown</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>WinNUT-ng settings</value>
+  </data>
+  <data name="Shutdown_Extend" xml:space="preserve">
+    <value>Postpone {0}</value>
+  </data>
+  <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
+    <value>This computer will hibernate</value>
+  </data>
+  <data name="Shutdown_Heading_Shutdown" xml:space="preserve">
+    <value>This computer will shut down</value>
+  </data>
+  <data name="Shutdown_Heading_Sleep" xml:space="preserve">
+    <value>This computer will go to sleep</value>
+  </data>
+  <data name="Shutdown_Now_Hibernate" xml:space="preserve">
+    <value>Hibernate now</value>
+  </data>
+  <data name="Shutdown_Now_Shutdown" xml:space="preserve">
+    <value>Shut down now</value>
+  </data>
+  <data name="Shutdown_Now_Sleep" xml:space="preserve">
+    <value>Sleep now</value>
+  </data>
+  <data name="Shutdown_SaveWork" xml:space="preserve">
+    <value>Save your work. The countdown stops by itself if mains power returns.</value>
+  </data>
+  <data name="Shutdown_TestModeBanner" xml:space="preserve">
+    <value>Test mode is on: nothing will actually happen when the countdown ends.</value>
+  </data>
+  <data name="Shutdown_TestModeDone" xml:space="preserve">
+    <value>Test mode: the countdown finished. A real run would have acted now.</value>
+  </data>
+  <data name="State_Connecting" xml:space="preserve">
+    <value>Connecting…</value>
+  </data>
+  <data name="State_Disconnected" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="State_Faulted" xml:space="preserve">
+    <value>Connection failed</value>
+  </data>
+  <data name="State_Reconnecting" xml:space="preserve">
+    <value>Reconnecting…</value>
+  </data>
+  <data name="Status_Bypass" xml:space="preserve">
+    <value>On bypass</value>
+  </data>
+  <data name="Status_ForcedShutdown" xml:space="preserve">
+    <value>Forced shutdown</value>
+  </data>
+  <data name="Status_LowBattery" xml:space="preserve">
+    <value>Battery low</value>
+  </data>
+  <data name="Status_Off" xml:space="preserve">
+    <value>Output off</value>
+  </data>
+  <data name="Status_OnBattery" xml:space="preserve">
+    <value>On battery</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Status_Stale" xml:space="preserve">
+    <value>Data stale</value>
+  </data>
+  <data name="Status_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Test_CertificatePinned" xml:space="preserve">
+    <value>Certificate pinned. Save to keep it.</value>
+  </data>
+  <data name="Test_CertificateSeen" xml:space="preserve">
+    <value>The server presented certificate SHA-256 {0}.</value>
+  </data>
+  <data name="Test_Connected" xml:space="preserve">
+    <value>Connected: {0}</value>
+  </data>
+  <data name="Test_LoginOk" xml:space="preserve">
+    <value>Logged in as {0}.</value>
+  </data>
+  <data name="Test_Plain" xml:space="preserve">
+    <value>Connection is not encrypted.</value>
+  </data>
+  <data name="Test_Running" xml:space="preserve">
+    <value>Testing…</value>
+  </data>
+  <data name="Test_Tls" xml:space="preserve">
+    <value>Encrypted with TLS (certificate SHA-256 {0}).</value>
+  </data>
+  <data name="Test_UpsFound" xml:space="preserve">
+    <value>UPS '{0}' found.</value>
+  </data>
+  <data name="Test_UpsMissing" xml:space="preserve">
+    <value>No UPS named '{0}'. The server has: {1}</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Follow Windows</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Open WinNUT-ng</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>WinNUT-ng {0} is available.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Could not check for updates: {0}</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>You have the latest version ({0}).</value>
+  </data>
+  <data name="Updates_CheckOnStartup" xml:space="preserve">
+    <value>Check for new versions when WinNUT-ng starts</value>
+  </data>
+  <data name="Updates_Prereleases" xml:space="preserve">
+    <value>Include pre-releases</value>
+  </data>
+  <data name="Validate_HostRequired" xml:space="preserve">
+    <value>Every UPS needs a server address.</value>
+  </data>
+  <data name="Validate_UpsRequired" xml:space="preserve">
+    <value>Every UPS needs a UPS name (use Discover to list them).</value>
+  </data>
+  <data name="Variables_Copy_Tip" xml:space="preserve">
+    <value>Copy the selected rows (or all) as tab-separated text</value>
+  </data>
+  <data name="Variables_Count" xml:space="preserve">
+    <value>{0} variables</value>
+  </data>
+  <data name="Variables_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Variables_Descriptions_Tip" xml:space="preserve">
+    <value>Reload descriptions from the server</value>
+  </data>
+  <data name="Variables_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Variables_Title" xml:space="preserve">
+    <value>Variables — {0}</value>
+  </data>
+  <data name="Variables_Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+</root>

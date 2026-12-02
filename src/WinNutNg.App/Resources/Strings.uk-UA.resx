@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About_Credits" xml:space="preserve">
+    <value>Засновано на WinNUT від Gawindx і WinNUT-Client від учасників NUTDotNet. Вільне програмне забезпечення за ліцензією GNU GPL v3 або новішої.</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Стежить за ДБЖ на сервері Network UPS Tools (NUT) і безпечно вимикає цей комп’ютер, поки батарея не розрядилася.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Про WinNUT-ng</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Версія {0} · .NET {1}</value>
+  </data>
+  <data name="Action_About" xml:space="preserve">
+    <value>Про програму</value>
+  </data>
+  <data name="Action_AddUps" xml:space="preserve">
+    <value>Додати ДБЖ</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="Action_CheckUpdates" xml:space="preserve">
+    <value>Перевірити оновлення</value>
+  </data>
+  <data name="Action_Close" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="Action_Connect" xml:space="preserve">
+    <value>Підключитися</value>
+  </data>
+  <data name="Action_Copy" xml:space="preserve">
+    <value>Копіювати</value>
+  </data>
+  <data name="Action_Disconnect" xml:space="preserve">
+    <value>Відключитися</value>
+  </data>
+  <data name="Action_Discover" xml:space="preserve">
+    <value>Знайти</value>
+  </data>
+  <data name="Action_Discover_Tip" xml:space="preserve">
+    <value>Запитати в сервера, які ДБЖ він обслуговує</value>
+  </data>
+  <data name="Action_Dismiss" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="Action_Exit" xml:space="preserve">
+    <value>Вийти</value>
+  </data>
+  <data name="Action_Export" xml:space="preserve">
+    <value>Експортувати…</value>
+  </data>
+  <data name="Action_More" xml:space="preserve">
+    <value>Ще</value>
+  </data>
+  <data name="Action_OpenLogs" xml:space="preserve">
+    <value>Відкрити теку журналів</value>
+  </data>
+  <data name="Action_Reconnect" xml:space="preserve">
+    <value>Підключитися знову</value>
+  </data>
+  <data name="Action_ReconnectAll" xml:space="preserve">
+    <value>Підключити всі знову</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>Зберегти</value>
+  </data>
+  <data name="Action_Settings" xml:space="preserve">
+    <value>Налаштування</value>
+  </data>
+  <data name="Action_TestConnection" xml:space="preserve">
+    <value>Перевірити підключення</value>
+  </data>
+  <data name="Action_TrustCertificate" xml:space="preserve">
+    <value>Довіряти цьому сертифікату</value>
+  </data>
+  <data name="Action_Variables" xml:space="preserve">
+    <value>Змінні</value>
+  </data>
+  <data name="Action_Variables_Tip" xml:space="preserve">
+    <value>Усі значення, які повідомляє ДБЖ</value>
+  </data>
+  <data name="Action_ViewRelease" xml:space="preserve">
+    <value>Переглянути випуск</value>
+  </data>
+  <data name="Activity_Empty" xml:space="preserve">
+    <value>Подій ще не було.</value>
+  </data>
+  <data name="Card_Activity" xml:space="preserve">
+    <value>Останні події</value>
+  </data>
+  <data name="Card_Battery" xml:space="preserve">
+    <value>Батарея</value>
+  </data>
+  <data name="Card_Device" xml:space="preserve">
+    <value>Пристрій</value>
+  </data>
+  <data name="Chip_Alarm" xml:space="preserve">
+    <value>Тривога</value>
+  </data>
+  <data name="Chip_Boosting" xml:space="preserve">
+    <value>Підвищення напруги</value>
+  </data>
+  <data name="Chip_Calibrating" xml:space="preserve">
+    <value>Калібрування</value>
+  </data>
+  <data name="Chip_Charging" xml:space="preserve">
+    <value>Заряджання</value>
+  </data>
+  <data name="Chip_Discharging" xml:space="preserve">
+    <value>Розряджання</value>
+  </data>
+  <data name="Chip_Eco" xml:space="preserve">
+    <value>Режим Eco</value>
+  </data>
+  <data name="Chip_Overloaded" xml:space="preserve">
+    <value>Перевантаження</value>
+  </data>
+  <data name="Chip_ReplaceBattery" xml:space="preserve">
+    <value>Замініть батарею</value>
+  </data>
+  <data name="Chip_Testing" xml:space="preserve">
+    <value>Самотестування</value>
+  </data>
+  <data name="Chip_Trimming" xml:space="preserve">
+    <value>Зниження напруги</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Щось пішло не так: {0}
+
+WinNUT-ng продовжує працювати й стежити. Подробиці — в теці журналів:
+{1}</value>
+  </data>
+  <data name="Device_Firmware" xml:space="preserve">
+    <value>Мікропрограма</value>
+  </data>
+  <data name="Device_Manufacturer" xml:space="preserve">
+    <value>Виробник</value>
+  </data>
+  <data name="Device_Model" xml:space="preserve">
+    <value>Модель</value>
+  </data>
+  <data name="Device_PowerSource" xml:space="preserve">
+    <value>Показання потужності</value>
+  </data>
+  <data name="Device_Registered" xml:space="preserve">
+    <value>Зареєстрований клієнт</value>
+  </data>
+  <data name="Device_Security" xml:space="preserve">
+    <value>Підключення</value>
+  </data>
+  <data name="Device_Serial" xml:space="preserve">
+    <value>Серійний номер</value>
+  </data>
+  <data name="Device_Server" xml:space="preserve">
+    <value>ДБЖ</value>
+  </data>
+  <data name="Device_Version" xml:space="preserve">
+    <value>Сервер NUT</value>
+  </data>
+  <data name="Discover_Found" xml:space="preserve">
+    <value>Сервер обслуговує:
+{0}</value>
+  </data>
+  <data name="Discover_None" xml:space="preserve">
+    <value>Сервер відповів, але не повідомив жодного ДБЖ.</value>
+  </data>
+  <data name="Display_AutoScale" xml:space="preserve">
+    <value>Автоматично масштабувати шкали</value>
+  </data>
+  <data name="Display_AutoScale_Help" xml:space="preserve">
+    <value>Використовує номінальні напругу й частоту, які повідомляє ДБЖ, тож шкали коректні і для мереж 120 В, і для 230 В. Вимкніть, щоб задати діапазони вручну.</value>
+  </data>
+  <data name="Display_Max" xml:space="preserve">
+    <value>Максимум</value>
+  </data>
+  <data name="Display_Min" xml:space="preserve">
+    <value>Мінімум</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} год {1:00} хв</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} хв {1:00} с</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} с</value>
+  </data>
+  <data name="Empty_Body" xml:space="preserve">
+    <value>Додайте сервер NUT і ДБЖ, до якого підключено цей комп’ютер. WinNUT-ng стежитиме за ним і безпечно вимкне комп’ютер, поки батарея не розрядилася.</value>
+  </data>
+  <data name="Empty_Title" xml:space="preserve">
+    <value>ДБЖ ще не налаштовано</value>
+  </data>
+  <data name="Event_ConnectFailed" xml:space="preserve">
+    <value>Не вдалося підключитися: {0}</value>
+  </data>
+  <data name="Event_Connected" xml:space="preserve">
+    <value>Підключено ({0}).</value>
+  </data>
+  <data name="Event_ConnectionLost" xml:space="preserve">
+    <value>Підключення втрачено: {0}</value>
+  </data>
+  <data name="Event_Disconnected" xml:space="preserve">
+    <value>Відключено.</value>
+  </data>
+  <data name="Event_ExecuteFailed" xml:space="preserve">
+    <value>Не вдалося виконати дію з живленням: {0}</value>
+  </data>
+  <data name="Event_Executing" xml:space="preserve">
+    <value>Виконується: {0}.</value>
+  </data>
+  <data name="Event_ForcedShutdown" xml:space="preserve">
+    <value>Сервер NUT наказав примусове вимкнення (FSD).</value>
+  </data>
+  <data name="Event_LowBattery" xml:space="preserve">
+    <value>Низький заряд батареї: залишилось {0} % ({1}).</value>
+  </data>
+  <data name="Event_OnBattery" xml:space="preserve">
+    <value>Збій живлення: робота від батареї ({0} %, {1}).</value>
+  </data>
+  <data name="Event_OnLine" xml:space="preserve">
+    <value>Живлення відновлено. Знову працює від мережі.</value>
+  </data>
+  <data name="Event_Overload" xml:space="preserve">
+    <value>ДБЖ перевантажено.</value>
+  </data>
+  <data name="Event_Reconnected" xml:space="preserve">
+    <value>Підключення відновлено.</value>
+  </data>
+  <data name="Event_ReplaceBattery" xml:space="preserve">
+    <value>ДБЖ повідомляє, що батарею потрібно замінити.</value>
+  </data>
+  <data name="Event_SettingsSaved" xml:space="preserve">
+    <value>Налаштування збережено.</value>
+  </data>
+  <data name="Event_ShutdownCancelled" xml:space="preserve">
+    <value>Живлення відновлено; вимкнення скасовано.</value>
+  </data>
+  <data name="Event_ShutdownStarted" xml:space="preserve">
+    <value>Умову вимкнення досягнуто; відлік розпочато.</value>
+  </data>
+  <data name="Event_TestModeExecuted" xml:space="preserve">
+    <value>Тестовий режим: зараз комп’ютер було б {0}. Нічого не виконано.</value>
+  </data>
+  <data name="Field_AllowUntrusted" xml:space="preserve">
+    <value>Приймати будь-який сертифікат (шифрує, але не перевіряє сервер)</value>
+  </data>
+  <data name="Field_AutoReconnect" xml:space="preserve">
+    <value>Автоматично підключатися знову після розриву з’єднання</value>
+  </data>
+  <data name="Field_CredentialsHelp" xml:space="preserve">
+    <value>Ім’я користувача й пароль необов’язкові для стеження за ДБЖ. Вони потрібні для реєстрації клієнта (див. нижче). Пароль зберігається в зашифрованому вигляді лише для вашого облікового запису Windows.</value>
+  </data>
+  <data name="Field_DisplayName" xml:space="preserve">
+    <value>Відображуване ім’я</value>
+  </data>
+  <data name="Field_Host" xml:space="preserve">
+    <value>Сервер</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+  <data name="Field_PinnedCertificate" xml:space="preserve">
+    <value>Довірений сертифікат (відбиток SHA-256)</value>
+  </data>
+  <data name="Field_PinnedCertificate_Help" xml:space="preserve">
+    <value>Для самопідписаного сертифіката upsd. Натисніть «Перевірити підключення», щоб отримати його від сервера, а потім «Довіряти цьому сертифікату».</value>
+  </data>
+  <data name="Field_PollInterval" xml:space="preserve">
+    <value>Оновлювати кожні</value>
+  </data>
+  <data name="Field_Port" xml:space="preserve">
+    <value>Порт</value>
+  </data>
+  <data name="Field_PowersThisComputer" xml:space="preserve">
+    <value>Цей комп’ютер живиться від цього ДБЖ</value>
+  </data>
+  <data name="Field_PowersThisComputer_Help" xml:space="preserve">
+    <value>Лише ці ДБЖ можуть спричинити вимкнення цього комп’ютера. Вимкніть для ДБЖ, за якими потрібно лише стежити.</value>
+  </data>
+  <data name="Field_RegisterAsClient" xml:space="preserve">
+    <value>Зареєструватися на сервері як живлений клієнт (LOGIN)</value>
+  </data>
+  <data name="Field_RegisterAsClient_Help" xml:space="preserve">
+    <value>Потрібні ім’я користувача й пароль із upsd.users. Тоді головний сервер NUT чекатиме на цей комп’ютер під час примусового вимкнення.</value>
+  </data>
+  <data name="Field_UpsName" xml:space="preserve">
+    <value>Назва ДБЖ</value>
+  </data>
+  <data name="Field_UseTls" xml:space="preserve">
+    <value>Шифрувати підключення (STARTTLS)</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>Ім’я користувача</value>
+  </data>
+  <data name="Gauge_BatteryCharge" xml:space="preserve">
+    <value>Заряд батареї</value>
+  </data>
+  <data name="Gauge_BatteryVoltage" xml:space="preserve">
+    <value>Напруга батареї</value>
+  </data>
+  <data name="Gauge_InputFrequency" xml:space="preserve">
+    <value>Вхідна частота</value>
+  </data>
+  <data name="Gauge_InputVoltage" xml:space="preserve">
+    <value>Вхідна напруга</value>
+  </data>
+  <data name="Gauge_Load" xml:space="preserve">
+    <value>Навантаження</value>
+  </data>
+  <data name="Gauge_OutputVoltage" xml:space="preserve">
+    <value>Вихідна напруга</value>
+  </data>
+  <data name="General_CloseToTray" xml:space="preserve">
+    <value>Закриття вікна залишає WinNUT-ng працювати в області сповіщень</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>Мова</value>
+  </data>
+  <data name="General_MinimizeToTray" xml:space="preserve">
+    <value>Згортання приховує вікно в область сповіщень</value>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>Показувати сповіщення про події живлення</value>
+  </data>
+  <data name="General_StartMinimized" xml:space="preserve">
+    <value>Запускати приховано в області сповіщень</value>
+  </data>
+  <data name="General_StartWithWindows" xml:space="preserve">
+    <value>Запускати під час входу в Windows</value>
+  </data>
+  <data name="General_Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Import_Prompt" xml:space="preserve">
+    <value>Знайдено налаштування WinNUT-Client 2.x ({0}).
+
+Імпортувати їх у WinNUT-ng? Облікові дані буде перенесено.</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Як у Windows</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>Оновлено: {0}</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>Налагодження (усе)</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>Лише помилки</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>Звичайна</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>Попередження й помилки</value>
+  </data>
+  <data name="Logging_Help" xml:space="preserve">
+    <value>Файли журналу зберігаються 14 днів. Зміни ведення журналу у файл набудуть чинності після перезапуску.</value>
+  </data>
+  <data name="Logging_Level" xml:space="preserve">
+    <value>Деталізація</value>
+  </data>
+  <data name="Logging_ToFile" xml:space="preserve">
+    <value>Записувати журнал у файл</value>
+  </data>
+  <data name="Note_EstimatedFromVoltage" xml:space="preserve">
+    <value>Оцінено за напругою батареї</value>
+  </data>
+  <data name="PowerAction_Hibernate" xml:space="preserve">
+    <value>Гібернація</value>
+  </data>
+  <data name="PowerAction_Shutdown" xml:space="preserve">
+    <value>Вимкнути</value>
+  </data>
+  <data name="PowerAction_Sleep" xml:space="preserve">
+    <value>Сон</value>
+  </data>
+  <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Оцінено: номінальні ВА × навантаження</value>
+  </data>
+  <data name="PowerMethod_NominalInputTimesLoad" xml:space="preserve">
+    <value>Оцінено: номінальний вхід × навантаження</value>
+  </data>
+  <data name="PowerMethod_NominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Оцінено: номінальні Вт × навантаження</value>
+  </data>
+  <data name="PowerMethod_OutputCurrentTimesVoltage" xml:space="preserve">
+    <value>Оцінено: вихідний струм × напруга</value>
+  </data>
+  <data name="PowerMethod_OutputRealPower" xml:space="preserve">
+    <value>Виміряно (output.realpower)</value>
+  </data>
+  <data name="PowerMethod_Unavailable" xml:space="preserve">
+    <value>Не повідомляється</value>
+  </data>
+  <data name="PowerMethod_UpsRealPower" xml:space="preserve">
+    <value>Виміряно (ups.realpower)</value>
+  </data>
+  <data name="PowerVerb_Hibernate" xml:space="preserve">
+    <value>переведено в режим гібернації</value>
+  </data>
+  <data name="PowerVerb_Shutdown" xml:space="preserve">
+    <value>вимкнено</value>
+  </data>
+  <data name="PowerVerb_Sleep" xml:space="preserve">
+    <value>переведено в режим сну</value>
+  </data>
+  <data name="Power_Action" xml:space="preserve">
+    <value>Дія</value>
+  </data>
+  <data name="Power_AllowExtension" xml:space="preserve">
+    <value>Дозволити відкласти один раз на</value>
+  </data>
+  <data name="Power_ChargeFloor" xml:space="preserve">
+    <value>Заряд батареї не вищий за</value>
+  </data>
+  <data name="Power_Countdown" xml:space="preserve">
+    <value>Відлік триває</value>
+  </data>
+  <data name="Power_ForceClose" xml:space="preserve">
+    <value>Закривати програми, не чекаючи на них</value>
+  </data>
+  <data name="Power_Immediate" xml:space="preserve">
+    <value>Діяти негайно, без відліку</value>
+  </data>
+  <data name="Power_LowBatteryFlag" xml:space="preserve">
+    <value>Сам ДБЖ повідомляє про низький заряд батареї</value>
+  </data>
+  <data name="Power_RespectFsd" xml:space="preserve">
+    <value>Сервер NUT наказує примусове вимкнення (FSD)</value>
+  </data>
+  <data name="Power_RespectFsd_Help" xml:space="preserve">
+    <value>Надсилається головним сервером NUT перед відключенням живлення. Залишайте ввімкненим, якщо не впевнені, що потрібно вимкнути.</value>
+  </data>
+  <data name="Power_RuntimeFloor" xml:space="preserve">
+    <value>Час роботи, що залишився, не більший за</value>
+  </data>
+  <data name="Power_TestMode" xml:space="preserve">
+    <value>Тестовий режим: виконати відлік, але нічого не вимикати</value>
+  </data>
+  <data name="Power_TestMode_Help" xml:space="preserve">
+    <value>Дозволяє безпечно перевірити пороги, наприклад, висмикнувши вилку ДБЖ.</value>
+  </data>
+  <data name="Power_When_Help" xml:space="preserve">
+    <value>Поки ДБЖ, що живить цей комп’ютер, працює від батареї, діяти, якщо виконується будь-яка з умов:</value>
+  </data>
+  <data name="Reason_Charge" xml:space="preserve">
+    <value>{0} працює від батареї, заряд {1} % не вищий за ваш поріг {2} %.</value>
+  </data>
+  <data name="Reason_Fsd" xml:space="preserve">
+    <value>Сервер NUT наказав примусове вимкнення для {0}.</value>
+  </data>
+  <data name="Reason_LowBattery" xml:space="preserve">
+    <value>{0} повідомляє про низький заряд батареї ({1} %, залишилось {2}).</value>
+  </data>
+  <data name="Reason_Runtime" xml:space="preserve">
+    <value>{0} працює від батареї, залишилось {1}, що не більше за ваш поріг {2}.</value>
+  </data>
+  <data name="Registration_No" xml:space="preserve">
+    <value>Ні</value>
+  </data>
+  <data name="Registration_Yes" xml:space="preserve">
+    <value>Так (виконано вхід)</value>
+  </data>
+  <data name="Runtime_Remaining" xml:space="preserve">
+    <value>Залишилось: {0}</value>
+  </data>
+  <data name="Runtime_RemainingEstimated" xml:space="preserve">
+    <value>Залишилось приблизно: {0} (оцінка)</value>
+  </data>
+  <data name="Runtime_Unknown" xml:space="preserve">
+    <value>Час роботи не повідомляється</value>
+  </data>
+  <data name="Section_Appearance" xml:space="preserve">
+    <value>Вигляд</value>
+  </data>
+  <data name="Section_Countdown" xml:space="preserve">
+    <value>Відлік</value>
+  </data>
+  <data name="Section_Gauges" xml:space="preserve">
+    <value>Шкали</value>
+  </data>
+  <data name="Section_Logging" xml:space="preserve">
+    <value>Журналювання</value>
+  </data>
+  <data name="Section_Startup" xml:space="preserve">
+    <value>Запуск і вікно</value>
+  </data>
+  <data name="Section_Testing" xml:space="preserve">
+    <value>Тестування</value>
+  </data>
+  <data name="Section_Tls" xml:space="preserve">
+    <value>Безпека</value>
+  </data>
+  <data name="Section_Updates" xml:space="preserve">
+    <value>Оновлення</value>
+  </data>
+  <data name="Section_What" xml:space="preserve">
+    <value>Що робити</value>
+  </data>
+  <data name="Section_When" xml:space="preserve">
+    <value>Коли діяти</value>
+  </data>
+  <data name="Security_Plain" xml:space="preserve">
+    <value>Без шифрування</value>
+  </data>
+  <data name="Security_Tls" xml:space="preserve">
+    <value>Зашифровано (TLS)</value>
+  </data>
+  <data name="Settings_Add" xml:space="preserve">
+    <value>Додати</value>
+  </data>
+  <data name="Settings_AddUps" xml:space="preserve">
+    <value>Додати ДБЖ</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Перезапустіть WinNUT-ng, щоб змінити мову.</value>
+  </data>
+  <data name="Settings_NoUps" xml:space="preserve">
+    <value>ДБЖ не налаштовано. Натисніть «Додати», щоб налаштувати.</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="Settings_RemoveUps" xml:space="preserve">
+    <value>Видалити вибраний ДБЖ</value>
+  </data>
+  <data name="Settings_Tab_Connections" xml:space="preserve">
+    <value>ДБЖ</value>
+  </data>
+  <data name="Settings_Tab_Display" xml:space="preserve">
+    <value>Відображення</value>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>Загальні</value>
+  </data>
+  <data name="Settings_Tab_Power" xml:space="preserve">
+    <value>Вимкнення</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Налаштування WinNUT-ng</value>
+  </data>
+  <data name="Shutdown_Extend" xml:space="preserve">
+    <value>Відкласти на {0}</value>
+  </data>
+  <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
+    <value>Комп’ютер перейде в режим гібернації</value>
+  </data>
+  <data name="Shutdown_Heading_Shutdown" xml:space="preserve">
+    <value>Комп’ютер буде вимкнено</value>
+  </data>
+  <data name="Shutdown_Heading_Sleep" xml:space="preserve">
+    <value>Комп’ютер перейде в режим сну</value>
+  </data>
+  <data name="Shutdown_Now_Hibernate" xml:space="preserve">
+    <value>Гібернація зараз</value>
+  </data>
+  <data name="Shutdown_Now_Shutdown" xml:space="preserve">
+    <value>Вимкнути зараз</value>
+  </data>
+  <data name="Shutdown_Now_Sleep" xml:space="preserve">
+    <value>Сон зараз</value>
+  </data>
+  <data name="Shutdown_SaveWork" xml:space="preserve">
+    <value>Збережіть свою роботу. Відлік зупиниться сам, якщо живлення від мережі відновиться.</value>
+  </data>
+  <data name="Shutdown_TestModeBanner" xml:space="preserve">
+    <value>Тестовий режим увімкнено: після завершення відліку нічого не станеться.</value>
+  </data>
+  <data name="Shutdown_TestModeDone" xml:space="preserve">
+    <value>Тестовий режим: відлік завершено. У робочому режимі дію було б виконано зараз.</value>
+  </data>
+  <data name="State_Connecting" xml:space="preserve">
+    <value>Підключення…</value>
+  </data>
+  <data name="State_Disconnected" xml:space="preserve">
+    <value>Відключено</value>
+  </data>
+  <data name="State_Faulted" xml:space="preserve">
+    <value>Помилка підключення</value>
+  </data>
+  <data name="State_Reconnecting" xml:space="preserve">
+    <value>Повторне підключення…</value>
+  </data>
+  <data name="Status_Bypass" xml:space="preserve">
+    <value>Байпас</value>
+  </data>
+  <data name="Status_ForcedShutdown" xml:space="preserve">
+    <value>Примусове вимкнення</value>
+  </data>
+  <data name="Status_LowBattery" xml:space="preserve">
+    <value>Низький заряд батареї</value>
+  </data>
+  <data name="Status_Off" xml:space="preserve">
+    <value>Вихід вимкнено</value>
+  </data>
+  <data name="Status_OnBattery" xml:space="preserve">
+    <value>Від батареї</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>Від мережі</value>
+  </data>
+  <data name="Status_Stale" xml:space="preserve">
+    <value>Дані застаріли</value>
+  </data>
+  <data name="Status_Unknown" xml:space="preserve">
+    <value>Невідомо</value>
+  </data>
+  <data name="Test_CertificatePinned" xml:space="preserve">
+    <value>Сертифікат закріплено. Збережіть, щоб зберегти його.</value>
+  </data>
+  <data name="Test_CertificateSeen" xml:space="preserve">
+    <value>Сервер надав сертифікат SHA-256 {0}.</value>
+  </data>
+  <data name="Test_Connected" xml:space="preserve">
+    <value>Підключено: {0}</value>
+  </data>
+  <data name="Test_LoginOk" xml:space="preserve">
+    <value>Вхід виконано як {0}.</value>
+  </data>
+  <data name="Test_Plain" xml:space="preserve">
+    <value>Підключення не зашифровано.</value>
+  </data>
+  <data name="Test_Running" xml:space="preserve">
+    <value>Перевірка…</value>
+  </data>
+  <data name="Test_Tls" xml:space="preserve">
+    <value>Зашифровано за допомогою TLS (сертифікат SHA-256 {0}).</value>
+  </data>
+  <data name="Test_UpsFound" xml:space="preserve">
+    <value>ДБЖ «{0}» знайдено.</value>
+  </data>
+  <data name="Test_UpsMissing" xml:space="preserve">
+    <value>ДБЖ з назвою «{0}» немає. На сервері є: {1}</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Темна</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Світла</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Як у Windows</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Відкрити WinNUT-ng</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>секунд</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Доступна WinNUT-ng {0}.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Не вдалося перевірити оновлення: {0}</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>У вас остання версія ({0}).</value>
+  </data>
+  <data name="Updates_CheckOnStartup" xml:space="preserve">
+    <value>Перевіряти нові версії під час запуску WinNUT-ng</value>
+  </data>
+  <data name="Updates_Prereleases" xml:space="preserve">
+    <value>Включати попередні випуски</value>
+  </data>
+  <data name="Validate_HostRequired" xml:space="preserve">
+    <value>Для кожного ДБЖ потрібна адреса сервера.</value>
+  </data>
+  <data name="Validate_UpsRequired" xml:space="preserve">
+    <value>Для кожного ДБЖ потрібна назва (скористайтеся «Знайти», щоб переглянути список).</value>
+  </data>
+  <data name="Variables_Copy_Tip" xml:space="preserve">
+    <value>Копіювати вибрані рядки (або всі) як текст із табуляціями</value>
+  </data>
+  <data name="Variables_Count" xml:space="preserve">
+    <value>Змінних: {0}</value>
+  </data>
+  <data name="Variables_Description" xml:space="preserve">
+    <value>Опис</value>
+  </data>
+  <data name="Variables_Descriptions_Tip" xml:space="preserve">
+    <value>Перезавантажити описи із сервера</value>
+  </data>
+  <data name="Variables_Name" xml:space="preserve">
+    <value>Назва</value>
+  </data>
+  <data name="Variables_Title" xml:space="preserve">
+    <value>Змінні — {0}</value>
+  </data>
+  <data name="Variables_Value" xml:space="preserve">
+    <value>Значення</value>
+  </data>
+</root>

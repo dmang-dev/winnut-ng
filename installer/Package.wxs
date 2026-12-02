@@ -1,0 +1,45 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- UpgradeCode must never change: it is what lets a newer MSI replace an older install. -->
+  <Package Name="WinNUT-ng"
+           Manufacturer="NUTDotNet"
+           Version="$(ProductVersion)"
+           UpgradeCode="6B0F3C2E-4D1A-4E7B-9A55-2C8F1D7E3B90"
+           Scope="perMachine"
+           Compressed="yes">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of WinNUT-ng is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="WinNutIcon" SourceFile="..\src\WinNutNg.App\Assets\WinNut.ico" />
+    <Property Id="ARPPRODUCTICON" Value="WinNutIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/nutdotnet/WinNUT-Client" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/nutdotnet/WinNUT-Client/issues" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="WinNUT-ng" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="*">
+        <Shortcut Id="AppShortcut"
+                  Name="WinNUT-ng"
+                  Description="Monitor your UPS through Network UPS Tools"
+                  Target="[INSTALLFOLDER]WinNUT-ng.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU" Key="Software\NUTDotNet\WinNUT-ng" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="WinNUT-ng" Level="1">
+      <!-- Everything dotnet publish produced (the exe plus satellite resource folders). -->
+      <Files Directory="INSTALLFOLDER" Include="$(PublishDir)**">
+        <Exclude Files="$(PublishDir)**\*.pdb" />
+      </Files>
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+
+    <!-- Close a running copy so files can be replaced; settings live in %APPDATA% and are left alone on uninstall. -->
+    <util:CloseApplication xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util"
+                           Id="CloseWinNut" Target="WinNUT-ng.exe" CloseMessage="yes" RebootPrompt="no" />
+  </Package>
+</Wix>

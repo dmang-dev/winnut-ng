@@ -1,0 +1,216 @@
+using System.Text.Json.Serialization;
+using Microsoft.Extensions.Logging;
+using WinNutNg.Core.Platform;
+using WinNutNg.Nut;
+
+namespace WinNutNg.Core.Settings;
+
+/// <summary>Everything the user can configure. Persisted as JSON by <see cref="SettingsStore"/>.</summary>
+public sealed class AppSettings
+{
+    public const int CurrentSchemaVersion = 1;
+
+    public int SchemaVersion { get; set; } = CurrentSchemaVersion;
+
+    public List<UpsProfile> Ups { get; set; } = [];
+
+    public PowerSettings Power { get; set; } = new();
+
+    public DisplaySettings Display { get; set; } = new();
+
+    public GeneralSettings General { get; set; } = new();
+
+    public LoggingSettings Logging { get; set; } = new();
+
+    public UpdateSettings Updates { get; set; } = new();
+
+    /// <summary>Clamps values to sane ranges after loading or editing.</summary>
+    public AppSettings Normalize()
+    {
+        Ups ??= [];
+        Power ??= new();
+        Display ??= new();
+        General ??= new();
+        Logging ??= new();
+        Updates ??= new();
+
+        foreach (var ups in Ups)
+        {
+            ups.Port = ups.Port is > 0 and <= 65535 ? ups.Port : NutClientOptions.DefaultPort;
+            ups.PollIntervalSeconds = Math.Clamp(ups.PollIntervalSeconds, 0.5, 300);
+            ups.Host = (ups.Host ?? string.Empty).Trim();
+            ups.UpsName = (ups.UpsName ?? string.Empty).Trim();
+        }
+
+        Power.BatteryChargeFloorPercent = Math.Clamp(Power.BatteryChargeFloorPercent, 0, 100);
+        Power.RuntimeFloorSeconds = Math.Clamp(Power.RuntimeFloorSeconds, 0, 86_400);
+        Power.CountdownSeconds = Math.Clamp(Power.CountdownSeconds, 0, 3_600);
+        Power.ExtensionSeconds = Math.Clamp(Power.ExtensionSeconds, 0, 3_600);
+        return this;
+    }
+}
+
+/// <summary>One UPS on one NUT server.</summary>
+public sealed class UpsProfile
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+
+    /// <summary>Optional friendly name; <see cref="Title"/> falls back to <c>ups@host</c>.</summary>
+    public string DisplayName { get; set; } = string.Empty;
+
+    public string Host { get; set; } = "localhost";
+
+    public int Port { get; set; } = NutClientOptions.DefaultPort;
+
+    public string UpsName { get; set; } = "ups";
+
+    public string? Username { get; set; }
+
+    /// <summary>The password, encrypted with Windows DPAPI for the current user. Never stored in plain text.</summary>
+    public string? ProtectedPassword { get; set; }
+
+    [JsonIgnore]
+    public string? Password
+    {
+        get => SecretProtector.Unprotect(ProtectedPassword);
+        set => ProtectedPassword = SecretProtector.Protect(value);
+    }
+
+    public bool UseTls { get; set; }
+
+    public bool AllowUntrustedCertificate { get; set; }
+
+    public string? PinnedCertificateSha256 { get; set; }
+
+    public double PollIntervalSeconds { get; set; } = 2;
+
+    public bool AutoReconnect { get; set; } = true;
+
+    /// <summary>This computer draws power from this UPS, so its battery state can trigger a shutdown.</summary>
+    public bool PowersThisComputer { get; set; } = true;
+
+    /// <summary>
+    /// Send LOGIN when credentials are set, so the NUT primary counts this computer and waits for it during a
+    /// forced shutdown (like a secondary upsmon).
+    /// </summary>
+    public bool RegisterAsClient { get; set; } = true;
+
+    [JsonIgnore]
+    public string Title => string.IsNullOrWhiteSpace(DisplayName) ? $"{UpsName}@{Host}" : DisplayName;
+
+    public NutClientOptions ToClientOptions() => new()
+    {
+        Host = Host,
+        Port = Port,
+        Tls = UseTls ? NutTlsMode.Required : NutTlsMode.Disabled,
+        AllowUntrustedCertificate = AllowUntrustedCertificate,
+        PinnedCertificateSha256 = PinnedCertificateSha256,
+    };
+
+    public UpsProfile Clone()
+    {
+        var copy = (UpsProfile)MemberwiseClone();
+        return copy;
+    }
+}
+
+public sealed class PowerSettings
+{
+    /// <summary>Shut down when the battery charge falls to this percentage while on battery.</summary>
+    public int BatteryChargeFloorPercent { get; set; } = 30;
+
+    /// <summary>Shut down when the remaining runtime falls to this many seconds while on battery.</summary>
+    public int RuntimeFloorSeconds { get; set; } = 120;
+
+    /// <summary>Shut down when the UPS itself reports low battery (OB LB), as NUT's upsmon does.</summary>
+    public bool ShutdownOnLowBatteryFlag { get; set; } = true;
+
+    /// <summary>Shut down when the NUT primary declares a forced shutdown (FSD).</summary>
+    public bool RespectForcedShutdown { get; set; } = true;
+
+    public PowerAction Action { get; set; } = PowerAction.Shutdown;
+
+    /// <summary>Close applications without waiting for them (shutdown /f).</summary>
+    public bool ForceCloseApplications { get; set; } = true;
+
+    /// <summary>Act at once instead of showing a countdown.</summary>
+    public bool Immediate { get; set; }
+
+    public int CountdownSeconds { get; set; } = 30;
+
+    /// <summary>Let the user postpone the action once from the countdown window.</summary>
+    public bool AllowExtension { get; set; } = true;
+
+    public int ExtensionSeconds { get; set; } = 60;
+
+    /// <summary>Go through the whole sequence but only log the action. For testing a configuration safely.</summary>
+    public bool TestMode { get; set; }
+}
+
+public sealed class DisplaySettings
+{
+    /// <summary>Derive gauge ranges from the UPS's nominal values (e.g. 120 V vs 230 V) when it reports them.</summary>
+    public bool AutoScaleGauges { get; set; } = true;
+
+    public int InputVoltageMin { get; set; } = 210;
+
+    public int InputVoltageMax { get; set; } = 270;
+
+    public int FrequencyMin { get; set; } = 40;
+
+    public int FrequencyMax { get; set; } = 60;
+
+    public int OutputVoltageMin { get; set; } = 210;
+
+    public int OutputVoltageMax { get; set; } = 270;
+
+    public int BatteryVoltageMin { get; set; } = 6;
+
+    public int BatteryVoltageMax { get; set; } = 18;
+}
+
+public enum AppTheme
+{
+    System,
+    Light,
+    Dark,
+}
+
+public sealed class GeneralSettings
+{
+    public bool StartWithWindows { get; set; }
+
+    public bool StartMinimized { get; set; }
+
+    public bool MinimizeToTray { get; set; } = true;
+
+    public bool CloseToTray { get; set; } = true;
+
+    public bool ShowNotifications { get; set; } = true;
+
+    public AppTheme Theme { get; set; } = AppTheme.System;
+
+    /// <summary>UI culture such as "fr-FR"; empty follows Windows.</summary>
+    public string Language { get; set; } = string.Empty;
+
+    /// <summary>The UPS shown when the app opens.</summary>
+    public Guid? SelectedUps { get; set; }
+}
+
+public sealed class LoggingSettings
+{
+    public bool LogToFile { get; set; } = true;
+
+    public LogLevel MinimumLevel { get; set; } = LogLevel.Information;
+
+    public int RetainDays { get; set; } = 14;
+}
+
+public sealed class UpdateSettings
+{
+    public bool CheckOnStartup { get; set; }
+
+    public bool IncludePrereleases { get; set; }
+
+    public DateTimeOffset? LastChecked { get; set; }
+}

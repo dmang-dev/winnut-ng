@@ -1,0 +1,114 @@
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using WinNutNg.Core.Monitoring;
+
+namespace WinNutNg.App.ViewModels;
+
+public sealed partial class MainViewModel : ObservableObject
+{
+    private readonly AppController _controller;
+
+    public MainViewModel(AppController controller, ActivityLog activity)
+    {
+        _controller = controller;
+        Activity = activity;
+        Upses.CollectionChanged += OnUpsesChanged;
+    }
+
+    public ObservableCollection<UpsViewModel> Upses { get; } = [];
+
+    public ActivityLog Activity { get; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ConnectButtonText), nameof(ConnectButtonGlyph))]
+    private UpsViewModel? _selected;
+
+    [ObservableProperty]
+    private string? _updateMessage;
+
+    [ObservableProperty]
+    private Uri? _updateUrl;
+
+    [ObservableProperty]
+    private string? _settingsWarning;
+
+    public bool HasUps => Upses.Count > 0;
+
+    public bool HasMultipleUps => Upses.Count > 1;
+
+    public bool SelectedIsRunning => Selected?.State is MonitorState.Connected or MonitorState.Connecting or MonitorState.Reconnecting;
+
+    public string ConnectButtonText => SelectedIsRunning
+        ? Localization.Loc.Get("Action_Disconnect")
+        : Localization.Loc.Get("Action_Connect");
+
+    public string ConnectButtonGlyph => SelectedIsRunning ? "" : "";
+
+    /// <summary>Called by the controller when any UPS changed, so header bindings follow the selected one.</summary>
+    public void NotifySelectedChanged() =>
+        RaiseChanged(nameof(Selected), nameof(SelectedIsRunning), nameof(ConnectButtonText), nameof(ConnectButtonGlyph));
+
+    [RelayCommand]
+    private Task ToggleConnectionAsync() => Selected is null ? Task.CompletedTask : _controller.ToggleConnectionAsync(Selected);
+
+    [RelayCommand]
+    private Task ReconnectAsync() => Selected is null ? Task.CompletedTask : _controller.ReconnectAsync(Selected);
+
+    [RelayCommand]
+    private void OpenSettings() => _controller.OpenSettings();
+
+    [RelayCommand]
+    private void AddUps() => _controller.OpenSettings(addNew: true);
+
+    [RelayCommand]
+    private void OpenVariables()
+    {
+        if (Selected is not null)
+        {
+            _controller.OpenVariables(Selected);
+        }
+    }
+
+    [RelayCommand]
+    private void OpenAbout() => _controller.OpenAbout();
+
+    [RelayCommand]
+    private Task CheckForUpdatesAsync() => _controller.CheckForUpdatesAsync(userInitiated: true);
+
+    [RelayCommand]
+    private void OpenUpdate()
+    {
+        if (UpdateUrl is not null)
+        {
+            AppController.OpenUrl(UpdateUrl);
+        }
+    }
+
+    [RelayCommand]
+    private void DismissUpdate() => UpdateMessage = null;
+
+    [RelayCommand]
+    private void DismissSettingsWarning() => SettingsWarning = null;
+
+    [RelayCommand]
+    private void OpenLogFolder() => AppController.OpenLogFolder();
+
+    [RelayCommand]
+    private Task ExitAsync() => _controller.ExitAsync();
+
+    private void OnUpsesChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        OnPropertyChanged(nameof(HasUps));
+        OnPropertyChanged(nameof(HasMultipleUps));
+    }
+
+    private void RaiseChanged(params string[] names)
+    {
+        foreach (var name in names)
+        {
+            OnPropertyChanged(name);
+        }
+    }
+}

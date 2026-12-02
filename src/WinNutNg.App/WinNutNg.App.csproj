@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Only for NotifyIcon (tray) and drawing the tray glyph. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>WinNutNg.App</RootNamespace>
+    <AssemblyName>WinNUT-ng</AssemblyName>
+    <ApplicationIcon>Assets\WinNut.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <SatelliteResourceLanguages>en;de;fr;ru;uk;zh-Hans;zh-Hant</SatelliteResourceLanguages>
+    <!-- WPF0001: Fluent ThemeMode API is still experimental. CA1515: XAML needs public types. WFO0003: DPI mode comes from app.manifest for WPF. CA1822: bound members stay instance members. -->
+    <NoWarn>$(NoWarn);WPF0001;CA1515;WFO0003;CA1822</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WinNutNg.Core\WinNutNg.Core.csproj" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\WinNut.ico" />
+  </ItemGroup>
+</Project>

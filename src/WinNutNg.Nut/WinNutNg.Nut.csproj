@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>WinNutNg.Nut</RootNamespace>
+    <Description>Async client for the Network UPS Tools (NUT) upsd network protocol.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="WinNutNg.Nut.Tests" />
+  </ItemGroup>
+</Project>

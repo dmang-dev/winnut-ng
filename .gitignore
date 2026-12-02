@@ -1,0 +1,8 @@
+bin/
+obj/
+artifacts/
+*.user
+.vs/
+TestResults/
+# Reference checkout of the original VB.NET client
+upstream/

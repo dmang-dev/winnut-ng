@@ -1,0 +1,175 @@
+﻿using System.Globalization;
+using System.Windows;
+using System.Windows.Threading;
+using Microsoft.Extensions.Logging;
+using WinNutNg.App.Localization;
+using WinNutNg.App.Logging;
+using WinNutNg.App.Services;
+using WinNutNg.Core.Settings;
+
+namespace WinNutNg.App;
+
+// The fields are disposed in OnExit, which is the WPF lifetime hook; Application itself is not IDisposable.
+#pragma warning disable CA1001
+public partial class App : Application
+#pragma warning restore CA1001
+{
+    private SingleInstance? _instance;
+    private ILoggerFactory? _loggers;
+    private ILogger? _log;
+    private AppController? _controller;
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+
+        _instance = new SingleInstance();
+        if (!_instance.IsFirst)
+        {
+            _instance.SignalFirstInstance();
+            Shutdown();
+            return;
+        }
+
+        var store = new SettingsStore();
+        var settings = store.Load();
+        var firstRun = !store.Exists;
+
+        ApplyLanguage(settings.General.Language);
+
+        _loggers = LoggerFactory.Create(builder =>
+        {
+            builder.SetMinimumLevel(LogLevel.Trace);
+            if (settings.Logging.LogToFile)
+            {
+                builder.AddProvider(new FileLoggerProvider(AppPaths.LogDirectory, () => _controller?.Settings.Logging.MinimumLevel ?? LogLevel.Information, settings.Logging.RetainDays));
+            }
+        });
+        _log = _loggers.CreateLogger("WinNUT-ng");
+        LogStarting(_log, AppController.Version, Environment.OSVersion.VersionString);
+        HookCrashHandlers();
+
+        if (firstRun && TryImportLegacySettings() is { } imported)
+        {
+            settings = imported;
+            store.Save(settings);
+        }
+
+        ApplyTheme(settings.General.Theme);
+
+        _controller = new AppController(store, settings, _loggers);
+        if (store.LoadError is { } loadError)
+        {
+            _controller.Main.SettingsWarning = loadError;
+        }
+
+        _instance.ListenForActivation(() => Dispatcher.BeginInvoke(_controller.ShowMainWindow));
+
+        // Started with Windows (--autostart) or asked to (--minimized): go straight to the tray.
+        var startHidden = settings.General.StartMinimized
+            || e.Args.Any(a => a.Equals("--minimized", StringComparison.OrdinalIgnoreCase) || a.Equals("--autostart", StringComparison.OrdinalIgnoreCase));
+        _controller.Start(showWindow: !startHidden);
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        if (_log is not null)
+        {
+            LogExiting(_log);
+        }
+
+        _loggers?.Dispose();
+        _instance?.Dispose();
+        base.OnExit(e);
+    }
+
+    public static void ApplyTheme(AppTheme theme)
+    {
+        Current.ThemeMode = theme switch
+        {
+            AppTheme.Light => ThemeMode.Light,
+            AppTheme.Dark => ThemeMode.Dark,
+            _ => ThemeMode.System,
+        };
+    }
+
+    private static void ApplyLanguage(string culture)
+    {
+        if (string.IsNullOrWhiteSpace(culture))
+        {
+            return;
+        }
+
+        try
+        {
+            var info = CultureInfo.GetCultureInfo(culture);
+            CultureInfo.DefaultThreadCurrentUICulture = info;
+            Thread.CurrentThread.CurrentUICulture = info;
+        }
+        catch (CultureNotFoundException)
+        {
+            // Unknown language in settings: stay with the Windows language.
+        }
+    }
+
+    private AppSettings? TryImportLegacySettings()
+    {
+        var legacy = LegacySettingsImporter.FindLegacyConfig();
+        if (legacy is null)
+        {
+            return null;
+        }
+
+        try
+        {
+            var imported = LegacySettingsImporter.Import(legacy);
+            if (imported is null)
+            {
+                return null;
+            }
+
+            var answer = MessageBox.Show(
+                Loc.Format("Import_Prompt", imported.Ups[0].Title),
+                "WinNUT-ng",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+            return answer == MessageBoxResult.Yes ? imported : null;
+        }
+        catch (Exception ex) when (ex is System.Xml.XmlException or IOException or UnauthorizedAccessException)
+        {
+            LogImportFailed(_log!, ex, legacy);
+            return null;
+        }
+    }
+
+    private void HookCrashHandlers()
+    {
+        DispatcherUnhandledException += (_, args) =>
+        {
+            LogCrash(_log!, args.Exception);
+            MessageBox.Show(Loc.Format("Crash_Message", args.Exception.Message, AppPaths.LogDirectory), "WinNUT-ng",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+
+            // Keep running: this app may be the only thing that shuts the computer down on power loss.
+            args.Handled = true;
+        };
+        AppDomain.CurrentDomain.UnhandledException += (_, args) => LogCrash(_log!, args.ExceptionObject as Exception);
+        TaskScheduler.UnobservedTaskException += (_, args) =>
+        {
+            LogCrash(_log!, args.Exception);
+            args.SetObserved();
+        };
+    }
+
+    [LoggerMessage(LogLevel.Information, "WinNUT-ng {Version} starting on {Os}")]
+    private static partial void LogStarting(ILogger logger, string version, string os);
+
+    [LoggerMessage(LogLevel.Information, "WinNUT-ng exiting")]
+    private static partial void LogExiting(ILogger logger);
+
+    [LoggerMessage(LogLevel.Critical, "Unhandled exception")]
+    private static partial void LogCrash(ILogger logger, Exception? ex);
+
+    [LoggerMessage(LogLevel.Warning, "Could not import legacy settings from {Path}")]
+    private static partial void LogImportFailed(ILogger logger, Exception ex, string path);
+}

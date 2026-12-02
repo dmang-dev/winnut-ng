@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+
+    <Product>WinNUT-ng</Product>
+    <Company>WinNUT-ng contributors</Company>
+    <Copyright>Copyright © 2019-2026 Gawindx, NUTDotNet and WinNUT-ng contributors. GPL-3.0-or-later.</Copyright>
+    <Version>3.0.0-alpha.1</Version>
+    <RepositoryUrl>https://github.com/nutdotnet/WinNUT-Client</RepositoryUrl>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

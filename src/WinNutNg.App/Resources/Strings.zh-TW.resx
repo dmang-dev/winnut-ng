@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About_Credits" xml:space="preserve">
+    <value>本軟體基於 Gawindx 的 WinNUT 與 NUTDotNet 貢獻者的 WinNUT-Client。依 GNU GPL v3 或更新版本授權的自由軟體。</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>監控 Network UPS Tools (NUT) 伺服器上的不斷電系統，並在電池耗盡前安全關閉此電腦。</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>關於 WinNUT-ng</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>版本 {0} · .NET {1}</value>
+  </data>
+  <data name="Action_About" xml:space="preserve">
+    <value>關於</value>
+  </data>
+  <data name="Action_AddUps" xml:space="preserve">
+    <value>新增 UPS</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Action_CheckUpdates" xml:space="preserve">
+    <value>檢查更新</value>
+  </data>
+  <data name="Action_Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="Action_Connect" xml:space="preserve">
+    <value>連線</value>
+  </data>
+  <data name="Action_Copy" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Action_Disconnect" xml:space="preserve">
+    <value>中斷連線</value>
+  </data>
+  <data name="Action_Discover" xml:space="preserve">
+    <value>探索</value>
+  </data>
+  <data name="Action_Discover_Tip" xml:space="preserve">
+    <value>向伺服器查詢其提供的 UPS</value>
+  </data>
+  <data name="Action_Dismiss" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="Action_Exit" xml:space="preserve">
+    <value>結束</value>
+  </data>
+  <data name="Action_Export" xml:space="preserve">
+    <value>匯出…</value>
+  </data>
+  <data name="Action_More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="Action_OpenLogs" xml:space="preserve">
+    <value>開啟記錄資料夾</value>
+  </data>
+  <data name="Action_Reconnect" xml:space="preserve">
+    <value>重新連線</value>
+  </data>
+  <data name="Action_ReconnectAll" xml:space="preserve">
+    <value>全部重新連線</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="Action_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Action_TestConnection" xml:space="preserve">
+    <value>測試連線</value>
+  </data>
+  <data name="Action_TrustCertificate" xml:space="preserve">
+    <value>信任此憑證</value>
+  </data>
+  <data name="Action_Variables" xml:space="preserve">
+    <value>變數</value>
+  </data>
+  <data name="Action_Variables_Tip" xml:space="preserve">
+    <value>UPS 回報的所有數值</value>
+  </data>
+  <data name="Action_ViewRelease" xml:space="preserve">
+    <value>檢視版本資訊</value>
+  </data>
+  <data name="Activity_Empty" xml:space="preserve">
+    <value>尚無任何事件。</value>
+  </data>
+  <data name="Card_Activity" xml:space="preserve">
+    <value>最近事件</value>
+  </data>
+  <data name="Card_Battery" xml:space="preserve">
+    <value>電池</value>
+  </data>
+  <data name="Card_Device" xml:space="preserve">
+    <value>裝置</value>
+  </data>
+  <data name="Chip_Alarm" xml:space="preserve">
+    <value>警報</value>
+  </data>
+  <data name="Chip_Boosting" xml:space="preserve">
+    <value>升壓中</value>
+  </data>
+  <data name="Chip_Calibrating" xml:space="preserve">
+    <value>校正中</value>
+  </data>
+  <data name="Chip_Charging" xml:space="preserve">
+    <value>充電中</value>
+  </data>
+  <data name="Chip_Discharging" xml:space="preserve">
+    <value>放電中</value>
+  </data>
+  <data name="Chip_Eco" xml:space="preserve">
+    <value>節能模式</value>
+  </data>
+  <data name="Chip_Overloaded" xml:space="preserve">
+    <value>過載</value>
+  </data>
+  <data name="Chip_ReplaceBattery" xml:space="preserve">
+    <value>需更換電池</value>
+  </data>
+  <data name="Chip_Testing" xml:space="preserve">
+    <value>自我測試</value>
+  </data>
+  <data name="Chip_Trimming" xml:space="preserve">
+    <value>降壓中</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>發生錯誤：{0}
+
+WinNUT-ng 仍會持續執行並監控。詳細資料請見記錄資料夾：
+{1}</value>
+  </data>
+  <data name="Device_Firmware" xml:space="preserve">
+    <value>韌體</value>
+  </data>
+  <data name="Device_Manufacturer" xml:space="preserve">
+    <value>廠牌</value>
+  </data>
+  <data name="Device_Model" xml:space="preserve">
+    <value>型號</value>
+  </data>
+  <data name="Device_PowerSource" xml:space="preserve">
+    <value>功率讀值</value>
+  </data>
+  <data name="Device_Registered" xml:space="preserve">
+    <value>已登錄的用戶端</value>
+  </data>
+  <data name="Device_Security" xml:space="preserve">
+    <value>連線</value>
+  </data>
+  <data name="Device_Serial" xml:space="preserve">
+    <value>序號</value>
+  </data>
+  <data name="Device_Server" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Device_Version" xml:space="preserve">
+    <value>NUT 伺服器</value>
+  </data>
+  <data name="Discover_Found" xml:space="preserve">
+    <value>伺服器提供：
+{0}</value>
+  </data>
+  <data name="Discover_None" xml:space="preserve">
+    <value>伺服器已回應，但未列出任何 UPS。</value>
+  </data>
+  <data name="Display_AutoScale" xml:space="preserve">
+    <value>自動調整儀表刻度</value>
+  </data>
+  <data name="Display_AutoScale_Help" xml:space="preserve">
+    <value>使用 UPS 回報的額定電壓與頻率，因此 120 V 與 230 V 環境都能正確顯示。關閉後可手動設定範圍。</value>
+  </data>
+  <data name="Display_Max" xml:space="preserve">
+    <value>最大值</value>
+  </data>
+  <data name="Display_Min" xml:space="preserve">
+    <value>最小值</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} 小時 {1:00} 分鐘</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} 分鐘 {1:00} 秒</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="Empty_Body" xml:space="preserve">
+    <value>新增此電腦所連接的 NUT 伺服器與 UPS。WinNUT-ng 會持續監控，並在電池耗盡前安全關機。</value>
+  </data>
+  <data name="Empty_Title" xml:space="preserve">
+    <value>尚未設定 UPS</value>
+  </data>
+  <data name="Event_ConnectFailed" xml:space="preserve">
+    <value>無法連線：{0}</value>
+  </data>
+  <data name="Event_Connected" xml:space="preserve">
+    <value>已連線 ({0})。</value>
+  </data>
+  <data name="Event_ConnectionLost" xml:space="preserve">
+    <value>連線中斷：{0}</value>
+  </data>
+  <data name="Event_Disconnected" xml:space="preserve">
+    <value>已中斷連線。</value>
+  </data>
+  <data name="Event_ExecuteFailed" xml:space="preserve">
+    <value>電源動作失敗：{0}</value>
+  </data>
+  <data name="Event_Executing" xml:space="preserve">
+    <value>立即{0}。</value>
+  </data>
+  <data name="Event_ForcedShutdown" xml:space="preserve">
+    <value>NUT 伺服器下達了強制關機 (FSD) 指令。</value>
+  </data>
+  <data name="Event_LowBattery" xml:space="preserve">
+    <value>電池電量過低：剩餘 {0} % ({1})。</value>
+  </data>
+  <data name="Event_OnBattery" xml:space="preserve">
+    <value>停電：改由電池供電 ({0} %，{1})。</value>
+  </data>
+  <data name="Event_OnLine" xml:space="preserve">
+    <value>電力已恢復，已改回市電供電。</value>
+  </data>
+  <data name="Event_Overload" xml:space="preserve">
+    <value>UPS 已過載。</value>
+  </data>
+  <data name="Event_Reconnected" xml:space="preserve">
+    <value>連線已恢復。</value>
+  </data>
+  <data name="Event_ReplaceBattery" xml:space="preserve">
+    <value>UPS 回報電池需要更換。</value>
+  </data>
+  <data name="Event_SettingsSaved" xml:space="preserve">
+    <value>設定已儲存。</value>
+  </data>
+  <data name="Event_ShutdownCancelled" xml:space="preserve">
+    <value>電力已恢復，已取消關機。</value>
+  </data>
+  <data name="Event_ShutdownStarted" xml:space="preserve">
+    <value>已達關機條件，開始倒數計時。</value>
+  </data>
+  <data name="Event_TestModeExecuted" xml:space="preserve">
+    <value>測試模式：電腦此時應會{0}，但並未實際執行。</value>
+  </data>
+  <data name="Field_AllowUntrusted" xml:space="preserve">
+    <value>接受任何憑證 (會加密，但不驗證伺服器)</value>
+  </data>
+  <data name="Field_AutoReconnect" xml:space="preserve">
+    <value>連線中斷時自動重新連線</value>
+  </data>
+  <data name="Field_CredentialsHelp" xml:space="preserve">
+    <value>監控 UPS 時，使用者名稱與密碼為選用項目；若要向伺服器登錄為用戶端 (見下方) 則必須提供。密碼會加密儲存，僅限您的 Windows 帳戶使用。</value>
+  </data>
+  <data name="Field_DisplayName" xml:space="preserve">
+    <value>顯示名稱</value>
+  </data>
+  <data name="Field_Host" xml:space="preserve">
+    <value>伺服器</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>密碼</value>
+  </data>
+  <data name="Field_PinnedCertificate" xml:space="preserve">
+    <value>信任的憑證 (SHA-256 指紋)</value>
+  </data>
+  <data name="Field_PinnedCertificate_Help" xml:space="preserve">
+    <value>適用於自我簽署的 upsd 憑證。請先按一下「測試連線」從伺服器讀取憑證，再按「信任此憑證」。</value>
+  </data>
+  <data name="Field_PollInterval" xml:space="preserve">
+    <value>更新間隔</value>
+  </data>
+  <data name="Field_Port" xml:space="preserve">
+    <value>連接埠</value>
+  </data>
+  <data name="Field_PowersThisComputer" xml:space="preserve">
+    <value>此電腦由這部 UPS 供電</value>
+  </data>
+  <data name="Field_PowersThisComputer_Help" xml:space="preserve">
+    <value>只有這些 UPS 能觸發此電腦關機。若 UPS 僅供監控，請關閉此選項。</value>
+  </data>
+  <data name="Field_RegisterAsClient" xml:space="preserve">
+    <value>向伺服器登錄為受電用戶端 (LOGIN)</value>
+  </data>
+  <data name="Field_RegisterAsClient_Help" xml:space="preserve">
+    <value>需要 upsd.users 中的使用者名稱與密碼。強制關機時，NUT 主要伺服器會等待此電腦完成關機。</value>
+  </data>
+  <data name="Field_UpsName" xml:space="preserve">
+    <value>UPS 名稱</value>
+  </data>
+  <data name="Field_UseTls" xml:space="preserve">
+    <value>加密連線 (STARTTLS)</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>使用者名稱</value>
+  </data>
+  <data name="Gauge_BatteryCharge" xml:space="preserve">
+    <value>電池電量</value>
+  </data>
+  <data name="Gauge_BatteryVoltage" xml:space="preserve">
+    <value>電池電壓</value>
+  </data>
+  <data name="Gauge_InputFrequency" xml:space="preserve">
+    <value>輸入頻率</value>
+  </data>
+  <data name="Gauge_InputVoltage" xml:space="preserve">
+    <value>輸入電壓</value>
+  </data>
+  <data name="Gauge_Load" xml:space="preserve">
+    <value>負載</value>
+  </data>
+  <data name="Gauge_OutputVoltage" xml:space="preserve">
+    <value>輸出電壓</value>
+  </data>
+  <data name="General_CloseToTray" xml:space="preserve">
+    <value>關閉視窗時，讓 WinNUT-ng 繼續在通知區域執行</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="General_MinimizeToTray" xml:space="preserve">
+    <value>最小化時將視窗隱藏到通知區域</value>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>電源事件發生時顯示通知</value>
+  </data>
+  <data name="General_StartMinimized" xml:space="preserve">
+    <value>啟動時隱藏在通知區域</value>
+  </data>
+  <data name="General_StartWithWindows" xml:space="preserve">
+    <value>登入 Windows 時啟動</value>
+  </data>
+  <data name="General_Theme" xml:space="preserve">
+    <value>主題</value>
+  </data>
+  <data name="Import_Prompt" xml:space="preserve">
+    <value>偵測到 WinNUT-Client 2.x 的設定 ({0})。
+
+要匯入至 WinNUT-ng 嗎？您的認證資料也會一併帶入。</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Windows 預設</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>更新於 {0}</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>偵錯 (全部)</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>僅錯誤</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>警告與錯誤</value>
+  </data>
+  <data name="Logging_Help" xml:space="preserve">
+    <value>記錄檔會保留 14 天。檔案記錄的變更須重新啟動後才會生效。</value>
+  </data>
+  <data name="Logging_Level" xml:space="preserve">
+    <value>詳細程度</value>
+  </data>
+  <data name="Logging_ToFile" xml:space="preserve">
+    <value>寫入記錄檔</value>
+  </data>
+  <data name="Note_EstimatedFromVoltage" xml:space="preserve">
+    <value>依電池電壓估算</value>
+  </data>
+  <data name="PowerAction_Hibernate" xml:space="preserve">
+    <value>休眠</value>
+  </data>
+  <data name="PowerAction_Shutdown" xml:space="preserve">
+    <value>關機</value>
+  </data>
+  <data name="PowerAction_Sleep" xml:space="preserve">
+    <value>睡眠</value>
+  </data>
+  <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>依額定 VA × 負載估算</value>
+  </data>
+  <data name="PowerMethod_NominalInputTimesLoad" xml:space="preserve">
+    <value>依額定輸入 × 負載估算</value>
+  </data>
+  <data name="PowerMethod_NominalRealPowerTimesLoad" xml:space="preserve">
+    <value>依額定瓦數 × 負載估算</value>
+  </data>
+  <data name="PowerMethod_OutputCurrentTimesVoltage" xml:space="preserve">
+    <value>依輸出電流 × 電壓估算</value>
+  </data>
+  <data name="PowerMethod_OutputRealPower" xml:space="preserve">
+    <value>實測 (output.realpower)</value>
+  </data>
+  <data name="PowerMethod_Unavailable" xml:space="preserve">
+    <value>未回報</value>
+  </data>
+  <data name="PowerMethod_UpsRealPower" xml:space="preserve">
+    <value>實測 (ups.realpower)</value>
+  </data>
+  <data name="PowerVerb_Hibernate" xml:space="preserve">
+    <value>休眠</value>
+  </data>
+  <data name="PowerVerb_Shutdown" xml:space="preserve">
+    <value>關機</value>
+  </data>
+  <data name="PowerVerb_Sleep" xml:space="preserve">
+    <value>進入睡眠</value>
+  </data>
+  <data name="Power_Action" xml:space="preserve">
+    <value>動作</value>
+  </data>
+  <data name="Power_AllowExtension" xml:space="preserve">
+    <value>允許延後一次，延後</value>
+  </data>
+  <data name="Power_ChargeFloor" xml:space="preserve">
+    <value>電池電量低於或等於</value>
+  </data>
+  <data name="Power_Countdown" xml:space="preserve">
+    <value>倒數計時</value>
+  </data>
+  <data name="Power_ForceClose" xml:space="preserve">
+    <value>不等待應用程式，直接強制關閉</value>
+  </data>
+  <data name="Power_Immediate" xml:space="preserve">
+    <value>立即執行，不倒數計時</value>
+  </data>
+  <data name="Power_LowBatteryFlag" xml:space="preserve">
+    <value>UPS 本身回報電池電量過低</value>
+  </data>
+  <data name="Power_RespectFsd" xml:space="preserve">
+    <value>NUT 伺服器下達強制關機 (FSD) 指令</value>
+  </data>
+  <data name="Power_RespectFsd_Help" xml:space="preserve">
+    <value>NUT 主要伺服器在即將切斷電力時發出。除非確定要關閉，否則請保持開啟。</value>
+  </data>
+  <data name="Power_RuntimeFloor" xml:space="preserve">
+    <value>剩餘備援時間低於或等於</value>
+  </data>
+  <data name="Power_TestMode" xml:space="preserve">
+    <value>測試模式：執行倒數計時，但不會真的關機</value>
+  </data>
+  <data name="Power_TestMode_Help" xml:space="preserve">
+    <value>可用來安全地檢查您的臨界值，例如拔除 UPS 的電源插頭。</value>
+  </data>
+  <data name="Power_When_Help" xml:space="preserve">
+    <value>當為此電腦供電的 UPS 改用電池時，只要符合下列任一條件即執行動作：</value>
+  </data>
+  <data name="Reason_Charge" xml:space="preserve">
+    <value>{0} 正使用電池供電，電量為 {1} %，已達或低於您設定的下限 {2} %。</value>
+  </data>
+  <data name="Reason_Fsd" xml:space="preserve">
+    <value>NUT 伺服器已對 {0} 下達強制關機指令。</value>
+  </data>
+  <data name="Reason_LowBattery" xml:space="preserve">
+    <value>{0} 回報電池電量過低 ({1} %，剩餘 {2})。</value>
+  </data>
+  <data name="Reason_Runtime" xml:space="preserve">
+    <value>{0} 正使用電池供電，剩餘 {1}，已達或低於您設定的下限 {2}。</value>
+  </data>
+  <data name="Registration_No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="Registration_Yes" xml:space="preserve">
+    <value>是 (已登入)</value>
+  </data>
+  <data name="Runtime_Remaining" xml:space="preserve">
+    <value>剩餘 {0}</value>
+  </data>
+  <data name="Runtime_RemainingEstimated" xml:space="preserve">
+    <value>約剩餘 {0} (估計值)</value>
+  </data>
+  <data name="Runtime_Unknown" xml:space="preserve">
+    <value>未回報備援時間</value>
+  </data>
+  <data name="Section_Appearance" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="Section_Countdown" xml:space="preserve">
+    <value>倒數計時</value>
+  </data>
+  <data name="Section_Gauges" xml:space="preserve">
+    <value>儀表</value>
+  </data>
+  <data name="Section_Logging" xml:space="preserve">
+    <value>記錄</value>
+  </data>
+  <data name="Section_Startup" xml:space="preserve">
+    <value>啟動與視窗</value>
+  </data>
+  <data name="Section_Testing" xml:space="preserve">
+    <value>測試</value>
+  </data>
+  <data name="Section_Tls" xml:space="preserve">
+    <value>安全性</value>
+  </data>
+  <data name="Section_Updates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Section_What" xml:space="preserve">
+    <value>執行動作</value>
+  </data>
+  <data name="Section_When" xml:space="preserve">
+    <value>觸發時機</value>
+  </data>
+  <data name="Security_Plain" xml:space="preserve">
+    <value>未加密</value>
+  </data>
+  <data name="Security_Tls" xml:space="preserve">
+    <value>已加密 (TLS)</value>
+  </data>
+  <data name="Settings_Add" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="Settings_AddUps" xml:space="preserve">
+    <value>新增 UPS</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>請重新啟動 WinNUT-ng 以切換語言。</value>
+  </data>
+  <data name="Settings_NoUps" xml:space="preserve">
+    <value>尚未設定 UPS。請按「新增」進行設定。</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Settings_RemoveUps" xml:space="preserve">
+    <value>移除所選的 UPS</value>
+  </data>
+  <data name="Settings_Tab_Connections" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Settings_Tab_Display" xml:space="preserve">
+    <value>顯示</value>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="Settings_Tab_Power" xml:space="preserve">
+    <value>關機</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>WinNUT-ng 設定</value>
+  </data>
+  <data name="Shutdown_Extend" xml:space="preserve">
+    <value>延後 {0}</value>
+  </data>
+  <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
+    <value>此電腦即將休眠</value>
+  </data>
+  <data name="Shutdown_Heading_Shutdown" xml:space="preserve">
+    <value>此電腦即將關機</value>
+  </data>
+  <data name="Shutdown_Heading_Sleep" xml:space="preserve">
+    <value>此電腦即將進入睡眠</value>
+  </data>
+  <data name="Shutdown_Now_Hibernate" xml:space="preserve">
+    <value>立即休眠</value>
+  </data>
+  <data name="Shutdown_Now_Shutdown" xml:space="preserve">
+    <value>立即關機</value>
+  </data>
+  <data name="Shutdown_Now_Sleep" xml:space="preserve">
+    <value>立即睡眠</value>
+  </data>
+  <data name="Shutdown_SaveWork" xml:space="preserve">
+    <value>請儲存您的工作。若市電恢復，倒數計時會自動停止。</value>
+  </data>
+  <data name="Shutdown_TestModeBanner" xml:space="preserve">
+    <value>測試模式已開啟：倒數計時結束時不會實際執行任何動作。</value>
+  </data>
+  <data name="Shutdown_TestModeDone" xml:space="preserve">
+    <value>測試模式：倒數計時已結束。若為正式執行，此時已執行動作。</value>
+  </data>
+  <data name="State_Connecting" xml:space="preserve">
+    <value>連線中…</value>
+  </data>
+  <data name="State_Disconnected" xml:space="preserve">
+    <value>未連線</value>
+  </data>
+  <data name="State_Faulted" xml:space="preserve">
+    <value>連線失敗</value>
+  </data>
+  <data name="State_Reconnecting" xml:space="preserve">
+    <value>重新連線中…</value>
+  </data>
+  <data name="Status_Bypass" xml:space="preserve">
+    <value>旁路中</value>
+  </data>
+  <data name="Status_ForcedShutdown" xml:space="preserve">
+    <value>強制關機</value>
+  </data>
+  <data name="Status_LowBattery" xml:space="preserve">
+    <value>電池電量過低</value>
+  </data>
+  <data name="Status_Off" xml:space="preserve">
+    <value>輸出已關閉</value>
+  </data>
+  <data name="Status_OnBattery" xml:space="preserve">
+    <value>電池供電</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>市電供電</value>
+  </data>
+  <data name="Status_Stale" xml:space="preserve">
+    <value>資料已過期</value>
+  </data>
+  <data name="Status_Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Test_CertificatePinned" xml:space="preserve">
+    <value>已信任憑證。請儲存以保留此設定。</value>
+  </data>
+  <data name="Test_CertificateSeen" xml:space="preserve">
+    <value>伺服器提供的憑證 SHA-256 為 {0}。</value>
+  </data>
+  <data name="Test_Connected" xml:space="preserve">
+    <value>已連線：{0}</value>
+  </data>
+  <data name="Test_LoginOk" xml:space="preserve">
+    <value>已以 {0} 身分登入。</value>
+  </data>
+  <data name="Test_Plain" xml:space="preserve">
+    <value>連線未加密。</value>
+  </data>
+  <data name="Test_Running" xml:space="preserve">
+    <value>測試中…</value>
+  </data>
+  <data name="Test_Tls" xml:space="preserve">
+    <value>已使用 TLS 加密 (憑證 SHA-256 {0})。</value>
+  </data>
+  <data name="Test_UpsFound" xml:space="preserve">
+    <value>找到 UPS「{0}」。</value>
+  </data>
+  <data name="Test_UpsMissing" xml:space="preserve">
+    <value>找不到名為「{0}」的 UPS。伺服器上有：{1}</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>淺色</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>跟隨 Windows</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>開啟 WinNUT-ng</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>WinNUT-ng {0} 已推出。</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>無法檢查更新：{0}</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>您使用的已是最新版本 ({0})。</value>
+  </data>
+  <data name="Updates_CheckOnStartup" xml:space="preserve">
+    <value>WinNUT-ng 啟動時檢查新版本</value>
+  </data>
+  <data name="Updates_Prereleases" xml:space="preserve">
+    <value>包含預先發行版本</value>
+  </data>
+  <data name="Validate_HostRequired" xml:space="preserve">
+    <value>每個 UPS 都需要伺服器位址。</value>
+  </data>
+  <data name="Validate_UpsRequired" xml:space="preserve">
+    <value>每個 UPS 都需要 UPS 名稱 (可使用「探索」列出)。</value>
+  </data>
+  <data name="Variables_Copy_Tip" xml:space="preserve">
+    <value>以 Tab 分隔的文字複製所選資料列 (未選取則複製全部)</value>
+  </data>
+  <data name="Variables_Count" xml:space="preserve">
+    <value>{0} 個變數</value>
+  </data>
+  <data name="Variables_Description" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="Variables_Descriptions_Tip" xml:space="preserve">
+    <value>從伺服器重新載入描述</value>
+  </data>
+  <data name="Variables_Name" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="Variables_Title" xml:space="preserve">
+    <value>變數 — {0}</value>
+  </data>
+  <data name="Variables_Value" xml:space="preserve">
+    <value>值</value>
+  </data>
+</root>

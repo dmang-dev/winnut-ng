@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About_Credits" xml:space="preserve">
+    <value>Basiert auf WinNUT von Gawindx und WinNUT-Client von den NUTDotNet-Mitwirkenden. Freie Software unter der GNU GPL v3 oder höher.</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Überwacht USVs auf einem Network-UPS-Tools-(NUT-)Server und fährt diesen Computer sicher herunter, bevor der Akku leer ist.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Info zu WinNUT-ng</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version {0} · .NET {1}</value>
+  </data>
+  <data name="Action_About" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Action_AddUps" xml:space="preserve">
+    <value>USV hinzufügen</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Action_CheckUpdates" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="Action_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Action_Connect" xml:space="preserve">
+    <value>Verbinden</value>
+  </data>
+  <data name="Action_Copy" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
+  <data name="Action_Disconnect" xml:space="preserve">
+    <value>Trennen</value>
+  </data>
+  <data name="Action_Discover" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="Action_Discover_Tip" xml:space="preserve">
+    <value>Den Server fragen, welche USVs er bereitstellt</value>
+  </data>
+  <data name="Action_Dismiss" xml:space="preserve">
+    <value>Ausblenden</value>
+  </data>
+  <data name="Action_Exit" xml:space="preserve">
+    <value>Beenden</value>
+  </data>
+  <data name="Action_Export" xml:space="preserve">
+    <value>Exportieren…</value>
+  </data>
+  <data name="Action_More" xml:space="preserve">
+    <value>Mehr</value>
+  </data>
+  <data name="Action_OpenLogs" xml:space="preserve">
+    <value>Protokollordner öffnen</value>
+  </data>
+  <data name="Action_Reconnect" xml:space="preserve">
+    <value>Erneut verbinden</value>
+  </data>
+  <data name="Action_ReconnectAll" xml:space="preserve">
+    <value>Alle erneut verbinden</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Action_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Action_TestConnection" xml:space="preserve">
+    <value>Verbindung testen</value>
+  </data>
+  <data name="Action_TrustCertificate" xml:space="preserve">
+    <value>Diesem Zertifikat vertrauen</value>
+  </data>
+  <data name="Action_Variables" xml:space="preserve">
+    <value>Variablen</value>
+  </data>
+  <data name="Action_Variables_Tip" xml:space="preserve">
+    <value>Alle von der USV gemeldeten Werte</value>
+  </data>
+  <data name="Action_ViewRelease" xml:space="preserve">
+    <value>Release anzeigen</value>
+  </data>
+  <data name="Activity_Empty" xml:space="preserve">
+    <value>Es ist noch nichts passiert.</value>
+  </data>
+  <data name="Card_Activity" xml:space="preserve">
+    <value>Letzte Ereignisse</value>
+  </data>
+  <data name="Card_Battery" xml:space="preserve">
+    <value>Akku</value>
+  </data>
+  <data name="Card_Device" xml:space="preserve">
+    <value>Gerät</value>
+  </data>
+  <data name="Chip_Alarm" xml:space="preserve">
+    <value>Alarm</value>
+  </data>
+  <data name="Chip_Boosting" xml:space="preserve">
+    <value>Spannungsanhebung</value>
+  </data>
+  <data name="Chip_Calibrating" xml:space="preserve">
+    <value>Kalibrierung</value>
+  </data>
+  <data name="Chip_Charging" xml:space="preserve">
+    <value>Wird geladen</value>
+  </data>
+  <data name="Chip_Discharging" xml:space="preserve">
+    <value>Wird entladen</value>
+  </data>
+  <data name="Chip_Eco" xml:space="preserve">
+    <value>Eco-Modus</value>
+  </data>
+  <data name="Chip_Overloaded" xml:space="preserve">
+    <value>Überlastet</value>
+  </data>
+  <data name="Chip_ReplaceBattery" xml:space="preserve">
+    <value>Akku ersetzen</value>
+  </data>
+  <data name="Chip_Testing" xml:space="preserve">
+    <value>Selbsttest</value>
+  </data>
+  <data name="Chip_Trimming" xml:space="preserve">
+    <value>Spannungsabsenkung</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Ein Fehler ist aufgetreten: {0}
+
+WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokollordner:
+{1}</value>
+  </data>
+  <data name="Device_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="Device_Manufacturer" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+  <data name="Device_Model" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="Device_PowerSource" xml:space="preserve">
+    <value>Leistungsmessung</value>
+  </data>
+  <data name="Device_Registered" xml:space="preserve">
+    <value>Registrierter Client</value>
+  </data>
+  <data name="Device_Security" xml:space="preserve">
+    <value>Verbindung</value>
+  </data>
+  <data name="Device_Serial" xml:space="preserve">
+    <value>Seriennummer</value>
+  </data>
+  <data name="Device_Server" xml:space="preserve">
+    <value>USV</value>
+  </data>
+  <data name="Device_Version" xml:space="preserve">
+    <value>NUT-Server</value>
+  </data>
+  <data name="Discover_Found" xml:space="preserve">
+    <value>Der Server stellt bereit:
+{0}</value>
+  </data>
+  <data name="Discover_None" xml:space="preserve">
+    <value>Der Server hat geantwortet, listet aber keine USV auf.</value>
+  </data>
+  <data name="Display_AutoScale" xml:space="preserve">
+    <value>Anzeigen automatisch skalieren</value>
+  </data>
+  <data name="Display_AutoScale_Help" xml:space="preserve">
+    <value>Verwendet die von der USV gemeldete Nennspannung und -frequenz, sodass Anlagen mit 120 V und 230 V gleichermaßen gut lesbar sind. Deaktivieren, um die Bereiche manuell festzulegen.</value>
+  </data>
+  <data name="Display_Max" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="Display_Min" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} h {1:00} min</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} min {1:00} s</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Empty_Body" xml:space="preserve">
+    <value>Fügen Sie den NUT-Server und die USV hinzu, an der dieser Computer angeschlossen ist. WinNUT-ng überwacht sie und fährt den Computer sicher herunter, bevor der Akku leer ist.</value>
+  </data>
+  <data name="Empty_Title" xml:space="preserve">
+    <value>Noch keine USV eingerichtet</value>
+  </data>
+  <data name="Event_ConnectFailed" xml:space="preserve">
+    <value>Verbindung nicht möglich: {0}</value>
+  </data>
+  <data name="Event_Connected" xml:space="preserve">
+    <value>Verbunden ({0}).</value>
+  </data>
+  <data name="Event_ConnectionLost" xml:space="preserve">
+    <value>Verbindung verloren: {0}</value>
+  </data>
+  <data name="Event_Disconnected" xml:space="preserve">
+    <value>Getrennt.</value>
+  </data>
+  <data name="Event_ExecuteFailed" xml:space="preserve">
+    <value>Die Energieaktion ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Event_Executing" xml:space="preserve">
+    <value>{0} wird jetzt ausgeführt.</value>
+  </data>
+  <data name="Event_ForcedShutdown" xml:space="preserve">
+    <value>Der NUT-Server hat ein erzwungenes Herunterfahren (FSD) angeordnet.</value>
+  </data>
+  <data name="Event_LowBattery" xml:space="preserve">
+    <value>Akku schwach: noch {0} % ({1}).</value>
+  </data>
+  <data name="Event_OnBattery" xml:space="preserve">
+    <value>Stromausfall: Akkubetrieb ({0} %, {1}).</value>
+  </data>
+  <data name="Event_OnLine" xml:space="preserve">
+    <value>Stromversorgung wiederhergestellt. Netzbetrieb.</value>
+  </data>
+  <data name="Event_Overload" xml:space="preserve">
+    <value>Die USV ist überlastet.</value>
+  </data>
+  <data name="Event_Reconnected" xml:space="preserve">
+    <value>Verbindung wiederhergestellt.</value>
+  </data>
+  <data name="Event_ReplaceBattery" xml:space="preserve">
+    <value>Die USV meldet, dass der Akku ersetzt werden muss.</value>
+  </data>
+  <data name="Event_SettingsSaved" xml:space="preserve">
+    <value>Einstellungen gespeichert.</value>
+  </data>
+  <data name="Event_ShutdownCancelled" xml:space="preserve">
+    <value>Stromversorgung wiederhergestellt; das Herunterfahren wurde abgebrochen.</value>
+  </data>
+  <data name="Event_ShutdownStarted" xml:space="preserve">
+    <value>Bedingung zum Herunterfahren erreicht; Countdown gestartet.</value>
+  </data>
+  <data name="Event_TestModeExecuted" xml:space="preserve">
+    <value>Testmodus: Der Computer würde jetzt {0}. Es wurde nichts ausgeführt.</value>
+  </data>
+  <data name="Field_AllowUntrusted" xml:space="preserve">
+    <value>Jedes Zertifikat akzeptieren (verschlüsselt, prüft den Server aber nicht)</value>
+  </data>
+  <data name="Field_AutoReconnect" xml:space="preserve">
+    <value>Bei Verbindungsabbruch automatisch erneut verbinden</value>
+  </data>
+  <data name="Field_CredentialsHelp" xml:space="preserve">
+    <value>Benutzername und Kennwort sind für die Überwachung einer USV optional. Sie werden zum Registrieren als Client benötigt (siehe unten). Das Kennwort wird verschlüsselt und nur für Ihr Windows-Konto gespeichert.</value>
+  </data>
+  <data name="Field_DisplayName" xml:space="preserve">
+    <value>Anzeigename</value>
+  </data>
+  <data name="Field_Host" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Kennwort</value>
+  </data>
+  <data name="Field_PinnedCertificate" xml:space="preserve">
+    <value>Vertrauenswürdiges Zertifikat (SHA-256-Fingerabdruck)</value>
+  </data>
+  <data name="Field_PinnedCertificate_Help" xml:space="preserve">
+    <value>Für ein selbstsigniertes upsd-Zertifikat. Mit „Verbindung testen“ vom Server abrufen und anschließend „Diesem Zertifikat vertrauen“ wählen.</value>
+  </data>
+  <data name="Field_PollInterval" xml:space="preserve">
+    <value>Aktualisieren alle</value>
+  </data>
+  <data name="Field_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Field_PowersThisComputer" xml:space="preserve">
+    <value>Dieser Computer wird von dieser USV versorgt</value>
+  </data>
+  <data name="Field_PowersThisComputer_Help" xml:space="preserve">
+    <value>Nur diese USVs können ein Herunterfahren dieses Computers auslösen. Deaktivieren Sie die Option für USVs, die Sie nur überwachen möchten.</value>
+  </data>
+  <data name="Field_RegisterAsClient" xml:space="preserve">
+    <value>Beim Server als versorgten Client registrieren (LOGIN)</value>
+  </data>
+  <data name="Field_RegisterAsClient_Help" xml:space="preserve">
+    <value>Erfordert Benutzername und Kennwort aus upsd.users. Der NUT-Primary wartet dann bei einem erzwungenen Herunterfahren auf diesen Computer.</value>
+  </data>
+  <data name="Field_UpsName" xml:space="preserve">
+    <value>USV-Name</value>
+  </data>
+  <data name="Field_UseTls" xml:space="preserve">
+    <value>Verbindung verschlüsseln (STARTTLS)</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>Benutzername</value>
+  </data>
+  <data name="Gauge_BatteryCharge" xml:space="preserve">
+    <value>Akkuladung</value>
+  </data>
+  <data name="Gauge_BatteryVoltage" xml:space="preserve">
+    <value>Akkuspannung</value>
+  </data>
+  <data name="Gauge_InputFrequency" xml:space="preserve">
+    <value>Eingangsfrequenz</value>
+  </data>
+  <data name="Gauge_InputVoltage" xml:space="preserve">
+    <value>Eingangsspannung</value>
+  </data>
+  <data name="Gauge_Load" xml:space="preserve">
+    <value>Last</value>
+  </data>
+  <data name="Gauge_OutputVoltage" xml:space="preserve">
+    <value>Ausgangsspannung</value>
+  </data>
+  <data name="General_CloseToTray" xml:space="preserve">
+    <value>Beim Schließen des Fensters läuft WinNUT-ng im Infobereich weiter</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="General_MinimizeToTray" xml:space="preserve">
+    <value>Beim Minimieren wird das Fenster im Infobereich ausgeblendet</value>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>Benachrichtigungen bei Stromereignissen anzeigen</value>
+  </data>
+  <data name="General_StartMinimized" xml:space="preserve">
+    <value>Ausgeblendet im Infobereich starten</value>
+  </data>
+  <data name="General_StartWithWindows" xml:space="preserve">
+    <value>Beim Anmelden bei Windows starten</value>
+  </data>
+  <data name="General_Theme" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="Import_Prompt" xml:space="preserve">
+    <value>Einstellungen von WinNUT-Client 2.x wurden gefunden ({0}).
+
+Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Windows-Standard</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>Aktualisiert {0}</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>Debug (alles)</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>Nur Fehler</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>Warnungen und Fehler</value>
+  </data>
+  <data name="Logging_Help" xml:space="preserve">
+    <value>Protokolldateien werden 14 Tage aufbewahrt. Änderungen an der Dateiprotokollierung werden nach einem Neustart wirksam.</value>
+  </data>
+  <data name="Logging_Level" xml:space="preserve">
+    <value>Detailgrad</value>
+  </data>
+  <data name="Logging_ToFile" xml:space="preserve">
+    <value>Protokolldatei schreiben</value>
+  </data>
+  <data name="Note_EstimatedFromVoltage" xml:space="preserve">
+    <value>Aus der Akkuspannung geschätzt</value>
+  </data>
+  <data name="PowerAction_Hibernate" xml:space="preserve">
+    <value>Ruhezustand</value>
+  </data>
+  <data name="PowerAction_Shutdown" xml:space="preserve">
+    <value>Herunterfahren</value>
+  </data>
+  <data name="PowerAction_Sleep" xml:space="preserve">
+    <value>Energiesparmodus</value>
+  </data>
+  <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Geschätzt aus Nenn-VA × Last</value>
+  </data>
+  <data name="PowerMethod_NominalInputTimesLoad" xml:space="preserve">
+    <value>Geschätzt aus Nenneingang × Last</value>
+  </data>
+  <data name="PowerMethod_NominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Geschätzt aus Nenn-Watt × Last</value>
+  </data>
+  <data name="PowerMethod_OutputCurrentTimesVoltage" xml:space="preserve">
+    <value>Geschätzt aus Ausgangsstrom × Spannung</value>
+  </data>
+  <data name="PowerMethod_OutputRealPower" xml:space="preserve">
+    <value>Gemessen (output.realpower)</value>
+  </data>
+  <data name="PowerMethod_Unavailable" xml:space="preserve">
+    <value>Nicht gemeldet</value>
+  </data>
+  <data name="PowerMethod_UpsRealPower" xml:space="preserve">
+    <value>Gemessen (ups.realpower)</value>
+  </data>
+  <data name="PowerVerb_Hibernate" xml:space="preserve">
+    <value>in den Ruhezustand wechseln</value>
+  </data>
+  <data name="PowerVerb_Shutdown" xml:space="preserve">
+    <value>herunterfahren</value>
+  </data>
+  <data name="PowerVerb_Sleep" xml:space="preserve">
+    <value>in den Energiesparmodus wechseln</value>
+  </data>
+  <data name="Power_Action" xml:space="preserve">
+    <value>Aktion</value>
+  </data>
+  <data name="Power_AllowExtension" xml:space="preserve">
+    <value>Einmaliges Verschieben erlauben um</value>
+  </data>
+  <data name="Power_ChargeFloor" xml:space="preserve">
+    <value>Akkuladung liegt bei oder unter</value>
+  </data>
+  <data name="Power_Countdown" xml:space="preserve">
+    <value>Countdown von</value>
+  </data>
+  <data name="Power_ForceClose" xml:space="preserve">
+    <value>Anwendungen schließen, ohne auf sie zu warten</value>
+  </data>
+  <data name="Power_Immediate" xml:space="preserve">
+    <value>Sofort ausführen, ohne Countdown</value>
+  </data>
+  <data name="Power_LowBatteryFlag" xml:space="preserve">
+    <value>Die USV selbst meldet einen schwachen Akku</value>
+  </data>
+  <data name="Power_RespectFsd" xml:space="preserve">
+    <value>Der NUT-Server ordnet ein erzwungenes Herunterfahren an (FSD)</value>
+  </data>
+  <data name="Power_RespectFsd_Help" xml:space="preserve">
+    <value>Wird vom NUT-Primary gesendet, kurz bevor er die Stromversorgung trennt. Aktiviert lassen, sofern Sie es nicht ausdrücklich deaktivieren müssen.</value>
+  </data>
+  <data name="Power_RuntimeFloor" xml:space="preserve">
+    <value>Verbleibende Laufzeit liegt bei oder unter</value>
+  </data>
+  <data name="Power_TestMode" xml:space="preserve">
+    <value>Testmodus: Countdown durchlaufen, aber nie wirklich herunterfahren</value>
+  </data>
+  <data name="Power_TestMode_Help" xml:space="preserve">
+    <value>Damit können Sie Ihre Schwellenwerte gefahrlos prüfen, z. B. indem Sie den Stecker der USV ziehen.</value>
+  </data>
+  <data name="Power_When_Help" xml:space="preserve">
+    <value>Solange eine USV, die diesen Computer versorgt, im Akkubetrieb ist, wird gehandelt, wenn eine dieser Bedingungen zutrifft:</value>
+  </data>
+  <data name="Reason_Charge" xml:space="preserve">
+    <value>{0} ist im Akkubetrieb und die Ladung beträgt {1} % und liegt damit bei oder unter Ihrem Grenzwert von {2} %.</value>
+  </data>
+  <data name="Reason_Fsd" xml:space="preserve">
+    <value>Der NUT-Server hat ein erzwungenes Herunterfahren für {0} angeordnet.</value>
+  </data>
+  <data name="Reason_LowBattery" xml:space="preserve">
+    <value>{0} meldet einen schwachen Akku ({1} %, noch {2}).</value>
+  </data>
+  <data name="Reason_Runtime" xml:space="preserve">
+    <value>{0} ist im Akkubetrieb mit noch {1} Laufzeit, bei oder unter Ihrem Grenzwert von {2}.</value>
+  </data>
+  <data name="Registration_No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="Registration_Yes" xml:space="preserve">
+    <value>Ja (angemeldet)</value>
+  </data>
+  <data name="Runtime_Remaining" xml:space="preserve">
+    <value>Noch {0}</value>
+  </data>
+  <data name="Runtime_RemainingEstimated" xml:space="preserve">
+    <value>Noch ca. {0} (geschätzt)</value>
+  </data>
+  <data name="Runtime_Unknown" xml:space="preserve">
+    <value>Laufzeit nicht gemeldet</value>
+  </data>
+  <data name="Section_Appearance" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
+  <data name="Section_Countdown" xml:space="preserve">
+    <value>Countdown</value>
+  </data>
+  <data name="Section_Gauges" xml:space="preserve">
+    <value>Anzeigen</value>
+  </data>
+  <data name="Section_Logging" xml:space="preserve">
+    <value>Protokollierung</value>
+  </data>
+  <data name="Section_Startup" xml:space="preserve">
+    <value>Start und Fenster</value>
+  </data>
+  <data name="Section_Testing" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Section_Tls" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Section_Updates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Section_What" xml:space="preserve">
+    <value>Auszuführende Aktion</value>
+  </data>
+  <data name="Section_When" xml:space="preserve">
+    <value>Zeitpunkt</value>
+  </data>
+  <data name="Security_Plain" xml:space="preserve">
+    <value>Unverschlüsselt</value>
+  </data>
+  <data name="Security_Tls" xml:space="preserve">
+    <value>Verschlüsselt (TLS)</value>
+  </data>
+  <data name="Settings_Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Settings_AddUps" xml:space="preserve">
+    <value>USV hinzufügen</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Starten Sie WinNUT-ng neu, um die Sprache zu wechseln.</value>
+  </data>
+  <data name="Settings_NoUps" xml:space="preserve">
+    <value>Keine USV eingerichtet. Mit „Hinzufügen“ richten Sie eine ein.</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="Settings_RemoveUps" xml:space="preserve">
+    <value>Ausgewählte USV entfernen</value>
+  </data>
+  <data name="Settings_Tab_Connections" xml:space="preserve">
+    <value>USVs</value>
+  </data>
+  <data name="Settings_Tab_Display" xml:space="preserve">
+    <value>Anzeige</value>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>Allgemein</value>
+  </data>
+  <data name="Settings_Tab_Power" xml:space="preserve">
+    <value>Herunterfahren</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>WinNUT-ng-Einstellungen</value>
+  </data>
+  <data name="Shutdown_Extend" xml:space="preserve">
+    <value>{0} verschieben</value>
+  </data>
+  <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
+    <value>Dieser Computer wechselt in den Ruhezustand</value>
+  </data>
+  <data name="Shutdown_Heading_Shutdown" xml:space="preserve">
+    <value>Dieser Computer wird heruntergefahren</value>
+  </data>
+  <data name="Shutdown_Heading_Sleep" xml:space="preserve">
+    <value>Dieser Computer wechselt in den Energiesparmodus</value>
+  </data>
+  <data name="Shutdown_Now_Hibernate" xml:space="preserve">
+    <value>Jetzt in den Ruhezustand</value>
+  </data>
+  <data name="Shutdown_Now_Shutdown" xml:space="preserve">
+    <value>Jetzt herunterfahren</value>
+  </data>
+  <data name="Shutdown_Now_Sleep" xml:space="preserve">
+    <value>Jetzt Energie sparen</value>
+  </data>
+  <data name="Shutdown_SaveWork" xml:space="preserve">
+    <value>Speichern Sie Ihre Arbeit. Der Countdown endet automatisch, sobald die Netzspannung zurückkehrt.</value>
+  </data>
+  <data name="Shutdown_TestModeBanner" xml:space="preserve">
+    <value>Der Testmodus ist aktiv: Am Ende des Countdowns passiert nichts.</value>
+  </data>
+  <data name="Shutdown_TestModeDone" xml:space="preserve">
+    <value>Testmodus: Der Countdown ist abgelaufen. Im Normalbetrieb wäre jetzt gehandelt worden.</value>
+  </data>
+  <data name="State_Connecting" xml:space="preserve">
+    <value>Verbindung wird hergestellt…</value>
+  </data>
+  <data name="State_Disconnected" xml:space="preserve">
+    <value>Getrennt</value>
+  </data>
+  <data name="State_Faulted" xml:space="preserve">
+    <value>Verbindung fehlgeschlagen</value>
+  </data>
+  <data name="State_Reconnecting" xml:space="preserve">
+    <value>Verbindung wird erneut hergestellt…</value>
+  </data>
+  <data name="Status_Bypass" xml:space="preserve">
+    <value>Im Bypass</value>
+  </data>
+  <data name="Status_ForcedShutdown" xml:space="preserve">
+    <value>Erzwungenes Herunterfahren</value>
+  </data>
+  <data name="Status_LowBattery" xml:space="preserve">
+    <value>Akku schwach</value>
+  </data>
+  <data name="Status_Off" xml:space="preserve">
+    <value>Ausgang aus</value>
+  </data>
+  <data name="Status_OnBattery" xml:space="preserve">
+    <value>Akkubetrieb</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>Netzbetrieb</value>
+  </data>
+  <data name="Status_Stale" xml:space="preserve">
+    <value>Daten veraltet</value>
+  </data>
+  <data name="Status_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Test_CertificatePinned" xml:space="preserve">
+    <value>Zertifikat festgelegt. Speichern, um es beizubehalten.</value>
+  </data>
+  <data name="Test_CertificateSeen" xml:space="preserve">
+    <value>Der Server hat das Zertifikat SHA-256 {0} vorgelegt.</value>
+  </data>
+  <data name="Test_Connected" xml:space="preserve">
+    <value>Verbunden: {0}</value>
+  </data>
+  <data name="Test_LoginOk" xml:space="preserve">
+    <value>Als {0} angemeldet.</value>
+  </data>
+  <data name="Test_Plain" xml:space="preserve">
+    <value>Die Verbindung ist nicht verschlüsselt.</value>
+  </data>
+  <data name="Test_Running" xml:space="preserve">
+    <value>Test läuft…</value>
+  </data>
+  <data name="Test_Tls" xml:space="preserve">
+    <value>Mit TLS verschlüsselt (Zertifikat SHA-256 {0}).</value>
+  </data>
+  <data name="Test_UpsFound" xml:space="preserve">
+    <value>USV „{0}“ gefunden.</value>
+  </data>
+  <data name="Test_UpsMissing" xml:space="preserve">
+    <value>Keine USV mit dem Namen „{0}“. Der Server hat: {1}</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Windows folgen</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>WinNUT-ng öffnen</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>Sekunden</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>WinNUT-ng {0} ist verfügbar.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Die Suche nach Updates war nicht möglich: {0}</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Sie haben die neueste Version ({0}).</value>
+  </data>
+  <data name="Updates_CheckOnStartup" xml:space="preserve">
+    <value>Beim Start von WinNUT-ng nach neuen Versionen suchen</value>
+  </data>
+  <data name="Updates_Prereleases" xml:space="preserve">
+    <value>Vorabversionen einbeziehen</value>
+  </data>
+  <data name="Validate_HostRequired" xml:space="preserve">
+    <value>Jede USV benötigt eine Serveradresse.</value>
+  </data>
+  <data name="Validate_UpsRequired" xml:space="preserve">
+    <value>Jede USV benötigt einen USV-Namen (mit „Suchen“ können Sie sie auflisten).</value>
+  </data>
+  <data name="Variables_Copy_Tip" xml:space="preserve">
+    <value>Ausgewählte Zeilen (oder alle) als durch Tabulatoren getrennten Text kopieren</value>
+  </data>
+  <data name="Variables_Count" xml:space="preserve">
+    <value>{0} Variablen</value>
+  </data>
+  <data name="Variables_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Variables_Descriptions_Tip" xml:space="preserve">
+    <value>Beschreibungen vom Server neu laden</value>
+  </data>
+  <data name="Variables_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Variables_Title" xml:space="preserve">
+    <value>Variablen — {0}</value>
+  </data>
+  <data name="Variables_Value" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+</root>

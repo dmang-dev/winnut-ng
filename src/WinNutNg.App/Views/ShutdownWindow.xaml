@@ -1,0 +1,42 @@
+<Window x:Class="WinNutNg.App.Views.ShutdownWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:loc="clr-namespace:WinNutNg.App.Localization"
+        xmlns:vm="clr-namespace:WinNutNg.App.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance vm:ShutdownViewModel}"
+        Title="{Binding Heading}" Icon="/Assets/WinNut.ico"
+        Width="520" SizeToContent="Height" ResizeMode="NoResize"
+        Topmost="True" ShowInTaskbar="True" WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="24,20,24,20">
+        <DockPanel>
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE7E8;" FontSize="30" Margin="0,0,14,0" Foreground="{StaticResource CriticalBrush}" />
+            <TextBlock Text="{Binding Heading}" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+        </DockPanel>
+        <TextBlock Text="{Binding Reason}" TextWrapping="Wrap" Margin="0,14,0,0" FontSize="14" />
+
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="12,8" Background="#30D98E04"
+                Visibility="{Binding IsTestMode, Converter={StaticResource VisibleWhen}}">
+            <TextBlock Text="{loc:Tr Shutdown_TestModeBanner}" TextWrapping="Wrap" />
+        </Border>
+
+        <TextBlock Text="{Binding Remaining}" FontSize="64" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,14,0,4"
+                   FontFamily="Segoe UI Variable Display, Segoe UI" />
+        <ProgressBar Value="{Binding Progress, Mode=OneWay}" Maximum="1" Height="8" Foreground="{StaticResource CriticalBrush}" />
+        <TextBlock Text="{loc:Tr Shutdown_SaveWork}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,12,0,0"
+                   Visibility="{Binding Executed, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
+        <TextBlock Text="{loc:Tr Shutdown_TestModeDone}" TextWrapping="Wrap" Margin="0,12,0,0" FontWeight="SemiBold"
+                   Visibility="{Binding Executed, Converter={StaticResource VisibleWhen}}" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="{Binding ExtendText}" Command="{Binding ExtendCommand}" MinWidth="120" Margin="0,0,8,0"
+                    Visibility="{Binding Pending.CanExtend, Converter={StaticResource VisibleWhen}}" />
+            <Button Content="{Binding ActNowText}" Command="{Binding ExecuteNowCommand}" MinWidth="120" Style="{DynamicResource AccentButtonStyle}"
+                    Visibility="{Binding Executed, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
+            <Button Content="{loc:Tr Action_Close}" Command="{Binding CloseCommand}" MinWidth="100"
+                    Visibility="{Binding Executed, Converter={StaticResource VisibleWhen}}" />
+        </StackPanel>
+    </StackPanel>
+</Window>
