@@ -4,6 +4,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using WinNutNg.App.Localization;
+using WinNutNg.Core.Actions;
+using WinNutNg.Core.Engine;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
 using WinNutNg.Core.Settings;
@@ -16,15 +18,73 @@ public sealed record Choice<T>(T Value, string Label);
 /// <summary>Edits a private copy of the settings; nothing changes until the window is saved.</summary>
 public sealed partial class SettingsViewModel : ObservableObject
 {
-    public SettingsViewModel(AppSettings working)
+    /// <param name="serviceMode">The service runs the actions: programs run as SYSTEM and must pass its check.</param>
+    /// <param name="testAction">Runs an action for the Test button; null hides the button's effect.</param>
+    public SettingsViewModel(AppSettings working, bool serviceMode = false, Func<EventAction, Task<ActionNotice>>? testAction = null)
     {
         Working = working;
+        IsServiceMode = serviceMode;
+        _testAction = testAction;
         foreach (var profile in working.Ups)
         {
             Profiles.Add(new UpsProfileViewModel(profile));
         }
 
+        foreach (var action in working.Actions)
+        {
+            Actions.Add(new EventActionViewModel(action, serviceMode, testAction));
+        }
+
         SelectedProfile = Profiles.FirstOrDefault();
+        SelectedAction = Actions.FirstOrDefault();
+    }
+
+    private readonly Func<EventAction, Task<ActionNotice>>? _testAction;
+
+    public bool IsServiceMode { get; }
+
+    /// <summary>The tab shown: 0 Connections, 1 Power, 2 Actions, 3 Display, 4 General.</summary>
+    [ObservableProperty]
+    private int _selectedTab;
+
+    public const int ActionsTab = 2;
+
+    public ObservableCollection<EventActionViewModel> Actions { get; } = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasActionSelection))]
+    [NotifyCanExecuteChangedFor(nameof(RemoveActionCommand))]
+    private EventActionViewModel? _selectedAction;
+
+    partial void OnSelectedActionChanged(EventActionViewModel? value) => value?.RefreshUps(Profiles);
+
+    public bool HasActionSelection => SelectedAction is not null;
+
+    public void AddAction(EventActionType type)
+    {
+        var action = new EventAction
+        {
+            Type = type,
+            Name = EventActionViewModel.TypeLabel(type) + " " + (Actions.Count(a => a.Model.Type == type) + 1),
+            Events = [UpsEventKind.OnBattery],
+            RunInTestMode = EventAction.DefaultRunInTestMode(type),
+        };
+        var vm = new EventActionViewModel(action, IsServiceMode, _testAction);
+        Actions.Add(vm);
+        SelectedAction = vm;
+    }
+
+    [RelayCommand(CanExecute = nameof(HasActionSelection))]
+    private void RemoveAction()
+    {
+        if (SelectedAction is null)
+        {
+            return;
+        }
+
+        var index = Actions.IndexOf(SelectedAction);
+        Actions.Remove(SelectedAction);
+        SelectedAction = Actions.Count == 0 ? null : Actions[Math.Min(index, Actions.Count - 1)];
     }
 
     public AppSettings Working { get; }
@@ -241,13 +301,25 @@ public sealed partial class SettingsViewModel : ObservableObject
             if (string.IsNullOrWhiteSpace(p.Host))
             {
                 SelectedProfile = p;
+                SelectedTab = 0;
                 return Loc.Get("Validate_HostRequired");
             }
 
             if (string.IsNullOrWhiteSpace(p.UpsName))
             {
                 SelectedProfile = p;
+                SelectedTab = 0;
                 return Loc.Get("Validate_UpsRequired");
+            }
+        }
+
+        foreach (var a in Actions)
+        {
+            if (a.Validate() is { } problem)
+            {
+                SelectedAction = a;
+                SelectedTab = ActionsTab;
+                return problem;
             }
         }
 
@@ -257,6 +329,14 @@ public sealed partial class SettingsViewModel : ObservableObject
     public AppSettings Build()
     {
         Working.Ups = Profiles.Select(p => p.Model).ToList();
+        var upsIds = Working.Ups.Select(p => p.Id).ToHashSet();
+        foreach (var a in Actions)
+        {
+            // A UPS removed on the Connections page no longer limits the action.
+            a.Model.Ups = [.. a.Model.Ups.Where(upsIds.Contains)];
+        }
+
+        Working.Actions = Actions.Select(a => a.Model).ToList();
         return Working.Normalize();
     }
 

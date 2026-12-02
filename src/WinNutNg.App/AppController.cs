@@ -520,7 +520,8 @@ public sealed partial class AppController : IAsyncDisposable
             return;
         }
 
-        var vm = new SettingsViewModel(SettingsStore.Clone(Settings));
+        var vm = new SettingsViewModel(SettingsStore.Clone(Settings), serviceMode: false,
+            testAction: _engine is MonitoringEngine local ? a => local.TestActionAsync(a) : null);
         if (addNew || vm.Profiles.Count == 0)
         {
             vm.AddProfile();
@@ -587,7 +588,7 @@ public sealed partial class AppController : IAsyncDisposable
             working.Power = copy.Power;
         }
 
-        var vm = new SettingsViewModel(working);
+        var vm = new SettingsViewModel(working, serviceMode: true, testAction: a => client.TestActionAsync(a));
         if (addNew || vm.Profiles.Count == 0)
         {
             vm.AddProfile();
@@ -630,24 +631,7 @@ public sealed partial class AppController : IAsyncDisposable
         }
 
         // The same for webhook URLs and other action secrets.
-        var secrets = new Dictionary<string, string>();
-        foreach (var action in saved.Actions)
-        {
-            foreach (var secret in action.Secrets())
-            {
-                if (secret.Get() is null or ServiceProtocol.StoredPasswordMarker)
-                {
-                    continue;
-                }
-
-                if (SecretProtector.Unprotect(secret.Get()) is { } plain)
-                {
-                    secrets[secret.Key(action.Id)] = plain;
-                }
-
-                secret.Set(null);
-            }
-        }
+        var secrets = ActionSecrets.TakeForService(saved.Actions);
 
         try
         {

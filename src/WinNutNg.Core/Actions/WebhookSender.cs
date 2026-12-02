@@ -23,7 +23,7 @@ public static class WebhookSender
         ArgumentNullException.ThrowIfNull(http);
         time ??= TimeProvider.System;
 
-        var template = settings.Url;
+        var template = settings.Url?.Trim();
         if (string.IsNullOrWhiteSpace(template))
         {
             return new(ActionOutcome.Failed, settings.ProtectedUrl is null

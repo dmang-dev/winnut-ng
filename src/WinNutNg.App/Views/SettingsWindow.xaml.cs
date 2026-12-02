@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Windows;
 using WinNutNg.App.ViewModels;
+using WinNutNg.Core.Actions;
 using WinNutNg.Core.Settings;
 
 namespace WinNutNg.App.Views;
@@ -17,6 +18,7 @@ public partial class SettingsWindow : Window
         DataContext = vm;
         vm.PropertyChanged += OnViewModelChanged;
         SyncPasswordBox();
+        SyncEmailPasswordBox();
     }
 
     public event EventHandler<AppSettings>? Saved;
@@ -27,6 +29,66 @@ public partial class SettingsWindow : Window
         if (e.PropertyName == nameof(SettingsViewModel.SelectedProfile))
         {
             SyncPasswordBox();
+        }
+        else if (e.PropertyName == nameof(SettingsViewModel.SelectedAction))
+        {
+            SyncEmailPasswordBox();
+        }
+    }
+
+    private void SyncEmailPasswordBox()
+    {
+        _syncingPassword = true;
+        EmailPasswordInput.Password = _vm.SelectedAction is { EmailPasswordStored: true }
+            ? StoredPasswordPlaceholder
+            : _vm.SelectedAction?.EmailPassword ?? string.Empty;
+        _syncingPassword = false;
+    }
+
+    private void OnEmailPasswordChanged(object sender, RoutedEventArgs e)
+    {
+        if (!_syncingPassword && EmailPasswordInput.Password != StoredPasswordPlaceholder && _vm.SelectedAction is { } action)
+        {
+            action.EmailPassword = EmailPasswordInput.Password;
+        }
+    }
+
+    private void OnAddAction(object sender, RoutedEventArgs e)
+    {
+        var menu = AddActionButton.ContextMenu!;
+        menu.PlacementTarget = AddActionButton;
+        menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+        menu.IsOpen = true;
+    }
+
+    private void OnAddActionType(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: string tag } && Enum.TryParse<EventActionType>(tag, out var type))
+        {
+            _vm.AddAction(type);
+        }
+    }
+
+    private void OnBrowseProgram(object sender, RoutedEventArgs e)
+    {
+        if (_vm.SelectedAction is not { } action)
+        {
+            return;
+        }
+
+        var dialog = new Microsoft.Win32.OpenFileDialog
+        {
+            Filter = Localization.Loc.Get("Action_ProgramFilter") + "|*.exe;*.bat;*.cmd;*.ps1|*.*|*.*",
+            CheckFileExists = true,
+        };
+        if (System.IO.Path.GetDirectoryName(action.ProgramPath) is { Length: > 0 } folder && System.IO.Directory.Exists(folder))
+        {
+            dialog.InitialDirectory = folder;
+        }
+
+        if (dialog.ShowDialog(this) == true)
+        {
+            action.ProgramPath = dialog.FileName;
         }
     }
 
@@ -52,6 +114,9 @@ public partial class SettingsWindow : Window
 
     private void OnSave(object sender, RoutedEventArgs e)
     {
+        // Enter saves without leaving the box being typed in; a box bound on LostFocus (To) must still count.
+        (System.Windows.Input.Keyboard.FocusedElement as System.Windows.Controls.TextBox)
+            ?.GetBindingExpression(System.Windows.Controls.TextBox.TextProperty)?.UpdateSource();
         if (_vm.Validate() is { } problem)
         {
             ValidationText.Text = problem;

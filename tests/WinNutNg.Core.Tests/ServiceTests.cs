@@ -24,6 +24,7 @@ public sealed class ServiceTests : IAsyncLifetime
     private readonly string _pipeName = "WinNUT-ng-test-" + Guid.NewGuid().ToString("N");
     private readonly ConcurrentQueue<(PowerAction Action, bool Force)> _executed = new();
     private readonly ConcurrentQueue<ActionContext> _actionRuns = new();
+    private readonly ConcurrentQueue<EventAction> _actionsRun = new();
     private readonly List<IAsyncDisposable> _cleanup = [];
     private FakeUps _ups = null!;
 
@@ -57,8 +58,9 @@ public sealed class ServiceTests : IAsyncLifetime
     {
         ExecutePowerAction = (action, force) => _executed.Enqueue((action, force)),
         StopTimeoutBeforeAction = TimeSpan.FromMilliseconds(200),
-        ActionRunner = (_, context, _) =>
+        ActionRunner = (action, context, _) =>
         {
+            _actionsRun.Enqueue(action);
             _actionRuns.Enqueue(context);
             return Task.FromResult(new ActionResult(ActionOutcome.Succeeded, "ran"));
         },
@@ -385,9 +387,48 @@ public sealed class ServiceTests : IAsyncLifetime
 
         var get = await Assert.ThrowsAsync<ServiceRequestException>(() => client.GetSettingsAsync());
         var set = await Assert.ThrowsAsync<ServiceRequestException>(() => client.SetSettingsAsync(new ServiceSettings(), new Dictionary<Guid, string>()));
+        var test = await Assert.ThrowsAsync<ServiceRequestException>(() => client.TestActionAsync(new EventAction { Name = "Sneaky" }));
 
         Assert.True(get.IsDenied);
         Assert.True(set.IsDenied);
+        Assert.True(test.IsDenied);
+        Assert.Empty(_actionRuns);
+    }
+
+    [Fact]
+    public async Task The_test_button_runs_an_unsaved_action_with_the_stored_secrets()
+    {
+        var saved = new EventAction { Name = "Hook", Type = EventActionType.Webhook, Events = [UpsEventKind.OnBattery] };
+        var host = StartHost(admin: true);
+        var client = await ConnectAsync();
+        await Until(() => client.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "data over the pipe");
+        var settings = await client.GetSettingsAsync();
+        settings.Actions = [saved];
+        await client.SetSettingsAsync(settings, new Dictionary<Guid, string>(), new Dictionary<string, string>
+        {
+            [$"{saved.Id}:webhook.url"] = "https://hooks.example.test/hook/SECRET",
+        });
+
+        // As the settings window has it: the URL only marked as stored, the headers just typed in, the name changed.
+        var edited = Assert.Single((await client.GetSettingsAsync()).Actions);
+        edited.Name = "Hook (edited)";
+        edited.Webhook.Headers = "Authorization: Bearer typed";
+        var notice = await client.TestActionAsync(edited);
+
+        Assert.Equal(ActionOutcome.Succeeded, notice.Outcome);
+        Assert.Equal("Hook (edited)", notice.ActionName);
+        Assert.Equal(UpsEventKind.Test, notice.Event);
+        var context = Assert.Single(_actionRuns);
+        Assert.True(context.IsTest);
+        Assert.Equal(UpsEventKind.Test, context.Event.Kind);
+        Assert.NotNull(context.Event.Snapshot);
+        var ran = Assert.Single(_actionsRun);
+        Assert.Equal("https://hooks.example.test/hook/SECRET", ran.Webhook.Url);
+        Assert.Equal("Authorization: Bearer typed", ran.Webhook.Headers);
+
+        // Testing saves nothing.
+        Assert.Equal("Hook", host.Settings.Actions[0].Name);
+        Assert.Null(host.Settings.Actions[0].Webhook.ProtectedHeaders);
     }
 
     [Fact]

@@ -51,7 +51,8 @@ public static class ProgramRunner
     public static (string? Path, string? Error) Resolve(ProgramActionSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
-        var path = System.Environment.ExpandEnvironmentVariables(settings.Path ?? string.Empty);
+        // Explorer's "Copy as path" adds quotes.
+        var path = System.Environment.ExpandEnvironmentVariables((settings.Path ?? string.Empty).Trim().Trim('"'));
         if (string.IsNullOrWhiteSpace(path))
         {
             return (null, "No program is set.");

@@ -20,6 +20,9 @@ public sealed class EngineServerOptions
     /// <summary>Saves and applies settings from an administrator, with any passwords and action secrets that were typed in.</summary>
     public required Func<ServiceSettings, IReadOnlyDictionary<Guid, string>, IReadOnlyDictionary<string, string>, Task> ApplySettingsAsync { get; init; }
 
+    /// <summary>Runs an action with the Test event for an administrator, with any secrets that were typed in.</summary>
+    public Func<WinNutNg.Core.Actions.EventAction, IReadOnlyDictionary<string, string>, Task<WinNutNg.Core.Actions.ActionNotice>>? TestActionAsync { get; init; }
+
     /// <summary>Whether the client may change settings. Defaults to an elevated member of Administrators (or SYSTEM).</summary>
     public Func<NamedPipeServerStream, bool>? IsAdministrator { get; init; }
 
@@ -303,6 +306,11 @@ public sealed partial class EngineServer : IAsyncDisposable
                 var s = Require<SetSettingsRequest>(request);
                 await _options.ApplySettingsAsync(s.Settings, s.Passwords ?? [], s.Secrets ?? []).ConfigureAwait(false);
                 return null;
+            case ServiceProtocol.Ops.TestAction when _options.TestActionAsync is { } test:
+                // Programs run as SYSTEM: only an administrator may start one.
+                RequireAdministrator(client);
+                var t = Require<TestActionRequest>(request);
+                return await test(t.Action, t.Secrets ?? []).ConfigureAwait(false);
             default:
                 throw new NotSupportedException($"Unknown request '{op}'.");
         }

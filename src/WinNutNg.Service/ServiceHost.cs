@@ -1,5 +1,6 @@
 using System.IO.Pipes;
 using Microsoft.Extensions.Logging;
+using WinNutNg.Core.Actions;
 using WinNutNg.Core.Engine;
 using WinNutNg.Core.Logging;
 using WinNutNg.Core.Remote;
@@ -98,6 +99,7 @@ public sealed partial class ServiceHost : IAsyncDisposable
             ServiceVersion = _options.Version,
             GetSettings = GetSettingsForClient,
             ApplySettingsAsync = ApplySettingsAsync,
+            TestActionAsync = TestActionAsync,
             IsAdministrator = _options.IsAdministrator,
         }, _loggers.CreateLogger<EngineServer>());
 
@@ -122,9 +124,9 @@ public sealed partial class ServiceHost : IAsyncDisposable
         }
 
         // Webhook URLs and the like hold tokens: like passwords, only whether one is stored leaves the service.
-        foreach (var secret in copy.Actions.SelectMany(a => a.Secrets()))
+        foreach (var action in copy.Actions)
         {
-            secret.Set(string.IsNullOrEmpty(secret.Get()) ? null : ServiceProtocol.StoredPasswordMarker);
+            ActionSecrets.Mask(action);
         }
 
         return new ServiceSettings { Ups = copy.Ups, Power = copy.Power, Logging = copy.Logging, Actions = copy.Actions };
@@ -157,22 +159,7 @@ public sealed partial class ServiceHost : IAsyncDisposable
 
             foreach (var action in incoming.Actions ?? [])
             {
-                var before = current.Actions.FirstOrDefault(a => a.Id == action.Id)?.Secrets();
-                foreach (var secret in action.Secrets())
-                {
-                    if (secrets.TryGetValue(secret.Key(action.Id), out var plain))
-                    {
-                        secret.Set(string.IsNullOrEmpty(plain) ? null : SecretProtector.ProtectForMachine(plain));
-                    }
-                    else if (secret.Get() == ServiceProtocol.StoredPasswordMarker)
-                    {
-                        secret.Set(before?.FirstOrDefault(s => s.Name == secret.Name)?.Get());
-                    }
-                    else
-                    {
-                        secret.Set(null);
-                    }
-                }
+                ActionSecrets.Merge(action, current.Actions.FirstOrDefault(a => a.Id == action.Id), secrets);
             }
 
             var updated = SettingsStore.Clone(current);
@@ -191,6 +178,14 @@ public sealed partial class ServiceHost : IAsyncDisposable
         {
             _applying.Release();
         }
+    }
+
+    /// <summary>The Test button: runs an action from the settings window, which may not be saved yet.</summary>
+    private Task<ActionNotice> TestActionAsync(EventAction action, IReadOnlyDictionary<string, string> secrets)
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        ActionSecrets.Merge(action, _settings.Actions.FirstOrDefault(a => a.Id == action.Id), secrets);
+        return _engine!.TestActionAsync(action);
     }
 
     public async ValueTask DisposeAsync()

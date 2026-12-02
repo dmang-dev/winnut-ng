@@ -1,6 +1,6 @@
 # Design: 3.0.0-beta.2, outage history and event actions
 
-Status: **agreed** on 2026-12-02, with the proposed answer to each open decision (JSON Lines, `SmtpClient`, test-mode defaults as proposed, SYSTEM with the ACL check, 5 years). The scope comes from [ROADMAP.md](../ROADMAP.md#300-beta2-event-actions-and-outage-history); the requests behind it are in [RESEARCH.md](../RESEARCH.md) (upstream #92, #68, #144, #236, #245).
+Status: **built** in 3.0.0-beta.2 (see [As built](#as-built) for where it differs). **Agreed** on 2026-12-02, with the proposed answer to each open decision (JSON Lines, `SmtpClient`, test-mode defaults as proposed, SYSTEM with the ACL check, 5 years). The scope comes from [ROADMAP.md](../ROADMAP.md#300-beta2-event-actions-and-outage-history); the requests behind it are in [RESEARCH.md](../RESEARCH.md) (upstream #92, #68, #144, #236, #245).
 
 ## Goals
 
@@ -169,6 +169,16 @@ Each step has tests:
 - The ACL check runs on temporary folders.
 
 The end-to-end check is the outage drill from beta.1 (FakeUpsd), plus a real `BeforeShutdown` script in the unattended shutdown test.
+
+## As built
+
+Where 3.0.0-beta.2 differs from the design above:
+
+- **Secrets over the pipe** travel in their own `secrets` dictionary, keyed `{actionId}:{field}` (`webhook.url`, `webhook.headers`, `email.password`), beside the existing `passwords` dictionary rather than inside it.
+- **Email security** is STARTTLS or none. There is no implicit-TLS choice, since `SmtpClient` can't do it; port 465 is rejected with a pointer to 587. A server certificate must be trusted by Windows.
+- **Programs** also get `WINNUTNG_MESSAGE` (the Activity sentence, in the app's language; the service uses the machine's display language) and `WINNUTNG_DETAIL`. Webhooks and email have the matching `{detail}` placeholder.
+- **The Test button** sends the action as edited, not as saved, so it can be tried before saving. The service fills in secrets still marked as stored from the saved action with the same id. A test waits at most 2 minutes, retries included.
+- **Tests** use a fake `HttpMessageHandler` for webhooks rather than an `HttpListener`, so retries and timeouts run on fake time.
 
 ## Open decisions
 

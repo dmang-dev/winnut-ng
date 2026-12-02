@@ -16,11 +16,56 @@
   <data name="About_Version" xml:space="preserve">
     <value>版本 {0} · .NET {1}</value>
   </data>
+  <data name="ActionEvent_BeforeShutdown" xml:space="preserve">
+    <value>即将关机前</value>
+  </data>
+  <data name="ActionEvent_ConnectionLost" xml:space="preserve">
+    <value>连接中断</value>
+  </data>
+  <data name="ActionEvent_ConnectionRestored" xml:space="preserve">
+    <value>连接已恢复</value>
+  </data>
+  <data name="ActionEvent_ForcedShutdown" xml:space="preserve">
+    <value>强制关机（FSD）</value>
+  </data>
+  <data name="ActionEvent_LowBattery" xml:space="preserve">
+    <value>电池电量低</value>
+  </data>
+  <data name="ActionEvent_OnBattery" xml:space="preserve">
+    <value>停电（电池供电）</value>
+  </data>
+  <data name="ActionEvent_OnLine" xml:space="preserve">
+    <value>市电恢复</value>
+  </data>
+  <data name="ActionEvent_Overload" xml:space="preserve">
+    <value>过载</value>
+  </data>
+  <data name="ActionEvent_ReplaceBattery" xml:space="preserve">
+    <value>需要更换电池</value>
+  </data>
+  <data name="ActionEvent_ShutdownCancelled" xml:space="preserve">
+    <value>关机已取消</value>
+  </data>
+  <data name="ActionEvent_ShutdownStarting" xml:space="preserve">
+    <value>关机倒计时开始</value>
+  </data>
+  <data name="ActionType_Email" xml:space="preserve">
+    <value>电子邮件</value>
+  </data>
+  <data name="ActionType_Program" xml:space="preserve">
+    <value>程序</value>
+  </data>
+  <data name="ActionType_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
   <data name="Action_About" xml:space="preserve">
     <value>关于</value>
   </data>
   <data name="Action_AddUps" xml:space="preserve">
     <value>添加 UPS</value>
+  </data>
+  <data name="Action_Browse" xml:space="preserve">
+    <value>浏览…</value>
   </data>
   <data name="Action_Cancel" xml:space="preserve">
     <value>取消</value>
@@ -49,6 +94,9 @@
   <data name="Action_Dismiss" xml:space="preserve">
     <value>忽略</value>
   </data>
+  <data name="Action_Email_Help" xml:space="preserve">
+    <value>对于不需要登录的中继，请将用户名留空。密码会加密保存。不支持 465 端口（一开始就使用 TLS）；邮件服务商也提供带 STARTTLS 的 587 端口。使用自签名证书的服务器无法用于 STARTTLS。</value>
+  </data>
   <data name="Action_Exit" xml:space="preserve">
     <value>退出</value>
   </data>
@@ -61,11 +109,29 @@
   <data name="Action_History" xml:space="preserve">
     <value>停电历史</value>
   </data>
+  <data name="Action_HttpWarning" xml:space="preserve">
+    <value>http:// 会以未加密方式发送请求及其中的令牌。仅在自己的网络中使用。</value>
+  </data>
   <data name="Action_More" xml:space="preserve">
     <value>更多</value>
   </data>
   <data name="Action_OpenLogs" xml:space="preserve">
     <value>打开日志文件夹</value>
+  </data>
+  <data name="Action_Placeholders_Help" xml:space="preserve">
+    <value>占位符：{event}、{ups}、{ups_id}、{status}、{charge}、{runtime}（秒）、{time}（UTC）、{detail}、{message}（活动列表中的那句话）和 {test}。在 JSON 正文中会自动转义。</value>
+  </data>
+  <data name="Action_ProgramFilter" xml:space="preserve">
+    <value>程序和脚本</value>
+  </data>
+  <data name="Action_ProgramUntrusted" xml:space="preserve">
+    <value>服务将拒绝运行它：{0}</value>
+  </data>
+  <data name="Action_Program_Help" xml:space="preserve">
+    <value>请使用完整路径；.bat、.cmd 和 .ps1 文件也可以。程序在没有窗口的情况下运行，并通过环境变量获得事件：WINNUTNG_EVENT、WINNUTNG_UPS、WINNUTNG_UPS_ID、WINNUTNG_STATUS、WINNUTNG_CHARGE、WINNUTNG_RUNTIME、WINNUTNG_TIME、WINNUTNG_MESSAGE 和 WINNUTNG_TEST。</value>
+  </data>
+  <data name="Action_Program_ServiceHelp" xml:space="preserve">
+    <value>WinNUT-ng 服务以 SYSTEM 身份在后台运行此程序，它无法在屏幕上显示任何内容。如果除管理员以外的人可以修改该程序或其所在文件夹，服务将拒绝运行它。</value>
   </data>
   <data name="Action_Reconnect" xml:space="preserve">
     <value>重新连接</value>
@@ -88,11 +154,23 @@
   <data name="Action_Skipped" xml:space="preserve">
     <value>已跳过操作“{0}”：上一次运行尚未结束。</value>
   </data>
+  <data name="Action_StoredHint" xml:space="preserve">
+    <value>已保存。输入新值即可替换。</value>
+  </data>
   <data name="Action_Succeeded" xml:space="preserve">
     <value>操作“{0}”已运行。</value>
   </data>
+  <data name="Action_Test" xml:space="preserve">
+    <value>测试</value>
+  </data>
   <data name="Action_TestConnection" xml:space="preserve">
     <value>测试连接</value>
+  </data>
+  <data name="Action_Test_Help" xml:space="preserve">
+    <value>立即用测试事件运行此操作，按本页上的当前设置，即使尚未保存。</value>
+  </data>
+  <data name="Action_Testing" xml:space="preserve">
+    <value>正在运行…</value>
   </data>
   <data name="Action_TrustCertificate" xml:space="preserve">
     <value>信任此证书</value>
@@ -105,6 +183,9 @@
   </data>
   <data name="Action_ViewRelease" xml:space="preserve">
     <value>查看发行版</value>
+  </data>
+  <data name="Actions_None" xml:space="preserve">
+    <value>还没有操作。操作会在 UPS 发生情况（例如停电）时运行程序、调用 Webhook 或发送电子邮件。点击“添加”创建一个。</value>
   </data>
   <data name="Activity_Empty" xml:space="preserve">
     <value>尚无任何事件。</value>
@@ -212,6 +293,12 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Duration_Seconds" xml:space="preserve">
     <value>{0} 秒</value>
   </data>
+  <data name="Email_Security_None" xml:space="preserve">
+    <value>无（局域网中的中继，通常为 25 端口）</value>
+  </data>
+  <data name="Email_Security_StartTls" xml:space="preserve">
+    <value>STARTTLS（通常为 587 端口）</value>
+  </data>
   <data name="Empty_Body" xml:space="preserve">
     <value>添加此计算机所连接的 NUT 服务器和 UPS。WinNUT-ng 将对其进行监视，并在电池耗尽前安全关机。</value>
   </data>
@@ -287,6 +374,30 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Event_TestModeExecuted" xml:space="preserve">
     <value>测试模式：计算机此时将{0}。未执行任何操作。</value>
   </data>
+  <data name="Field_ActionCancelIfCleared" xml:space="preserve">
+    <value>如果等待期间情况已解除，则取消</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared_Help" xml:space="preserve">
+    <value>例如在等待结束前市电恢复。已经开始的运行不会被停止。</value>
+  </data>
+  <data name="Field_ActionDelay" xml:space="preserve">
+    <value>先等待</value>
+  </data>
+  <data name="Field_ActionEnabled" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="Field_ActionName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Field_ActionRunInTestMode" xml:space="preserve">
+    <value>测试模式下也运行</value>
+  </data>
+  <data name="Field_ActionUps" xml:space="preserve">
+    <value>仅限这些 UPS：</value>
+  </data>
+  <data name="Field_ActionUps_Help" xml:space="preserve">
+    <value>如果都不勾选，所有 UPS 的事件都算。</value>
+  </data>
   <data name="Field_AllowUntrusted" xml:space="preserve">
     <value>接受任何证书（会加密，但不验证服务器）</value>
   </data>
@@ -298,6 +409,27 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Field_DisplayName" xml:space="preserve">
     <value>显示名称</value>
+  </data>
+  <data name="Field_EmailBody" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Field_EmailFrom" xml:space="preserve">
+    <value>发件人</value>
+  </data>
+  <data name="Field_EmailSecurity" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="Field_EmailServer" xml:space="preserve">
+    <value>邮件服务器</value>
+  </data>
+  <data name="Field_EmailSubject" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Field_EmailTo" xml:space="preserve">
+    <value>收件人</value>
+  </data>
+  <data name="Field_EmailTo_Help" xml:space="preserve">
+    <value>多个地址用逗号或分号分隔。</value>
   </data>
   <data name="Field_Host" xml:space="preserve">
     <value>服务器</value>
@@ -323,6 +455,24 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Field_PowersThisComputer_Help" xml:space="preserve">
     <value>只有这些 UPS 才能触发此计算机关机。对于仅需监视的 UPS，请关闭此选项。</value>
   </data>
+  <data name="Field_ProgramArguments" xml:space="preserve">
+    <value>参数</value>
+  </data>
+  <data name="Field_ProgramFolder" xml:space="preserve">
+    <value>起始位置</value>
+  </data>
+  <data name="Field_ProgramPath" xml:space="preserve">
+    <value>程序</value>
+  </data>
+  <data name="Field_ProgramTimeLimit" xml:space="preserve">
+    <value>时间限制</value>
+  </data>
+  <data name="Field_ProgramWaitForIt" xml:space="preserve">
+    <value>关机前等待其完成</value>
+  </data>
+  <data name="Field_ProgramWaitForIt_Help" xml:space="preserve">
+    <value>仅用于“即将关机前”：关机会等到程序结束，或其时间限制（最多 10 分钟）用完。</value>
+  </data>
   <data name="Field_RegisterAsClient" xml:space="preserve">
     <value>向服务器注册为受供电客户端 (LOGIN)</value>
   </data>
@@ -337,6 +487,30 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Field_Username" xml:space="preserve">
     <value>用户名</value>
+  </data>
+  <data name="Field_WebhookBody" xml:space="preserve">
+    <value>正文</value>
+  </data>
+  <data name="Field_WebhookContentType" xml:space="preserve">
+    <value>内容类型</value>
+  </data>
+  <data name="Field_WebhookHeaders" xml:space="preserve">
+    <value>标头</value>
+  </data>
+  <data name="Field_WebhookHeaders_Help" xml:space="preserve">
+    <value>每行一个，格式为 名称: 值。URL 和标头会加密保存。</value>
+  </data>
+  <data name="Field_WebhookMethod" xml:space="preserve">
+    <value>方法</value>
+  </data>
+  <data name="Field_WebhookPreset" xml:space="preserve">
+    <value>预设</value>
+  </data>
+  <data name="Field_WebhookPreset_Help" xml:space="preserve">
+    <value>为某个服务填入 URL 模板、正文和标头。然后替换 URL 中尖括号内的部分。</value>
+  </data>
+  <data name="Field_WebhookUrl" xml:space="preserve">
+    <value>URL</value>
   </data>
   <data name="Gauge_BatteryCharge" xml:space="preserve">
     <value>电池电量</value>
@@ -661,17 +835,26 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Runtime_Unknown" xml:space="preserve">
     <value>未报告运行时间</value>
   </data>
+  <data name="Section_ActionWhen" xml:space="preserve">
+    <value>触发条件</value>
+  </data>
   <data name="Section_Appearance" xml:space="preserve">
     <value>外观</value>
   </data>
   <data name="Section_Countdown" xml:space="preserve">
     <value>倒计时</value>
   </data>
+  <data name="Section_Email" xml:space="preserve">
+    <value>电子邮件</value>
+  </data>
   <data name="Section_Gauges" xml:space="preserve">
     <value>仪表</value>
   </data>
   <data name="Section_Logging" xml:space="preserve">
     <value>日志记录</value>
+  </data>
+  <data name="Section_Program" xml:space="preserve">
+    <value>程序</value>
   </data>
   <data name="Section_ServerLost" xml:space="preserve">
     <value>服务器失联时</value>
@@ -687,6 +870,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Section_Updates" xml:space="preserve">
     <value>更新</value>
+  </data>
+  <data name="Section_Webhook" xml:space="preserve">
+    <value>Webhook</value>
   </data>
   <data name="Section_What" xml:space="preserve">
     <value>执行的操作</value>
@@ -718,6 +904,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Settings_Add" xml:space="preserve">
     <value>添加</value>
   </data>
+  <data name="Settings_AddAction" xml:space="preserve">
+    <value>添加操作</value>
+  </data>
   <data name="Settings_AddUps" xml:space="preserve">
     <value>添加 UPS</value>
   </data>
@@ -730,8 +919,14 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Settings_Remove" xml:space="preserve">
     <value>删除</value>
   </data>
+  <data name="Settings_RemoveAction" xml:space="preserve">
+    <value>删除所选操作</value>
+  </data>
   <data name="Settings_RemoveUps" xml:space="preserve">
     <value>删除所选 UPS</value>
+  </data>
+  <data name="Settings_Tab_Actions" xml:space="preserve">
+    <value>操作</value>
   </data>
   <data name="Settings_Tab_Connections" xml:space="preserve">
     <value>UPS</value>
@@ -883,11 +1078,41 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Updates_Prereleases" xml:space="preserve">
     <value>包括预发行版</value>
   </data>
+  <data name="Validate_ActionNoEvents" xml:space="preserve">
+    <value>请为操作“{0}”至少选择一个事件。</value>
+  </data>
+  <data name="Validate_EmailFrom" xml:space="preserve">
+    <value>请为操作“{0}”输入有效的发件人地址。</value>
+  </data>
+  <data name="Validate_EmailPassword" xml:space="preserve">
+    <value>请输入操作“{0}”的密码，或将用户名留空。</value>
+  </data>
+  <data name="Validate_EmailPort465" xml:space="preserve">
+    <value>不支持 465 端口（操作“{0}”）。请使用带 STARTTLS 的 587 端口。</value>
+  </data>
+  <data name="Validate_EmailServer" xml:space="preserve">
+    <value>请输入操作“{0}”的邮件服务器。</value>
+  </data>
+  <data name="Validate_EmailTo" xml:space="preserve">
+    <value>请为操作“{0}”输入有效的收件人地址。</value>
+  </data>
   <data name="Validate_HostRequired" xml:space="preserve">
     <value>每个 UPS 都需要服务器地址。</value>
   </data>
+  <data name="Validate_ProgramPath" xml:space="preserve">
+    <value>请输入操作“{0}”的程序完整路径。</value>
+  </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>每个 UPS 都需要 UPS 名称（可使用“发现”列出）。</value>
+  </data>
+  <data name="Validate_WebhookHeaders" xml:space="preserve">
+    <value>操作“{0}”的每个标头都必须单独一行，格式为 名称: 值。</value>
+  </data>
+  <data name="Validate_WebhookUrl" xml:space="preserve">
+    <value>请输入操作“{0}”的 URL。</value>
+  </data>
+  <data name="Validate_WebhookUrlInvalid" xml:space="preserve">
+    <value>操作“{0}”的 URL 必须是以 http:// 或 https:// 开头的完整地址。</value>
   </data>
   <data name="Variables_ClipboardBusy" xml:space="preserve">
     <value>无法复制：其他程序正在使用剪贴板。请稍后重试。

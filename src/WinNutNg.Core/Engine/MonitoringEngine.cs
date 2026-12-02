@@ -234,6 +234,24 @@ public sealed partial class MonitoringEngine : IUpsEngine
         return await monitor.GetDescriptionsAsync(variables, cancellationToken).ConfigureAwait(false);
     }
 
+    /// <summary>How long the Test button waits for an action, retries included.</summary>
+    public static readonly TimeSpan TestTimeLimit = TimeSpan.FromMinutes(2);
+
+    /// <summary>
+    /// The Test button: runs <paramref name="action"/> now with the <see cref="UpsEventKind.Test"/> event and the latest
+    /// reading of its first UPS, whatever its events, delay or test-mode setting.
+    /// </summary>
+    public async Task<ActionNotice> TestActionAsync(EventAction action, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        var monitor = action.Ups.Select(Find).FirstOrDefault(m => m is not null) ?? Monitors().FirstOrDefault();
+        var e = new UpsEvent(UpsEventKind.Test, monitor?.Profile.Id ?? Guid.Empty, monitor?.Profile.Title ?? "WinNUT-ng",
+            _time.GetUtcNow(), monitor?.Latest);
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        limit.CancelAfter(TestTimeLimit);
+        return await _actions.RunNowAsync(action, e, limit.Token).ConfigureAwait(false);
+    }
+
     public Task<IReadOnlyList<OutageRecord>> GetHistoryAsync(DateTimeOffset? since = null, DateTimeOffset? until = null,
         CancellationToken cancellationToken = default) =>
         Task.FromResult(_recorder?.Read(since, until) ?? []);

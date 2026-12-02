@@ -56,6 +56,7 @@ public static class ServiceProtocol
         public const string History = "history";
         public const string GetSettings = "getSettings";
         public const string SetSettings = "setSettings";
+        public const string TestAction = "testAction";
     }
 
     internal static class Errors
@@ -110,6 +111,9 @@ public sealed class ServiceSettings
 /// </summary>
 internal sealed record SetSettingsRequest(ServiceSettings Settings, Dictionary<Guid, string> Passwords,
     Dictionary<string, string>? Secrets = null);
+
+/// <summary>An action to try with the Test event, with its secrets as in <see cref="SetSettingsRequest"/>.</summary>
+internal sealed record TestActionRequest(WinNutNg.Core.Actions.EventAction Action, Dictionary<string, string>? Secrets);
 
 internal sealed record ProfileRequest(Guid Id);
 

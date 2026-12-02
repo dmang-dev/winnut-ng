@@ -18,8 +18,10 @@ What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes 
 | Encryption | None | STARTTLS, with optional certificate pinning (SHA-256) |
 | Look | WinForms, fixed light theme | WPF Fluent with light/dark/system themes, per-monitor DPI, and a tray icon that shows charge and state |
 | Shutdown triggers | Charge or runtime below a limit, forced shutdown (FSD) | The same, plus the UPS's own low-battery flag, a time-on-battery limit, and an optional fail-safe for when the server is lost during an outage. A trigger from any UPS that powers this computer counts. |
-| Windows service | – | Optional (beta.1, in progress). The service monitors and shuts down even when nobody is logged on; the app in each session shows its data and countdown. See [Service mode](#service-mode). |
+| Windows service | – | Optional. The service monitors and shuts down even when nobody is logged on; the app in each session shows its data and countdown. See [Service mode](#service-mode). |
 | Test mode | – | The whole countdown runs but nothing is shut down. Use it to check your limits safely. |
+| Event actions | – | Run a program, call a webhook (ntfy, Discord, Slack, Home Assistant, Gotify…) or send an email on a power failure, low battery and other events, optionally after a delay, and run a command just before shutting down. See [Event actions](#event-actions). |
+| Outage history | – | Every outage with its length, lowest charge and runtime, and what happened to the computer; exportable as CSV. See [Outage history](#outage-history). |
 | Settings | `user.config` (2.3) or the registry (2.2 and older) | `settings.json`, written atomically. The password is encrypted with DPAPI for your Windows account. 2.x settings are imported on first run. |
 | Connection | Synchronous, can freeze the UI | Asynchronous, with timeouts and automatic reconnect (exponential backoff) |
 | NUT `LOGIN` | – | Optional, so the NUT primary waits for this computer before it cuts power |
@@ -72,6 +74,42 @@ The shutdown logic, in short:
 - The countdown window stays on top. **Postpone** adds the configured extension once. **Shut down now** (or **Sleep now** / **Hibernate now**) skips the rest of the countdown.
 - **Cancel** appears for the limits you set yourself (charge, runtime, time on battery, server lost). After you cancel, those limits stay quiet for that UPS until mains power returns. The UPS's low-battery flag and FSD still apply, and they can't be cancelled.
 
+### Event actions
+
+**Settings → Actions** adds actions that run when something happens to a UPS: a power failure, power restored, low battery, battery needs replacing, overload, forced shutdown (FSD), connection lost or restored, the shutdown countdown starting or being cancelled, and **Just before shutting down**. Each action can be limited to some UPSes, wait first (and be called off if the condition clears in the meantime, for example when power returns), and be turned off. **Test** runs the action now with a test event, as it is on the page, even before you save.
+
+Test mode doesn't run programs unless you tick **Run it in test mode too**; webhooks and emails run in test mode by default, since they only inform. In test mode, an action that doesn't run is listed in Activity as what would have run.
+
+An action's success or failure appears in Activity and the log. A failed action never stops or delays a shutdown, except a **Just before shutting down** program with **Wait for it to finish**, which the shutdown waits for up to its time limit (at most 10 minutes).
+
+**Program.** Enter the full path; `.bat`, `.cmd` and `.ps1` (run with Windows PowerShell, `-ExecutionPolicy Bypass`) work too. It runs without a window, is ended after its time limit (5 minutes by default), and its output goes to the log. Arguments are passed as typed. The event is in environment variables:
+
+| Variable | Value |
+|---|---|
+| `WINNUTNG_EVENT` | `OnBattery`, `OnLine`, `LowBattery`, `ReplaceBattery`, `Overload`, `ForcedShutdown`, `ConnectionLost`, `ConnectionRestored`, `ShutdownStarting`, `ShutdownCancelled`, `BeforeShutdown` or `Test` |
+| `WINNUTNG_UPS`, `WINNUTNG_UPS_ID` | The UPS's display name, and `ups@host:port` |
+| `WINNUTNG_STATUS` | The raw `ups.status`, such as `OB DISCHRG` |
+| `WINNUTNG_CHARGE`, `WINNUTNG_RUNTIME` | Battery charge in %, runtime in seconds (empty if not reported) |
+| `WINNUTNG_TIME` | When it happened, in UTC (ISO 8601) |
+| `WINNUTNG_MESSAGE` | The sentence the Activity list shows, in your language |
+| `WINNUTNG_DETAIL` | Extra detail, such as why a connection was lost |
+| `WINNUTNG_TEST` | `1` for test mode or the Test button, otherwise `0` |
+
+**Webhook.** A POST or GET to a URL. **Start from** fills in the URL pattern, body and headers for ntfy, Discord, Slack, Home Assistant, Gotify or plain JSON; replace the parts of the URL in angle brackets. The URL, body and headers can use `{event}`, `{ups}`, `{ups_id}`, `{status}`, `{charge}`, `{runtime}`, `{time}`, `{detail}`, `{message}` and `{test}`, which are escaped for JSON in a JSON body. Each try times out after 10 s; a failure is tried twice more, after 5 s and 30 s, unless the server refused it (a 4xx answer other than 408 and 429). The URL and headers are stored encrypted, since they often hold a token, and only the host name ever appears in the log.
+
+**Email.** Sent through your mail server on port 587 with STARTTLS, or a relay on your network on port 25 without encryption. Leave the username empty for a relay that doesn't need a sign-in; the password is stored encrypted. The subject and message use the same placeholders. Limits of the built-in mail client:
+- Port 465 (TLS from the first byte) isn't supported. Mail providers also offer port 587 with STARTTLS.
+- With STARTTLS the server's certificate must be trusted by Windows, so a relay with a self-signed certificate has to use **None** on port 25.
+
+**In service mode** the service runs the actions, so they also run when nobody is logged on:
+- Programs run as **SYSTEM** in the background (session 0): they can't show anything on screen, and they reach the network as the computer account.
+- Because of that, the service refuses a program, or a `.bat`/`.cmd`/`.ps1`, that anyone other than Administrators, SYSTEM or TrustedInstaller can change, or that sits in a folder they can change. Put scripts in a folder under `C:\Program Files\`, which only administrators can change. A new folder under `C:\ProgramData\` isn't enough: by default every user can add files to it. The settings page warns when a program would be refused.
+- **Test** in service mode runs the action in the service, as SYSTEM, and needs administrator rights like the other service settings.
+
+### Outage history
+
+**⋯ → Outage history** lists every time a UPS ran on battery: when it started and ended, how long it lasted, the lowest charge and runtime, whether a countdown started, and whether the computer was shut down. Filter by UPS and length, see totals for the last 30 days and 12 months, and **Export…** to CSV. The history is kept for 5 years. In service mode the service records it, so it covers the time nobody was logged on.
+
 ### Credentials and `LOGIN`
 
 Read-only monitoring usually works without a username. To have the NUT primary wait for this computer during a forced shutdown, add a user in `upsd.users` with `upsmon secondary`, enter it in WinNUT-ng, and turn on **Register with the server as a powered client (LOGIN)**.
@@ -102,7 +140,8 @@ To remove the service later, run the MSI again (or **Change** in Installed apps)
 |---|---|
 | Settings | `%APPDATA%\WinNUT-ng\settings.json` |
 | Logs | `%LOCALAPPDATA%\WinNUT-ng\logs\` |
-| Service settings and logs (service mode) | `%ProgramData%\WinNUT-ng\`, readable by Administrators and SYSTEM only. The password is encrypted with DPAPI for the machine. |
+| Outage history | `history.jsonl` beside the settings (in `%APPDATA%\WinNUT-ng\`, or the service's folder in service mode) |
+| Service settings, history and logs (service mode) | `%ProgramData%\WinNUT-ng\`, readable by Administrators and SYSTEM only. Passwords, webhook URLs and headers are encrypted with DPAPI for the machine. |
 
 Set the environment variable `WINNUTNG_HOME` to a folder to keep both settings and logs there instead. This is useful for a portable copy or for testing.
 

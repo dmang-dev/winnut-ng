@@ -16,11 +16,56 @@
   <data name="About_Version" xml:space="preserve">
     <value>Версия {0} · .NET {1}</value>
   </data>
+  <data name="ActionEvent_BeforeShutdown" xml:space="preserve">
+    <value>Непосредственно перед выключением</value>
+  </data>
+  <data name="ActionEvent_ConnectionLost" xml:space="preserve">
+    <value>Соединение потеряно</value>
+  </data>
+  <data name="ActionEvent_ConnectionRestored" xml:space="preserve">
+    <value>Соединение восстановлено</value>
+  </data>
+  <data name="ActionEvent_ForcedShutdown" xml:space="preserve">
+    <value>Принудительное выключение (FSD)</value>
+  </data>
+  <data name="ActionEvent_LowBattery" xml:space="preserve">
+    <value>Низкий заряд батареи</value>
+  </data>
+  <data name="ActionEvent_OnBattery" xml:space="preserve">
+    <value>Сбой питания (работа от батареи)</value>
+  </data>
+  <data name="ActionEvent_OnLine" xml:space="preserve">
+    <value>Питание восстановлено</value>
+  </data>
+  <data name="ActionEvent_Overload" xml:space="preserve">
+    <value>Перегрузка</value>
+  </data>
+  <data name="ActionEvent_ReplaceBattery" xml:space="preserve">
+    <value>Батарею нужно заменить</value>
+  </data>
+  <data name="ActionEvent_ShutdownCancelled" xml:space="preserve">
+    <value>Выключение отменено</value>
+  </data>
+  <data name="ActionEvent_ShutdownStarting" xml:space="preserve">
+    <value>Начат отсчёт до выключения</value>
+  </data>
+  <data name="ActionType_Email" xml:space="preserve">
+    <value>Эл. почта</value>
+  </data>
+  <data name="ActionType_Program" xml:space="preserve">
+    <value>Программа</value>
+  </data>
+  <data name="ActionType_Webhook" xml:space="preserve">
+    <value>Веб-хук</value>
+  </data>
   <data name="Action_About" xml:space="preserve">
     <value>О программе</value>
   </data>
   <data name="Action_AddUps" xml:space="preserve">
     <value>Добавить ИБП</value>
+  </data>
+  <data name="Action_Browse" xml:space="preserve">
+    <value>Обзор…</value>
   </data>
   <data name="Action_Cancel" xml:space="preserve">
     <value>Отмена</value>
@@ -49,6 +94,9 @@
   <data name="Action_Dismiss" xml:space="preserve">
     <value>Скрыть</value>
   </data>
+  <data name="Action_Email_Help" xml:space="preserve">
+    <value>Оставьте имя пользователя пустым для ретранслятора без входа. Пароль хранится в зашифрованном виде. Порт 465 (TLS с самого начала) не поддерживается; почтовые сервисы предлагают и порт 587 со STARTTLS. Сервер с самоподписанным сертификатом нельзя использовать со STARTTLS.</value>
+  </data>
   <data name="Action_Exit" xml:space="preserve">
     <value>Выход</value>
   </data>
@@ -61,11 +109,29 @@
   <data name="Action_History" xml:space="preserve">
     <value>История отключений</value>
   </data>
+  <data name="Action_HttpWarning" xml:space="preserve">
+    <value>http:// передаёт запрос и любой токен в нём без шифрования. Используйте только в своей сети.</value>
+  </data>
   <data name="Action_More" xml:space="preserve">
     <value>Ещё</value>
   </data>
   <data name="Action_OpenLogs" xml:space="preserve">
     <value>Открыть папку журналов</value>
+  </data>
+  <data name="Action_Placeholders_Help" xml:space="preserve">
+    <value>Подстановки: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (секунды), {time} (UTC), {detail}, {message} (фраза из списка событий) и {test}. В теле JSON они экранируются автоматически.</value>
+  </data>
+  <data name="Action_ProgramFilter" xml:space="preserve">
+    <value>Программы и сценарии</value>
+  </data>
+  <data name="Action_ProgramUntrusted" xml:space="preserve">
+    <value>Служба откажется это запускать: {0}</value>
+  </data>
+  <data name="Action_Program_Help" xml:space="preserve">
+    <value>Укажите полный путь; файлы .bat, .cmd и .ps1 тоже подходят. Программа запускается без окна и получает событие в переменных среды: WINNUTNG_EVENT, WINNUTNG_UPS, WINNUTNG_UPS_ID, WINNUTNG_STATUS, WINNUTNG_CHARGE, WINNUTNG_RUNTIME, WINNUTNG_TIME, WINNUTNG_MESSAGE и WINNUTNG_TEST.</value>
+  </data>
+  <data name="Action_Program_ServiceHelp" xml:space="preserve">
+    <value>Служба WinNUT-ng запускает эту программу от имени SYSTEM в фоне, где она не может ничего показать на экране. Служба отказывается запускать программу, которую может изменить кто-то кроме администраторов или которая лежит в папке, доступной им для изменения.</value>
   </data>
   <data name="Action_Reconnect" xml:space="preserve">
     <value>Переподключить</value>
@@ -88,11 +154,23 @@
   <data name="Action_Skipped" xml:space="preserve">
     <value>Действие «{0}» пропущено: предыдущий запуск ещё не завершён.</value>
   </data>
+  <data name="Action_StoredHint" xml:space="preserve">
+    <value>Сохранено. Введите новое значение, чтобы заменить его.</value>
+  </data>
   <data name="Action_Succeeded" xml:space="preserve">
     <value>Действие «{0}» выполнено.</value>
   </data>
+  <data name="Action_Test" xml:space="preserve">
+    <value>Проверить</value>
+  </data>
   <data name="Action_TestConnection" xml:space="preserve">
     <value>Проверить подключение</value>
+  </data>
+  <data name="Action_Test_Help" xml:space="preserve">
+    <value>Выполнить это действие сейчас с тестовым событием, в том виде, как оно на этой странице, даже до сохранения.</value>
+  </data>
+  <data name="Action_Testing" xml:space="preserve">
+    <value>Выполняется…</value>
   </data>
   <data name="Action_TrustCertificate" xml:space="preserve">
     <value>Доверять этому сертификату</value>
@@ -105,6 +183,9 @@
   </data>
   <data name="Action_ViewRelease" xml:space="preserve">
     <value>Открыть релиз</value>
+  </data>
+  <data name="Actions_None" xml:space="preserve">
+    <value>Действий пока нет. Действие запускает программу, вызывает веб-хук или отправляет письмо, когда с ИБП что-то происходит, например пропадает питание. Нажмите «Добавить», чтобы создать его.</value>
   </data>
   <data name="Activity_Empty" xml:space="preserve">
     <value>Событий пока не было.</value>
@@ -212,6 +293,12 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Duration_Seconds" xml:space="preserve">
     <value>{0} с</value>
   </data>
+  <data name="Email_Security_None" xml:space="preserve">
+    <value>Нет (ретранслятор в вашей сети, обычно порт 25)</value>
+  </data>
+  <data name="Email_Security_StartTls" xml:space="preserve">
+    <value>STARTTLS (обычно порт 587)</value>
+  </data>
   <data name="Empty_Body" xml:space="preserve">
     <value>Добавьте сервер NUT и ИБП, к которому подключён этот компьютер. WinNUT-ng будет следить за ним и безопасно выключит компьютер до разрядки батареи.</value>
   </data>
@@ -287,6 +374,30 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Event_TestModeExecuted" xml:space="preserve">
     <value>Тестовый режим: сейчас компьютер должен был бы {0}. Ничего не выполнено.</value>
   </data>
+  <data name="Field_ActionCancelIfCleared" xml:space="preserve">
+    <value>Отменить, если ситуация разрешится во время ожидания</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared_Help" xml:space="preserve">
+    <value>Например, если питание вернётся до конца ожидания. Уже начатый запуск не прерывается.</value>
+  </data>
+  <data name="Field_ActionDelay" xml:space="preserve">
+    <value>Сначала подождать</value>
+  </data>
+  <data name="Field_ActionEnabled" xml:space="preserve">
+    <value>Включено</value>
+  </data>
+  <data name="Field_ActionName" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Field_ActionRunInTestMode" xml:space="preserve">
+    <value>Выполнять и в тестовом режиме</value>
+  </data>
+  <data name="Field_ActionUps" xml:space="preserve">
+    <value>Только для этих ИБП:</value>
+  </data>
+  <data name="Field_ActionUps_Help" xml:space="preserve">
+    <value>Если ничего не отмечено, учитываются события всех ИБП.</value>
+  </data>
   <data name="Field_AllowUntrusted" xml:space="preserve">
     <value>Принимать любой сертификат (шифрует, но не проверяет сервер)</value>
   </data>
@@ -298,6 +409,27 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Field_DisplayName" xml:space="preserve">
     <value>Отображаемое имя</value>
+  </data>
+  <data name="Field_EmailBody" xml:space="preserve">
+    <value>Сообщение</value>
+  </data>
+  <data name="Field_EmailFrom" xml:space="preserve">
+    <value>От</value>
+  </data>
+  <data name="Field_EmailSecurity" xml:space="preserve">
+    <value>Защита</value>
+  </data>
+  <data name="Field_EmailServer" xml:space="preserve">
+    <value>Почтовый сервер</value>
+  </data>
+  <data name="Field_EmailSubject" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Field_EmailTo" xml:space="preserve">
+    <value>Кому</value>
+  </data>
+  <data name="Field_EmailTo_Help" xml:space="preserve">
+    <value>Разделяйте несколько адресов запятыми или точками с запятой.</value>
   </data>
   <data name="Field_Host" xml:space="preserve">
     <value>Сервер</value>
@@ -323,6 +455,24 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Field_PowersThisComputer_Help" xml:space="preserve">
     <value>Только эти ИБП могут вызвать выключение этого компьютера. Отключите для ИБП, за которыми нужно только наблюдать.</value>
   </data>
+  <data name="Field_ProgramArguments" xml:space="preserve">
+    <value>Аргументы</value>
+  </data>
+  <data name="Field_ProgramFolder" xml:space="preserve">
+    <value>Рабочая папка</value>
+  </data>
+  <data name="Field_ProgramPath" xml:space="preserve">
+    <value>Программа</value>
+  </data>
+  <data name="Field_ProgramTimeLimit" xml:space="preserve">
+    <value>Ограничение времени</value>
+  </data>
+  <data name="Field_ProgramWaitForIt" xml:space="preserve">
+    <value>Дождаться завершения перед выключением</value>
+  </data>
+  <data name="Field_ProgramWaitForIt_Help" xml:space="preserve">
+    <value>Только для «Непосредственно перед выключением»: выключение ждёт, пока программа завершится или истечёт её ограничение времени (не более 10 минут).</value>
+  </data>
   <data name="Field_RegisterAsClient" xml:space="preserve">
     <value>Зарегистрироваться на сервере как питаемый клиент (LOGIN)</value>
   </data>
@@ -337,6 +487,30 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Field_Username" xml:space="preserve">
     <value>Имя пользователя</value>
+  </data>
+  <data name="Field_WebhookBody" xml:space="preserve">
+    <value>Тело</value>
+  </data>
+  <data name="Field_WebhookContentType" xml:space="preserve">
+    <value>Тип содержимого</value>
+  </data>
+  <data name="Field_WebhookHeaders" xml:space="preserve">
+    <value>Заголовки</value>
+  </data>
+  <data name="Field_WebhookHeaders_Help" xml:space="preserve">
+    <value>По одному на строку, в виде Имя: значение. URL и заголовки хранятся в зашифрованном виде.</value>
+  </data>
+  <data name="Field_WebhookMethod" xml:space="preserve">
+    <value>Метод</value>
+  </data>
+  <data name="Field_WebhookPreset" xml:space="preserve">
+    <value>Шаблон</value>
+  </data>
+  <data name="Field_WebhookPreset_Help" xml:space="preserve">
+    <value>Заполняет шаблон URL, тело и заголовки для сервиса. Затем замените части URL в угловых скобках.</value>
+  </data>
+  <data name="Field_WebhookUrl" xml:space="preserve">
+    <value>URL</value>
   </data>
   <data name="Gauge_BatteryCharge" xml:space="preserve">
     <value>Заряд батареи</value>
@@ -661,17 +835,26 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Runtime_Unknown" xml:space="preserve">
     <value>Время работы не сообщается</value>
   </data>
+  <data name="Section_ActionWhen" xml:space="preserve">
+    <value>Когда</value>
+  </data>
   <data name="Section_Appearance" xml:space="preserve">
     <value>Внешний вид</value>
   </data>
   <data name="Section_Countdown" xml:space="preserve">
     <value>Обратный отсчёт</value>
   </data>
+  <data name="Section_Email" xml:space="preserve">
+    <value>Эл. почта</value>
+  </data>
   <data name="Section_Gauges" xml:space="preserve">
     <value>Шкалы</value>
   </data>
   <data name="Section_Logging" xml:space="preserve">
     <value>Журнал</value>
+  </data>
+  <data name="Section_Program" xml:space="preserve">
+    <value>Программа</value>
   </data>
   <data name="Section_ServerLost" xml:space="preserve">
     <value>Если сервер недоступен</value>
@@ -687,6 +870,9 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Section_Updates" xml:space="preserve">
     <value>Обновления</value>
+  </data>
+  <data name="Section_Webhook" xml:space="preserve">
+    <value>Веб-хук</value>
   </data>
   <data name="Section_What" xml:space="preserve">
     <value>Что делать</value>
@@ -718,6 +904,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Settings_Add" xml:space="preserve">
     <value>Добавить</value>
   </data>
+  <data name="Settings_AddAction" xml:space="preserve">
+    <value>Добавить действие</value>
+  </data>
   <data name="Settings_AddUps" xml:space="preserve">
     <value>Добавить ИБП</value>
   </data>
@@ -730,8 +919,14 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Settings_Remove" xml:space="preserve">
     <value>Удалить</value>
   </data>
+  <data name="Settings_RemoveAction" xml:space="preserve">
+    <value>Удалить выбранное действие</value>
+  </data>
   <data name="Settings_RemoveUps" xml:space="preserve">
     <value>Удалить выбранный ИБП</value>
+  </data>
+  <data name="Settings_Tab_Actions" xml:space="preserve">
+    <value>Действия</value>
   </data>
   <data name="Settings_Tab_Connections" xml:space="preserve">
     <value>ИБП</value>
@@ -883,11 +1078,41 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Updates_Prereleases" xml:space="preserve">
     <value>Включать предварительные версии</value>
   </data>
+  <data name="Validate_ActionNoEvents" xml:space="preserve">
+    <value>Выберите хотя бы одно событие для действия «{0}».</value>
+  </data>
+  <data name="Validate_EmailFrom" xml:space="preserve">
+    <value>Укажите правильный адрес отправителя для действия «{0}».</value>
+  </data>
+  <data name="Validate_EmailPassword" xml:space="preserve">
+    <value>Укажите пароль для действия «{0}» или оставьте имя пользователя пустым.</value>
+  </data>
+  <data name="Validate_EmailPort465" xml:space="preserve">
+    <value>Порт 465 не поддерживается (действие «{0}»). Используйте порт 587 со STARTTLS.</value>
+  </data>
+  <data name="Validate_EmailServer" xml:space="preserve">
+    <value>Укажите почтовый сервер для действия «{0}».</value>
+  </data>
+  <data name="Validate_EmailTo" xml:space="preserve">
+    <value>Укажите правильные адреса получателей для действия «{0}».</value>
+  </data>
   <data name="Validate_HostRequired" xml:space="preserve">
     <value>Для каждого ИБП нужен адрес сервера.</value>
   </data>
+  <data name="Validate_ProgramPath" xml:space="preserve">
+    <value>Укажите полный путь к программе для действия «{0}».</value>
+  </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Для каждого ИБП нужно имя (список можно получить кнопкой «Найти»).</value>
+  </data>
+  <data name="Validate_WebhookHeaders" xml:space="preserve">
+    <value>Каждый заголовок действия «{0}» должен быть на отдельной строке в виде Имя: значение.</value>
+  </data>
+  <data name="Validate_WebhookUrl" xml:space="preserve">
+    <value>Укажите URL для действия «{0}».</value>
+  </data>
+  <data name="Validate_WebhookUrlInvalid" xml:space="preserve">
+    <value>URL действия «{0}» должен быть полным адресом, начинающимся с http:// или https://.</value>
   </data>
   <data name="Variables_ClipboardBusy" xml:space="preserve">
     <value>Не удалось скопировать: буфер обмена занят другой программой. Повторите попытку чуть позже.

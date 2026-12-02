@@ -157,7 +157,23 @@ public sealed partial class EngineClient : IUpsEngine
         RequestAsync(ServiceProtocol.Ops.SetSettings, new SetSettingsRequest(settings, new Dictionary<Guid, string>(passwords),
             secrets is null ? null : new Dictionary<string, string>(secrets)), cancellationToken);
 
-    private async Task<Envelope> RequestAsync(string op, object? data = null, CancellationToken cancellationToken = default)
+    /// <summary>
+    /// Runs <paramref name="action"/>, as edited and perhaps not saved, with the Test event. Secrets typed in go along in
+    /// plain text; ones still marked as stored are the service's. Administrators only.
+    /// </summary>
+    public async Task<ActionNotice> TestActionAsync(EventAction action, CancellationToken cancellationToken = default)
+    {
+        var copy = ActionSecrets.Clone(action);
+        var secrets = ActionSecrets.TakeForService([copy]);
+        var reply = await RequestAsync(ServiceProtocol.Ops.TestAction, new TestActionRequest(copy, secrets),
+            MonitoringEngine.TestTimeLimit + TimeSpan.FromSeconds(15), cancellationToken).ConfigureAwait(false);
+        return reply.Read<ActionNotice>() ?? throw new ServiceRequestException(ServiceProtocol.Errors.Failed, "The service sent no result.");
+    }
+
+    private Task<Envelope> RequestAsync(string op, object? data = null, CancellationToken cancellationToken = default) =>
+        RequestAsync(op, data, RequestTimeout, cancellationToken);
+
+    private async Task<Envelope> RequestAsync(string op, object? data, TimeSpan timeout, CancellationToken cancellationToken)
     {
         var channel = _channel ?? throw new ServiceRequestException(ServiceProtocol.Errors.Failed, ServiceUnreachableMessage);
         var id = Interlocked.Increment(ref _nextId);
@@ -170,7 +186,7 @@ public sealed partial class EngineClient : IUpsEngine
                 throw new ServiceRequestException(ServiceProtocol.Errors.Failed, ServiceUnreachableMessage);
             }
 
-            var envelope = await reply.Task.WaitAsync(RequestTimeout, cancellationToken).ConfigureAwait(false);
+            var envelope = await reply.Task.WaitAsync(timeout, cancellationToken).ConfigureAwait(false);
             return envelope.Error is { } error
                 ? throw new ServiceRequestException(error, envelope.Message ?? error)
                 : envelope;

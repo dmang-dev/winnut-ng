@@ -25,7 +25,7 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <TabControl>
+        <TabControl SelectedIndex="{Binding SelectedTab}">
             <!-- Connections -->
             <TabItem Header="{loc:Tr Settings_Tab_Connections}">
                 <Grid Margin="0,12,0,0">
@@ -228,6 +228,273 @@
                         <TextBlock Text="{loc:Tr Power_TestMode_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
                     </StackPanel>
                 </ScrollViewer>
+            </TabItem>
+
+            <!-- Actions -->
+            <TabItem Header="{loc:Tr Settings_Tab_Actions}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="240" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <DockPanel>
+                        <UniformGrid DockPanel.Dock="Bottom" Rows="1" Margin="0,8,0,0">
+                            <Button x:Name="AddActionButton" AutomationProperties.Name="{loc:Tr Settings_AddAction}" Click="OnAddAction" Margin="0,0,3,0"
+                                    HorizontalAlignment="Stretch" ToolTip="{loc:Tr Settings_AddAction}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" Margin="0,0,6,0" />
+                                    <TextBlock Text="{loc:Tr Settings_Add}" />
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE70D;" FontSize="10" Margin="6,0,0,0" />
+                                </StackPanel>
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="{loc:Tr ActionType_Program}" Tag="Program" Click="OnAddActionType" />
+                                        <MenuItem Header="{loc:Tr ActionType_Webhook}" Tag="Webhook" Click="OnAddActionType" />
+                                        <MenuItem Header="{loc:Tr ActionType_Email}" Tag="Email" Click="OnAddActionType" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                            <Button AutomationProperties.Name="{loc:Tr Settings_Remove}" Command="{Binding RemoveActionCommand}" Margin="3,0,0,0"
+                                    HorizontalAlignment="Stretch" ToolTip="{loc:Tr Settings_RemoveAction}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" Margin="0,0,6,0" />
+                                    <TextBlock Text="{loc:Tr Settings_Remove}" />
+                                </StackPanel>
+                            </Button>
+                        </UniformGrid>
+                        <ListBox ItemsSource="{Binding Actions}" SelectedItem="{Binding SelectedAction}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="vm:EventActionViewModel">
+                                    <StackPanel Margin="0,2">
+                                        <StackPanel.Style>
+                                            <Style TargetType="StackPanel">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Enabled}" Value="False">
+                                                        <Setter Property="Opacity" Value="0.55" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </StackPanel.Style>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Summary}" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+
+                    <TextBlock Grid.Column="2" Text="{loc:Tr Actions_None}" Style="{StaticResource Secondary}" TextWrapping="Wrap"
+                               Visibility="{Binding HasActionSelection, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
+
+                    <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto"
+                                  Visibility="{Binding HasActionSelection, Converter={StaticResource VisibleWhen}}">
+                        <StackPanel DataContext="{Binding SelectedAction}" Margin="0,0,12,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" MinWidth="140" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{loc:Tr Field_ActionName}" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="1" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <CheckBox Content="{loc:Tr Field_ActionEnabled}" IsChecked="{Binding Enabled}" Margin="0,8,0,0" />
+
+                            <!-- When -->
+                            <TextBlock Text="{loc:Tr Section_ActionWhen}" Style="{StaticResource SectionHeader}" />
+                            <ItemsControl ItemsSource="{Binding Events}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="2" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Content="{Binding Label}" IsChecked="{Binding IsChecked}" Margin="0,2,12,2" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <StackPanel Visibility="{Binding UpsChoices, Converter={StaticResource VisibleWhen}}">
+                                <TextBlock Text="{loc:Tr Field_ActionUps}" Margin="0,10,0,2" />
+                                <ItemsControl ItemsSource="{Binding UpsChoices}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <CheckBox Content="{Binding Label}" IsChecked="{Binding IsChecked}" Margin="0,2" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="{loc:Tr Field_ActionUps_Help}" Style="{StaticResource Help}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <TextBlock Text="{loc:Tr Field_ActionDelay}" Style="{StaticResource FieldLabel}" MinWidth="140" />
+                                <TextBox Style="{StaticResource Num}" Text="{Binding DelaySeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="{loc:Tr Unit_Seconds}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                            </StackPanel>
+                            <CheckBox Content="{loc:Tr Field_ActionCancelIfCleared}" IsChecked="{Binding CancelIfCleared}" Margin="0,8,0,0" />
+                            <TextBlock Text="{loc:Tr Field_ActionCancelIfCleared_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
+                            <CheckBox Content="{loc:Tr Field_ActionRunInTestMode}" IsChecked="{Binding RunInTestMode}" />
+
+                            <!-- Program -->
+                            <StackPanel Visibility="{Binding IsProgram, Converter={StaticResource VisibleWhen}}">
+                                <TextBlock Text="{loc:Tr Section_Program}" Style="{StaticResource SectionHeader}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" MinWidth="140" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="{loc:Tr Field_ProgramPath}" Style="{StaticResource FieldLabel}" />
+                                    <DockPanel Grid.Column="1">
+                                        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{loc:Tr Action_Browse}" Click="OnBrowseProgram" />
+                                        <TextBox Text="{Binding ProgramPath, UpdateSourceTrigger=PropertyChanged}" />
+                                    </DockPanel>
+                                    <TextBlock Grid.Row="2" Text="{loc:Tr Field_ProgramArguments}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding ProgramArguments, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Grid.Row="4" Text="{loc:Tr Field_ProgramFolder}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding WorkingDirectory, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Grid.Row="6" Text="{loc:Tr Field_ProgramTimeLimit}" Style="{StaticResource FieldLabel}" />
+                                    <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal">
+                                        <TextBox Style="{StaticResource Num}" Text="{Binding TimeLimitSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                        <TextBlock Text="{loc:Tr Unit_Seconds}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="{Binding ProgramWarning}" Foreground="{StaticResource CriticalBrush}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                           Visibility="{Binding ProgramWarning, Converter={StaticResource VisibleWhen}}" />
+                                <CheckBox Content="{loc:Tr Field_ProgramWaitForIt}" IsChecked="{Binding WaitForIt}" IsEnabled="{Binding WaitForItEnabled}" Margin="0,10,0,0" />
+                                <TextBlock Text="{loc:Tr Field_ProgramWaitForIt_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
+                                <TextBlock Text="{loc:Tr Action_Program_Help}" Style="{StaticResource Help}" Margin="0,6,0,0" />
+                                <TextBlock Text="{loc:Tr Action_Program_ServiceHelp}" Style="{StaticResource Help}" Margin="0,6,0,0"
+                                           Visibility="{Binding IsServiceMode, Converter={StaticResource VisibleWhen}}" />
+                            </StackPanel>
+
+                            <!-- Webhook -->
+                            <StackPanel Visibility="{Binding IsWebhook, Converter={StaticResource VisibleWhen}}">
+                                <TextBlock Text="{loc:Tr Section_Webhook}" Style="{StaticResource SectionHeader}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" MinWidth="140" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="{loc:Tr Field_WebhookPreset}" Style="{StaticResource FieldLabel}" />
+                                    <ComboBox Grid.Column="1" MinWidth="200" HorizontalAlignment="Left" ItemsSource="{Binding Presets}" DisplayMemberPath="Name"
+                                              SelectedItem="{Binding SelectedPreset}" ToolTip="{loc:Tr Field_WebhookPreset_Help}" />
+
+                                    <TextBlock Grid.Row="2" Text="{loc:Tr Field_WebhookUrl}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding WebhookUrl, UpdateSourceTrigger=PropertyChanged}" />
+                                    <StackPanel Grid.Row="3" Grid.Column="1">
+                                        <TextBlock Text="{loc:Tr Action_StoredHint}" Style="{StaticResource Help}"
+                                                   Visibility="{Binding WebhookUrlStored, Converter={StaticResource VisibleWhen}}" />
+                                        <TextBlock Text="{loc:Tr Action_HttpWarning}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                                   Visibility="{Binding HttpWarning, Converter={StaticResource VisibleWhen}}" />
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Row="5" Text="{loc:Tr Field_WebhookMethod}" Style="{StaticResource FieldLabel}" />
+                                    <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal">
+                                        <ComboBox MinWidth="100" ItemsSource="{Binding Methods}" SelectedItem="{Binding WebhookMethod}" />
+                                        <TextBlock Text="{loc:Tr Field_WebhookContentType}" VerticalAlignment="Center" Margin="16,0,8,0" />
+                                        <TextBox MinWidth="180" Text="{Binding ContentType, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding HasBody}" />
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Row="7" Text="{loc:Tr Field_WebhookBody}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,6,0,0" />
+                                    <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding WebhookBody, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding HasBody}"
+                                             AcceptsReturn="True" AcceptsTab="True" TextWrapping="Wrap" MinHeight="110" MaxHeight="260"
+                                             VerticalScrollBarVisibility="Auto" FontFamily="Consolas" />
+
+                                    <TextBlock Grid.Row="9" Text="{loc:Tr Field_WebhookHeaders}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,6,0,0" />
+                                    <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding WebhookHeaders, UpdateSourceTrigger=PropertyChanged}"
+                                             AcceptsReturn="True" TextWrapping="NoWrap" MinHeight="56" MaxHeight="160"
+                                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" FontFamily="Consolas" />
+                                    <StackPanel Grid.Row="10" Grid.Column="1">
+                                        <TextBlock Text="{loc:Tr Action_StoredHint}" Style="{StaticResource Help}"
+                                                   Visibility="{Binding WebhookHeadersStored, Converter={StaticResource VisibleWhen}}" />
+                                        <TextBlock Text="{loc:Tr Field_WebhookHeaders_Help}" Style="{StaticResource Help}" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="{loc:Tr Action_Placeholders_Help}" Style="{StaticResource Help}" Margin="0,8,0,0" />
+                            </StackPanel>
+
+                            <!-- Email -->
+                            <StackPanel Visibility="{Binding IsEmail, Converter={StaticResource VisibleWhen}}">
+                                <TextBlock Text="{loc:Tr Section_Email}" Style="{StaticResource SectionHeader}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" MinWidth="140" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="{loc:Tr Field_EmailServer}" Style="{StaticResource FieldLabel}" />
+                                    <DockPanel Grid.Column="1">
+                                        <TextBox DockPanel.Dock="Right" Width="90" Margin="8,0,0,0" ToolTip="{loc:Tr Field_Port}"
+                                                 Text="{Binding Port, UpdateSourceTrigger=PropertyChanged}" />
+                                        <TextBlock DockPanel.Dock="Right" Text="{loc:Tr Field_Port}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                                        <TextBox Text="{Binding Server, UpdateSourceTrigger=PropertyChanged}" />
+                                    </DockPanel>
+                                    <TextBlock Grid.Row="2" Text="{loc:Tr Field_EmailSecurity}" Style="{StaticResource FieldLabel}" />
+                                    <ComboBox Grid.Row="2" Grid.Column="1" MinWidth="240" HorizontalAlignment="Left" ItemsSource="{Binding SecurityChoices}"
+                                              DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Security}" />
+                                    <TextBlock Grid.Row="4" Text="{loc:Tr Field_Username}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Grid.Row="6" Text="{loc:Tr Field_Password}" Style="{StaticResource FieldLabel}" />
+                                    <PasswordBox Grid.Row="6" Grid.Column="1" x:Name="EmailPasswordInput" PasswordChanged="OnEmailPasswordChanged" />
+                                    <TextBlock Grid.Row="7" Grid.Column="1" Text="{loc:Tr Action_StoredHint}" Style="{StaticResource Help}"
+                                               Visibility="{Binding EmailPasswordStored, Converter={StaticResource VisibleWhen}}" />
+                                    <TextBlock Grid.Row="9" Text="{loc:Tr Field_EmailFrom}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding From, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Grid.Row="11" Text="{loc:Tr Field_EmailTo}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Grid.Row="11" Grid.Column="1" Text="{Binding To, UpdateSourceTrigger=LostFocus}" ToolTip="{loc:Tr Field_EmailTo_Help}" />
+                                    <TextBlock Grid.Row="13" Text="{loc:Tr Field_EmailSubject}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Grid.Row="13" Grid.Column="1" Text="{Binding Subject, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Grid.Row="15" Text="{loc:Tr Field_EmailBody}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,6,0,0" />
+                                    <TextBox Grid.Row="15" Grid.Column="1" Text="{Binding EmailBody, UpdateSourceTrigger=PropertyChanged}"
+                                             AcceptsReturn="True" TextWrapping="Wrap" MinHeight="90" MaxHeight="240" VerticalScrollBarVisibility="Auto" />
+                                </Grid>
+                                <TextBlock Text="{loc:Tr Action_Email_Help}" Style="{StaticResource Help}" Margin="0,8,0,0" />
+                                <TextBlock Text="{loc:Tr Action_Placeholders_Help}" Style="{StaticResource Help}" Margin="0,6,0,0" />
+                            </StackPanel>
+
+                            <!-- Test -->
+                            <StackPanel Orientation="Horizontal" Margin="0,16,0,8">
+                                <Button AutomationProperties.Name="{loc:Tr Action_Test}" Padding="14,6" Command="{Binding TestCommand}" ToolTip="{loc:Tr Action_Test_Help}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE768;" Margin="0,0,8,0" />
+                                        <TextBlock Text="{loc:Tr Action_Test}" />
+                                    </StackPanel>
+                                </Button>
+                                <ProgressBar IsIndeterminate="True" Width="80" Margin="12,0,0,0" VerticalAlignment="Center"
+                                             Visibility="{Binding IsTesting, Converter={StaticResource VisibleWhen}}" />
+                            </StackPanel>
+                            <Border Style="{StaticResource Card}" Padding="12,8" Margin="0,0,0,8"
+                                    Visibility="{Binding TestResult, Converter={StaticResource VisibleWhen}}">
+                                <TextBox Text="{Binding TestResult, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0"
+                                         Background="Transparent" Padding="0" />
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
             </TabItem>
 
             <!-- Display -->

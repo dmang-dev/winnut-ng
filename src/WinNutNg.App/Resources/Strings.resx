@@ -16,11 +16,56 @@
   <data name="About_Version" xml:space="preserve">
     <value>Version {0} · .NET {1}</value>
   </data>
+  <data name="ActionEvent_BeforeShutdown" xml:space="preserve">
+    <value>Just before shutting down</value>
+  </data>
+  <data name="ActionEvent_ConnectionLost" xml:space="preserve">
+    <value>Connection lost</value>
+  </data>
+  <data name="ActionEvent_ConnectionRestored" xml:space="preserve">
+    <value>Connection restored</value>
+  </data>
+  <data name="ActionEvent_ForcedShutdown" xml:space="preserve">
+    <value>Forced shutdown (FSD)</value>
+  </data>
+  <data name="ActionEvent_LowBattery" xml:space="preserve">
+    <value>Battery low</value>
+  </data>
+  <data name="ActionEvent_OnBattery" xml:space="preserve">
+    <value>Power failure (on battery)</value>
+  </data>
+  <data name="ActionEvent_OnLine" xml:space="preserve">
+    <value>Power restored</value>
+  </data>
+  <data name="ActionEvent_Overload" xml:space="preserve">
+    <value>Overload</value>
+  </data>
+  <data name="ActionEvent_ReplaceBattery" xml:space="preserve">
+    <value>Battery needs replacing</value>
+  </data>
+  <data name="ActionEvent_ShutdownCancelled" xml:space="preserve">
+    <value>Shutdown cancelled</value>
+  </data>
+  <data name="ActionEvent_ShutdownStarting" xml:space="preserve">
+    <value>Shutdown countdown started</value>
+  </data>
+  <data name="ActionType_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="ActionType_Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="ActionType_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
   <data name="Action_About" xml:space="preserve">
     <value>About</value>
   </data>
   <data name="Action_AddUps" xml:space="preserve">
     <value>Add a UPS</value>
+  </data>
+  <data name="Action_Browse" xml:space="preserve">
+    <value>Browse…</value>
   </data>
   <data name="Action_Cancel" xml:space="preserve">
     <value>Cancel</value>
@@ -49,6 +94,9 @@
   <data name="Action_Dismiss" xml:space="preserve">
     <value>Dismiss</value>
   </data>
+  <data name="Action_Email_Help" xml:space="preserve">
+    <value>Leave the username empty for a relay that doesn't need a sign-in. The password is stored encrypted. Port 465 (TLS from the start) isn't supported; mail providers also offer port 587 with STARTTLS. A server with a self-signed certificate can't be used with STARTTLS.</value>
+  </data>
   <data name="Action_Exit" xml:space="preserve">
     <value>Exit</value>
   </data>
@@ -61,11 +109,29 @@
   <data name="Action_History" xml:space="preserve">
     <value>Outage history</value>
   </data>
+  <data name="Action_HttpWarning" xml:space="preserve">
+    <value>http:// sends the request, and any token in it, unencrypted. Use it only on your own network.</value>
+  </data>
   <data name="Action_More" xml:space="preserve">
     <value>More</value>
   </data>
   <data name="Action_OpenLogs" xml:space="preserve">
     <value>Open log folder</value>
+  </data>
+  <data name="Action_Placeholders_Help" xml:space="preserve">
+    <value>Placeholders: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (seconds), {time} (UTC), {detail}, {message} (the sentence the Activity list shows) and {test}. In a JSON body they are escaped for you.</value>
+  </data>
+  <data name="Action_ProgramFilter" xml:space="preserve">
+    <value>Programs and scripts</value>
+  </data>
+  <data name="Action_ProgramUntrusted" xml:space="preserve">
+    <value>The service will refuse to run this: {0}</value>
+  </data>
+  <data name="Action_Program_Help" xml:space="preserve">
+    <value>Use the full path; .bat, .cmd and .ps1 files work too. The program runs without a window and finds the event in environment variables: WINNUTNG_EVENT, WINNUTNG_UPS, WINNUTNG_UPS_ID, WINNUTNG_STATUS, WINNUTNG_CHARGE, WINNUTNG_RUNTIME, WINNUTNG_TIME, WINNUTNG_MESSAGE and WINNUTNG_TEST.</value>
+  </data>
+  <data name="Action_Program_ServiceHelp" xml:space="preserve">
+    <value>The WinNUT-ng service runs this program as SYSTEM, in the background, where it can't show anything on screen. It refuses a program that anyone but administrators can change, or that sits in a folder they can change.</value>
   </data>
   <data name="Action_Reconnect" xml:space="preserve">
     <value>Reconnect</value>
@@ -88,11 +154,23 @@
   <data name="Action_Skipped" xml:space="preserve">
     <value>Action "{0}" was skipped: its previous run hasn't finished.</value>
   </data>
+  <data name="Action_StoredHint" xml:space="preserve">
+    <value>Stored. Type a new value to replace it.</value>
+  </data>
   <data name="Action_Succeeded" xml:space="preserve">
     <value>Action "{0}" ran.</value>
   </data>
+  <data name="Action_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
   <data name="Action_TestConnection" xml:space="preserve">
     <value>Test connection</value>
+  </data>
+  <data name="Action_Test_Help" xml:space="preserve">
+    <value>Run this action now with a test event, as it is on this page, even before saving.</value>
+  </data>
+  <data name="Action_Testing" xml:space="preserve">
+    <value>Running…</value>
   </data>
   <data name="Action_TrustCertificate" xml:space="preserve">
     <value>Trust this certificate</value>
@@ -105,6 +183,9 @@
   </data>
   <data name="Action_ViewRelease" xml:space="preserve">
     <value>View release</value>
+  </data>
+  <data name="Actions_None" xml:space="preserve">
+    <value>No actions yet. An action runs a program, calls a webhook or sends an email when something happens to a UPS, such as a power failure. Use Add to create one.</value>
   </data>
   <data name="Activity_Empty" xml:space="preserve">
     <value>Nothing has happened yet.</value>
@@ -212,6 +293,12 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   <data name="Duration_Seconds" xml:space="preserve">
     <value>{0} s</value>
   </data>
+  <data name="Email_Security_None" xml:space="preserve">
+    <value>None (a relay on your network, usually port 25)</value>
+  </data>
+  <data name="Email_Security_StartTls" xml:space="preserve">
+    <value>STARTTLS (usually port 587)</value>
+  </data>
   <data name="Empty_Body" xml:space="preserve">
     <value>Add the NUT server and UPS this computer is plugged into. WinNUT-ng will watch it and shut down safely before the battery runs out.</value>
   </data>
@@ -287,6 +374,30 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   <data name="Event_TestModeExecuted" xml:space="preserve">
     <value>Test mode: the computer would {0} now. Nothing was done.</value>
   </data>
+  <data name="Field_ActionCancelIfCleared" xml:space="preserve">
+    <value>Call it off if the condition clears while waiting</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared_Help" xml:space="preserve">
+    <value>For example, when power returns before the wait is over. A run that has started is not stopped.</value>
+  </data>
+  <data name="Field_ActionDelay" xml:space="preserve">
+    <value>Wait first</value>
+  </data>
+  <data name="Field_ActionEnabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Field_ActionName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Field_ActionRunInTestMode" xml:space="preserve">
+    <value>Run it in test mode too</value>
+  </data>
+  <data name="Field_ActionUps" xml:space="preserve">
+    <value>Only for these UPSes:</value>
+  </data>
+  <data name="Field_ActionUps_Help" xml:space="preserve">
+    <value>With none ticked, events from every UPS count.</value>
+  </data>
   <data name="Field_AllowUntrusted" xml:space="preserve">
     <value>Accept any certificate (encrypts, but does not verify the server)</value>
   </data>
@@ -298,6 +409,27 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="Field_DisplayName" xml:space="preserve">
     <value>Display name</value>
+  </data>
+  <data name="Field_EmailBody" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="Field_EmailFrom" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Field_EmailSecurity" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Field_EmailServer" xml:space="preserve">
+    <value>Mail server</value>
+  </data>
+  <data name="Field_EmailSubject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="Field_EmailTo" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="Field_EmailTo_Help" xml:space="preserve">
+    <value>Separate several addresses with commas or semicolons.</value>
   </data>
   <data name="Field_Host" xml:space="preserve">
     <value>Server</value>
@@ -323,6 +455,24 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   <data name="Field_PowersThisComputer_Help" xml:space="preserve">
     <value>Only these UPSes can trigger a shutdown of this computer. Turn off for UPSes you only want to watch.</value>
   </data>
+  <data name="Field_ProgramArguments" xml:space="preserve">
+    <value>Arguments</value>
+  </data>
+  <data name="Field_ProgramFolder" xml:space="preserve">
+    <value>Start in</value>
+  </data>
+  <data name="Field_ProgramPath" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Field_ProgramTimeLimit" xml:space="preserve">
+    <value>Time limit</value>
+  </data>
+  <data name="Field_ProgramWaitForIt" xml:space="preserve">
+    <value>Wait for it to finish before shutting down</value>
+  </data>
+  <data name="Field_ProgramWaitForIt_Help" xml:space="preserve">
+    <value>Only for “Just before shutting down”: the shutdown waits until the program ends or its time limit (at most 10 minutes) runs out.</value>
+  </data>
   <data name="Field_RegisterAsClient" xml:space="preserve">
     <value>Register with the server as a powered client (LOGIN)</value>
   </data>
@@ -337,6 +487,30 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="Field_Username" xml:space="preserve">
     <value>Username</value>
+  </data>
+  <data name="Field_WebhookBody" xml:space="preserve">
+    <value>Body</value>
+  </data>
+  <data name="Field_WebhookContentType" xml:space="preserve">
+    <value>Content type</value>
+  </data>
+  <data name="Field_WebhookHeaders" xml:space="preserve">
+    <value>Headers</value>
+  </data>
+  <data name="Field_WebhookHeaders_Help" xml:space="preserve">
+    <value>One per line, as Name: value. The URL and headers are stored encrypted.</value>
+  </data>
+  <data name="Field_WebhookMethod" xml:space="preserve">
+    <value>Method</value>
+  </data>
+  <data name="Field_WebhookPreset" xml:space="preserve">
+    <value>Start from</value>
+  </data>
+  <data name="Field_WebhookPreset_Help" xml:space="preserve">
+    <value>Fills in the URL pattern, body and headers for a service. Then replace the parts of the URL in angle brackets.</value>
+  </data>
+  <data name="Field_WebhookUrl" xml:space="preserve">
+    <value>URL</value>
   </data>
   <data name="Gauge_BatteryCharge" xml:space="preserve">
     <value>Battery charge</value>
@@ -661,17 +835,26 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Runtime_Unknown" xml:space="preserve">
     <value>Runtime not reported</value>
   </data>
+  <data name="Section_ActionWhen" xml:space="preserve">
+    <value>When</value>
+  </data>
   <data name="Section_Appearance" xml:space="preserve">
     <value>Appearance</value>
   </data>
   <data name="Section_Countdown" xml:space="preserve">
     <value>Countdown</value>
   </data>
+  <data name="Section_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
   <data name="Section_Gauges" xml:space="preserve">
     <value>Gauges</value>
   </data>
   <data name="Section_Logging" xml:space="preserve">
     <value>Logging</value>
+  </data>
+  <data name="Section_Program" xml:space="preserve">
+    <value>Program</value>
   </data>
   <data name="Section_ServerLost" xml:space="preserve">
     <value>If the server is lost</value>
@@ -687,6 +870,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Section_Updates" xml:space="preserve">
     <value>Updates</value>
+  </data>
+  <data name="Section_Webhook" xml:space="preserve">
+    <value>Webhook</value>
   </data>
   <data name="Section_What" xml:space="preserve">
     <value>What to do</value>
@@ -718,6 +904,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Settings_Add" xml:space="preserve">
     <value>Add</value>
   </data>
+  <data name="Settings_AddAction" xml:space="preserve">
+    <value>Add an action</value>
+  </data>
   <data name="Settings_AddUps" xml:space="preserve">
     <value>Add a UPS</value>
   </data>
@@ -730,8 +919,14 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Settings_Remove" xml:space="preserve">
     <value>Remove</value>
   </data>
+  <data name="Settings_RemoveAction" xml:space="preserve">
+    <value>Remove the selected action</value>
+  </data>
   <data name="Settings_RemoveUps" xml:space="preserve">
     <value>Remove the selected UPS</value>
+  </data>
+  <data name="Settings_Tab_Actions" xml:space="preserve">
+    <value>Actions</value>
   </data>
   <data name="Settings_Tab_Connections" xml:space="preserve">
     <value>UPSes</value>
@@ -883,11 +1078,41 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Updates_Prereleases" xml:space="preserve">
     <value>Include pre-releases</value>
   </data>
+  <data name="Validate_ActionNoEvents" xml:space="preserve">
+    <value>Choose at least one event for the action “{0}”.</value>
+  </data>
+  <data name="Validate_EmailFrom" xml:space="preserve">
+    <value>Enter a valid From address for the action “{0}”.</value>
+  </data>
+  <data name="Validate_EmailPassword" xml:space="preserve">
+    <value>Enter the password for the action “{0}”, or leave the username empty.</value>
+  </data>
+  <data name="Validate_EmailPort465" xml:space="preserve">
+    <value>Port 465 isn't supported (action “{0}”). Use port 587 with STARTTLS.</value>
+  </data>
+  <data name="Validate_EmailServer" xml:space="preserve">
+    <value>Enter the mail server for the action “{0}”.</value>
+  </data>
+  <data name="Validate_EmailTo" xml:space="preserve">
+    <value>Enter valid recipient addresses for the action “{0}”.</value>
+  </data>
   <data name="Validate_HostRequired" xml:space="preserve">
     <value>Every UPS needs a server address.</value>
   </data>
+  <data name="Validate_ProgramPath" xml:space="preserve">
+    <value>Enter the full path of the program for the action “{0}”.</value>
+  </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Every UPS needs a UPS name (use Discover to list them).</value>
+  </data>
+  <data name="Validate_WebhookHeaders" xml:space="preserve">
+    <value>Each header of the action “{0}” must be on its own line as Name: value.</value>
+  </data>
+  <data name="Validate_WebhookUrl" xml:space="preserve">
+    <value>Enter the URL for the action “{0}”.</value>
+  </data>
+  <data name="Validate_WebhookUrlInvalid" xml:space="preserve">
+    <value>The URL for the action “{0}” must be a full address starting with http:// or https://.</value>
   </data>
   <data name="Variables_ClipboardBusy" xml:space="preserve">
     <value>Couldn't copy: another program is using the clipboard. Try again in a moment.

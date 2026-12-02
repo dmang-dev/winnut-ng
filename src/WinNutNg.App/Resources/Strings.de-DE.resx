@@ -16,11 +16,56 @@
   <data name="About_Version" xml:space="preserve">
     <value>Version {0} · .NET {1}</value>
   </data>
+  <data name="ActionEvent_BeforeShutdown" xml:space="preserve">
+    <value>Unmittelbar vor dem Herunterfahren</value>
+  </data>
+  <data name="ActionEvent_ConnectionLost" xml:space="preserve">
+    <value>Verbindung verloren</value>
+  </data>
+  <data name="ActionEvent_ConnectionRestored" xml:space="preserve">
+    <value>Verbindung wiederhergestellt</value>
+  </data>
+  <data name="ActionEvent_ForcedShutdown" xml:space="preserve">
+    <value>Erzwungenes Herunterfahren (FSD)</value>
+  </data>
+  <data name="ActionEvent_LowBattery" xml:space="preserve">
+    <value>Batterie schwach</value>
+  </data>
+  <data name="ActionEvent_OnBattery" xml:space="preserve">
+    <value>Stromausfall (Batteriebetrieb)</value>
+  </data>
+  <data name="ActionEvent_OnLine" xml:space="preserve">
+    <value>Strom wieder da</value>
+  </data>
+  <data name="ActionEvent_Overload" xml:space="preserve">
+    <value>Überlast</value>
+  </data>
+  <data name="ActionEvent_ReplaceBattery" xml:space="preserve">
+    <value>Batterie muss ersetzt werden</value>
+  </data>
+  <data name="ActionEvent_ShutdownCancelled" xml:space="preserve">
+    <value>Herunterfahren abgebrochen</value>
+  </data>
+  <data name="ActionEvent_ShutdownStarting" xml:space="preserve">
+    <value>Countdown zum Herunterfahren gestartet</value>
+  </data>
+  <data name="ActionType_Email" xml:space="preserve">
+    <value>E-Mail</value>
+  </data>
+  <data name="ActionType_Program" xml:space="preserve">
+    <value>Programm</value>
+  </data>
+  <data name="ActionType_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
   <data name="Action_About" xml:space="preserve">
     <value>Info</value>
   </data>
   <data name="Action_AddUps" xml:space="preserve">
     <value>USV hinzufügen</value>
+  </data>
+  <data name="Action_Browse" xml:space="preserve">
+    <value>Durchsuchen…</value>
   </data>
   <data name="Action_Cancel" xml:space="preserve">
     <value>Abbrechen</value>
@@ -49,6 +94,9 @@
   <data name="Action_Dismiss" xml:space="preserve">
     <value>Ausblenden</value>
   </data>
+  <data name="Action_Email_Help" xml:space="preserve">
+    <value>Lassen Sie den Benutzernamen leer für ein Relay ohne Anmeldung. Das Passwort wird verschlüsselt gespeichert. Port 465 (TLS von Anfang an) wird nicht unterstützt; Mailanbieter bieten auch Port 587 mit STARTTLS an. Ein Server mit selbstsigniertem Zertifikat lässt sich mit STARTTLS nicht verwenden.</value>
+  </data>
   <data name="Action_Exit" xml:space="preserve">
     <value>Beenden</value>
   </data>
@@ -61,11 +109,29 @@
   <data name="Action_History" xml:space="preserve">
     <value>Stromausfälle</value>
   </data>
+  <data name="Action_HttpWarning" xml:space="preserve">
+    <value>http:// sendet die Anfrage und ein darin enthaltenes Token unverschlüsselt. Nur im eigenen Netzwerk verwenden.</value>
+  </data>
   <data name="Action_More" xml:space="preserve">
     <value>Mehr</value>
   </data>
   <data name="Action_OpenLogs" xml:space="preserve">
     <value>Protokollordner öffnen</value>
+  </data>
+  <data name="Action_Placeholders_Help" xml:space="preserve">
+    <value>Platzhalter: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (Sekunden), {time} (UTC), {detail}, {message} (der Satz aus der Aktivitätsliste) und {test}. In einem JSON-Inhalt werden sie automatisch maskiert.</value>
+  </data>
+  <data name="Action_ProgramFilter" xml:space="preserve">
+    <value>Programme und Skripte</value>
+  </data>
+  <data name="Action_ProgramUntrusted" xml:space="preserve">
+    <value>Der Dienst wird dies nicht ausführen: {0}</value>
+  </data>
+  <data name="Action_Program_Help" xml:space="preserve">
+    <value>Geben Sie den vollständigen Pfad an; .bat-, .cmd- und .ps1-Dateien gehen auch. Das Programm läuft ohne Fenster und findet das Ereignis in Umgebungsvariablen: WINNUTNG_EVENT, WINNUTNG_UPS, WINNUTNG_UPS_ID, WINNUTNG_STATUS, WINNUTNG_CHARGE, WINNUTNG_RUNTIME, WINNUTNG_TIME, WINNUTNG_MESSAGE und WINNUTNG_TEST.</value>
+  </data>
+  <data name="Action_Program_ServiceHelp" xml:space="preserve">
+    <value>Der WinNUT-ng-Dienst führt dieses Programm als SYSTEM im Hintergrund aus, wo es nichts auf dem Bildschirm anzeigen kann. Er verweigert ein Programm, das außer Administratoren noch jemand ändern kann oder das in einem Ordner liegt, den andere ändern können.</value>
   </data>
   <data name="Action_Reconnect" xml:space="preserve">
     <value>Erneut verbinden</value>
@@ -88,11 +154,23 @@
   <data name="Action_Skipped" xml:space="preserve">
     <value>Aktion „{0}“ wurde übersprungen: Der vorige Lauf ist noch nicht fertig.</value>
   </data>
+  <data name="Action_StoredHint" xml:space="preserve">
+    <value>Gespeichert. Geben Sie einen neuen Wert ein, um ihn zu ersetzen.</value>
+  </data>
   <data name="Action_Succeeded" xml:space="preserve">
     <value>Aktion „{0}“ wurde ausgeführt.</value>
   </data>
+  <data name="Action_Test" xml:space="preserve">
+    <value>Testen</value>
+  </data>
   <data name="Action_TestConnection" xml:space="preserve">
     <value>Verbindung testen</value>
+  </data>
+  <data name="Action_Test_Help" xml:space="preserve">
+    <value>Diese Aktion jetzt mit einem Testereignis ausführen, so wie sie auf dieser Seite steht, auch vor dem Speichern.</value>
+  </data>
+  <data name="Action_Testing" xml:space="preserve">
+    <value>Wird ausgeführt…</value>
   </data>
   <data name="Action_TrustCertificate" xml:space="preserve">
     <value>Diesem Zertifikat vertrauen</value>
@@ -105,6 +183,9 @@
   </data>
   <data name="Action_ViewRelease" xml:space="preserve">
     <value>Release anzeigen</value>
+  </data>
+  <data name="Actions_None" xml:space="preserve">
+    <value>Noch keine Aktionen. Eine Aktion startet ein Programm, ruft einen Webhook auf oder sendet eine E-Mail, wenn bei einer USV etwas passiert, etwa ein Stromausfall. Mit „Hinzufügen“ legen Sie eine an.</value>
   </data>
   <data name="Activity_Empty" xml:space="preserve">
     <value>Es ist noch nichts passiert.</value>
@@ -212,6 +293,12 @@ WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokol
   <data name="Duration_Seconds" xml:space="preserve">
     <value>{0} s</value>
   </data>
+  <data name="Email_Security_None" xml:space="preserve">
+    <value>Keine (Relay im eigenen Netzwerk, meist Port 25)</value>
+  </data>
+  <data name="Email_Security_StartTls" xml:space="preserve">
+    <value>STARTTLS (meist Port 587)</value>
+  </data>
   <data name="Empty_Body" xml:space="preserve">
     <value>Fügen Sie den NUT-Server und die USV hinzu, an der dieser Computer angeschlossen ist. WinNUT-ng überwacht sie und fährt den Computer sicher herunter, bevor der Akku leer ist.</value>
   </data>
@@ -287,6 +374,30 @@ WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokol
   <data name="Event_TestModeExecuted" xml:space="preserve">
     <value>Testmodus: Der Computer würde jetzt {0}. Es wurde nichts ausgeführt.</value>
   </data>
+  <data name="Field_ActionCancelIfCleared" xml:space="preserve">
+    <value>Abbrechen, wenn sich die Lage während des Wartens erledigt</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared_Help" xml:space="preserve">
+    <value>Zum Beispiel, wenn der Strom vor Ablauf der Wartezeit zurückkommt. Ein bereits gestarteter Lauf wird nicht beendet.</value>
+  </data>
+  <data name="Field_ActionDelay" xml:space="preserve">
+    <value>Zuerst warten</value>
+  </data>
+  <data name="Field_ActionEnabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Field_ActionName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Field_ActionRunInTestMode" xml:space="preserve">
+    <value>Auch im Testmodus ausführen</value>
+  </data>
+  <data name="Field_ActionUps" xml:space="preserve">
+    <value>Nur für diese USVs:</value>
+  </data>
+  <data name="Field_ActionUps_Help" xml:space="preserve">
+    <value>Ist keine angehakt, zählen Ereignisse jeder USV.</value>
+  </data>
   <data name="Field_AllowUntrusted" xml:space="preserve">
     <value>Jedes Zertifikat akzeptieren (verschlüsselt, prüft den Server aber nicht)</value>
   </data>
@@ -298,6 +409,27 @@ WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokol
   </data>
   <data name="Field_DisplayName" xml:space="preserve">
     <value>Anzeigename</value>
+  </data>
+  <data name="Field_EmailBody" xml:space="preserve">
+    <value>Nachricht</value>
+  </data>
+  <data name="Field_EmailFrom" xml:space="preserve">
+    <value>Von</value>
+  </data>
+  <data name="Field_EmailSecurity" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Field_EmailServer" xml:space="preserve">
+    <value>Mailserver</value>
+  </data>
+  <data name="Field_EmailSubject" xml:space="preserve">
+    <value>Betreff</value>
+  </data>
+  <data name="Field_EmailTo" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="Field_EmailTo_Help" xml:space="preserve">
+    <value>Mehrere Adressen mit Komma oder Semikolon trennen.</value>
   </data>
   <data name="Field_Host" xml:space="preserve">
     <value>Server</value>
@@ -323,6 +455,24 @@ WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokol
   <data name="Field_PowersThisComputer_Help" xml:space="preserve">
     <value>Nur diese USVs können ein Herunterfahren dieses Computers auslösen. Deaktivieren Sie die Option für USVs, die Sie nur überwachen möchten.</value>
   </data>
+  <data name="Field_ProgramArguments" xml:space="preserve">
+    <value>Argumente</value>
+  </data>
+  <data name="Field_ProgramFolder" xml:space="preserve">
+    <value>Ausführen in</value>
+  </data>
+  <data name="Field_ProgramPath" xml:space="preserve">
+    <value>Programm</value>
+  </data>
+  <data name="Field_ProgramTimeLimit" xml:space="preserve">
+    <value>Zeitlimit</value>
+  </data>
+  <data name="Field_ProgramWaitForIt" xml:space="preserve">
+    <value>Vor dem Herunterfahren auf das Ende warten</value>
+  </data>
+  <data name="Field_ProgramWaitForIt_Help" xml:space="preserve">
+    <value>Nur für „Unmittelbar vor dem Herunterfahren“: Das Herunterfahren wartet, bis das Programm endet oder sein Zeitlimit (höchstens 10 Minuten) abläuft.</value>
+  </data>
   <data name="Field_RegisterAsClient" xml:space="preserve">
     <value>Beim Server als versorgten Client registrieren (LOGIN)</value>
   </data>
@@ -337,6 +487,30 @@ WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokol
   </data>
   <data name="Field_Username" xml:space="preserve">
     <value>Benutzername</value>
+  </data>
+  <data name="Field_WebhookBody" xml:space="preserve">
+    <value>Inhalt</value>
+  </data>
+  <data name="Field_WebhookContentType" xml:space="preserve">
+    <value>Inhaltstyp</value>
+  </data>
+  <data name="Field_WebhookHeaders" xml:space="preserve">
+    <value>Header</value>
+  </data>
+  <data name="Field_WebhookHeaders_Help" xml:space="preserve">
+    <value>Einer pro Zeile, als Name: Wert. URL und Header werden verschlüsselt gespeichert.</value>
+  </data>
+  <data name="Field_WebhookMethod" xml:space="preserve">
+    <value>Methode</value>
+  </data>
+  <data name="Field_WebhookPreset" xml:space="preserve">
+    <value>Vorlage</value>
+  </data>
+  <data name="Field_WebhookPreset_Help" xml:space="preserve">
+    <value>Füllt URL-Muster, Inhalt und Header für einen Dienst aus. Ersetzen Sie danach die Teile der URL in spitzen Klammern.</value>
+  </data>
+  <data name="Field_WebhookUrl" xml:space="preserve">
+    <value>URL</value>
   </data>
   <data name="Gauge_BatteryCharge" xml:space="preserve">
     <value>Akkuladung</value>
@@ -661,17 +835,26 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Runtime_Unknown" xml:space="preserve">
     <value>Laufzeit nicht gemeldet</value>
   </data>
+  <data name="Section_ActionWhen" xml:space="preserve">
+    <value>Wann</value>
+  </data>
   <data name="Section_Appearance" xml:space="preserve">
     <value>Darstellung</value>
   </data>
   <data name="Section_Countdown" xml:space="preserve">
     <value>Countdown</value>
   </data>
+  <data name="Section_Email" xml:space="preserve">
+    <value>E-Mail</value>
+  </data>
   <data name="Section_Gauges" xml:space="preserve">
     <value>Anzeigen</value>
   </data>
   <data name="Section_Logging" xml:space="preserve">
     <value>Protokollierung</value>
+  </data>
+  <data name="Section_Program" xml:space="preserve">
+    <value>Programm</value>
   </data>
   <data name="Section_ServerLost" xml:space="preserve">
     <value>Wenn der Server nicht erreichbar ist</value>
@@ -687,6 +870,9 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   </data>
   <data name="Section_Updates" xml:space="preserve">
     <value>Updates</value>
+  </data>
+  <data name="Section_Webhook" xml:space="preserve">
+    <value>Webhook</value>
   </data>
   <data name="Section_What" xml:space="preserve">
     <value>Auszuführende Aktion</value>
@@ -718,6 +904,9 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Settings_Add" xml:space="preserve">
     <value>Hinzufügen</value>
   </data>
+  <data name="Settings_AddAction" xml:space="preserve">
+    <value>Aktion hinzufügen</value>
+  </data>
   <data name="Settings_AddUps" xml:space="preserve">
     <value>USV hinzufügen</value>
   </data>
@@ -730,8 +919,14 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Settings_Remove" xml:space="preserve">
     <value>Entfernen</value>
   </data>
+  <data name="Settings_RemoveAction" xml:space="preserve">
+    <value>Ausgewählte Aktion entfernen</value>
+  </data>
   <data name="Settings_RemoveUps" xml:space="preserve">
     <value>Ausgewählte USV entfernen</value>
+  </data>
+  <data name="Settings_Tab_Actions" xml:space="preserve">
+    <value>Aktionen</value>
   </data>
   <data name="Settings_Tab_Connections" xml:space="preserve">
     <value>USVs</value>
@@ -883,11 +1078,41 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Updates_Prereleases" xml:space="preserve">
     <value>Vorabversionen einbeziehen</value>
   </data>
+  <data name="Validate_ActionNoEvents" xml:space="preserve">
+    <value>Wählen Sie mindestens ein Ereignis für die Aktion „{0}“.</value>
+  </data>
+  <data name="Validate_EmailFrom" xml:space="preserve">
+    <value>Geben Sie eine gültige Absenderadresse für die Aktion „{0}“ ein.</value>
+  </data>
+  <data name="Validate_EmailPassword" xml:space="preserve">
+    <value>Geben Sie das Passwort für die Aktion „{0}“ ein oder lassen Sie den Benutzernamen leer.</value>
+  </data>
+  <data name="Validate_EmailPort465" xml:space="preserve">
+    <value>Port 465 wird nicht unterstützt (Aktion „{0}“). Verwenden Sie Port 587 mit STARTTLS.</value>
+  </data>
+  <data name="Validate_EmailServer" xml:space="preserve">
+    <value>Geben Sie den Mailserver für die Aktion „{0}“ ein.</value>
+  </data>
+  <data name="Validate_EmailTo" xml:space="preserve">
+    <value>Geben Sie gültige Empfängeradressen für die Aktion „{0}“ ein.</value>
+  </data>
   <data name="Validate_HostRequired" xml:space="preserve">
     <value>Jede USV benötigt eine Serveradresse.</value>
   </data>
+  <data name="Validate_ProgramPath" xml:space="preserve">
+    <value>Geben Sie den vollständigen Pfad des Programms für die Aktion „{0}“ ein.</value>
+  </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Jede USV benötigt einen USV-Namen (mit „Suchen“ können Sie sie auflisten).</value>
+  </data>
+  <data name="Validate_WebhookHeaders" xml:space="preserve">
+    <value>Jeder Header der Aktion „{0}“ muss in einer eigenen Zeile als Name: Wert stehen.</value>
+  </data>
+  <data name="Validate_WebhookUrl" xml:space="preserve">
+    <value>Geben Sie die URL für die Aktion „{0}“ ein.</value>
+  </data>
+  <data name="Validate_WebhookUrlInvalid" xml:space="preserve">
+    <value>Die URL der Aktion „{0}“ muss eine vollständige Adresse mit http:// oder https:// sein.</value>
   </data>
   <data name="Variables_ClipboardBusy" xml:space="preserve">
     <value>Kopieren nicht möglich: Ein anderes Programm verwendet die Zwischenablage. Versuchen Sie es gleich noch einmal.

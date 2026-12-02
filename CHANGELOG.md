@@ -5,6 +5,14 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 ## [Unreleased]
 
 ### Added
+- Event actions (upstream #92, #68, discussion #236). **Settings → Actions** runs a program, calls a webhook or sends an email when a UPS goes on battery, comes back on mains, runs low, needs a new battery, is overloaded, gets an FSD, loses or regains its connection, or when a shutdown countdown starts or is cancelled:
+  - Each action can be limited to some UPSes and can wait first, and is called off if the condition clears in the meantime.
+  - **Just before shutting down** is a pre-shutdown command, like PowerChute's command file. With **Wait for it to finish**, the shutdown waits for the program, up to its time limit (at most 10 minutes), and the countdown window says so.
+  - Programs (including `.bat`, `.cmd` and `.ps1`) run without a window and get the event in `WINNUTNG_*` environment variables. In service mode they run as SYSTEM, and the service refuses a program or script that anyone but administrators can change.
+  - Webhooks have presets for ntfy, Discord, Slack, Home Assistant, Gotify and plain JSON, placeholders such as `{ups}` and `{message}` (JSON-escaped in a JSON body), and 3 tries. The URL and headers are stored encrypted.
+  - Email goes through port 587 with STARTTLS or a relay on port 25; port 465 isn't supported. The password is stored encrypted.
+  - **Test** runs an action now with a test event, before saving. In test mode, programs only run if you allow it; webhooks and emails run by default.
+  - A failed action is reported in Activity and the log, and never holds up a shutdown.
 - Outage history. Every time a UPS runs on battery, WinNUT-ng records when the outage started and ended, the lowest charge and runtime, any shutdown countdown, and what happened to the computer:
   - **⋯ → Outage history** lists the outages with filters by UPS and length, and totals for the last 30 days and 12 months.
   - **Export…** saves them as CSV.
@@ -12,6 +20,7 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ### Changed
 - A copy started with its own `WINNUTNG_HOME` folder runs beside the normal one instead of handing over to it.
+- The service pipe protocol gains the `event`, `action`, `history` and `testAction` messages, and settings carry the actions, with their secrets shown only as stored.
 
 ## [3.0.0-beta.1] - 2026-12-02
 
