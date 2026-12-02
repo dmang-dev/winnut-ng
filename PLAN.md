@@ -110,7 +110,7 @@ These are the themes from the upstream issues, pull requests and discussions, ro
 
 ## Known problems in WinNUT-ng
 
-All of these were confirmed by reading our code. Problems 1–6 and 9–11 are fixed for alpha.3, with tests; 7, 8 and 12 remain.
+All of these were confirmed by reading our code. Problems 1–6 and 9–11 were fixed in alpha.3; 7, 8 and 12 are fixed since, unreleased. All have tests.
 
 | # | Problem | Where | Severity | Status |
 |---|---|---|---|---|
@@ -120,14 +120,16 @@ All of these were confirmed by reading our code. Problems 1–6 and 9–11 are f
 | 4 | The "login failed" warning is cleared by the first good poll, so the user never sees it. | `UpsMonitor.cs:161` | Medium | Fixed |
 | 5 | An exception in a `SnapshotReceived` handler is treated as a connection failure and forces a reconnect. | `UpsMonitor.cs:182–191` | Medium | Fixed |
 | 6 | Settings from 2.2 and older (stored in the registry) aren't imported. Only the 2.3+ `user.config` is. | `LegacySettingsImporter` | Medium | Fixed |
-| 7 | Reads have no limit on line length or list size. A broken or hostile server could use unbounded memory. | `NutClient.ReadLineCoreAsync` | Low | Open |
-| 8 | `Dispose` can dispose the command lock while a command is still running. | `NutClient.Dispose` | Low | Open |
+| 7 | Reads have no limit on line length or list size. A broken or hostile server could use unbounded memory. | `NutClient.ReadLineCoreAsync` | Low | Fixed |
+| 8 | `Dispose` can dispose the command lock while a command is still running. | `NutClient.Dispose` | Low | Fixed |
 | 9 | Discover has no retry with credentials, so the UniFi `LIST UPS` (#239) times out with a generic error. | `SettingsViewModel.Discover` | Low | Fixed |
 | 10 | Copy in the Variables window doesn't catch a locked clipboard (`0x800401D0` under RDP, #198). | `VariablesWindow.OnCopy` | Low | Fixed |
 | 11 | The "Start with Windows" entry is written only when settings are saved, so a moved exe leaves a stale path (#67). | `AppController.ApplySettingsAsync` | Low | Fixed |
-| 12 | The command timeout doesn't cover waiting for the command lock. Coco.Nut's timeout does. | `NutClient.SendCoreAsync` | Low | Open |
+| 12 | The command timeout doesn't cover waiting for the command lock. Coco.Nut's timeout does. | `NutClient.SendCoreAsync` | Low | Fixed |
 
 ## Roadmap
+
+The short version, kept up to date as releases ship, is [ROADMAP.md](ROADMAP.md). The detail below is the original plan.
 
 ### 3.0.0-alpha.3: make shutdown decisions trustworthy
 

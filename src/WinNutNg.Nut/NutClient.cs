@@ -9,19 +9,27 @@ namespace WinNutNg.Nut;
 /// <summary>
 /// One connection to a NUT server (upsd). Thread-safe: commands from several callers are sent one at a time.
 /// After a timeout or I/O error the connection is marked broken and every later call throws; dispose it and
-/// connect again.
+/// connect again. Disposing while a command is running makes that command throw an <see cref="IOException"/>.
 /// </summary>
 public sealed class NutClient : IAsyncDisposable, IDisposable
 {
     private static readonly UTF8Encoding Utf8 = new(encoderShouldEmitUTF8Identifier: false);
 
     private readonly TcpClient _tcp;
+
+    // Never disposed: a command that is still running when the client is disposed must be able to release it.
+    // A SemaphoreSlim whose wait handle is never used holds nothing that needs disposing.
     private readonly SemaphoreSlim _gate = new(1, 1);
+
+    // Cancelled by Dispose, so that a command waiting for the gate or for a reply stops at once. Not disposed itself:
+    // a caller racing with Dispose may still be linking to its token, and without a timer it holds nothing.
+    private readonly CancellationTokenSource _closing = new();
     private Stream _stream;
-    private StreamReader _reader;
+    private LineReader _reader;
     private StreamWriter _writer;
     private volatile bool _faulted;
     private volatile bool _disposed;
+    private int _streamsDisposed;
 
     private NutClient(TcpClient tcp, NutClientOptions options)
     {
@@ -179,7 +187,7 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
 
     private async Task StartTlsAsync(CancellationToken cancellationToken)
     {
-        await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
+        await EnterAsync("STARTTLS", cancellationToken).ConfigureAwait(false);
         try
         {
             var reply = await SendCoreAsync("STARTTLS", isList: false, cancellationToken).ConfigureAwait(false);
@@ -210,7 +218,7 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
         }
         finally
         {
-            _gate.Release();
+            Exit();
         }
     }
 
@@ -274,16 +282,51 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
 
     private async Task<Reply> SendAsync(string command, bool isList, CancellationToken cancellationToken)
     {
-        ThrowIfUnusable();
-        await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
+        await EnterAsync(command, cancellationToken).ConfigureAwait(false);
         try
         {
             return await SendCoreAsync(command, isList, cancellationToken).ConfigureAwait(false);
         }
         finally
         {
-            _gate.Release();
+            Exit();
         }
+    }
+
+    /// <summary>
+    /// Waits for this caller's turn to use the connection, for at most <see cref="NutClientOptions.CommandTimeout"/>.
+    /// Running out of time here only means other commands are queued, so the connection is not marked broken.
+    /// </summary>
+    private async Task EnterAsync(string command, CancellationToken cancellationToken)
+    {
+        ThrowIfUnusable();
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, _closing.Token);
+        timeout.CancelAfter(Options.CommandTimeout);
+        try
+        {
+            await _gate.WaitAsync(timeout.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            if (_disposed)
+            {
+                throw Closed(null);
+            }
+
+            throw new TimeoutException(
+                $"'{NutException.Redact(command)}' waited more than {Options.CommandTimeout.TotalSeconds:0.#} s for earlier commands to finish.");
+        }
+    }
+
+    private void Exit()
+    {
+        // Dispose leaves the streams to whoever holds the gate, so they are never closed under a running command.
+        if (_disposed)
+        {
+            DisposeStreams();
+        }
+
+        _gate.Release();
     }
 
     /// <summary>Writes one command and reads its reply. The caller must hold <see cref="_gate"/>.</summary>
@@ -291,7 +334,7 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
     {
         ThrowIfUnusable();
 
-        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, _closing.Token);
         timeout.CancelAfter(Options.CommandTimeout);
         try
         {
@@ -324,8 +367,19 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
                     return new Reply(first, items);
                 }
 
+                if (items.Count >= Options.MaxListItems)
+                {
+                    throw new NutException(NutErrorCode.ProtocolViolation, command, $"more than {Options.MaxListItems} items in the list");
+                }
+
                 items.Add(NutTokenizer.Tokenize(line));
             }
+        }
+        catch (Exception ex) when (_disposed && ex is not NutException { Code: not NutErrorCode.ProtocolViolation })
+        {
+            // Dispose closed the socket under this command.
+            _faulted = true;
+            throw Closed(ex);
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
@@ -344,11 +398,18 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
             _faulted = true;
             throw;
         }
+
+        async Task<string> ReadLineCoreAsync(CancellationToken ct) =>
+            await _reader.ReadLineAsync(Options.MaxLineLength, ct).ConfigureAwait(false) switch
+            {
+                LineReader.Result.Line(var text) => text,
+                LineReader.Result.TooLong => throw new NutException(
+                    NutErrorCode.ProtocolViolation, command, $"a line longer than {Options.MaxLineLength} characters"),
+                _ => throw new EndOfStreamException("upsd closed the connection."),
+            };
     }
 
-    private async Task<string> ReadLineCoreAsync(CancellationToken cancellationToken) =>
-        await _reader.ReadLineAsync(cancellationToken).ConfigureAwait(false)
-            ?? throw new EndOfStreamException("upsd closed the connection.");
+    private static IOException Closed(Exception? inner) => new("The connection to upsd was closed.", inner);
 
     private void ThrowIfUnusable()
     {
@@ -359,9 +420,10 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
         }
     }
 
-    private static (Stream, StreamReader, StreamWriter) CreateStreams(Stream stream) =>
+    // The reader and writer hold only buffers (leaveOpen), so closing the stream is all the cleanup they need.
+    private static (Stream, LineReader, StreamWriter) CreateStreams(Stream stream) =>
         (stream,
-         new StreamReader(stream, Utf8, detectEncodingFromByteOrderMarks: false, bufferSize: 4096, leaveOpen: true),
+         new LineReader(new StreamReader(stream, Utf8, detectEncodingFromByteOrderMarks: false, bufferSize: 4096, leaveOpen: true)),
          new StreamWriter(stream, Utf8, bufferSize: 1024, leaveOpen: true) { NewLine = "\n", AutoFlush = false });
 
     #endregion
@@ -390,6 +452,10 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
         Dispose();
     }
 
+    /// <summary>
+    /// Closes the connection. Safe to call while another thread runs a command: that command fails with an
+    /// <see cref="IOException"/>, and the streams are closed once it has let go of them.
+    /// </summary>
     public void Dispose()
     {
         if (_disposed)
@@ -398,19 +464,22 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
         }
 
         _disposed = true;
-        _reader.Dispose();
-        try
-        {
-            _writer.Dispose();
-        }
-        catch (IOException)
-        {
-            // Flushing a broken stream fails; nothing to recover.
-        }
+        _closing.Cancel();
 
-        _stream.Dispose();
+        // Closing the socket ends a read in progress; the TLS stream on top is closed by whoever holds the gate.
         _tcp.Dispose();
-        _gate.Dispose();
+        if (_gate.Wait(0))
+        {
+            Exit();
+        }
+    }
+
+    private void DisposeStreams()
+    {
+        if (Interlocked.Exchange(ref _streamsDisposed, 1) == 0)
+        {
+            _stream.Dispose();
+        }
     }
 
     private sealed record Reply(string Line, IReadOnlyList<IReadOnlyList<string>> Items);

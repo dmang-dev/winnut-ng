@@ -4,6 +4,14 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- [ROADMAP.md](ROADMAP.md), a short release-by-release plan.
+
+### Fixed
+- A reply line or list from the server no longer has unbounded size. A line over 8,192 characters, or a list of more than 10,000 items, drops the connection as a protocol error, so a broken or hostile server can't make the app use unbounded memory.
+- Closing a connection while a command was still running could fail inside the command lock. The running command, and any waiting for their turn, now fail at once with a "connection was closed" error.
+- A command that waits more than the command timeout for earlier ones to finish now times out, without marking the connection broken. Before, the wait had no limit.
+
 ## [3.0.0-alpha.3] - 2026-12-02
 
 ### Security

@@ -166,6 +166,84 @@ public sealed class NutClientTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Line_longer_than_the_limit_drops_the_connection()
+    {
+        _ups.Set("ups.huge", new string('x', 20_000));
+        await using var client = await NutClient.ConnectAsync(Options(o => o with { MaxLineLength = 8_192 }));
+
+        var ex = await Assert.ThrowsAsync<NutException>(() => client.ListVariablesAsync("ups"));
+
+        Assert.Equal(NutErrorCode.ProtocolViolation, ex.Code);
+        Assert.Contains("longer than 8192", ex.Message, StringComparison.Ordinal);
+        Assert.False(client.IsConnected);
+    }
+
+    [Fact]
+    public async Task Long_lines_within_the_limit_are_read_whole()
+    {
+        var value = new string('y', 6_000);
+        _ups.Set("ups.long", value);
+        await using var client = await NutClient.ConnectAsync(Options());
+
+        Assert.Equal(value, (await client.ListVariablesAsync("ups"))["ups.long"]);
+        Assert.True(client.IsConnected);
+    }
+
+    [Fact]
+    public async Task List_longer_than_the_limit_drops_the_connection()
+    {
+        await using var client = await NutClient.ConnectAsync(Options(o => o with { MaxListItems = 5 }));
+
+        var ex = await Assert.ThrowsAsync<NutException>(() => client.ListVariablesAsync("ups"));
+
+        Assert.Equal(NutErrorCode.ProtocolViolation, ex.Code);
+        Assert.False(client.IsConnected);
+    }
+
+    [Fact]
+    public async Task Waiting_too_long_for_earlier_commands_times_out_without_breaking_the_connection()
+    {
+        _server.ResponseDelay = TimeSpan.FromMilliseconds(700);
+        await using var client = await NutClient.ConnectAsync(Options(o => o with { CommandTimeout = TimeSpan.FromSeconds(1) }));
+
+        var first = client.GetServerVersionAsync();
+        await Task.Delay(50);
+        var second = client.GetProtocolVersionAsync();
+        await Task.Delay(50);
+        var third = client.GetServerVersionAsync(); // its turn would come after ~1.4 s
+
+        var ex = await Assert.ThrowsAsync<TimeoutException>(() => third);
+        Assert.Contains("earlier commands", ex.Message, StringComparison.Ordinal);
+        await first;
+        Assert.Equal("1.3", await second);
+
+        _server.ResponseDelay = TimeSpan.Zero;
+        Assert.True(client.IsConnected);
+        Assert.StartsWith("Network UPS Tools", await client.GetServerVersionAsync());
+    }
+
+    [Fact]
+    public async Task Dispose_during_a_command_fails_it_and_any_waiting_ones_promptly()
+    {
+        _server.ResponseDelay = TimeSpan.FromSeconds(5);
+        var client = await NutClient.ConnectAsync(Options(o => o with { CommandTimeout = TimeSpan.FromSeconds(10) }));
+        var running = client.GetServerVersionAsync();
+        await Task.Delay(50);
+        var waiting = client.GetProtocolVersionAsync();
+        await Task.Delay(100);
+
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        client.Dispose();
+        client.Dispose();
+
+        await Assert.ThrowsAnyAsync<IOException>(() => running);
+        await Assert.ThrowsAnyAsync<IOException>(() => waiting);
+        Assert.True(clock.Elapsed < TimeSpan.FromSeconds(2), $"took {clock.Elapsed}");
+        await Assert.ThrowsAsync<ObjectDisposedException>(() => client.GetServerVersionAsync());
+        await client.DisposeAsync();
+    }
+
+    [Fact]
     public async Task Dropped_connection_surfaces_as_io_error()
     {
         await using var client = await NutClient.ConnectAsync(Options());

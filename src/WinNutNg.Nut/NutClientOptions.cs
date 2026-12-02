@@ -23,6 +23,15 @@ public sealed record NutClientOptions
     /// <summary>How long to wait for the reply to a single command before the connection is treated as broken.</summary>
     public TimeSpan CommandTimeout { get; init; } = TimeSpan.FromSeconds(5);
 
+    /// <summary>
+    /// Longest reply line accepted, in characters. A longer one means a broken or hostile server: the connection is
+    /// dropped instead of buffering without limit.
+    /// </summary>
+    public int MaxLineLength { get; init; } = 8_192;
+
+    /// <summary>Most items accepted in one <c>LIST</c> reply. Real UPSes have a few hundred variables at most.</summary>
+    public int MaxListItems { get; init; } = 10_000;
+
     public NutTlsMode Tls { get; init; } = NutTlsMode.Disabled;
 
     /// <summary>Name expected on the server certificate; defaults to <see cref="Host"/>.</summary>

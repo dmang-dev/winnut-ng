@@ -6,7 +6,7 @@ WinNUT-ng is a rewrite of [WinNUT-Client](https://github.com/nutdotnet/WinNUT-Cl
 
 > **Status:** 3.0.0-alpha. It is tested against a simulated `upsd` (see [Trying it without a UPS](#trying-it-without-a-ups)). Before you rely on it, run it in test mode against your own NUT server.
 
-What changed in each release is in [CHANGELOG.md](CHANGELOG.md).
+What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes next is in [ROADMAP.md](ROADMAP.md).
 
 ## What's new compared with WinNUT-Client 2.x
 
