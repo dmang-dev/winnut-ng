@@ -290,5 +290,10 @@
   "History_End_Unknown": "WinNUT-ng s'est arrêté avant la fin",
   "History_EndApproximate": "heure de fin approximative (la connexion a été perdue)",
   "History_StartedBefore_Tip": "L'onduleur était déjà sur batterie au début de la surveillance : la coupure a donc duré au moins aussi longtemps.",
-  "History_LoadFailed": "Impossible de charger l'historique : {0}"
+  "History_LoadFailed": "Impossible de charger l'historique : {0}",
+  "Action_Succeeded": "L'action « {0} » a été exécutée.",
+  "Action_Simulated": "Mode test : l'action « {0} » serait exécutée maintenant. Rien n'a été fait.",
+  "Action_Skipped": "L'action « {0} » a été ignorée : son exécution précédente n'est pas terminée.",
+  "Action_Refused": "L'action « {0} » n'a pas été exécutée : {1}",
+  "Action_Failed": "L'action « {0} » a échoué : {1}"
 }

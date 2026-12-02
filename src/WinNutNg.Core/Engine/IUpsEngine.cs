@@ -1,3 +1,4 @@
+using WinNutNg.Core.Actions;
 using WinNutNg.Core.History;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
@@ -83,6 +84,9 @@ public interface IUpsEngine : IAsyncDisposable
 
     /// <summary>A power, connection or countdown event, in the order they happened.</summary>
     event EventHandler<UpsEvent>? EventRaised;
+
+    /// <summary>An event action ran, failed, was refused, skipped or only logged in test mode.</summary>
+    event EventHandler<ActionNotice>? ActionReported;
 
     Task StartMonitorAsync(Guid profileId);
 

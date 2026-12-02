@@ -290,5 +290,10 @@
   "History_End_Unknown": "WinNUT-ng 在結束前停止",
   "History_EndApproximate": "結束時間為近似值（連線曾中斷）",
   "History_StartedBefore_Tip": "開始監控時 UPS 已在使用電池，因此這次停電至少持續了這麼久。",
-  "History_LoadFailed": "無法載入紀錄：{0}"
+  "History_LoadFailed": "無法載入紀錄：{0}",
+  "Action_Succeeded": "動作「{0}」已執行。",
+  "Action_Simulated": "測試模式：動作「{0}」此時會執行。未執行任何操作。",
+  "Action_Skipped": "已略過動作「{0}」：上一次執行尚未結束。",
+  "Action_Refused": "未執行動作「{0}」：{1}",
+  "Action_Failed": "動作「{0}」失敗：{1}"
 }

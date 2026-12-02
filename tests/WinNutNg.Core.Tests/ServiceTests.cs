@@ -1,6 +1,7 @@
 ﻿using System.Collections.Concurrent;
 using System.Text.Json;
 using Microsoft.Extensions.Logging.Abstractions;
+using WinNutNg.Core.Actions;
 using WinNutNg.Core.Engine;
 using WinNutNg.Core.History;
 using WinNutNg.Core.Monitoring;
@@ -22,6 +23,7 @@ public sealed class ServiceTests : IAsyncLifetime
     private readonly string _dataDirectory = Path.Combine(Path.GetTempPath(), "winnutng-tests", Guid.NewGuid().ToString("N"));
     private readonly string _pipeName = "WinNUT-ng-test-" + Guid.NewGuid().ToString("N");
     private readonly ConcurrentQueue<(PowerAction Action, bool Force)> _executed = new();
+    private readonly ConcurrentQueue<ActionContext> _actionRuns = new();
     private readonly List<IAsyncDisposable> _cleanup = [];
     private FakeUps _ups = null!;
 
@@ -55,6 +57,11 @@ public sealed class ServiceTests : IAsyncLifetime
     {
         ExecutePowerAction = (action, force) => _executed.Enqueue((action, force)),
         StopTimeoutBeforeAction = TimeSpan.FromMilliseconds(200),
+        ActionRunner = (_, context, _) =>
+        {
+            _actionRuns.Enqueue(context);
+            return Task.FromResult(new ActionResult(ActionOutcome.Succeeded, "ran"));
+        },
     };
 
     private static async Task Until(Func<bool> condition, string what)
@@ -71,7 +78,8 @@ public sealed class ServiceTests : IAsyncLifetime
         }
     }
 
-    private ServiceHost StartHost(PowerSettings? power = null, bool admin = false, Action<UpsProfile>? configure = null)
+    private ServiceHost StartHost(PowerSettings? power = null, bool admin = false, Action<UpsProfile>? configure = null,
+        List<EventAction>? actions = null)
     {
         var profile = Profile();
         configure?.Invoke(profile);
@@ -80,6 +88,7 @@ public sealed class ServiceTests : IAsyncLifetime
         {
             Ups = [profile],
             Power = power ?? new PowerSettings(),
+            Actions = actions ?? [],
         });
 
         var host = new ServiceHost(new ServiceHostOptions
@@ -228,6 +237,35 @@ public sealed class ServiceTests : IAsyncLifetime
         var e = events.First(e => e.Kind == UpsEventKind.OnBattery);
         Assert.Equal(64, e.Snapshot?.BatteryCharge);
         Assert.Equal(client.Upses[0].Profile.Id, e.ProfileId);
+    }
+
+    [Fact]
+    public async Task Service_runs_actions_and_an_administrator_can_change_them()
+    {
+        var action = new EventAction { Name = "Tell me", Events = [UpsEventKind.OnBattery], Program = { Path = @"C:	ools
+otify.cmd" } };
+        StartHost(admin: true, actions: [action]);
+        var client = await ConnectAsync();
+        var notices = new ConcurrentQueue<ActionNotice>();
+        client.ActionReported += (_, n) => notices.Enqueue(n);
+        await Until(() => client.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "data over the pipe");
+
+        _ups.Set("ups.status", "OB DISCHRG");
+        await Until(() => notices.Any(n => n.ActionId == action.Id && n.Outcome == ActionOutcome.Succeeded), "the action's result over the pipe");
+        Assert.Equal($"ups@127.0.0.1:{_nut.Port}", Assert.Single(_actionRuns).UpsId);
+        Assert.Equal("ran", notices.Single().Detail);
+
+        var settings = await client.GetSettingsAsync();
+        var copy = Assert.Single(settings.Actions);
+        Assert.Equal(@"C:	ools
+otify.cmd", copy.Program.Path);
+        copy.Events = [UpsEventKind.ReplaceBattery];
+        await client.SetSettingsAsync(settings, new Dictionary<Guid, string>());
+
+        // Saving restarts the monitors; a flag that is there at the first reading counts as appearing.
+        _ups.Set("ups.status", "OL RB");
+        await Until(() => _actionRuns.Any(c => c.Event.Kind == UpsEventKind.ReplaceBattery), "the changed action");
+        Assert.Equal([UpsEventKind.ReplaceBattery], new SettingsStore(Path.Combine(_dataDirectory, "settings.json")).Load().Actions.Single().Events);
     }
 
     [Fact]

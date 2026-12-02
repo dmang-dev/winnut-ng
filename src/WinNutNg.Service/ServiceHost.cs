@@ -90,7 +90,8 @@ public sealed partial class ServiceHost : IAsyncDisposable
 
         var engineOptions = _options.Engine ?? new MonitoringEngineOptions();
         _engine = new MonitoringEngine(_settings.Ups, _settings.Power, _loggers,
-            engineOptions with { HistoryDirectory = engineOptions.HistoryDirectory ?? DataDirectory });
+            engineOptions with { HistoryDirectory = engineOptions.HistoryDirectory ?? DataDirectory, RequireTrustedPrograms = true },
+            _settings.Actions);
         _server = new EngineServer(_engine, new EngineServerOptions
         {
             PipeName = _options.PipeName ?? ServiceProtocol.PipeName,
@@ -120,7 +121,7 @@ public sealed partial class ServiceHost : IAsyncDisposable
             profile.ProtectedPassword = string.IsNullOrEmpty(profile.ProtectedPassword) ? null : ServiceProtocol.StoredPasswordMarker;
         }
 
-        return new ServiceSettings { Ups = copy.Ups, Power = copy.Power, Logging = copy.Logging };
+        return new ServiceSettings { Ups = copy.Ups, Power = copy.Power, Logging = copy.Logging, Actions = copy.Actions };
     }
 
     private async Task ApplySettingsAsync(ServiceSettings incoming, IReadOnlyDictionary<Guid, string> passwords)
@@ -151,12 +152,13 @@ public sealed partial class ServiceHost : IAsyncDisposable
             updated.Ups = incoming.Ups ?? [];
             updated.Power = incoming.Power ?? new PowerSettings();
             updated.Logging = incoming.Logging ?? new LoggingSettings();
+            updated.Actions = incoming.Actions ?? [];
             updated.Normalize();
             _store.Save(updated);
             _settings = updated;
             LogSettingsChanged(_log, updated.Ups.Count);
 
-            await _engine!.ApplyAsync(updated.Ups, updated.Power).ConfigureAwait(false);
+            await _engine!.ApplyAsync(updated.Ups, updated.Power, updated.Actions).ConfigureAwait(false);
         }
         finally
         {

@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using WinNutNg.Core.Actions;
 using WinNutNg.Core.History;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
@@ -23,6 +24,12 @@ public sealed record MonitoringEngineOptions
 
     /// <summary>Where the outage history is kept. Null keeps no history.</summary>
     public string? HistoryDirectory { get; init; }
+
+    /// <summary>Refuse to run a program that anyone but administrators could change (service mode: it runs as SYSTEM).</summary>
+    public bool RequireTrustedPrograms { get; init; }
+
+    /// <summary>Runs event actions. Defaults to <see cref="ActionDispatcher.DefaultRunner"/>.</summary>
+    public ActionRunner? ActionRunner { get; init; }
 }
 
 /// <summary>
@@ -39,6 +46,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private readonly ShutdownCoordinator _coordinator;
     private readonly TimeProvider _time;
     private readonly OutageRecorder? _recorder;
+    private readonly ActionDispatcher _actions;
     private readonly Dictionary<Guid, UpsSnapshot> _lastSnapshots = [];
     private readonly Dictionary<Guid, MonitorState> _lastStates = [];
     private List<UpsMonitor> _monitors = [];
@@ -47,7 +55,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private bool _disposed;
 
     public MonitoringEngine(IEnumerable<UpsProfile> profiles, PowerSettings power, ILoggerFactory? loggers = null,
-        MonitoringEngineOptions? options = null)
+        MonitoringEngineOptions? options = null, IEnumerable<EventAction>? actions = null)
     {
         ArgumentNullException.ThrowIfNull(profiles);
         _power = power ?? throw new ArgumentNullException(nameof(power));
@@ -59,6 +67,15 @@ public sealed partial class MonitoringEngine : IUpsEngine
         {
             _recorder = new OutageRecorder(new HistoryStore(historyDirectory), _time, _loggers.CreateLogger<OutageRecorder>());
         }
+
+        _actions = new ActionDispatcher(
+            () => Power.TestMode || _options.SimulateOnly,
+            id => Find(id)?.Profile is { } p ? $"{p.UpsName}@{p.Host}:{p.Port}" : string.Empty,
+            _options.ActionRunner ?? ActionDispatcher.DefaultRunner(_options.RequireTrustedPrograms),
+            _options.TimeProvider,
+            _loggers.CreateLogger<ActionDispatcher>());
+        _actions.SetActions(actions ?? []);
+        _actions.ActionReported += (_, n) => ActionReported?.Invoke(this, n);
 
         _coordinator = new ShutdownCoordinator(() => Power, _options.TimeProvider, _loggers.CreateLogger<ShutdownCoordinator>());
         _coordinator.CountdownStarted += (_, p) =>
@@ -116,6 +133,8 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
     public event EventHandler<UpsEvent>? EventRaised;
 
+    public event EventHandler<ActionNotice>? ActionReported;
+
     /// <summary>Starts every monitor. Call once after subscribing to the events.</summary>
     public void Start()
     {
@@ -125,8 +144,8 @@ public sealed partial class MonitoringEngine : IUpsEngine
         }
     }
 
-    /// <summary>Replaces the UPS list and power settings, restarting every monitor.</summary>
-    public async Task ApplyAsync(IEnumerable<UpsProfile> profiles, PowerSettings power)
+    /// <summary>Replaces the UPS list, power settings and (unless null) the actions, restarting every monitor.</summary>
+    public async Task ApplyAsync(IEnumerable<UpsProfile> profiles, PowerSettings power, IEnumerable<EventAction>? actions = null)
     {
         ArgumentNullException.ThrowIfNull(profiles);
         ArgumentNullException.ThrowIfNull(power);
@@ -144,6 +163,10 @@ public sealed partial class MonitoringEngine : IUpsEngine
         }
 
         _recorder?.OnReconfigured(fresh.Select(m => m.Profile.Id));
+        if (actions is not null)
+        {
+            _actions.SetActions(actions);
+        }
 
         await StopAllAsync(old).ConfigureAwait(false);
         Reconfigured?.Invoke(this, EventArgs.Empty);
@@ -226,6 +249,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
             _monitors = [];
         }
 
+        _actions.Dispose();
         await StopAllAsync(monitors).ConfigureAwait(false);
         _coordinator.Dispose();
         _recorder?.Dispose();
@@ -339,6 +363,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
         var e = new UpsEvent(kind, profileId, title, _time.GetUtcNow(), snapshot, detail, cleared);
         _recorder?.OnEvent(e);
         EventRaised?.Invoke(this, e);
+        _actions.OnEvent(e);
     }
 
     private void Report(PowerActionNotice notice)

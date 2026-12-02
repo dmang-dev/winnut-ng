@@ -1,0 +1,272 @@
+using Microsoft.Extensions.Logging;
+using WinNutNg.Core.Engine;
+using WinNutNg.Core.Monitoring;
+
+namespace WinNutNg.Core.Actions;
+
+/// <summary>Runs one action for one event. Swappable for tests; the default runs programs, webhooks and email.</summary>
+public delegate Task<ActionResult> ActionRunner(EventAction action, ActionContext context, CancellationToken cancellationToken);
+
+/// <summary>
+/// Turns engine events into action runs: picks the actions that listen for the event and its UPS, waits out their delay
+/// (calling it off if the event clears first), honours test mode, and never runs one action twice at once. Failures are
+/// reported, never thrown: an action must not get in the way of monitoring or the shutdown. Thread-safe.
+/// </summary>
+public sealed partial class ActionDispatcher : IDisposable
+{
+    private readonly Lock _sync = new();
+    private readonly Func<bool> _testMode;
+    private readonly Func<Guid, string> _upsId;
+    private readonly ActionRunner _runner;
+    private readonly TimeProvider _time;
+    private readonly ILogger _log;
+    private readonly CancellationTokenSource _stopping = new();
+    private readonly Dictionary<(Guid Action, Guid Ups, UpsEventKind Kind), CancellationTokenSource> _waiting = [];
+    private readonly HashSet<Guid> _running = [];
+    private List<EventAction> _actions = [];
+
+    /// <param name="testMode">Whether test mode is on now.</param>
+    /// <param name="upsId"><c>ups@host:port</c> for a profile id.</param>
+    public ActionDispatcher(Func<bool> testMode, Func<Guid, string> upsId, ActionRunner runner, TimeProvider? time, ILogger log)
+    {
+        _testMode = testMode ?? throw new ArgumentNullException(nameof(testMode));
+        _upsId = upsId ?? throw new ArgumentNullException(nameof(upsId));
+        _runner = runner ?? throw new ArgumentNullException(nameof(runner));
+        _time = time ?? TimeProvider.System;
+        _log = log ?? throw new ArgumentNullException(nameof(log));
+    }
+
+    /// <summary>Every finished, refused, skipped or simulated run. Raised on a background thread.</summary>
+    public event EventHandler<ActionNotice>? ActionReported;
+
+    /// <summary>The runner for the real thing: programs (checked as SYSTEM needs when <paramref name="requireTrustedPrograms"/>).</summary>
+    public static ActionRunner DefaultRunner(bool requireTrustedPrograms) => (action, context, ct) => action.Type switch
+    {
+        EventActionType.Program => ProgramRunner.RunAsync(action.Program, context, requireTrustedPrograms, ct),
+        _ => Task.FromResult(new ActionResult(ActionOutcome.Failed, $"{action.Type} actions aren't supported yet.")),
+    };
+
+    /// <summary>Replaces the actions. Runs already waiting carry on with the settings they started with.</summary>
+    public void SetActions(IEnumerable<EventAction> actions)
+    {
+        ArgumentNullException.ThrowIfNull(actions);
+        lock (_sync)
+        {
+            _actions = [.. actions];
+            var kept = _actions.Where(a => a.Enabled).Select(a => a.Id).ToHashSet();
+            foreach (var key in _waiting.Keys.Where(k => !kept.Contains(k.Action)).ToList())
+            {
+                // Removed or turned off: don't run it later.
+                _waiting.Remove(key, out var cts);
+                cts?.Cancel();
+            }
+        }
+    }
+
+    public void OnEvent(UpsEvent e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        List<EventAction> matching;
+        lock (_sync)
+        {
+            foreach (var kind in Clears(e))
+            {
+                CallOff(e.ProfileId, kind);
+            }
+
+            if (e.Cleared || _stopping.IsCancellationRequested)
+            {
+                return;
+            }
+
+            matching = [.. _actions.Where(a => a.Enabled && a.Events.Contains(e.Kind) && (a.Ups.Count == 0 || a.Ups.Contains(e.ProfileId)))];
+        }
+
+        foreach (var action in matching)
+        {
+            _ = ScheduleAsync(action, e);
+        }
+    }
+
+    /// <summary>Runs one action now with this event, ignoring its delay and test mode setting. For the Test button.</summary>
+    public Task<ActionNotice> RunNowAsync(EventAction action, UpsEvent e, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        ArgumentNullException.ThrowIfNull(e);
+        return RunAsync(action, e, isTest: true, cancellationToken);
+    }
+
+    public void Dispose()
+    {
+        lock (_sync)
+        {
+            if (_stopping.IsCancellationRequested)
+            {
+                return;
+            }
+
+            // Waiting runs don't outlive WinNUT-ng; running ones finish or hit their time limit.
+            _stopping.Cancel();
+            foreach (var cts in _waiting.Values)
+            {
+                cts.Cancel();
+            }
+
+            _waiting.Clear();
+        }
+    }
+
+    /// <summary>The waiting runs an event calls off: its own kind when it clears, or the kinds it ends.</summary>
+    private static UpsEventKind[] Clears(UpsEvent e) => e.Cleared
+        ? [e.Kind]
+        : e.Kind switch
+        {
+            UpsEventKind.OnLine => [UpsEventKind.OnBattery, UpsEventKind.LowBattery],
+            UpsEventKind.ConnectionRestored => [UpsEventKind.ConnectionLost],
+            UpsEventKind.ShutdownCancelled => [UpsEventKind.ShutdownStarting],
+            _ => [],
+        };
+
+    private void CallOff(Guid ups, UpsEventKind kind)
+    {
+        foreach (var key in _waiting.Keys.Where(k => k.Ups == ups && k.Kind == kind).ToList())
+        {
+            var action = _actions.FirstOrDefault(a => a.Id == key.Action);
+            if (action is { CancelIfCleared: false })
+            {
+                continue;
+            }
+
+            _waiting.Remove(key, out var cts);
+            cts?.Cancel();
+            LogCalledOff(_log, action?.Title ?? key.Action.ToString(), kind);
+        }
+    }
+
+    private async Task ScheduleAsync(EventAction action, UpsEvent e)
+    {
+        if (action.DelaySeconds > 0)
+        {
+            var key = (action.Id, e.ProfileId, e.Kind);
+            CancellationTokenSource wait;
+            lock (_sync)
+            {
+                if (_waiting.ContainsKey(key))
+                {
+                    return; // already waiting for the same event
+                }
+
+                wait = CancellationTokenSource.CreateLinkedTokenSource(_stopping.Token);
+                _waiting[key] = wait;
+            }
+
+            LogWaiting(_log, action.Title, e.Kind, e.UpsTitle, action.DelaySeconds);
+            try
+            {
+                await Task.Delay(TimeSpan.FromSeconds(action.DelaySeconds), _time, wait.Token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            finally
+            {
+                lock (_sync)
+                {
+                    if (_waiting.TryGetValue(key, out var current) && current == wait)
+                    {
+                        _waiting.Remove(key);
+                    }
+                }
+
+                wait.Dispose();
+            }
+        }
+
+        if (_testMode() && !action.RunInTestMode)
+        {
+            LogSimulated(_log, action.Title, e.Kind, e.UpsTitle);
+            Report(new ActionNotice(action.Id, action.Title, e.Kind, e.UpsTitle, ActionOutcome.Simulated));
+            return;
+        }
+
+        await RunAsync(action, e, _testMode(), _stopping.Token).ConfigureAwait(false);
+    }
+
+    private async Task<ActionNotice> RunAsync(EventAction action, UpsEvent e, bool isTest, CancellationToken cancellationToken)
+    {
+        lock (_sync)
+        {
+            if (!_running.Add(action.Id))
+            {
+                LogSkipped(_log, action.Title, e.Kind);
+                return Report(new ActionNotice(action.Id, action.Title, e.Kind, e.UpsTitle, ActionOutcome.Skipped));
+            }
+        }
+
+        ActionResult result;
+        try
+        {
+            LogRunning(_log, action.Title, e.Kind, e.UpsTitle);
+            result = await _runner(action, new ActionContext(e, _upsId(e.ProfileId), isTest), cancellationToken).ConfigureAwait(false);
+        }
+#pragma warning disable CA1031 // An action's failure is reported, never allowed into the engine.
+        catch (Exception ex)
+#pragma warning restore CA1031
+        {
+            result = new ActionResult(ActionOutcome.Failed, ex.Message);
+        }
+        finally
+        {
+            lock (_sync)
+            {
+                _running.Remove(action.Id);
+            }
+        }
+
+        switch (result.Outcome)
+        {
+            case ActionOutcome.Succeeded:
+                LogSucceeded(_log, action.Title, result.Detail);
+                break;
+            case ActionOutcome.Refused:
+                LogRefused(_log, action.Title, result.Detail);
+                break;
+            default:
+                LogFailed(_log, action.Title, result.Detail);
+                break;
+        }
+
+        return Report(new ActionNotice(action.Id, action.Title, e.Kind, e.UpsTitle, result.Outcome, result.Detail));
+    }
+
+    private ActionNotice Report(ActionNotice notice)
+    {
+        ActionReported?.Invoke(this, notice);
+        return notice;
+    }
+
+    [LoggerMessage(LogLevel.Information, "Action {Action}: {Event} on {Ups}; running in {Seconds} s unless it clears")]
+    private static partial void LogWaiting(ILogger logger, string action, UpsEventKind @event, string ups, int seconds);
+
+    [LoggerMessage(LogLevel.Information, "Action {Action} called off: {Event} cleared")]
+    private static partial void LogCalledOff(ILogger logger, string action, UpsEventKind @event);
+
+    [LoggerMessage(LogLevel.Warning, "Test mode: action {Action} would run now for {Event} on {Ups}")]
+    private static partial void LogSimulated(ILogger logger, string action, UpsEventKind @event, string ups);
+
+    [LoggerMessage(LogLevel.Information, "Action {Action}: running for {Event} on {Ups}")]
+    private static partial void LogRunning(ILogger logger, string action, UpsEventKind @event, string ups);
+
+    [LoggerMessage(LogLevel.Warning, "Action {Action} skipped for {Event}: the previous run hasn't finished")]
+    private static partial void LogSkipped(ILogger logger, string action, UpsEventKind @event);
+
+    [LoggerMessage(LogLevel.Information, "Action {Action}: {Detail}")]
+    private static partial void LogSucceeded(ILogger logger, string action, string? detail);
+
+    [LoggerMessage(LogLevel.Warning, "Action {Action} failed: {Detail}")]
+    private static partial void LogFailed(ILogger logger, string action, string? detail);
+
+    [LoggerMessage(LogLevel.Error, "Action {Action} refused: {Detail}")]
+    private static partial void LogRefused(ILogger logger, string action, string? detail);
+}

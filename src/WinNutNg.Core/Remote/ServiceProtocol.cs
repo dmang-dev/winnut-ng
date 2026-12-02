@@ -43,6 +43,7 @@ public static class ServiceProtocol
         public const string CountdownCancelled = "countdownCancelled";
         public const string PowerAction = "powerAction";
         public const string Event = "event";
+        public const string Action = "action";
 
         // Requests, client to server.
         public const string Start = "start";
@@ -99,6 +100,8 @@ public sealed class ServiceSettings
     public PowerSettings Power { get; set; } = new();
 
     public LoggingSettings Logging { get; set; } = new();
+
+    public List<WinNutNg.Core.Actions.EventAction> Actions { get; set; } = [];
 }
 
 /// <summary>Settings to save, with the passwords that were typed in, in plain text, keyed by profile id.</summary>

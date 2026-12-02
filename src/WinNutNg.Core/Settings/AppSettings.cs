@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Logging;
+using WinNutNg.Core.Actions;
 using WinNutNg.Core.Platform;
 using WinNutNg.Nut;
 
@@ -24,6 +25,9 @@ public sealed class AppSettings
 
     public UpdateSettings Updates { get; set; } = new();
 
+    /// <summary>Programs, webhooks and emails to run on UPS events.</summary>
+    public List<EventAction> Actions { get; set; } = [];
+
     /// <summary>Clamps values to sane ranges after loading or editing.</summary>
     public AppSettings Normalize()
     {
@@ -33,6 +37,11 @@ public sealed class AppSettings
         General ??= new();
         Logging ??= new();
         Updates ??= new();
+        Actions ??= [];
+        foreach (var action in Actions)
+        {
+            action.Normalize();
+        }
 
         foreach (var ups in Ups)
         {

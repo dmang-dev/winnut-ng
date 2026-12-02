@@ -8,6 +8,7 @@ using WinNutNg.App.Localization;
 using WinNutNg.App.Services;
 using WinNutNg.App.ViewModels;
 using WinNutNg.App.Views;
+using WinNutNg.Core.Actions;
 using WinNutNg.Core.Engine;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
@@ -70,6 +71,7 @@ public sealed partial class AppController : IAsyncDisposable
         _engine.CountdownCancelled += (_, c) => _dispatcher.BeginInvoke(() => OnCountdownCancelled(c));
         _engine.PowerActionReported += (_, n) => _dispatcher.BeginInvoke(() => OnPowerAction(n));
         _engine.EventRaised += (_, ev) => _dispatcher.BeginInvoke(() => OnUpsEvent(ev));
+        _engine.ActionReported += (_, n) => _dispatcher.BeginInvoke(() => OnActionReported(n));
         if (_engine is EngineClient client)
         {
             client.ConnectionChanged += (_, _) => _dispatcher.BeginInvoke(OnServiceConnectionChanged);
@@ -202,6 +204,25 @@ public sealed partial class AppController : IAsyncDisposable
         {
             Activity.Add(vm.Title, message, severity);
             Notify(vm.Title, message, important: severity >= Severity.Caution && e.Kind != UpsEventKind.ConnectionRestored);
+        }
+    }
+
+    private void OnActionReported(ActionNotice notice)
+    {
+        // The detail can hold the program's output; the first line says what happened, the log has the rest.
+        var detail = notice.Detail?.Split('\n', 2)[0];
+        var (message, severity) = notice.Outcome switch
+        {
+            ActionOutcome.Succeeded => (Loc.Format("Action_Succeeded", notice.ActionName), Severity.Neutral),
+            ActionOutcome.Simulated => (Loc.Format("Action_Simulated", notice.ActionName), Severity.Neutral),
+            ActionOutcome.Skipped => (Loc.Format("Action_Skipped", notice.ActionName), Severity.Caution),
+            ActionOutcome.Refused => (Loc.Format("Action_Refused", notice.ActionName, detail), Severity.Critical),
+            _ => (Loc.Format("Action_Failed", notice.ActionName, detail), Severity.Caution),
+        };
+        Activity.Add(notice.UpsTitle, message, severity);
+        if (severity >= Severity.Caution)
+        {
+            Notify(notice.UpsTitle, message, important: false);
         }
     }
 
@@ -552,6 +573,7 @@ public sealed partial class AppController : IAsyncDisposable
         working.Ups = remote.Ups;
         working.Power = remote.Power;
         working.Logging = remote.Logging;
+        working.Actions = remote.Actions;
         if (working.Ups.Count == 0 && _userUps.Count > 0)
         {
             // A new service: start from the UPSes this user set up in tray mode. Their passwords are encrypted for this
@@ -605,7 +627,7 @@ public sealed partial class AppController : IAsyncDisposable
 
         try
         {
-            await client.SetSettingsAsync(new ServiceSettings { Ups = saved.Ups, Power = saved.Power, Logging = saved.Logging }, passwords);
+            await client.SetSettingsAsync(new ServiceSettings { Ups = saved.Ups, Power = saved.Power, Logging = saved.Logging, Actions = saved.Actions }, passwords);
         }
         catch (ServiceRequestException ex)
         {
@@ -774,7 +796,7 @@ public sealed partial class AppController : IAsyncDisposable
         if (_engine is MonitoringEngine local)
         {
             // Raises Reconfigured, which rebuilds the view models.
-            await local.ApplyAsync(Settings.Ups, Settings.Power);
+            await local.ApplyAsync(Settings.Ups, Settings.Power, Settings.Actions);
         }
 
         Activity.Add("WinNUT-ng", Loc.Get("Event_SettingsSaved"));

@@ -5,6 +5,7 @@ using System.Security.Principal;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using WinNutNg.Core.Actions;
 using WinNutNg.Core.Engine;
 using WinNutNg.Core.History;
 using WinNutNg.Core.Monitoring;
@@ -104,6 +105,8 @@ public sealed partial class EngineClient : IUpsEngine
     public event EventHandler<PowerActionNotice>? PowerActionReported;
 
     public event EventHandler<UpsEvent>? EventRaised;
+
+    public event EventHandler<ActionNotice>? ActionReported;
 
     public void Start() => _loop ??= Task.Run(() => RunAsync(_stopping.Token));
 
@@ -326,6 +329,9 @@ public sealed partial class EngineClient : IUpsEngine
                 break;
             case ServiceProtocol.Ops.Event when e.Read<UpsEventDto>() is { } ev:
                 EventRaised?.Invoke(this, ev.ToEvent());
+                break;
+            case ServiceProtocol.Ops.Action when e.Read<ActionNotice>() is { } an:
+                ActionReported?.Invoke(this, an);
                 break;
         }
     }

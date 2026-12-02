@@ -290,5 +290,10 @@
   "History_End_Unknown": "WinNUT-ng wurde vor dem Ende beendet",
   "History_EndApproximate": "Endzeit ungefähr (die Verbindung war unterbrochen)",
   "History_StartedBefore_Tip": "Die USV lief schon auf Batterie, als die Überwachung begann; der Ausfall dauerte also mindestens so lange.",
-  "History_LoadFailed": "Der Verlauf konnte nicht geladen werden: {0}"
+  "History_LoadFailed": "Der Verlauf konnte nicht geladen werden: {0}",
+  "Action_Succeeded": "Aktion „{0}“ wurde ausgeführt.",
+  "Action_Simulated": "Testmodus: Aktion „{0}“ würde jetzt ausgeführt. Es wurde nichts getan.",
+  "Action_Skipped": "Aktion „{0}“ wurde übersprungen: Der vorige Lauf ist noch nicht fertig.",
+  "Action_Refused": "Aktion „{0}“ wurde nicht ausgeführt: {1}",
+  "Action_Failed": "Aktion „{0}“ ist fehlgeschlagen: {1}"
 }

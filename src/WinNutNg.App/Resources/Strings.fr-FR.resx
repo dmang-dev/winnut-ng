@@ -55,6 +55,9 @@
   <data name="Action_Export" xml:space="preserve">
     <value>Exporter…</value>
   </data>
+  <data name="Action_Failed" xml:space="preserve">
+    <value>L'action « {0} » a échoué : {1}</value>
+  </data>
   <data name="Action_History" xml:space="preserve">
     <value>Historique des coupures</value>
   </data>
@@ -70,11 +73,23 @@
   <data name="Action_ReconnectAll" xml:space="preserve">
     <value>Tout reconnecter</value>
   </data>
+  <data name="Action_Refused" xml:space="preserve">
+    <value>L'action « {0} » n'a pas été exécutée : {1}</value>
+  </data>
   <data name="Action_Save" xml:space="preserve">
     <value>Enregistrer</value>
   </data>
   <data name="Action_Settings" xml:space="preserve">
     <value>Paramètres</value>
+  </data>
+  <data name="Action_Simulated" xml:space="preserve">
+    <value>Mode test : l'action « {0} » serait exécutée maintenant. Rien n'a été fait.</value>
+  </data>
+  <data name="Action_Skipped" xml:space="preserve">
+    <value>L'action « {0} » a été ignorée : son exécution précédente n'est pas terminée.</value>
+  </data>
+  <data name="Action_Succeeded" xml:space="preserve">
+    <value>L'action « {0} » a été exécutée.</value>
   </data>
   <data name="Action_TestConnection" xml:space="preserve">
     <value>Tester la connexion</value>

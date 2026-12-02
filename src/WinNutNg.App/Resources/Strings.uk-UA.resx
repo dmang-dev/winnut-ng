@@ -55,6 +55,9 @@
   <data name="Action_Export" xml:space="preserve">
     <value>Експортувати…</value>
   </data>
+  <data name="Action_Failed" xml:space="preserve">
+    <value>Дія «{0}» завершилася помилкою: {1}</value>
+  </data>
   <data name="Action_History" xml:space="preserve">
     <value>Історія відключень</value>
   </data>
@@ -70,11 +73,23 @@
   <data name="Action_ReconnectAll" xml:space="preserve">
     <value>Підключити всі знову</value>
   </data>
+  <data name="Action_Refused" xml:space="preserve">
+    <value>Дію «{0}» не виконано: {1}</value>
+  </data>
   <data name="Action_Save" xml:space="preserve">
     <value>Зберегти</value>
   </data>
   <data name="Action_Settings" xml:space="preserve">
     <value>Налаштування</value>
+  </data>
+  <data name="Action_Simulated" xml:space="preserve">
+    <value>Тестовий режим: дію «{0}» було б виконано зараз. Нічого не зроблено.</value>
+  </data>
+  <data name="Action_Skipped" xml:space="preserve">
+    <value>Дію «{0}» пропущено: попередній запуск ще не завершено.</value>
+  </data>
+  <data name="Action_Succeeded" xml:space="preserve">
+    <value>Дію «{0}» виконано.</value>
   </data>
   <data name="Action_TestConnection" xml:space="preserve">
     <value>Перевірити підключення</value>

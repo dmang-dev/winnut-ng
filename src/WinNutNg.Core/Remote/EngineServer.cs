@@ -56,6 +56,7 @@ public sealed partial class EngineServer : IAsyncDisposable
         _engine.CountdownCancelled += (_, c) => Broadcast(ServiceProtocol.Ops.CountdownCancelled, new CancellationDto(c.Pending, c.Reason));
         _engine.PowerActionReported += (_, n) => Broadcast(ServiceProtocol.Ops.PowerAction, n);
         _engine.EventRaised += (_, ev) => Broadcast(ServiceProtocol.Ops.Event, UpsEventDto.Of(ev));
+        _engine.ActionReported += (_, n) => Broadcast(ServiceProtocol.Ops.Action, n);
     }
 
     public int ClientCount

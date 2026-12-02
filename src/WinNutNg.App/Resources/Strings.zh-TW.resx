@@ -55,6 +55,9 @@
   <data name="Action_Export" xml:space="preserve">
     <value>匯出…</value>
   </data>
+  <data name="Action_Failed" xml:space="preserve">
+    <value>動作「{0}」失敗：{1}</value>
+  </data>
   <data name="Action_History" xml:space="preserve">
     <value>停電紀錄</value>
   </data>
@@ -70,11 +73,23 @@
   <data name="Action_ReconnectAll" xml:space="preserve">
     <value>全部重新連線</value>
   </data>
+  <data name="Action_Refused" xml:space="preserve">
+    <value>未執行動作「{0}」：{1}</value>
+  </data>
   <data name="Action_Save" xml:space="preserve">
     <value>儲存</value>
   </data>
   <data name="Action_Settings" xml:space="preserve">
     <value>設定</value>
+  </data>
+  <data name="Action_Simulated" xml:space="preserve">
+    <value>測試模式：動作「{0}」此時會執行。未執行任何操作。</value>
+  </data>
+  <data name="Action_Skipped" xml:space="preserve">
+    <value>已略過動作「{0}」：上一次執行尚未結束。</value>
+  </data>
+  <data name="Action_Succeeded" xml:space="preserve">
+    <value>動作「{0}」已執行。</value>
   </data>
   <data name="Action_TestConnection" xml:space="preserve">
     <value>測試連線</value>
