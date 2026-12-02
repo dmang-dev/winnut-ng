@@ -19,6 +19,7 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ### Fixed
 - Upgrading while the app is running no longer needs a reboot. The installer used to ask the app to close as if its window was closed, which only hides it to the tray. Now the app exits, saves its settings and is started again in the tray once the upgrade is done.
+- Screen readers announce the UPS names in the UPS picker, instead of a class name.
 
 ## [3.0.0-alpha.4] - 2026-12-02
 

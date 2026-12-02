@@ -10,13 +10,17 @@ public sealed class FileLoggerProvider : ILoggerProvider
     private readonly Lock _sync = new();
     private readonly string _directory;
     private readonly Func<LogLevel> _minimumLevel;
+    private readonly string _prefix;
     private StreamWriter? _writer;
     private DateOnly _currentDay;
 
-    public FileLoggerProvider(string directory, Func<LogLevel> minimumLevel, int retainDays)
+    /// <param name="prefix">Start of the file name; a process that runs beside the app (the elevated settings window)
+    /// passes its own, so the two don't write into one file.</param>
+    public FileLoggerProvider(string directory, Func<LogLevel> minimumLevel, int retainDays, string prefix = "winnut-ng")
     {
         _directory = directory;
         _minimumLevel = minimumLevel;
+        _prefix = prefix;
         Directory.CreateDirectory(directory);
         Prune(retainDays);
     }
@@ -43,7 +47,7 @@ public sealed class FileLoggerProvider : ILoggerProvider
             if (_writer is null || today != _currentDay)
             {
                 _writer?.Dispose();
-                var path = Path.Combine(_directory, $"winnut-ng-{now:yyyyMMdd}.log");
+                var path = Path.Combine(_directory, $"{_prefix}-{now:yyyyMMdd}.log");
                 _writer = new StreamWriter(new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite), Encoding.UTF8)
                 {
                     AutoFlush = true,
@@ -51,6 +55,8 @@ public sealed class FileLoggerProvider : ILoggerProvider
                 _currentDay = today;
             }
 
+            // Another process may have appended since our last line; FileMode.Append only seeks once, at open.
+            _writer.BaseStream.Seek(0, SeekOrigin.End);
             _writer.WriteLine(line);
         }
     }
@@ -58,7 +64,7 @@ public sealed class FileLoggerProvider : ILoggerProvider
     private void Prune(int retainDays)
     {
         var cutoff = DateTime.Now.AddDays(-Math.Max(1, retainDays));
-        foreach (var file in Directory.EnumerateFiles(_directory, "winnut-ng-*.log"))
+        foreach (var file in Directory.EnumerateFiles(_directory, $"{_prefix}-*.log"))
         {
             try
             {

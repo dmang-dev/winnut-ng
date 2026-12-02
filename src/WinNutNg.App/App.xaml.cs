@@ -62,7 +62,8 @@ public partial class App : Application
             builder.SetMinimumLevel(LogLevel.Trace);
             if (settings.Logging.LogToFile)
             {
-                builder.AddProvider(new FileLoggerProvider(AppPaths.LogDirectory, () => _controller?.Settings.Logging.MinimumLevel ?? LogLevel.Information, settings.Logging.RetainDays));
+                builder.AddProvider(new FileLoggerProvider(AppPaths.LogDirectory, () => _controller?.Settings.Logging.MinimumLevel ?? LogLevel.Information, settings.Logging.RetainDays,
+                    settingsOnly ? "winnut-ng-settings" : "winnut-ng"));
             }
         });
         _log = _loggers.CreateLogger("WinNUT-ng");

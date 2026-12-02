@@ -27,6 +27,9 @@ public sealed partial class UpsViewModel(UpsInfo info, Func<AppSettings> setting
 
     public string Title => Profile.Title;
 
+    /// <summary>The UPS's name; screen readers announce items in the UPS picker with this.</summary>
+    public override string ToString() => Title;
+
     public string Endpoint => $"{Profile.UpsName}@{Profile.Host}:{Profile.Port.ToString(CultureInfo.InvariantCulture)}";
 
     public MonitorState State => Info.State;
