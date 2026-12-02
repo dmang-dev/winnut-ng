@@ -4,6 +4,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.0.0-alpha.4] - 2026-12-02
+
 ### Added
 - [ROADMAP.md](ROADMAP.md), a short release-by-release plan.
 
@@ -77,7 +79,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.3...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.4...HEAD
+[3.0.0-alpha.4]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.3...v3.0.0-alpha.4
 [3.0.0-alpha.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.2...v3.0.0-alpha.3
 [3.0.0-alpha.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.1...v3.0.0-alpha.2
 [3.0.0-alpha.1]: https://github.com/dmang-dev/winnut-ng/releases/tag/v3.0.0-alpha.1

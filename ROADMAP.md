@@ -5,7 +5,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | Release | Theme | Status |
 |---|---|---|
 | 3.0.0-alpha.3 | Make shutdown decisions trustworthy | Released |
-| Next alpha | Harden the NUT client | Done, not yet released |
+| 3.0.0-alpha.4 | Harden the NUT client | Released |
 | 3.0.0-beta.1 | Windows service mode | Planned |
 | 3.0.0-beta.2 | Event actions and outage history | Planned |
 | 3.0.0 | Per-UPS power policy | Planned |
@@ -23,7 +23,7 @@ The tool must never shut down when it shouldn't, and always shut down when it sh
 - Import 2.2 settings from the registry.
 - Reconnect after a jump in wall-clock time; retry a brief DATA-STALE.
 
-## Next alpha: harden the NUT client (done, not yet released)
+## 3.0.0-alpha.4: harden the NUT client (released)
 
 The last known problems in PLAN.md (7, 8 and 12):
 

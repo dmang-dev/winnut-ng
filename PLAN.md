@@ -12,7 +12,7 @@ Issue numbers like #46 refer to nutdotnet/WinNUT-Client unless stated otherwise.
 
 ## Where things stand
 
-- **Released:** [3.0.0-alpha.3](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.0.0-alpha.3), with x64 and ARM64 MSIs and portable builds. CI builds, tests and drafts releases from tags.
+- **Released:** [3.0.0-alpha.4](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.0.0-alpha.4), with x64 and ARM64 MSIs and portable builds. CI builds, tests and drafts releases from tags.
 - **Has:**
   - several UPSes
   - an async NUT client with reconnect
@@ -23,7 +23,7 @@ Issue numbers like #46 refer to nutdotnet/WinNUT-Client unless stated otherwise.
   - a variables browser
   - 2.3+ settings import
   - seven languages
-- **In alpha.3:** a pinned certificate is enforced, and the whole [alpha.3 roadmap](#300-alpha3-make-shutdown-decisions-trustworthy) is done. See [CHANGELOG.md](CHANGELOG.md).
+- **In alpha.3:** a pinned certificate is enforced, and the whole [alpha.3 roadmap](#300-alpha3-make-shutdown-decisions-trustworthy) is done. **In alpha.4:** the remaining NUT client problems are fixed. See [CHANGELOG.md](CHANGELOG.md).
 - **Decided:** releases stay unsigned. Azure Artifact Signing and SignPath were tried on other projects and weren't viable. The README covers SmartScreen and checking hashes instead.
 
 ## The landscape
@@ -110,7 +110,7 @@ These are the themes from the upstream issues, pull requests and discussions, ro
 
 ## Known problems in WinNUT-ng
 
-All of these were confirmed by reading our code. Problems 1–6 and 9–11 were fixed in alpha.3; 7, 8 and 12 are fixed since, unreleased. All have tests.
+All of these were confirmed by reading our code. Problems 1–6 and 9–11 were fixed in alpha.3; 7, 8 and 12 in alpha.4. All have tests.
 
 | # | Problem | Where | Severity | Status |
 |---|---|---|---|---|
