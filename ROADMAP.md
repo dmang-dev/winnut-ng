@@ -9,7 +9,8 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0-beta.1 | Windows service mode | Released |
 | 3.0.0-beta.2 | Event actions and outage history | Released |
 | 3.0.0-rc.1 | Per-UPS power policy | Released |
-| 3.0.0 | Fixes only, after rc.1 | In progress |
+| 3.0.0-rc.2 | Fixes after rc.1 | Released |
+| 3.0.0 | Fixes only, after rc.2 | Planned |
 | 3.1.0 | 25 languages, with right-to-left layout | Planned |
 | 3.2.0 | Updates from inside the app | Planned |
 | 3.3.0 | Easier setup and deployment | Planned |
@@ -68,14 +69,18 @@ The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
 - Settings export and import, without the passwords or with them encrypted by a passphrase (upstream #121).
 - Not in 3.0.0: named groups of UPSes, a per-UPS power action, command-line import.
 
-## 3.0.0: fixes only (in progress)
+## 3.0.0-rc.2: fixes after rc.1 (released)
 
-- Fixes for anything reported against rc.1. Done so far, from the logs of a real upgrade, a review of the rc.1 changes, and drills:
+- Fixes from the logs of a real upgrade, a review of the rc.1 changes, and drills:
   - A countdown that starts with the first reading on battery is announced after that reading's events, so the outage history records it.
   - No "start the service" warning while the service restarts, as it does during an upgrade.
   - "Only when no UPS can carry this computer": Cancel covers a UPS that went down during the countdown; each UPS gets a fresh 30-second wait after sleep; nothing is decided on data from before sleep or a settings change.
   - Stale data no longer repeats "on battery" or hides "power restored".
-- Done: two UPSes against the real service (`--service-console`) and app, in both modes, with scripted FakeUpsd drills. Not covered: real sleep and resume, which the tests cover only in the coordinator.
+- Tested: two UPSes against the real service (`--service-console`) and app, in both modes, with scripted FakeUpsd drills. Not covered: real sleep and resume, which the tests cover only in the coordinator.
+
+## 3.0.0: fixes only (planned)
+
+- Fixes for anything reported against rc.2. Before the release: sleep and resume with two UPSes in "only when no UPS can carry this computer" mode, on a real computer.
 - After the release: commit `bucket/winnut-ng.json` (Scoop) and push the Chocolatey package. Submit to WinGet once the project is old enough (see Distribution).
 
 From 3.1 on, each minor release gets one `-rc.1` on GitHub first. Package managers get the stable releases only.

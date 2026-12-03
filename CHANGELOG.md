@@ -4,6 +4,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.0.0-rc.2] - 2026-12-03
+
 ### Changed
 - The installer names "WinNUT-ng contributors" as the publisher in Installed apps, instead of NUTDotNet: WinNUT-ng is an independent project. Upgrades are unaffected.
 
@@ -145,7 +147,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.1...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.2...HEAD
+[3.0.0-rc.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.1...v3.0.0-rc.2
 [3.0.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-beta.2...v3.0.0-rc.1
 [3.0.0-beta.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-beta.1...v3.0.0-beta.2
 [3.0.0-beta.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.4...v3.0.0-beta.1
