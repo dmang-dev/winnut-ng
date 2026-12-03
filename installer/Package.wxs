@@ -1,9 +1,10 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
      xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
-  <!-- UpgradeCode must never change: it is what lets a newer MSI replace an older install. -->
+  <!-- UpgradeCode must never change: it is what lets a newer MSI replace an older install. Manufacturer is only what
+       Installed apps shows as the publisher (up to 3.0.0-rc.1 it said NUTDotNet), and upgrades don't depend on it. -->
   <Package Name="WinNUT-ng"
-           Manufacturer="NUTDotNet"
+           Manufacturer="WinNUT-ng contributors"
            Version="$(ProductVersion)"
            UpgradeCode="6B0F3C2E-4D1A-4E7B-9A55-2C8F1D7E3B90"
            Scope="perMachine"

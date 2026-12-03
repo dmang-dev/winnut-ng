@@ -1,0 +1,42 @@
+{
+    "version": "{{Version}}",
+    "description": "A Windows client for Network UPS Tools (NUT) that shuts the computer down safely before the UPS battery runs out.",
+    "homepage": "https://github.com/dmang-dev/winnut-ng",
+    "license": "GPL-3.0-or-later",
+    "notes": [
+        "This is the portable build: it runs in the tray for the user who is logged on.",
+        "For the Windows service, which also shuts the computer down when nobody is logged on, install the MSI from https://github.com/dmang-dev/winnut-ng/releases instead.",
+        "Settings are kept in %APPDATA%\\WinNUT-ng, so they stay through updates and uninstalls."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/dmang-dev/winnut-ng/releases/download/v{{Version}}/WinNUT-ng-{{Version}}-x64-portable.zip",
+            "hash": "{{ZipX64Sha256|lower}}"
+        },
+        "arm64": {
+            "url": "https://github.com/dmang-dev/winnut-ng/releases/download/v{{Version}}/WinNUT-ng-{{Version}}-arm64-portable.zip",
+            "hash": "{{ZipArm64Sha256|lower}}"
+        }
+    },
+    "bin": "WinNUT-ng.exe",
+    "shortcuts": [
+        [
+            "WinNUT-ng.exe",
+            "WinNUT-ng"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/dmang-dev/winnut-ng",
+        "regex": "/releases/tag/v([\\d.]+(?:-[\\w.]+)?)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/dmang-dev/winnut-ng/releases/download/v$version/WinNUT-ng-$version-x64-portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/dmang-dev/winnut-ng/releases/download/v$version/WinNUT-ng-$version-arm64-portable.zip"
+            }
+        }
+    }
+}

@@ -180,18 +180,15 @@ This is the biggest gap in the field and the most requested feature.
 - **Per-UPS overrides:** nominal VA, nominal watts and power factor (#69, PR #241), plus battery voltage limits for charge estimates (#136).
 - **Settings export and import:** without the password, or with a passphrase (#121, #224). Catch a failed DPAPI decrypt and ask for the password again.
 
-### Later
+### After 3.0.0
 
-- An INSTCMD panel for battery test and beeper, and SET VAR for writable variables. The library already supports both.
-- LAN discovery of NUT servers. UPS-Hub has it.
-- A history chart.
-- An exportable event log.
+The releases after 3.0.0 (languages, setup, UPS control, history, complex power policy) are planned in [ROADMAP.md](ROADMAP.md).
 
 ## Distribution and reach
 
-- **WinGet package:** `winget install` still delivers WinNUT 2.0.7722 (discussion #213). Publish WinNUT-ng with a manifest submitted from CI.
-- **Install guides:** ask the authors of popular guides ([Synoforum](https://www.synoforum.com/resources/windows-nut-client-incl-gui-network-ups.158/), [Unraid](https://forums.unraid.net/topic/94214-simple-guide-to-setup-ups-with-nut-unraid-master-and-windows-clients/)) to mention WinNUT-ng once it reaches beta.
-- **README:** add a "WinNUT-ng is an independent project" note, so it isn't taken for the official nutdotnet successor.
+- **Package managers:** WinGet, Scoop and Chocolatey packages are in `packaging/`. The plan for each is in [ROADMAP.md, Distribution](ROADMAP.md#distribution).
+- **Install guides:** not pursued. We won't ask the authors of the Synology and Unraid guides to mention WinNUT-ng.
+- **README:** says that WinNUT-ng is an independent project (done).
 
 ## Relationship with upstream and Coco.Nut
 

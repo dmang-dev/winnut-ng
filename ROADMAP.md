@@ -9,7 +9,12 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0-beta.1 | Windows service mode | Released |
 | 3.0.0-beta.2 | Event actions and outage history | Released |
 | 3.0.0-rc.1 | Per-UPS power policy | Released |
-| 3.0.0 | Fixes only, after rc.1 | Planned |
+| 3.0.0 | Fixes only, after rc.1 | Next |
+| 3.1.0 | Ready for more languages | Planned |
+| 3.2.0 | Easier setup and deployment | Planned |
+| 3.3.0 | UPS control | Planned |
+| 3.4.0 | History chart and event log | Planned |
+| 3.5.0 | Power policy for complex setups | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
 
@@ -61,14 +66,73 @@ The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
 - Settings export and import, without the passwords or with them encrypted by a passphrase (upstream #121).
 - Not in 3.0.0: named groups of UPSes, a per-UPS power action, command-line import.
 
-## Later
+## 3.0.0: fixes only (next)
 
-- An INSTCMD panel (battery test, beeper) and SET VAR for writable variables. The library already supports both.
-- LAN discovery of NUT servers.
-- A history chart and an exportable event log.
-- Left out of 3.0.0: named groups of UPSes ("both of A and B, or C"), a power action per UPS, and importing settings from the command line for deployment.
+- Fixes for anything reported against rc.1.
+- Test two UPSes against the real service, with both any-or-all modes.
+- After the release: commit `bucket/winnut-ng.json` (Scoop) and push the Chocolatey package. Submit to WinGet once the project is old enough (see Distribution).
+
+From 3.1 on, each minor release gets one `-rc.1` on GitHub first. Package managers get the stable releases only.
+
+## 3.1.0: ready for more languages
+
+The groundwork from [PLAN.md, Translations](PLAN.md#translations), so that new languages can be added without code changes. New languages then ship in whichever release follows a native review; they don't wait for a theme.
+
+- **Neutral culture names:** rename `de-DE` to `de`, `fr-FR` to `fr`, and so on (`zh-Hans` and `zh-Hant` for Chinese), so Windows set to de-AT, fr-CA or zh-HK no longer falls back to English. Map the old names in existing settings.
+- **WPF `Language` follows the UI culture**, so Japanese and Korean get the right glyphs.
+- **Whole sentences only:** one string per action instead of inserting a translated action name (`Event_Executing`, `Event_TestModeExecuted`), and count strings without plurals (`Variables_Count`).
+- **Pseudo-localization** (+40 % length, accented characters) and fixes for what it finds: the Settings list (240 px), the dashboard's left column (300 px), the Variables columns, the countdown window (520 px).
+- **Translator context:** a comment for each string.
+- **Hosted Weblate** (Libre plan), with `strings.en.json` as the source. Generate `Loc.AvailableLanguages` from the files.
+- **Native review of German first**, then the other five.
+- Also: **check for updates every day** while the app runs, not only at start-up (upstream #175).
+
+Then, as reviewers turn up: **es, pt-BR, it, pl, ja** (wave 1), **ko**. Arabic needs right-to-left layout first (3.5 or later).
+
+## 3.2.0: easier setup and deployment
+
+New users arriving from WinGet, Scoop and Chocolatey meet the setup problems that fill the upstream tracker (#79–#83, #96, #73, #194, #239, discussion #213).
+
+- **LAN discovery of NUT servers:** probe port 3493 on the local subnets, then `LIST UPS` on each server found. UPS-Hub has it.
+- **First-run wizard:** server (found or typed), login, UPS, then the shutdown limits, with the known fixes (Synology allow list and `ups` name, Asustor's `asustor`, UniFi login) at the step where they bite.
+- **Demo mode** (`--demo`): a simulated UPS that goes on battery, so people can try WinNUT-ng, and the countdown, without a server. It also helps screenshots and testing.
+- **Command-line import for deployment:** `WinNUT-ng.exe --import settings.json` and an MSI property (`SETTINGSFILE=...`) that imports on install, using the 3.0.0 export format.
+
+## 3.3.0: UPS control
+
+The protocol library already supports both; this adds the UI.
+
+- **Instant commands:** a panel per UPS with what `LIST CMD` offers, the common ones first (battery test quick and deep, beeper on, off and mute, calibration), and the result of each. Commands like `load.off` and `shutdown.*` need a second confirmation.
+- **Writable variables:** edit what `LIST RW` offers (for example `battery.charge.low`, `ups.delay.shutdown`, `input.transfer.*`) from the Variables window, with the type and range NUT reports.
+- **Clear errors for the server's permissions:** `instcmds` and `actions = SET` in `upsd.users` are separate from monitoring, so say which one is missing.
+- **Service mode:** commands go through the service and need elevation, like settings.
+- Possibly: **a scheduled battery test** (monthly, say), which commercial tools offer.
+
+## 3.4.0: history chart and event log
+
+- **A chart** of charge, runtime, load and input voltage, per UPS, over the last day, week or month, with outages marked. Needs sampled storage beside the outage history, with a size limit.
+- **An event log** that is kept across restarts, filterable, and exportable to CSV. Today the activity list lasts only until the app closes; the log file has the same events, mixed in with diagnostics.
+- **The primary's time left** (upstream #244): an optional per-UPS setting "the server shuts down after N minutes on battery". The tray tooltip then shows both, such as "PC: 2:10, NAS: 3:40", and Settings warns when the PC's own limits would let the server go first.
+
+## 3.5.0: power policy for complex setups
+
+Left out of 3.0.0 to keep it small; worth doing only if users ask for it.
+
+- **Named groups of UPSes:** "shut down when both A and B, or C, can no longer carry the PC".
+- **A power action per UPS:** for example hibernate on one UPS and shut down on another.
+- **Right-to-left layout**, if the Arabic translation (upstream #246) is ready by then.
+
+## Not scheduled
+
+- **MQTT and Prometheus:** Linux tools (Eneru, nutalert) export UPS data to home-automation and monitoring systems. A webhook action covers part of this today.
+- **The protocol library as a NuGet package:** see [PLAN.md, Relationship with upstream](PLAN.md#relationship-with-upstream-and-coconut). Waits on decisions about its name and on contacting upstream.
+- **Scheduled shutdown and restart** (PowerChute has it): Windows Task Scheduler already does this.
+- Already covered, so no release needed: product information that vanished after a driver restart (upstream #117), since every poll reads the full variable list again.
 
 ## Distribution
 
-- Publish a WinGet package; `winget install` still delivers WinNUT 2.0. The manifests are ready (`packaging/winget`, filled in by `tools/make_winget.py`), but winget-pkgs is slow to accept a project only months old, so submit them with 3.0.0 or later, once the project has been around a while.
-- Once in beta, ask the authors of popular install guides (Synoforum, Unraid) to mention WinNUT-ng.
+Packages for all three are in `packaging/`, filled in for a release by `tools/make_packages.py`, and tested with rc.1.
+
+- **WinGet:** `winget install` still delivers WinNUT 2.0. winget-pkgs is slow to accept a project only months old, so submit with 3.0.0 or later, once the project has been around a while.
+- **Scoop:** the portable build, from a bucket in this repo (`scoop bucket add winnut-ng https://github.com/dmang-dev/winnut-ng`). Tray mode only. Publish by committing `bucket/winnut-ng.json` for each release.
+- **Chocolatey:** the MSI, with `--params "/Service"` for the service. Needs a Chocolatey account to `choco push`, then community moderation.

@@ -4,6 +4,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+- The installer names "WinNUT-ng contributors" as the publisher in Installed apps, instead of NUTDotNet: WinNUT-ng is an independent project. Upgrades are unaffected.
+
 ## [3.0.0-rc.1] - 2026-12-03
 
 ### Added

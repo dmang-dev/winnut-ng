@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created with tools/make_packages.py from packaging/chocolatey. Template values are in {{double braces}}. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>winnut-ng</id>
+    <version>{{Version}}</version>
+    <packageSourceUrl>https://github.com/dmang-dev/winnut-ng/tree/main/packaging/chocolatey</packageSourceUrl>
+    <owners>dmang-dev</owners>
+    <title>WinNUT-ng</title>
+    <authors>WinNUT-ng contributors</authors>
+    <projectUrl>https://github.com/dmang-dev/winnut-ng</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/dmang-dev/winnut-ng@v{{Version}}/docs/icon.png</iconUrl>
+    <copyright>{{Copyright|xml}}</copyright>
+    <licenseUrl>https://github.com/dmang-dev/winnut-ng/blob/v{{Version}}/LICENSE.txt</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/dmang-dev/winnut-ng</projectSourceUrl>
+    <docsUrl>https://github.com/dmang-dev/winnut-ng#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/dmang-dev/winnut-ng/issues</bugTrackerUrl>
+    <tags>winnut-ng nut network-ups-tools ups upsmon shutdown power battery foss</tags>
+    <summary>A Windows client for Network UPS Tools (NUT) that shuts the computer down safely before the UPS battery runs out.</summary>
+    <description><![CDATA[WinNUT-ng watches one or more UPSes through a NUT server (`upsd`), shows their state, and shuts this computer down safely before the battery runs out.
+
+It is an independent rewrite of WinNUT-Client in C# on .NET 10, with STARTTLS, per-UPS shutdown limits, support for redundant power supplies, event actions (programs, webhooks, email), an outage history and an optional Windows service.
+
+## Package parameters
+
+* `/Service` - also install the Windows service, which monitors the UPS and shuts the computer down even when nobody is logged on.
+
+Example: `choco install winnut-ng --params "/Service"`
+
+An upgrade keeps what was installed before, so a service install stays a service install.
+]]></description>
+    <releaseNotes>https://github.com/dmang-dev/winnut-ng/releases/tag/v{{Version}}</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
