@@ -215,7 +215,7 @@ The MSI ends up in `installer/bin/x64/Release/`. CI ([.github/workflows/ci.yml](
 dotnet run --project tools/FakeUpsd -- --port 3493 --outage-after 20 --restore-after 90 --drain 2
 ```
 
-In WinNUT-ng, add a UPS with host `127.0.0.1` and UPS name `ups`. While FakeUpsd runs, you can type these commands into its console:
+In WinNUT-ng, add a UPS with host `127.0.0.1` and UPS name `ups` (and `rack` for a second one). `--outage-after` and `--restore-after` cut and restore the power of both. While FakeUpsd runs, you can type these commands into its console. They go to `ups` unless they start with a UPS name, as in `rack ob`:
 
 | Command | Effect |
 |---|---|
@@ -227,7 +227,10 @@ In WinNUT-ng, add a UPS with host `127.0.0.1` and UPS name `ups`. While FakeUpsd
 | `drop` | Drop all client connections |
 | `quit` | Stop the server |
 
-Other options: `--user mon --password secret` requires credentials, and `--tls` serves STARTTLS with a throwaway certificate whose fingerprint is printed at startup.
+Other options:
+- `--user mon --password secret` requires credentials.
+- `--tls` serves STARTTLS with a throwaway certificate whose fingerprint is printed at startup.
+- `--script file` runs commands at set times, for a repeatable drill. Each line is the seconds since start, then a command, such as `30 rack ob`; `#` starts a comment.
 
 To keep your own settings out of the way while testing:
 
