@@ -50,6 +50,10 @@ public sealed class AppSettings
             ups.Host = (ups.Host ?? string.Empty).Trim();
             ups.UpsName = (ups.UpsName ?? string.Empty).Trim();
             ups.Limits?.Normalize();
+            if (ups.Power?.Normalize().IsEmpty == true)
+            {
+                ups.Power = null;
+            }
         }
 
         Power.Defaults = Power.Defaults.Normalize();
@@ -107,6 +111,9 @@ public sealed class UpsProfile
     /// <summary>This UPS's own shutdown limits, or null to use <see cref="PowerSettings.Defaults"/>.</summary>
     public ShutdownLimits? Limits { get; set; }
 
+    /// <summary>Rated power and battery voltages the user entered, for a UPS that reports them wrongly or not at all.</summary>
+    public PowerOverrides? Power { get; set; }
+
     [JsonIgnore]
     public string Title => string.IsNullOrWhiteSpace(DisplayName) ? $"{UpsName}@{Host}" : DisplayName;
 
@@ -123,6 +130,7 @@ public sealed class UpsProfile
     {
         var copy = (UpsProfile)MemberwiseClone();
         copy.Limits = Limits?.Clone();
+        copy.Power = Power?.Clone();
         return copy;
     }
 }
@@ -212,6 +220,50 @@ public sealed class PowerSettings
     {
         ArgumentNullException.ThrowIfNull(profile);
         return profile.Limits ?? Defaults;
+    }
+}
+
+/// <summary>
+/// Values the user knows better than the UPS. Each one left null keeps what the UPS reports. Measured watts
+/// (<c>output.realpower</c>, <c>ups.realpower</c>) always win over these. See <see cref="Monitoring.PowerEstimator"/>.
+/// </summary>
+public sealed class PowerOverrides
+{
+    /// <summary>Rated real power in W: watts = load × this.</summary>
+    public double? NominalWatts { get; set; }
+
+    /// <summary>Rated apparent power in VA: watts = load × this × power factor.</summary>
+    public double? NominalVa { get; set; }
+
+    /// <summary>W ÷ VA, for the UPS's rated VA as well as this one; <see cref="Monitoring.PowerEstimator.PowerFactor"/> when null.</summary>
+    public double? PowerFactor { get; set; }
+
+    /// <summary>Battery voltage at 0 % for the charge estimate and the gauge.</summary>
+    public double? BatteryVoltageEmpty { get; set; }
+
+    /// <summary>Battery voltage at 100 % for the charge estimate and the gauge.</summary>
+    public double? BatteryVoltageFull { get; set; }
+
+    [JsonIgnore]
+    public bool IsEmpty => NominalWatts is null && NominalVa is null && PowerFactor is null
+        && BatteryVoltageEmpty is null && BatteryVoltageFull is null;
+
+    public PowerOverrides Clone() => (PowerOverrides)MemberwiseClone();
+
+    /// <summary>Drops values that can't be right, so a hand-edited file can't break the estimates.</summary>
+    public PowerOverrides Normalize()
+    {
+        NominalWatts = NominalWatts is > 0 and <= 10_000_000 ? NominalWatts : null;
+        NominalVa = NominalVa is > 0 and <= 10_000_000 ? NominalVa : null;
+        PowerFactor = PowerFactor is >= 0.1 and <= 1 ? PowerFactor : null;
+        BatteryVoltageEmpty = BatteryVoltageEmpty is > 0 and <= 1_000 ? BatteryVoltageEmpty : null;
+        BatteryVoltageFull = BatteryVoltageFull is > 0 and <= 1_000 ? BatteryVoltageFull : null;
+        if (BatteryVoltageEmpty >= BatteryVoltageFull)
+        {
+            BatteryVoltageEmpty = BatteryVoltageFull = null;
+        }
+
+        return this;
     }
 }
 

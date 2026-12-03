@@ -382,5 +382,19 @@
   "Redundancy_Any": "任一 UPS 达到其限值",
   "Redundancy_All": "所有 UPS 均无法再为本计算机供电",
   "Power_Redundancy_Help": "仅当本计算机由多台 UPS 供电时才有意义。对于冗余电源分别接在不同 UPS 上的计算机，请选择第二项：只有当一台 UPS 达到其限值且其他 UPS 都无法再为其供电时才会关机。无法连接的 UPS 在 30 秒后不再阻止关机；FSD 只对其所属的 UPS 有效。",
-  "Reason_AllDown": "为本计算机供电的 UPS 都已无法继续供电：{0}。"
+  "Reason_AllDown": "为本计算机供电的 UPS 都已无法继续供电：{0}。",
+  "Section_RatedPower": "额定功率与电池",
+  "RatedPower_Help": "仅当 UPS 报告的这些值有误或根本不报告时才需要。留空则使用 UPS 报告的值。UPS 自身测得的瓦数始终优先。",
+  "Field_NominalWatts": "额定功率 (W)",
+  "Field_NominalVa": "额定视在功率 (VA)",
+  "Field_PowerFactor": "功率因数（W ÷ VA，留空为 0.8）",
+  "Field_BatteryVoltageEmpty": "电池耗尽时的电压 (V)",
+  "Field_BatteryVoltageFull": "电池充满时的电压 (V)",
+  "RatedBattery_Help": "在 UPS 不报告电量时用于估算电量，并作为电池电压仪表的范围。",
+  "PowerMethod_UserNominalRealPowerTimesLoad": "根据您填写的额定瓦数 × 负载估算",
+  "PowerMethod_UserNominalApparentPowerTimesLoad": "根据您填写的额定 VA × 负载估算",
+  "Validate_Number": "“{0}”的某个额定功率或电池值不是数字。请更正，或将该字段留空。",
+  "Validate_RatedPower": "“{0}”的额定功率必须大于 0。",
+  "Validate_PowerFactor": "“{0}”的功率因数必须在 0.1 到 1 之间。",
+  "Validate_BatteryVoltages": "“{0}”的电池电压必须大于 0，且耗尽电压须低于充满电压。"
 }

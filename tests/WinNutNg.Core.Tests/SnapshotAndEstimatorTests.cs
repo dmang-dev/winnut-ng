@@ -1,4 +1,5 @@
 using WinNutNg.Core.Monitoring;
+using WinNutNg.Core.Settings;
 using WinNutNg.Nut;
 
 namespace WinNutNg.Core.Tests;
@@ -75,6 +76,85 @@ public class SnapshotAndEstimatorTests
     public void Estimates_charge_from_battery_voltage(double volts, double expected)
     {
         Assert.Equal(volts < 12 ? null : expected, PowerEstimator.EstimateChargeFromVoltage(volts));
+    }
+
+    private static UpsSnapshot Snap(PowerOverrides overrides, params (string Key, string Value)[] vars) =>
+        UpsSnapshot.FromVariables("ups", vars.ToDictionary(v => v.Key, v => v.Value), DateTimeOffset.UnixEpoch, overrides);
+
+    [Fact]
+    public void Your_rated_watts_and_va_replace_the_ups_s_rated_values()
+    {
+        (string, string)[] vars = [("ups.load", "50"), ("ups.realpower.nominal", "900"), ("ups.power.nominal", "1500")];
+
+        var watts = Snap(new PowerOverrides { NominalWatts = 1000, NominalVa = 2000 }, vars);
+        Assert.Equal(500, watts.OutputPower);
+        Assert.Equal(PowerMethod.UserNominalRealPowerTimesLoad, watts.PowerMethod);
+
+        var va = Snap(new PowerOverrides { NominalVa = 1500, PowerFactor = 0.6 }, vars);
+        Assert.Equal(450, va.OutputPower);
+        Assert.Equal(PowerMethod.UserNominalApparentPowerTimesLoad, va.PowerMethod);
+    }
+
+    [Fact]
+    public void Measured_watts_beat_your_rated_values()
+    {
+        var s = Snap(new PowerOverrides { NominalWatts = 1000 }, ("ups.load", "50"), ("ups.realpower", "321"));
+
+        Assert.Equal(321, s.OutputPower);
+        Assert.Equal(PowerMethod.UpsRealPower, s.PowerMethod);
+    }
+
+    [Fact]
+    public void Your_power_factor_applies_to_the_ups_s_rated_va()
+    {
+        var s = Snap(new PowerOverrides { PowerFactor = 0.6 }, ("ups.load", "50"), ("ups.power.nominal", "1500"));
+
+        Assert.Equal(450, s.OutputPower);
+        Assert.Equal(PowerMethod.NominalApparentPowerTimesLoad, s.PowerMethod);
+    }
+
+    [Theory]
+    [InlineData(null, null, 12.5, 45.0)]   // guessed 11.6 to 13.6 V
+    [InlineData(10.5, 13.0, 12.0, 60.0)]   // yours
+    [InlineData(10.5, null, 12.0, 48.0)]   // yours for empty, the reported 13.6 V (battery.voltage.high) for full
+    public void Charge_from_voltage_uses_your_limits_then_the_ups_s_then_a_guess(double? empty, double? full, double volts, double expected)
+    {
+        var overrides = new PowerOverrides { BatteryVoltageEmpty = empty, BatteryVoltageFull = full };
+        var vars = new List<(string, string)> { ("battery.voltage", volts.ToString(System.Globalization.CultureInfo.InvariantCulture)) };
+        if (empty is not null && full is null)
+        {
+            vars.Add(("battery.voltage.low", "11.0"));
+            vars.Add(("battery.voltage.high", "13.6"));
+        }
+
+        var s = Snap(overrides, [.. vars]);
+
+        Assert.Equal(expected, s.BatteryCharge);
+        Assert.True(s.BatteryChargeEstimated);
+    }
+
+    [Fact]
+    public void A_reported_low_and_high_voltage_pair_replaces_the_guess_but_not_a_nonsense_one()
+    {
+        Assert.Equal(51, Snap(("battery.voltage", "25.1"), ("battery.voltage.low", "21.0"), ("battery.voltage.high", "29.0")).BatteryCharge);
+        Assert.Equal(47, Snap(("battery.voltage", "25.1"), ("battery.voltage.low", "29.0"), ("battery.voltage.high", "21.0")).BatteryCharge); // 23.2 to 27.2 V
+    }
+
+    [Fact]
+    public void Nonsense_overrides_are_dropped_and_an_empty_set_is_removed()
+    {
+        var settings = new AppSettings
+        {
+            Ups =
+            [
+                new UpsProfile { Power = new PowerOverrides { NominalWatts = -5, PowerFactor = 1.5, BatteryVoltageEmpty = 13, BatteryVoltageFull = 12 } },
+                new UpsProfile { Power = new PowerOverrides { NominalVa = 1500, PowerFactor = 0.9 } },
+            ],
+        }.Normalize();
+
+        Assert.Null(settings.Ups[0].Power);
+        Assert.Equal(1500, settings.Ups[1].Power!.NominalVa);
+        Assert.Equal(0.9, settings.Ups[1].Power!.PowerFactor);
     }
 
     [Fact]

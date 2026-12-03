@@ -404,6 +404,12 @@ WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokol
   <data name="Field_AutoReconnect" xml:space="preserve">
     <value>Bei Verbindungsabbruch automatisch erneut verbinden</value>
   </data>
+  <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
+    <value>Akkuspannung, wenn leer (V)</value>
+  </data>
+  <data name="Field_BatteryVoltageFull" xml:space="preserve">
+    <value>Akkuspannung, wenn voll (V)</value>
+  </data>
   <data name="Field_CredentialsHelp" xml:space="preserve">
     <value>Benutzername und Kennwort sind für die Überwachung einer USV optional. Sie werden zum Registrieren als Client benötigt (siehe unten). Das Kennwort wird verschlüsselt und nur für Ihr Windows-Konto gespeichert.</value>
   </data>
@@ -434,6 +440,12 @@ WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokol
   <data name="Field_Host" xml:space="preserve">
     <value>Server</value>
   </data>
+  <data name="Field_NominalVa" xml:space="preserve">
+    <value>Nenn-Scheinleistung (VA)</value>
+  </data>
+  <data name="Field_NominalWatts" xml:space="preserve">
+    <value>Nennleistung (W)</value>
+  </data>
   <data name="Field_Password" xml:space="preserve">
     <value>Kennwort</value>
   </data>
@@ -448,6 +460,9 @@ WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokol
   </data>
   <data name="Field_Port" xml:space="preserve">
     <value>Port</value>
+  </data>
+  <data name="Field_PowerFactor" xml:space="preserve">
+    <value>Leistungsfaktor (W ÷ VA, 0,8 wenn leer)</value>
   </data>
   <data name="Field_PowersThisComputer" xml:space="preserve">
     <value>Dieser Computer wird von dieser USV versorgt</value>
@@ -739,6 +754,12 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="PowerMethod_UpsRealPower" xml:space="preserve">
     <value>Gemessen (ups.realpower)</value>
   </data>
+  <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Geschätzt aus Ihren Nenn-VA × Last</value>
+  </data>
+  <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Geschätzt aus Ihren Nenn-Watt × Last</value>
+  </data>
   <data name="PowerVerb_Hibernate" xml:space="preserve">
     <value>in den Ruhezustand wechseln</value>
   </data>
@@ -814,6 +835,12 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Power_When_Help" xml:space="preserve">
     <value>Solange eine USV, die diesen Computer versorgt, im Akkubetrieb ist, wird gehandelt, wenn eine dieser Bedingungen zutrifft:</value>
   </data>
+  <data name="RatedBattery_Help" xml:space="preserve">
+    <value>Dient zum Schätzen der Ladung, wenn die USV sie nicht meldet, und als Bereich der Anzeige für die Akkuspannung.</value>
+  </data>
+  <data name="RatedPower_Help" xml:space="preserve">
+    <value>Nur nötig, wenn die USV diese Werte falsch oder gar nicht meldet. Lassen Sie ein Feld leer, um den Wert der USV zu verwenden. Von der USV selbst gemessene Watt haben immer Vorrang.</value>
+  </data>
   <data name="Reason_AllDown" xml:space="preserve">
     <value>Keine der USVs, die diesen Computer versorgen, kann ihn noch länger versorgen: {0}.</value>
   </data>
@@ -876,6 +903,9 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   </data>
   <data name="Section_Program" xml:space="preserve">
     <value>Programm</value>
+  </data>
+  <data name="Section_RatedPower" xml:space="preserve">
+    <value>Nennleistung und Akku</value>
   </data>
   <data name="Section_Redundancy" xml:space="preserve">
     <value>Mehrere USVs</value>
@@ -1105,6 +1135,9 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Validate_ActionNoEvents" xml:space="preserve">
     <value>Wählen Sie mindestens ein Ereignis für die Aktion „{0}“.</value>
   </data>
+  <data name="Validate_BatteryVoltages" xml:space="preserve">
+    <value>Die Akkuspannungen von „{0}“ müssen größer als 0 sein, und die Spannung für leer muss unter der für voll liegen.</value>
+  </data>
   <data name="Validate_EmailFrom" xml:space="preserve">
     <value>Geben Sie eine gültige Absenderadresse für die Aktion „{0}“ ein.</value>
   </data>
@@ -1123,8 +1156,17 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Validate_HostRequired" xml:space="preserve">
     <value>Jede USV benötigt eine Serveradresse.</value>
   </data>
+  <data name="Validate_Number" xml:space="preserve">
+    <value>Ein Wert für Nennleistung oder Akku von „{0}“ ist keine Zahl. Korrigieren Sie ihn oder lassen Sie das Feld leer.</value>
+  </data>
+  <data name="Validate_PowerFactor" xml:space="preserve">
+    <value>Der Leistungsfaktor von „{0}“ muss zwischen 0,1 und 1 liegen.</value>
+  </data>
   <data name="Validate_ProgramPath" xml:space="preserve">
     <value>Geben Sie den vollständigen Pfad des Programms für die Aktion „{0}“ ein.</value>
+  </data>
+  <data name="Validate_RatedPower" xml:space="preserve">
+    <value>Die Nennleistung von „{0}“ muss größer als 0 sein.</value>
   </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Jede USV benötigt einen USV-Namen (mit „Suchen“ können Sie sie auflisten).</value>

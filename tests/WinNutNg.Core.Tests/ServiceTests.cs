@@ -599,7 +599,8 @@ public sealed class ServiceTests : IAsyncLifetime
             ["ups.load"] = "40",
             ["ups.realpower.nominal"] = "900",
         };
-        var original = UpsSnapshot.FromVariables("ups", variables, DateTimeOffset.UtcNow) with
+        var overrides = new PowerOverrides { NominalWatts = 1200, BatteryVoltageEmpty = 21, BatteryVoltageFull = 27 };
+        var original = UpsSnapshot.FromVariables("ups", variables, DateTimeOffset.UtcNow, overrides) with
         {
             IsStale = true,
             OnBatterySince = DateTimeOffset.UtcNow.AddMinutes(-3),
@@ -613,6 +614,9 @@ public sealed class ServiceTests : IAsyncLifetime
         Assert.True(copy.BatteryChargeEstimated);
         Assert.Equal(original.BatteryRuntime, copy.BatteryRuntime);
         Assert.Equal(original.OutputPower, copy.OutputPower);
+        Assert.Equal(480, copy.OutputPower);                  // your 1200 W × 40 %, not the UPS's 900 W
+        Assert.Equal(51, copy.BatteryCharge);                 // between your 21 and 27 V, not the 12 V-block guess
+        Assert.Equal(PowerMethod.UserNominalRealPowerTimesLoad, copy.PowerMethod);
         Assert.Equal(original.Status.Flags, copy.Status.Flags);
         Assert.Equal(original.OnBatterySince, copy.OnBatterySince);
         Assert.True(copy.IsStale);

@@ -382,5 +382,19 @@
   "Redundancy_Any": "any UPS reaches its limits",
   "Redundancy_All": "no UPS can carry this computer any longer",
   "Power_Redundancy_Help": "Only matters when more than one UPS powers this computer. For a computer with redundant power supplies on separate UPSes, choose the second option: it then shuts down only once one UPS has reached its limits and none of the others can still carry it. A UPS that can't be reached stops holding the shutdown back after 30 seconds, and an FSD counts only for its own UPS.",
-  "Reason_AllDown": "None of the UPSes that power this computer can carry it any longer: {0}."
+  "Reason_AllDown": "None of the UPSes that power this computer can carry it any longer: {0}.",
+  "Section_RatedPower": "Rated power and battery",
+  "RatedPower_Help": "Only needed if the UPS reports these wrongly or not at all. Leave a field empty to use what the UPS reports. Watts the UPS measures itself always come first.",
+  "Field_NominalWatts": "Rated power (W)",
+  "Field_NominalVa": "Rated apparent power (VA)",
+  "Field_PowerFactor": "Power factor (W ÷ VA, 0.8 if empty)",
+  "Field_BatteryVoltageEmpty": "Battery voltage when empty (V)",
+  "Field_BatteryVoltageFull": "Battery voltage when full (V)",
+  "RatedBattery_Help": "Used to estimate the charge when the UPS doesn't report it, and as the range of the battery voltage gauge.",
+  "PowerMethod_UserNominalRealPowerTimesLoad": "Estimated from your rated watts × load",
+  "PowerMethod_UserNominalApparentPowerTimesLoad": "Estimated from your rated VA × load",
+  "Validate_Number": "A rated power or battery value for “{0}” isn't a number. Correct it, or leave the field empty.",
+  "Validate_RatedPower": "The rated power for “{0}” must be more than 0.",
+  "Validate_PowerFactor": "The power factor for “{0}” must be between 0.1 and 1.",
+  "Validate_BatteryVoltages": "The battery voltages for “{0}” must be more than 0, with the empty voltage lower than the full one."
 }

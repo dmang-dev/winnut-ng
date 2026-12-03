@@ -404,6 +404,12 @@ WinNUT-ng continue de fonctionner et de surveiller. Les détails se trouvent dan
   <data name="Field_AutoReconnect" xml:space="preserve">
     <value>Se reconnecter automatiquement en cas de perte de connexion</value>
   </data>
+  <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
+    <value>Tension de la batterie vide (V)</value>
+  </data>
+  <data name="Field_BatteryVoltageFull" xml:space="preserve">
+    <value>Tension de la batterie pleine (V)</value>
+  </data>
   <data name="Field_CredentialsHelp" xml:space="preserve">
     <value>Le nom d'utilisateur et le mot de passe sont facultatifs pour surveiller un onduleur. Ils sont requis pour s'enregistrer comme client (voir ci-dessous). Le mot de passe est stocké chiffré, pour votre compte Windows uniquement.</value>
   </data>
@@ -434,6 +440,12 @@ WinNUT-ng continue de fonctionner et de surveiller. Les détails se trouvent dan
   <data name="Field_Host" xml:space="preserve">
     <value>Serveur</value>
   </data>
+  <data name="Field_NominalVa" xml:space="preserve">
+    <value>Puissance apparente nominale (VA)</value>
+  </data>
+  <data name="Field_NominalWatts" xml:space="preserve">
+    <value>Puissance nominale (W)</value>
+  </data>
   <data name="Field_Password" xml:space="preserve">
     <value>Mot de passe</value>
   </data>
@@ -448,6 +460,9 @@ WinNUT-ng continue de fonctionner et de surveiller. Les détails se trouvent dan
   </data>
   <data name="Field_Port" xml:space="preserve">
     <value>Port</value>
+  </data>
+  <data name="Field_PowerFactor" xml:space="preserve">
+    <value>Facteur de puissance (W ÷ VA, 0,8 si vide)</value>
   </data>
   <data name="Field_PowersThisComputer" xml:space="preserve">
     <value>Cet ordinateur est alimenté par cet onduleur</value>
@@ -739,6 +754,12 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="PowerMethod_UpsRealPower" xml:space="preserve">
     <value>Mesuré (ups.realpower)</value>
   </data>
+  <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Estimé d’après vos VA nominaux × charge</value>
+  </data>
+  <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Estimé d’après vos watts nominaux × charge</value>
+  </data>
   <data name="PowerVerb_Hibernate" xml:space="preserve">
     <value>passerait en hibernation</value>
   </data>
@@ -814,6 +835,12 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Power_When_Help" xml:space="preserve">
     <value>Tant qu'un onduleur alimentant cet ordinateur est sur batterie, agir dès que l'une de ces conditions est remplie :</value>
   </data>
+  <data name="RatedBattery_Help" xml:space="preserve">
+    <value>Sert à estimer la charge quand l’onduleur ne l’indique pas, et d’échelle pour la jauge de tension de la batterie.</value>
+  </data>
+  <data name="RatedPower_Help" xml:space="preserve">
+    <value>Utile seulement si l’onduleur indique ces valeurs de façon erronée ou pas du tout. Laissez un champ vide pour utiliser la valeur de l’onduleur. Les watts mesurés par l’onduleur lui-même passent toujours en premier.</value>
+  </data>
   <data name="Reason_AllDown" xml:space="preserve">
     <value>Aucun des onduleurs qui alimentent cet ordinateur ne peut plus l’alimenter : {0}.</value>
   </data>
@@ -876,6 +903,9 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   </data>
   <data name="Section_Program" xml:space="preserve">
     <value>Programme</value>
+  </data>
+  <data name="Section_RatedPower" xml:space="preserve">
+    <value>Puissance nominale et batterie</value>
   </data>
   <data name="Section_Redundancy" xml:space="preserve">
     <value>Plusieurs onduleurs</value>
@@ -1105,6 +1135,9 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Validate_ActionNoEvents" xml:space="preserve">
     <value>Choisissez au moins un événement pour l’action « {0} ».</value>
   </data>
+  <data name="Validate_BatteryVoltages" xml:space="preserve">
+    <value>Les tensions de batterie de « {0} » doivent être supérieures à 0, la tension à vide étant inférieure à la tension pleine.</value>
+  </data>
   <data name="Validate_EmailFrom" xml:space="preserve">
     <value>Indiquez une adresse d’expéditeur valide pour l’action « {0} ».</value>
   </data>
@@ -1123,8 +1156,17 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Validate_HostRequired" xml:space="preserve">
     <value>Chaque onduleur nécessite une adresse de serveur.</value>
   </data>
+  <data name="Validate_Number" xml:space="preserve">
+    <value>Une valeur de puissance nominale ou de batterie de « {0} » n’est pas un nombre. Corrigez-la ou laissez le champ vide.</value>
+  </data>
+  <data name="Validate_PowerFactor" xml:space="preserve">
+    <value>Le facteur de puissance de « {0} » doit être compris entre 0,1 et 1.</value>
+  </data>
   <data name="Validate_ProgramPath" xml:space="preserve">
     <value>Indiquez le chemin complet du programme pour l’action « {0} ».</value>
+  </data>
+  <data name="Validate_RatedPower" xml:space="preserve">
+    <value>La puissance nominale de « {0} » doit être supérieure à 0.</value>
   </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Chaque onduleur nécessite un nom d'onduleur (utilisez Détecter pour les lister).</value>

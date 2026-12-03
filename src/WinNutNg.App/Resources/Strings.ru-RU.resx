@@ -404,6 +404,12 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Field_AutoReconnect" xml:space="preserve">
     <value>Автоматически подключаться заново при обрыве соединения</value>
   </data>
+  <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
+    <value>Напряжение разряженной батареи (В)</value>
+  </data>
+  <data name="Field_BatteryVoltageFull" xml:space="preserve">
+    <value>Напряжение заряженной батареи (В)</value>
+  </data>
   <data name="Field_CredentialsHelp" xml:space="preserve">
     <value>Имя пользователя и пароль необязательны для наблюдения за ИБП. Они нужны для регистрации в качестве клиента (см. ниже). Пароль хранится в зашифрованном виде и доступен только вашей учётной записи Windows.</value>
   </data>
@@ -434,6 +440,12 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Field_Host" xml:space="preserve">
     <value>Сервер</value>
   </data>
+  <data name="Field_NominalVa" xml:space="preserve">
+    <value>Номинальная полная мощность (ВА)</value>
+  </data>
+  <data name="Field_NominalWatts" xml:space="preserve">
+    <value>Номинальная мощность (Вт)</value>
+  </data>
   <data name="Field_Password" xml:space="preserve">
     <value>Пароль</value>
   </data>
@@ -448,6 +460,9 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Field_Port" xml:space="preserve">
     <value>Порт</value>
+  </data>
+  <data name="Field_PowerFactor" xml:space="preserve">
+    <value>Коэффициент мощности (Вт ÷ ВА, 0,8, если пусто)</value>
   </data>
   <data name="Field_PowersThisComputer" xml:space="preserve">
     <value>Этот ИБП питает данный компьютер</value>
@@ -739,6 +754,12 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="PowerMethod_UpsRealPower" xml:space="preserve">
     <value>Измерено (ups.realpower)</value>
   </data>
+  <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Оценка: ваши номинальные ВА × нагрузка</value>
+  </data>
+  <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Оценка: ваши номинальные Вт × нагрузка</value>
+  </data>
   <data name="PowerVerb_Hibernate" xml:space="preserve">
     <value>перейти в режим гибернации</value>
   </data>
@@ -814,6 +835,12 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Power_When_Help" xml:space="preserve">
     <value>Когда ИБП, питающий этот компьютер, работает от батареи, действовать при выполнении любого из условий:</value>
   </data>
+  <data name="RatedBattery_Help" xml:space="preserve">
+    <value>Используется для оценки заряда, если ИБП его не сообщает, и как диапазон шкалы напряжения батареи.</value>
+  </data>
+  <data name="RatedPower_Help" xml:space="preserve">
+    <value>Нужно, только если ИБП сообщает эти значения неверно или не сообщает вовсе. Оставьте поле пустым, чтобы использовать значение ИБП. Ватты, измеренные самим ИБП, всегда имеют приоритет.</value>
+  </data>
   <data name="Reason_AllDown" xml:space="preserve">
     <value>Ни один из ИБП, питающих этот компьютер, больше не может его питать: {0}.</value>
   </data>
@@ -876,6 +903,9 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Section_Program" xml:space="preserve">
     <value>Программа</value>
+  </data>
+  <data name="Section_RatedPower" xml:space="preserve">
+    <value>Номинальная мощность и батарея</value>
   </data>
   <data name="Section_Redundancy" xml:space="preserve">
     <value>Несколько ИБП</value>
@@ -1105,6 +1135,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Validate_ActionNoEvents" xml:space="preserve">
     <value>Выберите хотя бы одно событие для действия «{0}».</value>
   </data>
+  <data name="Validate_BatteryVoltages" xml:space="preserve">
+    <value>Напряжения батареи для «{0}» должны быть больше 0, а напряжение разряженной батареи — ниже, чем заряженной.</value>
+  </data>
   <data name="Validate_EmailFrom" xml:space="preserve">
     <value>Укажите правильный адрес отправителя для действия «{0}».</value>
   </data>
@@ -1123,8 +1156,17 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Validate_HostRequired" xml:space="preserve">
     <value>Для каждого ИБП нужен адрес сервера.</value>
   </data>
+  <data name="Validate_Number" xml:space="preserve">
+    <value>Значение мощности или батареи для «{0}» не является числом. Исправьте его или оставьте поле пустым.</value>
+  </data>
+  <data name="Validate_PowerFactor" xml:space="preserve">
+    <value>Коэффициент мощности для «{0}» должен быть от 0,1 до 1.</value>
+  </data>
   <data name="Validate_ProgramPath" xml:space="preserve">
     <value>Укажите полный путь к программе для действия «{0}».</value>
+  </data>
+  <data name="Validate_RatedPower" xml:space="preserve">
+    <value>Номинальная мощность для «{0}» должна быть больше 0.</value>
   </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Для каждого ИБП нужно имя (список можно получить кнопкой «Найти»).</value>

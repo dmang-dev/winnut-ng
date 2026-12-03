@@ -382,5 +382,19 @@
   "Redundancy_Any": "eine USV ihre Grenzwerte erreicht",
   "Redundancy_All": "keine USV diesen Computer mehr versorgen kann",
   "Power_Redundancy_Help": "Nur wichtig, wenn mehr als eine USV diesen Computer versorgt. Für einen Computer mit redundanten Netzteilen an getrennten USVs wählen Sie die zweite Option: Er wird dann erst heruntergefahren, wenn eine USV ihre Grenzwerte erreicht hat und keine der anderen ihn noch versorgen kann. Eine nicht erreichbare USV hält das Herunterfahren nach 30 Sekunden nicht mehr auf, und ein FSD gilt nur für die eigene USV.",
-  "Reason_AllDown": "Keine der USVs, die diesen Computer versorgen, kann ihn noch länger versorgen: {0}."
+  "Reason_AllDown": "Keine der USVs, die diesen Computer versorgen, kann ihn noch länger versorgen: {0}.",
+  "Section_RatedPower": "Nennleistung und Akku",
+  "RatedPower_Help": "Nur nötig, wenn die USV diese Werte falsch oder gar nicht meldet. Lassen Sie ein Feld leer, um den Wert der USV zu verwenden. Von der USV selbst gemessene Watt haben immer Vorrang.",
+  "Field_NominalWatts": "Nennleistung (W)",
+  "Field_NominalVa": "Nenn-Scheinleistung (VA)",
+  "Field_PowerFactor": "Leistungsfaktor (W ÷ VA, 0,8 wenn leer)",
+  "Field_BatteryVoltageEmpty": "Akkuspannung, wenn leer (V)",
+  "Field_BatteryVoltageFull": "Akkuspannung, wenn voll (V)",
+  "RatedBattery_Help": "Dient zum Schätzen der Ladung, wenn die USV sie nicht meldet, und als Bereich der Anzeige für die Akkuspannung.",
+  "PowerMethod_UserNominalRealPowerTimesLoad": "Geschätzt aus Ihren Nenn-Watt × Last",
+  "PowerMethod_UserNominalApparentPowerTimesLoad": "Geschätzt aus Ihren Nenn-VA × Last",
+  "Validate_Number": "Ein Wert für Nennleistung oder Akku von „{0}“ ist keine Zahl. Korrigieren Sie ihn oder lassen Sie das Feld leer.",
+  "Validate_RatedPower": "Die Nennleistung von „{0}“ muss größer als 0 sein.",
+  "Validate_PowerFactor": "Der Leistungsfaktor von „{0}“ muss zwischen 0,1 und 1 liegen.",
+  "Validate_BatteryVoltages": "Die Akkuspannungen von „{0}“ müssen größer als 0 sein, und die Spannung für leer muss unter der für voll liegen."
 }

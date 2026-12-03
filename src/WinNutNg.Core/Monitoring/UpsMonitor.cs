@@ -182,7 +182,7 @@ public sealed partial class UpsMonitor : IAsyncDisposable
                     try
                     {
                         var variables = await ListWithStaleRetryAsync(client, ct).ConfigureAwait(false);
-                        snapshot = Annotate(UpsSnapshot.FromVariables(Profile.UpsName, variables, _time.GetUtcNow()));
+                        snapshot = Annotate(UpsSnapshot.FromVariables(Profile.UpsName, variables, _time.GetUtcNow(), Profile.Power));
 
                         // A failed login doesn't stop monitoring, but the user must keep seeing that it failed.
                         LastError = _loginWarning;
@@ -193,7 +193,7 @@ public sealed partial class UpsMonitor : IAsyncDisposable
                         LastError = ex.Code == NutErrorCode.DataStale
                             ? "The UPS driver reports stale data."
                             : "The NUT server has lost contact with the UPS driver.";
-                        snapshot = (Latest ?? UpsSnapshot.FromVariables(Profile.UpsName, new Dictionary<string, string>(), _time.GetUtcNow()))
+                        snapshot = (Latest ?? UpsSnapshot.FromVariables(Profile.UpsName, new Dictionary<string, string>(), _time.GetUtcNow(), Profile.Power))
                             with { IsStale = true, Timestamp = _time.GetUtcNow() };
                     }
 

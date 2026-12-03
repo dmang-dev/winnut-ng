@@ -1,4 +1,5 @@
 using WinNutNg.Nut;
+using WinNutNg.Core.Settings;
 using static WinNutNg.Core.Monitoring.PowerEstimator;
 
 namespace WinNutNg.Core.Monitoring;
@@ -68,7 +69,11 @@ public sealed record UpsSnapshot
 
     public bool IsOnline => Status.Has(UpsStatusCodes.Online);
 
-    public static UpsSnapshot FromVariables(string upsName, IReadOnlyDictionary<string, string> v, DateTimeOffset timestamp)
+    /// <summary>The user's rated values that went into the estimates, kept so a copy rebuilt from the variables matches.</summary>
+    public PowerOverrides? Overrides { get; init; }
+
+    public static UpsSnapshot FromVariables(string upsName, IReadOnlyDictionary<string, string> v, DateTimeOffset timestamp,
+        PowerOverrides? overrides = null)
     {
         var batteryVoltage = Number(v, "battery.voltage");
         var outputVoltage = Number(v, "output.voltage");
@@ -78,7 +83,8 @@ public sealed record UpsSnapshot
         var chargeEstimated = false;
         if (charge is not (>= 0 and <= 100))
         {
-            charge = batteryVoltage is > 0 ? EstimateChargeFromVoltage(batteryVoltage.Value) : null;
+            var (empty, full) = BatteryVoltageLimits(v, overrides);
+            charge = batteryVoltage is > 0 ? EstimateChargeFromVoltage(batteryVoltage.Value, empty, full) : null;
             chargeEstimated = charge is not null;
         }
 
@@ -90,7 +96,7 @@ public sealed record UpsSnapshot
             runtimeEstimated = runtime is not null;
         }
 
-        var (power, method) = EstimateOutputPower(v);
+        var (power, method) = EstimateOutputPower(v, overrides);
 
         return new UpsSnapshot
         {
@@ -117,6 +123,7 @@ public sealed record UpsSnapshot
             BatteryVoltageNominal = Number(v, "battery.voltage.nominal"),
             FrequencyNominal = Number(v, "input.frequency.nominal") ?? Number(v, "output.frequency.nominal"),
             RealPowerNominal = Number(v, "ups.realpower.nominal"),
+            Overrides = overrides,
         };
     }
 

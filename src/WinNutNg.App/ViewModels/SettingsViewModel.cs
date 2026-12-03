@@ -321,6 +321,13 @@ public sealed partial class SettingsViewModel : ObservableObject
                 SelectedTab = 0;
                 return Loc.Get("Validate_UpsRequired");
             }
+
+            if (p.ValidatePower() is { } problem)
+            {
+                SelectedProfile = p;
+                SelectedTab = 0;
+                return problem;
+            }
         }
 
         foreach (var a in Actions)
@@ -415,6 +422,73 @@ public sealed partial class SettingsViewModel : ObservableObject
 public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> defaultLimits) : ObservableObject
 {
     public UpsProfile Model { get; } = model;
+
+    private readonly Dictionary<string, string> _badNumbers = [];
+
+    /// <summary>Always there while editing; <see cref="AppSettings.Normalize"/> drops it again if left empty.</summary>
+    private PowerOverrides Power => Model.Power ??= new();
+
+    // Text, parsed in the user's own number format: WPF would parse a double binding as en-US whatever the language.
+    public string NominalWattsText { get => NumberText(Power.NominalWatts); set => SetNumber(value, v => Power.NominalWatts = v); }
+
+    public string NominalVaText { get => NumberText(Power.NominalVa); set => SetNumber(value, v => Power.NominalVa = v); }
+
+    public string PowerFactorText { get => NumberText(Power.PowerFactor); set => SetNumber(value, v => Power.PowerFactor = v); }
+
+    public string BatteryVoltageEmptyText
+    {
+        get => NumberText(Power.BatteryVoltageEmpty);
+        set => SetNumber(value, v => Power.BatteryVoltageEmpty = v);
+    }
+
+    public string BatteryVoltageFullText
+    {
+        get => NumberText(Power.BatteryVoltageFull);
+        set => SetNumber(value, v => Power.BatteryVoltageFull = v);
+    }
+
+    /// <summary>Whether the rated power and battery section has anything in it, so it starts open.</summary>
+    public bool HasPowerOverrides => Model.Power is { IsEmpty: false };
+
+    /// <summary>The first problem with the rated power and battery values, or null.</summary>
+    public string? ValidatePower()
+    {
+        var p = Model.Power;
+        return _badNumbers.Count > 0 ? Loc.Format("Validate_Number", Title)
+            : p is null ? null
+            : p.NominalWatts <= 0 || p.NominalVa <= 0 ? Loc.Format("Validate_RatedPower", Title)
+            : p.PowerFactor is < 0.1 or > 1 ? Loc.Format("Validate_PowerFactor", Title)
+            : p.BatteryVoltageEmpty <= 0 || p.BatteryVoltageFull <= 0 || p.BatteryVoltageEmpty >= p.BatteryVoltageFull
+                ? Loc.Format("Validate_BatteryVoltages", Title)
+            : null;
+    }
+
+    private string NumberText(double? value, [System.Runtime.CompilerServices.CallerMemberName] string? name = null) =>
+        _badNumbers.TryGetValue(name!, out var raw) ? raw : value?.ToString(System.Globalization.CultureInfo.CurrentCulture) ?? string.Empty;
+
+    /// <summary>
+    /// Stores the number, or remembers text that isn't one for <see cref="ValidatePower"/>. Doesn't raise PropertyChanged:
+    /// reformatting the text while it is being typed would move the caret.
+    /// </summary>
+    private void SetNumber(string? text, Action<double?> apply, [System.Runtime.CompilerServices.CallerMemberName] string? name = null)
+    {
+        text = text?.Trim();
+        if (string.IsNullOrEmpty(text))
+        {
+            _badNumbers.Remove(name!);
+            apply(null);
+        }
+        else if (double.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.CurrentCulture, out var value)
+                 && double.IsFinite(value))
+        {
+            _badNumbers.Remove(name!);
+            apply(value);
+        }
+        else
+        {
+            _badNumbers[name!] = text;
+        }
+    }
 
     /// <summary>This UPS's own shutdown limits; null while it uses the defaults.</summary>
     public ShutdownLimits? Limits => Model.Limits;

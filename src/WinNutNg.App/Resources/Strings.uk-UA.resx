@@ -404,6 +404,12 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Field_AutoReconnect" xml:space="preserve">
     <value>Автоматично підключатися знову після розриву з’єднання</value>
   </data>
+  <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
+    <value>Напруга розрядженої батареї (В)</value>
+  </data>
+  <data name="Field_BatteryVoltageFull" xml:space="preserve">
+    <value>Напруга зарядженої батареї (В)</value>
+  </data>
   <data name="Field_CredentialsHelp" xml:space="preserve">
     <value>Ім’я користувача й пароль необов’язкові для стеження за ДБЖ. Вони потрібні для реєстрації клієнта (див. нижче). Пароль зберігається в зашифрованому вигляді лише для вашого облікового запису Windows.</value>
   </data>
@@ -434,6 +440,12 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Field_Host" xml:space="preserve">
     <value>Сервер</value>
   </data>
+  <data name="Field_NominalVa" xml:space="preserve">
+    <value>Номінальна повна потужність (ВА)</value>
+  </data>
+  <data name="Field_NominalWatts" xml:space="preserve">
+    <value>Номінальна потужність (Вт)</value>
+  </data>
   <data name="Field_Password" xml:space="preserve">
     <value>Пароль</value>
   </data>
@@ -448,6 +460,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   </data>
   <data name="Field_Port" xml:space="preserve">
     <value>Порт</value>
+  </data>
+  <data name="Field_PowerFactor" xml:space="preserve">
+    <value>Коефіцієнт потужності (Вт ÷ ВА, 0,8, якщо порожньо)</value>
   </data>
   <data name="Field_PowersThisComputer" xml:space="preserve">
     <value>Цей комп’ютер живиться від цього ДБЖ</value>
@@ -739,6 +754,12 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="PowerMethod_UpsRealPower" xml:space="preserve">
     <value>Виміряно (ups.realpower)</value>
   </data>
+  <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Оцінено: ваші номінальні ВА × навантаження</value>
+  </data>
+  <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Оцінено: ваші номінальні Вт × навантаження</value>
+  </data>
   <data name="PowerVerb_Hibernate" xml:space="preserve">
     <value>переведено в режим гібернації</value>
   </data>
@@ -814,6 +835,12 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Power_When_Help" xml:space="preserve">
     <value>Поки ДБЖ, що живить цей комп’ютер, працює від батареї, діяти, якщо виконується будь-яка з умов:</value>
   </data>
+  <data name="RatedBattery_Help" xml:space="preserve">
+    <value>Використовується для оцінки заряду, якщо ДБЖ його не повідомляє, і як діапазон шкали напруги батареї.</value>
+  </data>
+  <data name="RatedPower_Help" xml:space="preserve">
+    <value>Потрібно, лише якщо ДБЖ повідомляє ці значення неправильно або не повідомляє зовсім. Залиште поле порожнім, щоб використати значення ДБЖ. Вати, виміряні самим ДБЖ, завжди мають пріоритет.</value>
+  </data>
   <data name="Reason_AllDown" xml:space="preserve">
     <value>Жоден із ДБЖ, що живлять цей комп’ютер, більше не може його живити: {0}.</value>
   </data>
@@ -876,6 +903,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   </data>
   <data name="Section_Program" xml:space="preserve">
     <value>Програма</value>
+  </data>
+  <data name="Section_RatedPower" xml:space="preserve">
+    <value>Номінальна потужність і батарея</value>
   </data>
   <data name="Section_Redundancy" xml:space="preserve">
     <value>Кілька ДБЖ</value>
@@ -1105,6 +1135,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Validate_ActionNoEvents" xml:space="preserve">
     <value>Виберіть хоча б одну подію для дії «{0}».</value>
   </data>
+  <data name="Validate_BatteryVoltages" xml:space="preserve">
+    <value>Напруги батареї для «{0}» мають бути більшими за 0, а напруга розрядженої батареї — нижчою, ніж зарядженої.</value>
+  </data>
   <data name="Validate_EmailFrom" xml:space="preserve">
     <value>Вкажіть правильну адресу відправника для дії «{0}».</value>
   </data>
@@ -1123,8 +1156,17 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Validate_HostRequired" xml:space="preserve">
     <value>Для кожного ДБЖ потрібна адреса сервера.</value>
   </data>
+  <data name="Validate_Number" xml:space="preserve">
+    <value>Значення потужності або батареї для «{0}» не є числом. Виправте його або залиште поле порожнім.</value>
+  </data>
+  <data name="Validate_PowerFactor" xml:space="preserve">
+    <value>Коефіцієнт потужності для «{0}» має бути від 0,1 до 1.</value>
+  </data>
   <data name="Validate_ProgramPath" xml:space="preserve">
     <value>Вкажіть повний шлях до програми для дії «{0}».</value>
+  </data>
+  <data name="Validate_RatedPower" xml:space="preserve">
+    <value>Номінальна потужність для «{0}» має бути більшою за 0.</value>
   </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Для кожного ДБЖ потрібна назва (скористайтеся «Знайти», щоб переглянути список).</value>

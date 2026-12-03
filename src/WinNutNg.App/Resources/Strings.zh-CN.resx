@@ -404,6 +404,12 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Field_AutoReconnect" xml:space="preserve">
     <value>连接断开时自动重新连接</value>
   </data>
+  <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
+    <value>电池耗尽时的电压 (V)</value>
+  </data>
+  <data name="Field_BatteryVoltageFull" xml:space="preserve">
+    <value>电池充满时的电压 (V)</value>
+  </data>
   <data name="Field_CredentialsHelp" xml:space="preserve">
     <value>监视 UPS 时，用户名和密码是可选的；注册为客户端时（见下文）则必须提供。密码以加密形式存储，仅限你的 Windows 帐户使用。</value>
   </data>
@@ -434,6 +440,12 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Field_Host" xml:space="preserve">
     <value>服务器</value>
   </data>
+  <data name="Field_NominalVa" xml:space="preserve">
+    <value>额定视在功率 (VA)</value>
+  </data>
+  <data name="Field_NominalWatts" xml:space="preserve">
+    <value>额定功率 (W)</value>
+  </data>
   <data name="Field_Password" xml:space="preserve">
     <value>密码</value>
   </data>
@@ -448,6 +460,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Field_Port" xml:space="preserve">
     <value>端口</value>
+  </data>
+  <data name="Field_PowerFactor" xml:space="preserve">
+    <value>功率因数（W ÷ VA，留空为 0.8）</value>
   </data>
   <data name="Field_PowersThisComputer" xml:space="preserve">
     <value>此计算机由此 UPS 供电</value>
@@ -739,6 +754,12 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="PowerMethod_UpsRealPower" xml:space="preserve">
     <value>实测（ups.realpower）</value>
   </data>
+  <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>根据您填写的额定 VA × 负载估算</value>
+  </data>
+  <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
+    <value>根据您填写的额定瓦数 × 负载估算</value>
+  </data>
   <data name="PowerVerb_Hibernate" xml:space="preserve">
     <value>进入休眠</value>
   </data>
@@ -814,6 +835,12 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Power_When_Help" xml:space="preserve">
     <value>当为此计算机供电的 UPS 使用电池时，满足以下任一条件即执行操作：</value>
   </data>
+  <data name="RatedBattery_Help" xml:space="preserve">
+    <value>在 UPS 不报告电量时用于估算电量，并作为电池电压仪表的范围。</value>
+  </data>
+  <data name="RatedPower_Help" xml:space="preserve">
+    <value>仅当 UPS 报告的这些值有误或根本不报告时才需要。留空则使用 UPS 报告的值。UPS 自身测得的瓦数始终优先。</value>
+  </data>
   <data name="Reason_AllDown" xml:space="preserve">
     <value>为本计算机供电的 UPS 都已无法继续供电：{0}。</value>
   </data>
@@ -876,6 +903,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Section_Program" xml:space="preserve">
     <value>程序</value>
+  </data>
+  <data name="Section_RatedPower" xml:space="preserve">
+    <value>额定功率与电池</value>
   </data>
   <data name="Section_Redundancy" xml:space="preserve">
     <value>多台 UPS</value>
@@ -1105,6 +1135,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Validate_ActionNoEvents" xml:space="preserve">
     <value>请为操作“{0}”至少选择一个事件。</value>
   </data>
+  <data name="Validate_BatteryVoltages" xml:space="preserve">
+    <value>“{0}”的电池电压必须大于 0，且耗尽电压须低于充满电压。</value>
+  </data>
   <data name="Validate_EmailFrom" xml:space="preserve">
     <value>请为操作“{0}”输入有效的发件人地址。</value>
   </data>
@@ -1123,8 +1156,17 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Validate_HostRequired" xml:space="preserve">
     <value>每个 UPS 都需要服务器地址。</value>
   </data>
+  <data name="Validate_Number" xml:space="preserve">
+    <value>“{0}”的某个额定功率或电池值不是数字。请更正，或将该字段留空。</value>
+  </data>
+  <data name="Validate_PowerFactor" xml:space="preserve">
+    <value>“{0}”的功率因数必须在 0.1 到 1 之间。</value>
+  </data>
   <data name="Validate_ProgramPath" xml:space="preserve">
     <value>请输入操作“{0}”的程序完整路径。</value>
+  </data>
+  <data name="Validate_RatedPower" xml:space="preserve">
+    <value>“{0}”的额定功率必须大于 0。</value>
   </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>每个 UPS 都需要 UPS 名称（可使用“发现”列出）。</value>

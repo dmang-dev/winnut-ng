@@ -382,5 +382,19 @@
   "Redundancy_Any": "un onduleur atteint ses limites",
   "Redundancy_All": "plus aucun onduleur ne peut alimenter cet ordinateur",
   "Power_Redundancy_Help": "Ne compte que si plusieurs onduleurs alimentent cet ordinateur. Pour un ordinateur à alimentations redondantes sur des onduleurs distincts, choisissez la seconde option : il ne s’arrête alors qu’une fois qu’un onduleur a atteint ses limites et qu’aucun des autres ne peut plus l’alimenter. Un onduleur injoignable ne retient plus l’arrêt après 30 secondes, et un FSD ne compte que pour son propre onduleur.",
-  "Reason_AllDown": "Aucun des onduleurs qui alimentent cet ordinateur ne peut plus l’alimenter : {0}."
+  "Reason_AllDown": "Aucun des onduleurs qui alimentent cet ordinateur ne peut plus l’alimenter : {0}.",
+  "Section_RatedPower": "Puissance nominale et batterie",
+  "RatedPower_Help": "Utile seulement si l’onduleur indique ces valeurs de façon erronée ou pas du tout. Laissez un champ vide pour utiliser la valeur de l’onduleur. Les watts mesurés par l’onduleur lui-même passent toujours en premier.",
+  "Field_NominalWatts": "Puissance nominale (W)",
+  "Field_NominalVa": "Puissance apparente nominale (VA)",
+  "Field_PowerFactor": "Facteur de puissance (W ÷ VA, 0,8 si vide)",
+  "Field_BatteryVoltageEmpty": "Tension de la batterie vide (V)",
+  "Field_BatteryVoltageFull": "Tension de la batterie pleine (V)",
+  "RatedBattery_Help": "Sert à estimer la charge quand l’onduleur ne l’indique pas, et d’échelle pour la jauge de tension de la batterie.",
+  "PowerMethod_UserNominalRealPowerTimesLoad": "Estimé d’après vos watts nominaux × charge",
+  "PowerMethod_UserNominalApparentPowerTimesLoad": "Estimé d’après vos VA nominaux × charge",
+  "Validate_Number": "Une valeur de puissance nominale ou de batterie de « {0} » n’est pas un nombre. Corrigez-la ou laissez le champ vide.",
+  "Validate_RatedPower": "La puissance nominale de « {0} » doit être supérieure à 0.",
+  "Validate_PowerFactor": "Le facteur de puissance de « {0} » doit être compris entre 0,1 et 1.",
+  "Validate_BatteryVoltages": "Les tensions de batterie de « {0} » doivent être supérieures à 0, la tension à vide étant inférieure à la tension pleine."
 }

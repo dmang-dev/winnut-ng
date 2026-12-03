@@ -21,6 +21,7 @@ What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes 
 | Windows service | – | Optional. The service monitors and shuts down even when nobody is logged on; the app in each session shows its data and countdown. See [Service mode](#service-mode). |
 | Test mode | – | The whole countdown runs but nothing is shut down. Use it to check your limits safely. |
 | Event actions | – | Run a program, call a webhook (ntfy, Discord, Slack, Home Assistant, Gotify…) or send an email on a power failure, low battery and other events, optionally after a delay, and run a command just before shutting down. See [Event actions](#event-actions). |
+| Watts and charge | Hard-coded power factor and 12 V batteries | Measured watts when the UPS reports them, else estimated from its rated values. You can enter a UPS's rated watts, VA, power factor and battery voltages yourself when it reports them wrongly or not at all. See [Rated power and battery](#rated-power-and-battery). |
 | Outage history | – | Every outage with its length, lowest charge and runtime, and what happened to the computer; exportable as CSV. See [Outage history](#outage-history). |
 | Settings | `user.config` (2.3) or the registry (2.2 and older) | `settings.json`, written atomically. The password is encrypted with DPAPI for your Windows account. 2.x settings are imported on first run. |
 | Connection | Synchronous, can freeze the UI | Asynchronous, with timeouts and automatic reconnect (exponential backoff) |
@@ -75,6 +76,15 @@ The shutdown logic, in short:
 - **If the server is lost** (off by default): when the UPS was on battery and its server stops answering, or its data goes stale, for the time you set, WinNUT-ng starts a countdown. It is cancelled if the server answers again.
 - The countdown window stays on top. **Postpone** adds the configured extension once. **Shut down now** (or **Sleep now** / **Hibernate now**) skips the rest of the countdown.
 - **Cancel** appears for the limits you set yourself (charge, runtime, time on battery, server lost). After you cancel, those limits stay quiet for that UPS until mains power returns. The UPS's low-battery flag and FSD still apply, and they can't be cancelled.
+
+### Rated power and battery
+
+Many UPSes don't measure their output power, so WinNUT-ng estimates it from the load and the rated power. When the UPS reports no rated power, or a wrong one, enter it under **Settings → UPSes → Rated power and battery**:
+
+- Watts come from, in this order: what the UPS measures (`output.realpower`, `ups.realpower`); load × your rated watts; load × your rated VA × power factor; load × the UPS's `ups.realpower.nominal`; load × its `ups.power.nominal` × power factor; and the rated input or output current × voltage. The details show which one was used.
+- The power factor (watts ÷ VA) is 0.8 unless you set it. Many consumer UPSes are rated at 0.6, for example 1500 VA / 900 W.
+- When the UPS doesn't report its charge, WinNUT-ng estimates it from the battery voltage, between your **empty** and **full** voltages. Without them it uses `battery.voltage.low` and `battery.voltage.high` if the UPS reports them, and otherwise guesses 11.6 V empty and 13.6 V full for each 12 V block. Your voltages also set the range of the battery voltage gauge.
+- Enter numbers in your Windows number format (for example `0,95` in German).
 
 ### Event actions
 

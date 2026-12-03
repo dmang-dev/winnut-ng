@@ -404,6 +404,12 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   <data name="Field_AutoReconnect" xml:space="preserve">
     <value>Reconnect automatically when the connection drops</value>
   </data>
+  <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
+    <value>Battery voltage when empty (V)</value>
+  </data>
+  <data name="Field_BatteryVoltageFull" xml:space="preserve">
+    <value>Battery voltage when full (V)</value>
+  </data>
   <data name="Field_CredentialsHelp" xml:space="preserve">
     <value>Username and password are optional for watching a UPS. They are needed to register as a client (see below). The password is stored encrypted for your Windows account only.</value>
   </data>
@@ -434,6 +440,12 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   <data name="Field_Host" xml:space="preserve">
     <value>Server</value>
   </data>
+  <data name="Field_NominalVa" xml:space="preserve">
+    <value>Rated apparent power (VA)</value>
+  </data>
+  <data name="Field_NominalWatts" xml:space="preserve">
+    <value>Rated power (W)</value>
+  </data>
   <data name="Field_Password" xml:space="preserve">
     <value>Password</value>
   </data>
@@ -448,6 +460,9 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="Field_Port" xml:space="preserve">
     <value>Port</value>
+  </data>
+  <data name="Field_PowerFactor" xml:space="preserve">
+    <value>Power factor (W ÷ VA, 0.8 if empty)</value>
   </data>
   <data name="Field_PowersThisComputer" xml:space="preserve">
     <value>This computer is powered by this UPS</value>
@@ -739,6 +754,12 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="PowerMethod_UpsRealPower" xml:space="preserve">
     <value>Measured (ups.realpower)</value>
   </data>
+  <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Estimated from your rated VA × load</value>
+  </data>
+  <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Estimated from your rated watts × load</value>
+  </data>
   <data name="PowerVerb_Hibernate" xml:space="preserve">
     <value>hibernate</value>
   </data>
@@ -814,6 +835,12 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Power_When_Help" xml:space="preserve">
     <value>While a UPS that powers this computer is on battery, act when any of these is true:</value>
   </data>
+  <data name="RatedBattery_Help" xml:space="preserve">
+    <value>Used to estimate the charge when the UPS doesn't report it, and as the range of the battery voltage gauge.</value>
+  </data>
+  <data name="RatedPower_Help" xml:space="preserve">
+    <value>Only needed if the UPS reports these wrongly or not at all. Leave a field empty to use what the UPS reports. Watts the UPS measures itself always come first.</value>
+  </data>
   <data name="Reason_AllDown" xml:space="preserve">
     <value>None of the UPSes that power this computer can carry it any longer: {0}.</value>
   </data>
@@ -876,6 +903,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Section_Program" xml:space="preserve">
     <value>Program</value>
+  </data>
+  <data name="Section_RatedPower" xml:space="preserve">
+    <value>Rated power and battery</value>
   </data>
   <data name="Section_Redundancy" xml:space="preserve">
     <value>Several UPSes</value>
@@ -1105,6 +1135,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Validate_ActionNoEvents" xml:space="preserve">
     <value>Choose at least one event for the action “{0}”.</value>
   </data>
+  <data name="Validate_BatteryVoltages" xml:space="preserve">
+    <value>The battery voltages for “{0}” must be more than 0, with the empty voltage lower than the full one.</value>
+  </data>
   <data name="Validate_EmailFrom" xml:space="preserve">
     <value>Enter a valid From address for the action “{0}”.</value>
   </data>
@@ -1123,8 +1156,17 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Validate_HostRequired" xml:space="preserve">
     <value>Every UPS needs a server address.</value>
   </data>
+  <data name="Validate_Number" xml:space="preserve">
+    <value>A rated power or battery value for “{0}” isn't a number. Correct it, or leave the field empty.</value>
+  </data>
+  <data name="Validate_PowerFactor" xml:space="preserve">
+    <value>The power factor for “{0}” must be between 0.1 and 1.</value>
+  </data>
   <data name="Validate_ProgramPath" xml:space="preserve">
     <value>Enter the full path of the program for the action “{0}”.</value>
+  </data>
+  <data name="Validate_RatedPower" xml:space="preserve">
+    <value>The rated power for “{0}” must be more than 0.</value>
   </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Every UPS needs a UPS name (use Discover to list them).</value>

@@ -137,15 +137,16 @@ internal sealed record SnapshotDto(
     Dictionary<string, string> Variables,
     bool IsStale,
     DateTimeOffset? OnBatterySince,
-    bool ForcedShutdownAtStart)
+    bool ForcedShutdownAtStart,
+    PowerOverrides? Overrides = null)
 {
     public static SnapshotDto Of(UpsSnapshot s) =>
         new(s.UpsName, s.Timestamp, new Dictionary<string, string>(s.Variables, StringComparer.Ordinal), s.IsStale,
-            s.OnBatterySince, s.ForcedShutdownAtStart);
+            s.OnBatterySince, s.ForcedShutdownAtStart, s.Overrides);
 
-    /// <summary>Everything else in a snapshot is derived from the variables, so rebuilding it gives the same values.</summary>
+    /// <summary>Everything else in a snapshot is derived from the variables and overrides, so rebuilding it gives the same values.</summary>
     public UpsSnapshot ToSnapshot() =>
-        UpsSnapshot.FromVariables(UpsName, Variables, Timestamp) with
+        UpsSnapshot.FromVariables(UpsName, Variables, Timestamp, Overrides) with
         {
             IsStale = IsStale,
             OnBatterySince = OnBatterySince,

@@ -382,5 +382,19 @@
   "Redundancy_Any": "任一 UPS 達到其限值",
   "Redundancy_All": "所有 UPS 均無法再為本電腦供電",
   "Power_Redundancy_Help": "僅當本電腦由多台 UPS 供電時才有意義。對於備援電源分別接在不同 UPS 上的電腦，請選擇第二項：只有當一台 UPS 達到其限值且其他 UPS 都無法再為其供電時才會關機。無法連線的 UPS 在 30 秒後不再阻止關機；FSD 只對其所屬的 UPS 有效。",
-  "Reason_AllDown": "為本電腦供電的 UPS 都已無法繼續供電：{0}。"
+  "Reason_AllDown": "為本電腦供電的 UPS 都已無法繼續供電：{0}。",
+  "Section_RatedPower": "額定功率與電池",
+  "RatedPower_Help": "僅當 UPS 回報的這些值有誤或完全不回報時才需要。留空則使用 UPS 回報的值。UPS 自身量測的瓦數一律優先。",
+  "Field_NominalWatts": "額定功率 (W)",
+  "Field_NominalVa": "額定視在功率 (VA)",
+  "Field_PowerFactor": "功率因數（W ÷ VA，留空為 0.8）",
+  "Field_BatteryVoltageEmpty": "電池耗盡時的電壓 (V)",
+  "Field_BatteryVoltageFull": "電池充飽時的電壓 (V)",
+  "RatedBattery_Help": "在 UPS 不回報電量時用於估算電量，並作為電池電壓儀表的範圍。",
+  "PowerMethod_UserNominalRealPowerTimesLoad": "依您填寫的額定瓦數 × 負載估算",
+  "PowerMethod_UserNominalApparentPowerTimesLoad": "依您填寫的額定 VA × 負載估算",
+  "Validate_Number": "「{0}」的某個額定功率或電池值不是數字。請更正，或將該欄位留空。",
+  "Validate_RatedPower": "「{0}」的額定功率必須大於 0。",
+  "Validate_PowerFactor": "「{0}」的功率因數必須介於 0.1 到 1 之間。",
+  "Validate_BatteryVoltages": "「{0}」的電池電壓必須大於 0，且耗盡電壓須低於充飽電壓。"
 }

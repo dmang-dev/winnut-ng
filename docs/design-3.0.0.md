@@ -89,7 +89,9 @@ So your values replace what the UPS says it's rated for, never what it measures.
 
 The charge estimate from battery voltage uses your empty and full voltages when set, then `battery.voltage.low` and `battery.voltage.high` from the UPS when it reports them, then today's 12 V-block guess from `battery.voltage.nominal`. An estimate still only triggers a shutdown with **Also act on charge and runtime that WinNUT-ng estimated** on.
 
-`UpsSnapshot.FromVariables` takes the profile's `PowerOverrides`, so the app and the service compute the same numbers.
+`UpsSnapshot.FromVariables` takes the profile's `PowerOverrides`, so the app and the service compute the same numbers. As built, the snapshot keeps its overrides and the pipe's `SnapshotDto` carries them, since the app rebuilds every snapshot from its variables. A reported `battery.voltage.low`/`high` pair is used only if low is above 0 and below high.
+
+The fields are text in the editor, parsed in the user's Windows number format: a WPF binding to a `double` parses as en-US whatever the language.
 
 **UI.** On the UPSes page, a collapsed **Rated power and battery** section per UPS, with the five fields, each showing what the UPS reports as its placeholder.
 

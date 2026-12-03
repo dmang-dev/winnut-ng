@@ -183,6 +183,12 @@ public sealed partial class UpsViewModel(UpsInfo info, Func<AppSettings> setting
     {
         get
         {
+            // The user's own limits win: they are what the charge estimate uses too.
+            if (Profile.Power is { BatteryVoltageEmpty: { } empty, BatteryVoltageFull: { } full })
+            {
+                return (empty, full);
+            }
+
             var d = settings().Display;
             var nominal = Snapshot?.BatteryVoltageNominal
                 ?? (Snapshot?.BatteryVoltage is { } v and > 0 ? 12 * Math.Max(1, Math.Round(v / 13.2)) : null);
