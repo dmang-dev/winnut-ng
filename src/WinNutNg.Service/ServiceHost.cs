@@ -100,6 +100,7 @@ public sealed partial class ServiceHost : IAsyncDisposable
             GetSettings = GetSettingsForClient,
             ApplySettingsAsync = ApplySettingsAsync,
             TestActionAsync = TestActionAsync,
+            ExportSecrets = ExportSecrets,
             IsAdministrator = _options.IsAdministrator,
         }, _loggers.CreateLogger<EngineServer>());
 
@@ -189,6 +190,27 @@ public sealed partial class ServiceHost : IAsyncDisposable
         return _engine!.TestActionAsync(action);
     }
 
+    /// <summary>For a settings export: the stored secrets asked for, and the typed ones, encrypted with the passphrase.</summary>
+    private EncryptedSecrets? ExportSecrets(IReadOnlyCollection<string> stored, IReadOnlyDictionary<string, string> typed, string passphrase)
+    {
+        var wanted = stored.ToHashSet(StringComparer.Ordinal);
+        var secrets = SettingsTransfer.CollectSecrets(_settings)
+            .Where(pair => wanted.Contains(pair.Key))
+            .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+        foreach (var (key, value) in typed)
+        {
+            secrets[key] = value;
+        }
+
+        if (secrets.Count == 0)
+        {
+            return null;
+        }
+
+        LogSecretsExported(_log, secrets.Count);
+        return SettingsTransfer.Encrypt(secrets, passphrase);
+    }
+
     public async ValueTask DisposeAsync()
     {
         LogStopping(_log);
@@ -220,6 +242,9 @@ public sealed partial class ServiceHost : IAsyncDisposable
 
     [LoggerMessage(LogLevel.Error, "{Error}")]
     private static partial void LogSettingsUnreadable(ILogger logger, string error);
+
+    [LoggerMessage(LogLevel.Information, "An administrator exported {Count} password(s) and secret(s), encrypted with a passphrase")]
+    private static partial void LogSecretsExported(ILogger logger, int count);
 
     [LoggerMessage(LogLevel.Information, "Settings changed by an administrator; now {Count} UPS")]
     private static partial void LogSettingsChanged(ILogger logger, int count);

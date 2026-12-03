@@ -411,10 +411,44 @@ public sealed class ServiceTests : IAsyncLifetime
         var set = await Assert.ThrowsAsync<ServiceRequestException>(() => client.SetSettingsAsync(new ServiceSettings(), new Dictionary<Guid, string>()));
         var test = await Assert.ThrowsAsync<ServiceRequestException>(() => client.TestActionAsync(new EventAction { Name = "Sneaky" }));
 
+        var export = await Assert.ThrowsAsync<ServiceRequestException>(() => client.ExportSecretsAsync(new AppSettings(), "correct horse battery"));
+
         Assert.True(get.IsDenied);
         Assert.True(set.IsDenied);
         Assert.True(test.IsDenied);
+        Assert.True(export.IsDenied);
         Assert.Empty(_actionRuns);
+    }
+
+    [Fact]
+    public async Task An_export_gets_the_stored_secrets_still_in_the_window_and_the_typed_ones_encrypted()
+    {
+        var action = new EventAction { Name = "Hook", Type = EventActionType.Webhook, Events = [UpsEventKind.OnBattery] };
+        action.Webhook.ProtectedUrl = SecretProtector.ProtectForMachine("https://hooks.example.test/hook/STORED");
+        action.Webhook.ProtectedHeaders = SecretProtector.ProtectForMachine("Authorization: Bearer REMOVED");
+        StartHost(admin: true, configure: p => p.ProtectedPassword = SecretProtector.ProtectForMachine("ups-secret"), actions: [action]);
+        var client = await ConnectAsync();
+
+        // As the settings window has them: the password and URL marked as stored, the headers cleared, a mail password typed.
+        var remote = await client.GetSettingsAsync();
+        var working = new AppSettings { Ups = remote.Ups, Actions = remote.Actions };
+        working.Actions[0].Webhook.ProtectedHeaders = null;
+        var mail = new EventAction { Name = "Mail", Type = EventActionType.Email, Events = [UpsEventKind.OnBattery] };
+        mail.Email.Password = "typed-secret";
+        working.Actions.Add(mail);
+
+        var encrypted = await client.ExportSecretsAsync(working, "correct horse battery");
+        var secrets = SettingsTransfer.Decrypt(encrypted!, "correct horse battery");
+
+        Assert.Equal(new Dictionary<string, string>
+        {
+            [SettingsTransfer.UpsPasswordKey(working.Ups[0].Id)] = "ups-secret",
+            [$"{action.Id}:webhook.url"] = "https://hooks.example.test/hook/STORED",
+            [$"{mail.Id}:email.password"] = "typed-secret",
+        }, secrets);
+
+        // Nothing to export: nothing to encrypt.
+        Assert.Null(await client.ExportSecretsAsync(new AppSettings(), "correct horse battery"));
     }
 
     [Fact]

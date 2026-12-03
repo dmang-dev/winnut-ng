@@ -72,6 +72,7 @@ public static class ServiceProtocol
         public const string GetSettings = "getSettings";
         public const string SetSettings = "setSettings";
         public const string TestAction = "testAction";
+        public const string ExportSecrets = "exportSecrets";
     }
 
     internal static class Errors
@@ -129,6 +130,12 @@ internal sealed record SetSettingsRequest(ServiceSettings Settings, Dictionary<G
 
 /// <summary>An action to try with the Test event, with its secrets as in <see cref="SetSettingsRequest"/>.</summary>
 internal sealed record TestActionRequest(WinNutNg.Core.Actions.EventAction Action, Dictionary<string, string>? Secrets);
+
+/// <summary>
+/// Secrets for a settings export, encrypted with <paramref name="Passphrase"/>: the service's own for the keys in
+/// <paramref name="Stored"/> (see <see cref="Settings.SettingsTransfer"/>), and those typed in but not saved yet.
+/// </summary>
+internal sealed record ExportSecretsRequest(string Passphrase, List<string> Stored, Dictionary<string, string>? Typed);
 
 internal sealed record ProfileRequest(Guid Id);
 

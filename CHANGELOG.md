@@ -9,13 +9,14 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 - Redundant power supplies (upstream #90). **Shutdown → Several UPSes** can shut down only when no UPS that powers this computer can carry it any longer: at least one has reached its limits and the others have too, or can't be reached for 30 seconds. An FSD then counts only for its own UPS. The countdown names every UPS that is down, and is cancelled as soon as one can carry the computer again. The default stays: any UPS that reaches its limits starts a shutdown.
 
 - Rated power and battery values per UPS (upstream #69, PR #241, #136). On the UPSes page you can enter a UPS's rated watts, rated VA, power factor, and battery voltages when empty and full. Your rated values replace the UPS's own in the watts estimate; measured watts still come first. Your voltages are used for the charge estimate and the battery voltage gauge.
+- Settings export and import (upstream #121). **Settings → General → Export settings…** saves everything in the window to a `.winnut-ng.json` file, and **Import settings…** loads one into the window for review before saving. Passwords, webhook URLs and headers and email passwords are left out unless you choose to include them, encrypted with a passphrase of at least 8 characters (AES-256-GCM, key from PBKDF2-SHA256 at 600,000 iterations). In service mode the service encrypts the secrets it keeps; exporting needs administrator rights like the other service settings.
 
 ### Fixed
 - A password saved by another Windows user or on another computer (a copied `settings.json`, upstream #224) failed quietly: WinNUT-ng logged in without it and showed the server's ACCESS-DENIED. Now it doesn't try, says the password must be entered again, and keeps monitoring. The settings page shows the same warning under the password, and under a webhook URL, webhook headers or email password that can't be read. In service mode the service marks such a secret as unreadable instead of stored, and keeps it until it is replaced.
 
 ### Changed
 - When a UPS reports no charge but reports `battery.voltage.low` and `battery.voltage.high`, the charge is now estimated between those, instead of from a guess of 12 V blocks.
-- The service pipe protocol is now version 3: a countdown carries every UPS behind it. The app and the service must be the same version.
+- The service pipe protocol is now version 3: a countdown carries every UPS behind it, and the `exportSecrets` request encrypts the service's secrets for a settings export. The app and the service must be the same version.
 
 ## [3.0.0-beta.2] - 2026-12-02
 

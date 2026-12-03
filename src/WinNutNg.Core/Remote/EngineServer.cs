@@ -23,6 +23,12 @@ public sealed class EngineServerOptions
     /// <summary>Runs an action with the Test event for an administrator, with any secrets that were typed in.</summary>
     public Func<WinNutNg.Core.Actions.EventAction, IReadOnlyDictionary<string, string>, Task<WinNutNg.Core.Actions.ActionNotice>>? TestActionAsync { get; init; }
 
+    /// <summary>
+    /// Encrypts secrets for a settings export: the stored ones with these keys, and the typed ones. Null when there are
+    /// none. Administrators only.
+    /// </summary>
+    public Func<IReadOnlyCollection<string>, IReadOnlyDictionary<string, string>, string, WinNutNg.Core.Settings.EncryptedSecrets?>? ExportSecrets { get; init; }
+
     /// <summary>Whether the client may change settings. Defaults to an elevated member of Administrators (or SYSTEM).</summary>
     public Func<NamedPipeServerStream, bool>? IsAdministrator { get; init; }
 
@@ -311,6 +317,11 @@ public sealed partial class EngineServer : IAsyncDisposable
                 RequireAdministrator(client);
                 var t = Require<TestActionRequest>(request);
                 return await test(t.Action, t.Secrets ?? []).ConfigureAwait(false);
+            case ServiceProtocol.Ops.ExportSecrets when _options.ExportSecrets is { } export:
+                // Hands out the passwords, if only under a passphrase the caller chose.
+                RequireAdministrator(client);
+                var e = Require<ExportSecretsRequest>(request);
+                return await Task.Run(() => export(e.Stored ?? [], e.Typed ?? [], e.Passphrase)).ConfigureAwait(false);
             default:
                 throw new NotSupportedException($"Unknown request '{op}'.");
         }

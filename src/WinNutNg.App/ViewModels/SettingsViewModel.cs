@@ -20,27 +20,106 @@ public sealed partial class SettingsViewModel : ObservableObject
 {
     /// <param name="serviceMode">The service runs the actions: programs run as SYSTEM and must pass its check.</param>
     /// <param name="testAction">Runs an action for the Test button; null hides the button's effect.</param>
-    public SettingsViewModel(AppSettings working, bool serviceMode = false, Func<EventAction, Task<ActionNotice>>? testAction = null)
+    /// <param name="exportSecrets">
+    /// Encrypts the secrets of a settings export with a passphrase; null when there are none. Defaults to the ones in
+    /// the settings being edited, which is right unless the service keeps them.
+    /// </param>
+    public SettingsViewModel(AppSettings working, bool serviceMode = false, Func<EventAction, Task<ActionNotice>>? testAction = null,
+        Func<AppSettings, string, Task<EncryptedSecrets?>>? exportSecrets = null)
     {
         Working = working;
-        DefaultLimits = working.Power.Defaults;
+        _defaultLimits = working.Power.Defaults;
         IsServiceMode = serviceMode;
         _testAction = testAction;
-        foreach (var profile in working.Ups)
+        _exportSecrets = exportSecrets ?? ExportLocalSecrets;
+        Fill();
+    }
+
+    private readonly Func<EventAction, Task<ActionNotice>>? _testAction;
+    private readonly Func<AppSettings, string, Task<EncryptedSecrets?>> _exportSecrets;
+
+    private void Fill()
+    {
+        Profiles.Clear();
+        foreach (var profile in Working.Ups)
         {
             Profiles.Add(new UpsProfileViewModel(profile, () => DefaultLimits));
         }
 
-        foreach (var action in working.Actions)
+        Actions.Clear();
+        foreach (var action in Working.Actions)
         {
-            Actions.Add(new EventActionViewModel(action, serviceMode, testAction));
+            Actions.Add(new EventActionViewModel(action, IsServiceMode, _testAction));
         }
 
         SelectedProfile = Profiles.FirstOrDefault();
         SelectedAction = Actions.FirstOrDefault();
     }
 
-    private readonly Func<EventAction, Task<ActionNotice>>? _testAction;
+    private static Task<EncryptedSecrets?> ExportLocalSecrets(AppSettings settings, string passphrase) =>
+        Task.Run(() => SettingsTransfer.CollectSecrets(settings) is { Count: > 0 } secrets
+            ? SettingsTransfer.Encrypt(secrets, passphrase)
+            : null);
+
+    /// <summary>A copy of the settings as edited, for an export. Call <see cref="Validate"/> first.</summary>
+    public AppSettings Snapshot()
+    {
+        var copy = SettingsStore.Clone(new AppSettings
+        {
+            Ups = [.. Profiles.Select(p => p.Model)],
+            Power = Working.Power,
+            Display = Working.Display,
+            General = Working.General,
+            Logging = Working.Logging,
+            Updates = Working.Updates,
+            Actions = [.. Actions.Select(a => a.Model)],
+        });
+        copy.Power.Defaults = DefaultLimits.Clone();
+        var upsIds = copy.Ups.Select(p => p.Id).ToHashSet();
+        foreach (var action in copy.Actions)
+        {
+            action.Ups = [.. action.Ups.Where(upsIds.Contains)];
+        }
+
+        return copy.Normalize();
+    }
+
+    /// <summary>Whether the settings as edited hold any password or other secret, kept here or by the service.</summary>
+    public bool HasSecrets()
+    {
+        var snapshot = Snapshot();
+        return SettingsTransfer.CollectSecrets(snapshot).Count > 0 || SettingsTransfer.StoredSecretKeys(snapshot).Count > 0;
+    }
+
+    /// <summary>The export file's text, with the secrets encrypted with <paramref name="passphrase"/>, or without them.</summary>
+    public async Task<string> ExportAsync(string? passphrase)
+    {
+        var snapshot = Snapshot();
+        var secrets = passphrase is null ? null : await _exportSecrets(snapshot, passphrase);
+        return SettingsTransfer.Write(snapshot, secrets, AppController.Version);
+    }
+
+    /// <summary>Replaces everything being edited with imported settings. Nothing is saved until the window is.</summary>
+    public void Load(AppSettings imported)
+    {
+        ArgumentNullException.ThrowIfNull(imported);
+        Working.Ups = imported.Ups;
+        Working.Power = imported.Power;
+        Working.Display = imported.Display;
+        Working.General = imported.General;
+        Working.Logging = imported.Logging;
+        Working.Updates = imported.Updates;
+        Working.Actions = imported.Actions;
+        DefaultLimits = imported.Power.Defaults;
+        TestResult = null;
+        TestSucceeded = null;
+        UntrustedCertificate = null;
+        DiscoveredUps.Clear();
+        Fill();
+
+        // Every binding on the window reads from the replaced parts.
+        OnPropertyChanged(string.Empty);
+    }
 
     public bool IsServiceMode { get; }
 
@@ -119,7 +198,8 @@ public sealed partial class SettingsViewModel : ObservableObject
     public PowerSettings Power => Working.Power;
 
     /// <summary>The limits on the Shutdown page, for every UPS without its own. Written back by <see cref="Build"/>.</summary>
-    public ShutdownLimits DefaultLimits { get; }
+    [ObservableProperty]
+    private ShutdownLimits _defaultLimits;
 
     public DisplaySettings Display => Working.Display;
 

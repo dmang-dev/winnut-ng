@@ -128,6 +128,12 @@ Read-only monitoring usually works without a username. To have the NUT primary w
 
 Passwords, webhook URLs and headers are encrypted with DPAPI for your Windows account (for the computer in service mode), so a `settings.json` copied to another account or computer loads without them. WinNUT-ng then says so: the UPS keeps being monitored without logging in, and the settings page asks for each one again.
 
+### Moving settings to another computer
+
+**Settings → General → Export settings…** saves everything in the Settings window to a `.winnut-ng.json` file: UPSes, limits, actions, display and general settings. Passwords, webhook URLs and headers and email passwords are left out, unless you choose to include them encrypted with a passphrase (at least 8 characters, AES-256-GCM). Keep the passphrase: without it the secrets in the file can't be recovered.
+
+**Import settings…** loads such a file into the Settings window, replacing what's there. Nothing changes until you press **Save**, so you can review it first. Enter the passphrase to import the secrets too, or skip them and type them in. In service mode the service encrypts the secrets it keeps, and both need administrator rights.
+
 ### Encryption
 
 Turn on **Encrypt the connection (STARTTLS)** when `upsd` has `CERTFILE` configured. If the server uses a self-signed certificate, click **Test connection** and then **Trust this certificate**. This pins its SHA-256 fingerprint, and connections to a server that presents any other certificate are refused.

@@ -646,6 +646,13 @@
                         <TextBlock Text="{loc:Tr Section_Updates}" Style="{StaticResource SectionHeader}" />
                         <CheckBox Content="{loc:Tr Updates_CheckOnStartup}" IsChecked="{Binding Updates.CheckOnStartup}" />
                         <CheckBox Content="{loc:Tr Updates_Prereleases}" IsChecked="{Binding Updates.IncludePrereleases}" />
+
+                        <TextBlock Text="{loc:Tr Section_Transfer}" Style="{StaticResource SectionHeader}" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="{loc:Tr Settings_Export}" Click="OnExport" />
+                            <Button Content="{loc:Tr Settings_Import}" Margin="8,0,0,0" Click="OnImport" />
+                        </StackPanel>
+                        <TextBlock Text="{loc:Tr Transfer_Help}" Style="{StaticResource Help}" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>

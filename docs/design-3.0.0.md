@@ -127,9 +127,11 @@ Import reads the file, asks for the passphrase if there are secrets (or offers t
 
 Everything is imported, including which UPSes power this computer. That fits #121's case of many PCs on one UPS, and you see it before saving.
 
+As built: the export dialog only appears when the settings hold a secret; otherwise **Export settings…** goes straight to the file dialog. Import first asks to confirm that the window's content will be replaced, then for the passphrase, which is tried before the dialog closes; **Skip passwords** imports without them. Secrets can only come in through the encrypted part: any `protected*` value or marker written into the `settings` part by hand is dropped. A file may ask for 10,000 to 10,000,000 iterations; anything else is refused, so a hostile file can't make the app hang. Code: `SettingsTransfer` in Core.
+
 ### Service mode
 
-The app only ever sees secrets masked as `(stored)`, so it can't export them itself. A new admin-only pipe op, `exportSecrets(passphrase)`, has the service build and return the encrypted `secrets` block; the app adds the settings it already has. The passphrase travels over the local pipe, as passwords already do when settings are saved. Import needs nothing new: the Settings window already sends typed passwords and secrets to the service on Save.
+The app only ever sees secrets masked as `(stored)`, so it can't export them itself. A new admin-only pipe op, `exportSecrets`, has the service build and return the encrypted `secrets` block; the app adds the settings it already has. As built, the request carries the passphrase, the keys still marked `(stored)` in the window, and any secrets typed in but not saved yet, so the export matches the window rather than the saved settings: a secret cleared in the window isn't exported. The passphrase travels over the local pipe, as passwords already do when settings are saved. Import needs nothing new: the Settings window already sends typed passwords and secrets to the service on Save.
 
 ## 5. A password that can't be decrypted
 

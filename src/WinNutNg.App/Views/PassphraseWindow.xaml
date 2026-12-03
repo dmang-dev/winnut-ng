@@ -1,0 +1,44 @@
+<Window x:Class="WinNutNg.App.Views.PassphraseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:WinNutNg.App.Localization"
+        Icon="/Assets/WinNutNg.ico"
+        Width="480" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel Margin="24,20">
+        <TextBlock x:Name="IntroText" TextWrapping="Wrap" />
+
+        <!-- Export: leave the secrets out, or encrypt them -->
+        <StackPanel x:Name="ExportChoices" Margin="0,12,0,0">
+            <RadioButton x:Name="LeaveOutChoice" GroupName="Secrets" IsChecked="True" Checked="OnChoiceChanged">
+                <TextBlock Text="{loc:Tr Export_LeaveOut}" TextWrapping="Wrap" />
+            </RadioButton>
+            <RadioButton x:Name="IncludeChoice" GroupName="Secrets" Checked="OnChoiceChanged">
+                <TextBlock Text="{loc:Tr Export_Include}" TextWrapping="Wrap" />
+            </RadioButton>
+        </StackPanel>
+
+        <Grid x:Name="PassphraseFields" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="8" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{loc:Tr Passphrase_Label}" Style="{StaticResource FieldLabel}" />
+            <PasswordBox x:Name="PassphraseInput" Grid.Column="1" PasswordChanged="OnPassphraseChanged" />
+            <TextBlock x:Name="RepeatLabel" Grid.Row="2" Text="{loc:Tr Passphrase_Repeat}" Style="{StaticResource FieldLabel}" />
+            <PasswordBox x:Name="RepeatInput" Grid.Row="2" Grid.Column="1" PasswordChanged="OnPassphraseChanged" />
+        </Grid>
+        <TextBlock x:Name="HelpText" Style="{StaticResource Help}" />
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource CriticalBrush}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="WithoutButton" Content="{loc:Tr Import_WithoutSecrets}" MinWidth="100" Margin="0,0,8,0" Click="OnWithout" />
+            <Button x:Name="OkButton" IsDefault="True" MinWidth="100" Click="OnOk" Style="{DynamicResource AccentButtonStyle}" />
+            <Button Content="{loc:Tr Action_Cancel}" IsCancel="True" MinWidth="100" Margin="8,0,0,0" />
+        </StackPanel>
+    </StackPanel>
+</Window>

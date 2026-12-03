@@ -79,6 +79,9 @@
   <data name="Action_Connect" xml:space="preserve">
     <value>Se connecter</value>
   </data>
+  <data name="Action_Continue" xml:space="preserve">
+    <value>Continuer</value>
+  </data>
   <data name="Action_Copy" xml:space="preserve">
     <value>Copier</value>
   </data>
@@ -111,6 +114,9 @@
   </data>
   <data name="Action_HttpWarning" xml:space="preserve">
     <value>http:// envoie la requête, et tout jeton qu’elle contient, sans chiffrement. À utiliser seulement sur votre propre réseau.</value>
+  </data>
+  <data name="Action_Import" xml:space="preserve">
+    <value>Importer</value>
   </data>
   <data name="Action_More" xml:space="preserve">
     <value>Plus</value>
@@ -373,6 +379,21 @@ WinNUT-ng continue de fonctionner et de surveiller. Les détails se trouvent dan
   </data>
   <data name="Event_TestModeExecuted" xml:space="preserve">
     <value>Mode test : l'ordinateur {0} maintenant. Aucune action n'a été effectuée.</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Impossible d’exporter les paramètres : {0}</value>
+  </data>
+  <data name="Export_HasSecrets" xml:space="preserve">
+    <value>Ces paramètres contiennent des mots de passe ou d’autres secrets, comme des URL de webhook.</value>
+  </data>
+  <data name="Export_Include" xml:space="preserve">
+    <value>Les inclure, chiffrés avec une phrase secrète</value>
+  </data>
+  <data name="Export_LeaveOut" xml:space="preserve">
+    <value>Ne pas les mettre dans le fichier</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>Exporter les paramètres</value>
   </data>
   <data name="Field_ActionCancelIfCleared" xml:space="preserve">
     <value>Annuler si la situation se rétablit pendant l’attente</value>
@@ -686,10 +707,33 @@ WinNUT-ng continue de fonctionner et de surveiller. Les détails se trouvent dan
   <data name="History_UpsFilter" xml:space="preserve">
     <value>Onduleur</value>
   </data>
+  <data name="Import_Confirm" xml:space="preserve">
+    <value>Remplacer tout le contenu de cette fenêtre par les paramètres de « {0} » ?
+
+Rien ne change avant l’enregistrement.</value>
+  </data>
+  <data name="Import_Failed" xml:space="preserve">
+    <value>Impossible de lire le fichier : {0}</value>
+  </data>
+  <data name="Import_HasSecrets" xml:space="preserve">
+    <value>Ce fichier contient des mots de passe, chiffrés avec une phrase secrète. Saisissez-la pour les importer aussi.</value>
+  </data>
+  <data name="Import_Newer" xml:space="preserve">
+    <value>Ce fichier a été exporté par WinNUT-ng {0}, une version plus récente. Mettez WinNUT-ng à jour pour l’importer.</value>
+  </data>
+  <data name="Import_NotSettings" xml:space="preserve">
+    <value>Ce n’est pas un fichier de paramètres WinNUT-ng, ou il est endommagé.</value>
+  </data>
   <data name="Import_Prompt" xml:space="preserve">
     <value>Des paramètres de WinNUT-Client 2.x ont été trouvés ({0}).
 
 Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Importer des paramètres</value>
+  </data>
+  <data name="Import_WithoutSecrets" xml:space="preserve">
+    <value>Sans les mots de passe</value>
   </data>
   <data name="Language_System" xml:space="preserve">
     <value>Par défaut de Windows</value>
@@ -723,6 +767,24 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   </data>
   <data name="Note_EstimatedFromVoltage" xml:space="preserve">
     <value>Estimé d'après la tension de la batterie</value>
+  </data>
+  <data name="Passphrase_Help" xml:space="preserve">
+    <value>Au moins {0} caractères. Elle sera nécessaire pour importer les mots de passe et ne peut pas être récupérée.</value>
+  </data>
+  <data name="Passphrase_Label" xml:space="preserve">
+    <value>Phrase secrète</value>
+  </data>
+  <data name="Passphrase_Mismatch" xml:space="preserve">
+    <value>Les deux phrases secrètes ne correspondent pas.</value>
+  </data>
+  <data name="Passphrase_Repeat" xml:space="preserve">
+    <value>Confirmation</value>
+  </data>
+  <data name="Passphrase_TooShort" xml:space="preserve">
+    <value>La phrase secrète doit comporter au moins {0} caractères.</value>
+  </data>
+  <data name="Passphrase_Wrong" xml:space="preserve">
+    <value>Cette phrase secrète est incorrecte.</value>
   </data>
   <data name="PowerAction_Hibernate" xml:space="preserve">
     <value>Mettre en hibernation</value>
@@ -925,6 +987,9 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Section_Tls" xml:space="preserve">
     <value>Sécurité</value>
   </data>
+  <data name="Section_Transfer" xml:space="preserve">
+    <value>Exportation et importation</value>
+  </data>
   <data name="Section_Updates" xml:space="preserve">
     <value>Mises à jour</value>
   </data>
@@ -966,6 +1031,12 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   </data>
   <data name="Settings_AddUps" xml:space="preserve">
     <value>Ajouter un onduleur</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Exporter les paramètres…</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Importer des paramètres…</value>
   </data>
   <data name="Settings_LanguageRestart" xml:space="preserve">
     <value>Redémarrez WinNUT-ng pour changer de langue.</value>
@@ -1110,6 +1181,12 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   </data>
   <data name="Theme_System" xml:space="preserve">
     <value>Suivre Windows</value>
+  </data>
+  <data name="Transfer_FileFilter" xml:space="preserve">
+    <value>Paramètres WinNUT-ng</value>
+  </data>
+  <data name="Transfer_Help" xml:space="preserve">
+    <value>Copiez ces paramètres sur un autre ordinateur ou gardez-en une sauvegarde. Les mots de passe ne vont dans le fichier que si vous le choisissez, chiffrés avec une phrase secrète.</value>
   </data>
   <data name="Tray_Open" xml:space="preserve">
     <value>Ouvrir WinNUT-ng</value>

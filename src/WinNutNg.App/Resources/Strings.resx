@@ -79,6 +79,9 @@
   <data name="Action_Connect" xml:space="preserve">
     <value>Connect</value>
   </data>
+  <data name="Action_Continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
   <data name="Action_Copy" xml:space="preserve">
     <value>Copy</value>
   </data>
@@ -111,6 +114,9 @@
   </data>
   <data name="Action_HttpWarning" xml:space="preserve">
     <value>http:// sends the request, and any token in it, unencrypted. Use it only on your own network.</value>
+  </data>
+  <data name="Action_Import" xml:space="preserve">
+    <value>Import</value>
   </data>
   <data name="Action_More" xml:space="preserve">
     <value>More</value>
@@ -373,6 +379,21 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="Event_TestModeExecuted" xml:space="preserve">
     <value>Test mode: the computer would {0} now. Nothing was done.</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>The settings couldn't be exported: {0}</value>
+  </data>
+  <data name="Export_HasSecrets" xml:space="preserve">
+    <value>These settings include passwords or other secrets, such as webhook URLs.</value>
+  </data>
+  <data name="Export_Include" xml:space="preserve">
+    <value>Include them, encrypted with a passphrase</value>
+  </data>
+  <data name="Export_LeaveOut" xml:space="preserve">
+    <value>Leave them out of the file</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>Export settings</value>
   </data>
   <data name="Field_ActionCancelIfCleared" xml:space="preserve">
     <value>Call it off if the condition clears while waiting</value>
@@ -686,10 +707,33 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   <data name="History_UpsFilter" xml:space="preserve">
     <value>UPS</value>
   </data>
+  <data name="Import_Confirm" xml:space="preserve">
+    <value>Replace everything in this window with the settings from “{0}”?
+
+Nothing changes until you save.</value>
+  </data>
+  <data name="Import_Failed" xml:space="preserve">
+    <value>The file couldn't be read: {0}</value>
+  </data>
+  <data name="Import_HasSecrets" xml:space="preserve">
+    <value>This file includes passwords, encrypted with a passphrase. Enter it to import them too.</value>
+  </data>
+  <data name="Import_Newer" xml:space="preserve">
+    <value>This file was exported by WinNUT-ng {0}, which is newer than this version. Update WinNUT-ng to import it.</value>
+  </data>
+  <data name="Import_NotSettings" xml:space="preserve">
+    <value>This isn't a WinNUT-ng settings file, or it's damaged.</value>
+  </data>
   <data name="Import_Prompt" xml:space="preserve">
     <value>Settings from WinNUT-Client 2.x were found ({0}).
 
 Import them into WinNUT-ng? Your credentials are carried over.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Import settings</value>
+  </data>
+  <data name="Import_WithoutSecrets" xml:space="preserve">
+    <value>Skip passwords</value>
   </data>
   <data name="Language_System" xml:space="preserve">
     <value>Windows default</value>
@@ -723,6 +767,24 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Note_EstimatedFromVoltage" xml:space="preserve">
     <value>Estimated from battery voltage</value>
+  </data>
+  <data name="Passphrase_Help" xml:space="preserve">
+    <value>At least {0} characters. You'll need it to import the passwords, and it can't be recovered.</value>
+  </data>
+  <data name="Passphrase_Label" xml:space="preserve">
+    <value>Passphrase</value>
+  </data>
+  <data name="Passphrase_Mismatch" xml:space="preserve">
+    <value>The two passphrases don't match.</value>
+  </data>
+  <data name="Passphrase_Repeat" xml:space="preserve">
+    <value>Repeat</value>
+  </data>
+  <data name="Passphrase_TooShort" xml:space="preserve">
+    <value>The passphrase needs at least {0} characters.</value>
+  </data>
+  <data name="Passphrase_Wrong" xml:space="preserve">
+    <value>That passphrase is wrong.</value>
   </data>
   <data name="PowerAction_Hibernate" xml:space="preserve">
     <value>Hibernate</value>
@@ -925,6 +987,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Section_Tls" xml:space="preserve">
     <value>Security</value>
   </data>
+  <data name="Section_Transfer" xml:space="preserve">
+    <value>Export and import</value>
+  </data>
   <data name="Section_Updates" xml:space="preserve">
     <value>Updates</value>
   </data>
@@ -966,6 +1031,12 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Settings_AddUps" xml:space="preserve">
     <value>Add a UPS</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Export settings…</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Import settings…</value>
   </data>
   <data name="Settings_LanguageRestart" xml:space="preserve">
     <value>Restart WinNUT-ng to switch the language.</value>
@@ -1110,6 +1181,12 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Theme_System" xml:space="preserve">
     <value>Follow Windows</value>
+  </data>
+  <data name="Transfer_FileFilter" xml:space="preserve">
+    <value>WinNUT-ng settings</value>
+  </data>
+  <data name="Transfer_Help" xml:space="preserve">
+    <value>Copy these settings to another computer, or keep a backup. Passwords go into the file only if you choose to, encrypted with a passphrase.</value>
   </data>
   <data name="Tray_Open" xml:space="preserve">
     <value>Open WinNUT-ng</value>

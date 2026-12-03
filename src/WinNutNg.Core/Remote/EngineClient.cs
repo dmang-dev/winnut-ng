@@ -170,6 +170,19 @@ public sealed partial class EngineClient : IUpsEngine
         return reply.Read<ActionNotice>() ?? throw new ServiceRequestException(ServiceProtocol.Errors.Failed, "The service sent no result.");
     }
 
+    /// <summary>
+    /// The secrets of <paramref name="working"/>, as edited in the settings window, encrypted with
+    /// <paramref name="passphrase"/> for a settings export: those still marked as stored come from the service, those
+    /// typed in go along in plain text. Null when there are none. Administrators only.
+    /// </summary>
+    public async Task<EncryptedSecrets?> ExportSecretsAsync(AppSettings working, string passphrase, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(working);
+        var request = new ExportSecretsRequest(passphrase, SettingsTransfer.StoredSecretKeys(working), SettingsTransfer.CollectSecrets(working));
+        var reply = await RequestAsync(ServiceProtocol.Ops.ExportSecrets, request, cancellationToken).ConfigureAwait(false);
+        return reply.Read<EncryptedSecrets>();
+    }
+
     private Task<Envelope> RequestAsync(string op, object? data = null, CancellationToken cancellationToken = default) =>
         RequestAsync(op, data, RequestTimeout, cancellationToken);
 

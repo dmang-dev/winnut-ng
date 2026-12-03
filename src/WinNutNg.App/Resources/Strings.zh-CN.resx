@@ -79,6 +79,9 @@
   <data name="Action_Connect" xml:space="preserve">
     <value>连接</value>
   </data>
+  <data name="Action_Continue" xml:space="preserve">
+    <value>继续</value>
+  </data>
   <data name="Action_Copy" xml:space="preserve">
     <value>复制</value>
   </data>
@@ -111,6 +114,9 @@
   </data>
   <data name="Action_HttpWarning" xml:space="preserve">
     <value>http:// 会以未加密方式发送请求及其中的令牌。仅在自己的网络中使用。</value>
+  </data>
+  <data name="Action_Import" xml:space="preserve">
+    <value>导入</value>
   </data>
   <data name="Action_More" xml:space="preserve">
     <value>更多</value>
@@ -373,6 +379,21 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Event_TestModeExecuted" xml:space="preserve">
     <value>测试模式：计算机此时将{0}。未执行任何操作。</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>无法导出设置：{0}</value>
+  </data>
+  <data name="Export_HasSecrets" xml:space="preserve">
+    <value>这些设置包含密码或其他机密信息，例如 Webhook URL。</value>
+  </data>
+  <data name="Export_Include" xml:space="preserve">
+    <value>写入文件，用密码短语加密</value>
+  </data>
+  <data name="Export_LeaveOut" xml:space="preserve">
+    <value>不写入文件</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>导出设置</value>
   </data>
   <data name="Field_ActionCancelIfCleared" xml:space="preserve">
     <value>如果等待期间情况已解除，则取消</value>
@@ -686,10 +707,33 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="History_UpsFilter" xml:space="preserve">
     <value>UPS</value>
   </data>
+  <data name="Import_Confirm" xml:space="preserve">
+    <value>用“{0}”中的设置替换此窗口中的所有内容吗？
+
+保存之前不会有任何更改。</value>
+  </data>
+  <data name="Import_Failed" xml:space="preserve">
+    <value>无法读取文件：{0}</value>
+  </data>
+  <data name="Import_HasSecrets" xml:space="preserve">
+    <value>此文件包含用密码短语加密的密码。输入密码短语即可一并导入。</value>
+  </data>
+  <data name="Import_Newer" xml:space="preserve">
+    <value>此文件由较新的 WinNUT-ng {0} 导出。请更新 WinNUT-ng 后再导入。</value>
+  </data>
+  <data name="Import_NotSettings" xml:space="preserve">
+    <value>这不是 WinNUT-ng 设置文件，或文件已损坏。</value>
+  </data>
   <data name="Import_Prompt" xml:space="preserve">
     <value>发现了 WinNUT-Client 2.x 的设置（{0}）。
 
 要将其导入 WinNUT-ng 吗？你的凭据也会一并导入。</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>导入设置</value>
+  </data>
+  <data name="Import_WithoutSecrets" xml:space="preserve">
+    <value>跳过密码</value>
   </data>
   <data name="Language_System" xml:space="preserve">
     <value>Windows 默认</value>
@@ -723,6 +767,24 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Note_EstimatedFromVoltage" xml:space="preserve">
     <value>根据电池电压估算</value>
+  </data>
+  <data name="Passphrase_Help" xml:space="preserve">
+    <value>至少 {0} 个字符。导入密码时需要它，且无法找回。</value>
+  </data>
+  <data name="Passphrase_Label" xml:space="preserve">
+    <value>密码短语</value>
+  </data>
+  <data name="Passphrase_Mismatch" xml:space="preserve">
+    <value>两次输入的密码短语不一致。</value>
+  </data>
+  <data name="Passphrase_Repeat" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="Passphrase_TooShort" xml:space="preserve">
+    <value>密码短语至少需要 {0} 个字符。</value>
+  </data>
+  <data name="Passphrase_Wrong" xml:space="preserve">
+    <value>密码短语错误。</value>
   </data>
   <data name="PowerAction_Hibernate" xml:space="preserve">
     <value>休眠</value>
@@ -925,6 +987,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Section_Tls" xml:space="preserve">
     <value>安全性</value>
   </data>
+  <data name="Section_Transfer" xml:space="preserve">
+    <value>导出和导入</value>
+  </data>
   <data name="Section_Updates" xml:space="preserve">
     <value>更新</value>
   </data>
@@ -966,6 +1031,12 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Settings_AddUps" xml:space="preserve">
     <value>添加 UPS</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>导出设置…</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>导入设置…</value>
   </data>
   <data name="Settings_LanguageRestart" xml:space="preserve">
     <value>重启 WinNUT-ng 以切换语言。</value>
@@ -1110,6 +1181,12 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Theme_System" xml:space="preserve">
     <value>跟随 Windows</value>
+  </data>
+  <data name="Transfer_FileFilter" xml:space="preserve">
+    <value>WinNUT-ng 设置</value>
+  </data>
+  <data name="Transfer_Help" xml:space="preserve">
+    <value>将这些设置复制到另一台计算机，或保留备份。只有在你选择时，密码才会写入文件，并用密码短语加密。</value>
   </data>
   <data name="Tray_Open" xml:space="preserve">
     <value>打开 WinNUT-ng</value>

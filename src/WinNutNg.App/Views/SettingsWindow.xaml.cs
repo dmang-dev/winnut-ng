@@ -114,9 +114,8 @@ public partial class SettingsWindow : Window
 
     private void OnSave(object sender, RoutedEventArgs e)
     {
-        // Enter saves without leaving the box being typed in; a box bound on LostFocus (To) must still count.
-        (System.Windows.Input.Keyboard.FocusedElement as System.Windows.Controls.TextBox)
-            ?.GetBindingExpression(System.Windows.Controls.TextBox.TextProperty)?.UpdateSource();
+        // Enter saves without leaving the box being typed in.
+        CommitFocusedText();
         if (_vm.Validate() is { } problem)
         {
             ValidationText.Text = problem;
@@ -131,4 +130,140 @@ public partial class SettingsWindow : Window
     private void OnCancel(object sender, RoutedEventArgs e) => Close();
 
     private void OnOpenLogs(object sender, RoutedEventArgs e) => AppController.OpenLogFolder();
+
+    private static string FileFilter => Localization.Loc.Get("Transfer_FileFilter") + $"|*{SettingsTransfer.FileExtension}|*.json|*.json";
+
+    private async void OnExport(object sender, RoutedEventArgs e)
+    {
+        CommitFocusedText();
+        if (_vm.Validate() is { } problem)
+        {
+            ValidationText.Text = problem;
+            return;
+        }
+
+        ValidationText.Text = string.Empty;
+        string? passphrase = null;
+        if (_vm.HasSecrets())
+        {
+            if (PassphraseWindow.AskForExport(this) is not { } answer)
+            {
+                return;
+            }
+
+            passphrase = answer.Passphrase;
+        }
+
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Filter = FileFilter,
+            FileName = "WinNUT-ng " + Environment.MachineName + SettingsTransfer.FileExtension,
+            AddExtension = false,
+            OverwritePrompt = true,
+        };
+        if (dialog.ShowDialog(this) != true)
+        {
+            return;
+        }
+
+        try
+        {
+            IsEnabled = false;
+            var json = await _vm.ExportAsync(passphrase);
+            await System.IO.File.WriteAllTextAsync(dialog.FileName, json);
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException or Core.Remote.ServiceRequestException)
+        {
+            ShowProblem(Localization.Loc.Format("Export_Failed", ex.Message));
+        }
+        finally
+        {
+            IsEnabled = true;
+        }
+    }
+
+    private async void OnImport(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Filter = FileFilter, CheckFileExists = true };
+        if (dialog.ShowDialog(this) != true)
+        {
+            return;
+        }
+
+        SettingsExport file;
+        try
+        {
+            file = SettingsTransfer.Read(await System.IO.File.ReadAllTextAsync(dialog.FileName));
+        }
+        catch (SettingsTransferException ex)
+        {
+            ShowProblem(ex.Error == SettingsTransferError.NewerVersion
+                ? Localization.Loc.Format("Import_Newer", ex.ExportedBy ?? "?")
+                : Localization.Loc.Get("Import_NotSettings"));
+            return;
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
+        {
+            ShowProblem(Localization.Loc.Format("Import_Failed", ex.Message));
+            return;
+        }
+
+        if (MessageBox.Show(this, Localization.Loc.Format("Import_Confirm", System.IO.Path.GetFileName(dialog.FileName)), Title,
+                MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK)
+        {
+            return;
+        }
+
+        if (file.Secrets is { } encrypted)
+        {
+            Dictionary<string, string>? secrets = null;
+            var problem = (string?)null;
+            var answer = PassphraseWindow.AskForImport(this, async passphrase =>
+            {
+                try
+                {
+                    secrets = await Task.Run(() => SettingsTransfer.Decrypt(encrypted, passphrase));
+                    return true;
+                }
+                catch (SettingsTransferException ex) when (ex.Error == SettingsTransferError.WrongPassphrase)
+                {
+                    return false;
+                }
+                catch (SettingsTransferException)
+                {
+                    // Damaged: no passphrase will do. Close and say so.
+                    problem = Localization.Loc.Get("Import_NotSettings");
+                    return true;
+                }
+            });
+            if (answer is null)
+            {
+                return;
+            }
+
+            if (problem is not null)
+            {
+                ShowProblem(problem);
+                return;
+            }
+
+            if (answer.Passphrase is not null && secrets is not null)
+            {
+                SettingsTransfer.ApplySecrets(file.Settings!, secrets);
+            }
+        }
+
+        _vm.Load(file.Settings!);
+        SyncPasswordBox();
+        SyncEmailPasswordBox();
+        ValidationText.Text = string.Empty;
+    }
+
+    private void ShowProblem(string text) =>
+        MessageBox.Show(this, text, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+
+    // A box bound on LostFocus must still count when a button is used without leaving it.
+    private static void CommitFocusedText() =>
+        (System.Windows.Input.Keyboard.FocusedElement as System.Windows.Controls.TextBox)
+            ?.GetBindingExpression(System.Windows.Controls.TextBox.TextProperty)?.UpdateSource();
 }

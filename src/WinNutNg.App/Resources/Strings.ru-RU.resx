@@ -79,6 +79,9 @@
   <data name="Action_Connect" xml:space="preserve">
     <value>Подключить</value>
   </data>
+  <data name="Action_Continue" xml:space="preserve">
+    <value>Продолжить</value>
+  </data>
   <data name="Action_Copy" xml:space="preserve">
     <value>Копировать</value>
   </data>
@@ -111,6 +114,9 @@
   </data>
   <data name="Action_HttpWarning" xml:space="preserve">
     <value>http:// передаёт запрос и любой токен в нём без шифрования. Используйте только в своей сети.</value>
+  </data>
+  <data name="Action_Import" xml:space="preserve">
+    <value>Импортировать</value>
   </data>
   <data name="Action_More" xml:space="preserve">
     <value>Ещё</value>
@@ -373,6 +379,21 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Event_TestModeExecuted" xml:space="preserve">
     <value>Тестовый режим: сейчас компьютер должен был бы {0}. Ничего не выполнено.</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Не удалось экспортировать настройки: {0}</value>
+  </data>
+  <data name="Export_HasSecrets" xml:space="preserve">
+    <value>Эти настройки содержат пароли или другие секреты, например URL веб-хуков.</value>
+  </data>
+  <data name="Export_Include" xml:space="preserve">
+    <value>Включить, зашифровав парольной фразой</value>
+  </data>
+  <data name="Export_LeaveOut" xml:space="preserve">
+    <value>Не включать их в файл</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>Экспорт настроек</value>
   </data>
   <data name="Field_ActionCancelIfCleared" xml:space="preserve">
     <value>Отменить, если ситуация разрешится во время ожидания</value>
@@ -686,10 +707,33 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="History_UpsFilter" xml:space="preserve">
     <value>ИБП</value>
   </data>
+  <data name="Import_Confirm" xml:space="preserve">
+    <value>Заменить всё в этом окне настройками из «{0}»?
+
+Ничего не изменится, пока вы не сохраните.</value>
+  </data>
+  <data name="Import_Failed" xml:space="preserve">
+    <value>Не удалось прочитать файл: {0}</value>
+  </data>
+  <data name="Import_HasSecrets" xml:space="preserve">
+    <value>Файл содержит пароли, зашифрованные парольной фразой. Введите её, чтобы импортировать и их.</value>
+  </data>
+  <data name="Import_Newer" xml:space="preserve">
+    <value>Файл экспортирован более новой версией WinNUT-ng ({0}). Обновите WinNUT-ng, чтобы импортировать его.</value>
+  </data>
+  <data name="Import_NotSettings" xml:space="preserve">
+    <value>Это не файл настроек WinNUT-ng, или он повреждён.</value>
+  </data>
   <data name="Import_Prompt" xml:space="preserve">
     <value>Найдены параметры WinNUT-Client 2.x ({0}).
 
 Импортировать их в WinNUT-ng? Учётные данные будут перенесены.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Импорт настроек</value>
+  </data>
+  <data name="Import_WithoutSecrets" xml:space="preserve">
+    <value>Без паролей</value>
   </data>
   <data name="Language_System" xml:space="preserve">
     <value>Как в Windows</value>
@@ -723,6 +767,24 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Note_EstimatedFromVoltage" xml:space="preserve">
     <value>Оценка по напряжению батареи</value>
+  </data>
+  <data name="Passphrase_Help" xml:space="preserve">
+    <value>Не менее {0} символов. Она понадобится для импорта паролей, восстановить её нельзя.</value>
+  </data>
+  <data name="Passphrase_Label" xml:space="preserve">
+    <value>Парольная фраза</value>
+  </data>
+  <data name="Passphrase_Mismatch" xml:space="preserve">
+    <value>Парольные фразы не совпадают.</value>
+  </data>
+  <data name="Passphrase_Repeat" xml:space="preserve">
+    <value>Повтор</value>
+  </data>
+  <data name="Passphrase_TooShort" xml:space="preserve">
+    <value>Парольная фраза должна содержать не менее {0} символов.</value>
+  </data>
+  <data name="Passphrase_Wrong" xml:space="preserve">
+    <value>Неверная парольная фраза.</value>
   </data>
   <data name="PowerAction_Hibernate" xml:space="preserve">
     <value>Гибернация</value>
@@ -925,6 +987,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Section_Tls" xml:space="preserve">
     <value>Безопасность</value>
   </data>
+  <data name="Section_Transfer" xml:space="preserve">
+    <value>Экспорт и импорт</value>
+  </data>
   <data name="Section_Updates" xml:space="preserve">
     <value>Обновления</value>
   </data>
@@ -966,6 +1031,12 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Settings_AddUps" xml:space="preserve">
     <value>Добавить ИБП</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Экспортировать настройки…</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Импортировать настройки…</value>
   </data>
   <data name="Settings_LanguageRestart" xml:space="preserve">
     <value>Чтобы сменить язык, перезапустите WinNUT-ng.</value>
@@ -1110,6 +1181,12 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Theme_System" xml:space="preserve">
     <value>Как в Windows</value>
+  </data>
+  <data name="Transfer_FileFilter" xml:space="preserve">
+    <value>Настройки WinNUT-ng</value>
+  </data>
+  <data name="Transfer_Help" xml:space="preserve">
+    <value>Перенесите эти настройки на другой компьютер или сохраните резервную копию. Пароли попадают в файл, только если вы так решите, и шифруются парольной фразой.</value>
   </data>
   <data name="Tray_Open" xml:space="preserve">
     <value>Открыть WinNUT-ng</value>

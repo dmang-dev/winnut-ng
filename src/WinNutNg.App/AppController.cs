@@ -588,7 +588,9 @@ public sealed partial class AppController : IAsyncDisposable
             working.Power = copy.Power;
         }
 
-        var vm = new SettingsViewModel(working, serviceMode: true, testAction: a => client.TestActionAsync(a));
+        // Stored secrets stay in the service: it encrypts them for an export.
+        var vm = new SettingsViewModel(working, serviceMode: true, testAction: a => client.TestActionAsync(a),
+            exportSecrets: (settings, passphrase) => client.ExportSecretsAsync(settings, passphrase));
         if (addNew || vm.Profiles.Count == 0)
         {
             vm.AddProfile();
