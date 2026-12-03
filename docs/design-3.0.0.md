@@ -1,6 +1,6 @@
 # Design: 3.0.0, per-UPS power policy
 
-Status: **agreed** on 2026-12-02, with the proposed answer to each open decision (released first as 3.0.0-rc.1). The scope comes from [ROADMAP.md](../ROADMAP.md#300-per-ups-power-policy); the requests behind it are in [RESEARCH.md](../RESEARCH.md) (upstream #90, #69, PR #241, #136, #121, #224).
+Status: **built** on 2026-12-03, as agreed on 2026-12-02 with the proposed answer to each open decision (to be released first as 3.0.0-rc.1). Notes marked *As built* say where the code differs from the plan or adds to it. The scope comes from [ROADMAP.md](../ROADMAP.md#300-per-ups-power-policy); the requests behind it are in [RESEARCH.md](../RESEARCH.md) (upstream #90, #69, PR #241, #136, #121, #224).
 
 ## Goals
 
@@ -44,6 +44,8 @@ A new global setting on the Shutdown page, shown when two or more UPSes power th
 
 `PowerSettings.Redundancy` is `Any` (the default, today's behaviour) or `All`.
 
+As built: a drop-down in a **Several UPSes** section, always shown, with a help line saying it only matters when more than one UPS powers this computer. Hiding it would mean watching every UPS's check box from the Shutdown page.
+
 ### What "all" means
 
 Each UPS that powers this computer is, at any moment, one of:
@@ -58,10 +60,9 @@ The countdown is cancelled as soon as one UPS is healthy again (reason `PowerRes
 
 - **Down is sticky.** A triggered UPS stays down until `ShouldCancel` says it is back on mains (with FSD cleared), or, if its server was lost, until it answers. Otherwise a runtime reading that rises when the load drops would stop and start the countdown.
 - **A grace period for unknown UPSes** (found while building). At start, and after Save restarts the monitors, the UPSes don't all answer at once. If a low UPS answered before a healthy one, "unknown doesn't hold back" would shut the computer down. So a UPS that has just become unknown (not answered yet since its monitor started, or just lost) still holds a shutdown back for `ShutdownCoordinator.UnknownGrace`, 30 s. The engine tells the coordinator the UPS list with `SetUpses` at start and on every settings change.
-
 - **FSD** in `All` mode counts as that UPS being triggered, not as an order for this computer: the primary is about to cut that UPS's output, and the other power supply carries on. If you registered this computer with that UPS (`LOGIN`), the primary waits for it at most its `HOSTSYNC` time (15 s by default) and then goes ahead.
 - **Cancel** suppresses the user's own limits on every triggered UPS, each until it is back on mains. A low-battery flag or FSD that remains keeps that UPS triggered.
-- `PendingShutdown` gains `ProfileIds` (the triggered UPSes) and its `UpsTitle` names them all ("UPS A and UPS B"). The trigger shown is the strongest of theirs: one that can't be cancelled wins.
+- `PendingShutdown` gains `ProfileIds` (the triggered UPSes) and its `UpsTitle` names them all (as built, with commas: "UPS A, UPS B", which needs no translation). The trigger shown is the strongest of theirs: one that can't be cancelled wins.
 
 The coordinator keeps the latest state of each powering UPS, so it can decide on every snapshot from any of them. In `Any` mode the logic stays as it is.
 

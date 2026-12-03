@@ -23,7 +23,7 @@ What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes 
 | Event actions | – | Run a program, call a webhook (ntfy, Discord, Slack, Home Assistant, Gotify…) or send an email on a power failure, low battery and other events, optionally after a delay, and run a command just before shutting down. See [Event actions](#event-actions). |
 | Watts and charge | Hard-coded power factor and 12 V batteries | Measured watts when the UPS reports them, else estimated from its rated values. You can enter a UPS's rated watts, VA, power factor and battery voltages yourself when it reports them wrongly or not at all. See [Rated power and battery](#rated-power-and-battery). |
 | Outage history | – | Every outage with its length, lowest charge and runtime, and what happened to the computer; exportable as CSV. See [Outage history](#outage-history). |
-| Settings | `user.config` (2.3) or the registry (2.2 and older) | `settings.json`, written atomically. The password is encrypted with DPAPI for your Windows account. 2.x settings are imported on first run. |
+| Settings | `user.config` (2.3) or the registry (2.2 and older) | `settings.json`, written atomically. Passwords are encrypted with DPAPI for your Windows account. 2.x settings are imported on first run. Export and import to move settings to another computer, with the passwords left out or encrypted with a passphrase. See [Moving settings to another computer](#moving-settings-to-another-computer). |
 | Connection | Synchronous, can freeze the UI | Asynchronous, with timeouts and automatic reconnect (exponential backoff) |
 | NUT `LOGIN` | – | Optional, so the NUT primary waits for this computer before it cuts power |
 | Variables | List | Searchable list with descriptions from the server. Copy or export as CSV/TSV. |
@@ -126,7 +126,7 @@ An action's success or failure appears in Activity and the log. A failed action 
 
 Read-only monitoring usually works without a username. To have the NUT primary wait for this computer during a forced shutdown, add a user in `upsd.users` with `upsmon secondary`, enter it in WinNUT-ng, and turn on **Register with the server as a powered client (LOGIN)**.
 
-Passwords, webhook URLs and headers are encrypted with DPAPI for your Windows account (for the computer in service mode), so a `settings.json` copied to another account or computer loads without them. WinNUT-ng then says so: the UPS keeps being monitored without logging in, and the settings page asks for each one again.
+Passwords, webhook URLs and headers and email passwords are encrypted with DPAPI for your Windows account (for the computer in service mode), so a `settings.json` copied to another account or computer loads without them. WinNUT-ng then says so: the UPS keeps being monitored without logging in, and the settings page asks for each one again. To take them along, export the settings with a passphrase instead.
 
 ### Moving settings to another computer
 
@@ -144,7 +144,7 @@ Without the service, WinNUT-ng runs as a tray app for the user who is logged on,
 
 - The `WinNUT-ng` service (`WinNUT-ng.Service.exe`, LocalSystem, automatic delayed start) does the monitoring, the shutdown decisions and the power action, whether or not anyone is logged on. It waits for valid data from the server before deciding anything.
 - The app starts at logon for every user and connects to the service. Every session shows the same data and the same countdown. Anyone logged on can postpone a countdown, or cancel one triggered by the limits you set; low battery and FSD can't be cancelled.
-- The service's settings (UPSes, shutdown, logging) are machine-wide. **Settings** asks for administrator rights to change them. The first time, it offers the UPSes you had set up in the tray app. Theme, language and notifications stay per user.
+- The service's settings (UPSes, shutdown, actions, logging) are machine-wide. **Settings** asks for administrator rights to change them. The first time, it offers the UPSes you had set up in the tray app. Theme, language and notifications stay per user.
 
 To install the service without the setup wizard:
 
@@ -161,7 +161,7 @@ To remove the service later, run the MSI again (or **Change** in Installed apps)
 | Settings | `%APPDATA%\WinNUT-ng\settings.json` |
 | Logs | `%LOCALAPPDATA%\WinNUT-ng\logs\` |
 | Outage history | `history.jsonl` beside the settings (in `%APPDATA%\WinNUT-ng\`, or the service's folder in service mode) |
-| Service settings, history and logs (service mode) | `%ProgramData%\WinNUT-ng\`, readable by Administrators and SYSTEM only. Passwords, webhook URLs and headers are encrypted with DPAPI for the machine. |
+| Service settings, history and logs (service mode) | `%ProgramData%\WinNUT-ng\`, readable by Administrators and SYSTEM only. Passwords, webhook URLs and headers and email passwords are encrypted with DPAPI for the machine. |
 
 Set the environment variable `WINNUTNG_HOME` to a folder to keep both settings and logs there instead. This is useful for a portable copy or for testing.
 

@@ -8,7 +8,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0-alpha.4 | Harden the NUT client | Released |
 | 3.0.0-beta.1 | Windows service mode | Released |
 | 3.0.0-beta.2 | Event actions and outage history | Released |
-| 3.0.0 | Per-UPS power policy | Planned |
+| 3.0.0 | Per-UPS power policy | Built, to be released as 3.0.0-rc.1 |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
 
@@ -51,16 +51,21 @@ Design (agreed): [docs/design-beta.2.md](docs/design-beta.2.md).
 
 ## 3.0.0: per-UPS power policy
 
+The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
+
 - Per-UPS limits for charge, runtime and time on battery, instead of one global set.
-- Group logic: shut down when *any* UPS in a group triggers, or only when *all* of them do, for PCs with redundant power supplies (upstream #90).
+- Shut down when *any* UPS that powers this computer triggers, or only when none can carry it any longer, for PCs with redundant power supplies (upstream #90).
 - Per-UPS overrides for nominal VA, nominal watts and power factor (upstream #69, PR #241), and battery voltage limits for charge estimates (upstream #136).
-- Settings export and import, without the password or protected by a passphrase (upstream #121, #224).
+- A password that can't be decrypted, from another user or computer, is reported instead of failing quietly (upstream #224).
+- Settings export and import, without the passwords or with them encrypted by a passphrase (upstream #121).
+- Not in 3.0.0: named groups of UPSes, a per-UPS power action, command-line import.
 
 ## Later
 
 - An INSTCMD panel (battery test, beeper) and SET VAR for writable variables. The library already supports both.
 - LAN discovery of NUT servers.
 - A history chart and an exportable event log.
+- Left out of 3.0.0: named groups of UPSes ("both of A and B, or C"), a power action per UPS, and importing settings from the command line for deployment.
 
 ## Distribution
 
