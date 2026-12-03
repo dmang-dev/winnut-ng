@@ -339,21 +339,25 @@ public sealed partial class MonitoringEngine : IUpsEngine
             _lastSnapshots[monitor.Profile.Id] = snapshot;
         }
 
-        // Decide on the monitor thread, before anyone else hears about the data, so a slow listener can't delay it.
-        _coordinator.Evaluate(monitor.Profile, snapshot);
-        var info = UpsInfo.Of(monitor, snapshot);
-        _recorder?.OnUpsChanged(info);
-        UpsChanged?.Invoke(this, info);
-
-        foreach (var kind in UpsEventDetector.Detect(previous, snapshot))
+        // Decide on the monitor thread, before anyone else hears about the data, so a slow listener can't delay it. The
+        // reading and its events go out before the decision is announced, so that the outage the reading starts is
+        // open when its countdown starts, and actions and the Activity list see "on battery" before "countdown".
+        _coordinator.Evaluate(monitor.Profile, snapshot, () =>
         {
-            Raise(kind, monitor.Profile.Id, monitor.Profile.Title, snapshot);
-        }
+            var info = UpsInfo.Of(monitor, snapshot);
+            _recorder?.OnUpsChanged(info);
+            UpsChanged?.Invoke(this, info);
 
-        foreach (var kind in UpsEventDetector.DetectCleared(previous, snapshot))
-        {
-            Raise(kind, monitor.Profile.Id, monitor.Profile.Title, snapshot, cleared: true);
-        }
+            foreach (var kind in UpsEventDetector.Detect(previous, snapshot))
+            {
+                Raise(kind, monitor.Profile.Id, monitor.Profile.Title, snapshot);
+            }
+
+            foreach (var kind in UpsEventDetector.DetectCleared(previous, snapshot))
+            {
+                Raise(kind, monitor.Profile.Id, monitor.Profile.Title, snapshot, cleared: true);
+            }
+        });
     }
 
     private void OnStateChanged(object? sender, MonitorState state)

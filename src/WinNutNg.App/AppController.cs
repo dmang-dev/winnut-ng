@@ -31,6 +31,9 @@ public sealed partial class AppController : IAsyncDisposable
 
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20) };
 
+    /// <summary>How long the service may be away, as it is while it restarts, before the user is told.</summary>
+    private static readonly TimeSpan ServiceRestartGrace = TimeSpan.FromSeconds(15);
+
     private readonly Dispatcher _dispatcher;
     private readonly SettingsStore _store;
     private readonly ILoggerFactory _loggers;
@@ -45,6 +48,9 @@ public sealed partial class AppController : IAsyncDisposable
     private SettingsWindow? _settingsWindow;
     private HistoryWindow? _historyWindow;
     private bool _exiting;
+
+    /// <summary>Counts changes of the connection to the service, on the UI thread.</summary>
+    private int _serviceLoss;
     private bool _settingsOnly;
     private Task? _savingSettings;
     private bool _suspended;
@@ -270,6 +276,8 @@ public sealed partial class AppController : IAsyncDisposable
             return;
         }
 
+        // Each change makes a pending warning out of date.
+        var loss = ++_serviceLoss;
         if (client.IsConnected)
         {
             Activity.Add("WinNUT-ng", Loc.Format("Service_Connected", client.ServiceVersion ?? "?"), Severity.Success);
@@ -280,9 +288,24 @@ public sealed partial class AppController : IAsyncDisposable
         }
         else
         {
-            Activity.Add("WinNUT-ng", Loc.Get("Service_Unreachable"), Severity.Critical);
-            Notify("WinNUT-ng", Loc.Get("Service_Unreachable"), important: true);
+            _ = WarnIfServiceStaysAwayAsync(client, loss);
         }
+    }
+
+    /// <summary>
+    /// A restart of the service, which every upgrade does, is over in seconds: telling the user to start it in
+    /// services.msc would only alarm them. Warn if it is still away after <see cref="ServiceRestartGrace"/>.
+    /// </summary>
+    private async Task WarnIfServiceStaysAwayAsync(EngineClient client, int loss)
+    {
+        await Task.Delay(ServiceRestartGrace);
+        if (loss != _serviceLoss || client.IsConnected || _exiting)
+        {
+            return;
+        }
+
+        Activity.Add("WinNUT-ng", Loc.Get("Service_Unreachable"), Severity.Critical);
+        Notify("WinNUT-ng", Loc.Get("Service_Unreachable"), important: true);
     }
 
     public async Task ToggleConnectionAsync(UpsViewModel ups)

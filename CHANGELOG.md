@@ -7,6 +7,10 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 ### Changed
 - The installer names "WinNUT-ng contributors" as the publisher in Installed apps, instead of NUTDotNet: WinNUT-ng is an independent project. Upgrades are unaffected.
 
+### Fixed
+- When the first reading on battery already reached a limit (the UPS went straight to low battery, say), the countdown was announced before the power failure. The outage history then didn't record that a countdown ran or why, "on battery" actions ran after "shutdown starting" ones, and the Activity list showed the countdown first. The decision is still made first; it is now announced after the reading's own events.
+- In service mode, every restart of the service, including the one during an upgrade, showed "Can't reach the WinNUT-ng service. Start it in Services" at once. The app now waits 15 seconds for the service to come back before saying so.
+
 ## [3.0.0-rc.1] - 2026-12-03
 
 ### Added

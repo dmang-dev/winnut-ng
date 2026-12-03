@@ -270,6 +270,32 @@ public sealed class ServiceTests : IAsyncLifetime
         Assert.Equal(client.Upses[0].Profile.Id, e.ProfileId);
     }
 
+    [Theory]
+    [InlineData(PowerRedundancy.Any)]
+    [InlineData(PowerRedundancy.All)]
+    public async Task A_reading_that_goes_on_battery_and_starts_the_countdown_is_reported_in_that_order(PowerRedundancy redundancy)
+    {
+        // Low already at the first reading on battery: the outage must be open when its countdown starts.
+        StartHost(new PowerSettings { CountdownSeconds = 600, Redundancy = redundancy });
+        var client = await ConnectAsync();
+        var events = new ConcurrentQueue<UpsEvent>();
+        var heard = new ConcurrentQueue<string>();
+        client.EventRaised += (_, e) => events.Enqueue(e);
+        client.EventRaised += (_, e) => heard.Enqueue(e.Kind.ToString());
+        client.CountdownStarted += (_, _) => heard.Enqueue("countdown window");
+        await Until(() => client.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "data over the pipe");
+
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.ShutdownStarting), "the countdown");
+
+        var outage = Assert.Single(await client.GetHistoryAsync());
+        Assert.Equal(OutageEnd.Ongoing, outage.EndedBy);
+        Assert.Equal(ShutdownTrigger.LowBatteryFlag, outage.Countdown);
+        Assert.Equal(
+            [nameof(UpsEventKind.OnBattery), nameof(UpsEventKind.LowBattery), "countdown window", nameof(UpsEventKind.ShutdownStarting)],
+            heard.Take(4));
+    }
+
     [Fact]
     public async Task Service_runs_actions_and_an_administrator_can_change_them()
     {

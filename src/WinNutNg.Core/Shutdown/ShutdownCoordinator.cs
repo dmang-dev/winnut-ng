@@ -120,12 +120,19 @@ public sealed partial class ShutdownCoordinator : IDisposable
 
     public event EventHandler<PendingShutdown>? ExecuteRequested;
 
-    public void Evaluate(UpsProfile profile, UpsSnapshot snapshot)
+    /// <summary>
+    /// Decides on a reading. <paramref name="beforeAnnounce"/> runs once the decision is made but before any listener
+    /// hears of it, so the caller can pass the reading and its events on first. Listeners then hear "on battery" before
+    /// "countdown started", and a slow listener still can't delay the decision. It runs on every call, also when nothing
+    /// was decided, and the decision is announced even if it throws.
+    /// </summary>
+    public void Evaluate(UpsProfile profile, UpsSnapshot snapshot, Action? beforeAnnounce = null)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(snapshot);
         if (!profile.PowersThisComputer)
         {
+            beforeAnnounce?.Invoke();
             return;
         }
 
@@ -133,7 +140,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
         var limits = settings.LimitsFor(profile);
         if (settings.Redundancy == PowerRedundancy.All)
         {
-            EvaluateAll(profile, snapshot, settings, limits);
+            EvaluateAll(profile, snapshot, settings, limits, beforeAnnounce);
             return;
         }
 
@@ -186,21 +193,13 @@ public sealed partial class ShutdownCoordinator : IDisposable
             }
         }
 
-        if (cancelled is not null)
+        try
         {
-            LogCancelled(cancelled.Pending.UpsTitle, cancelled.Reason);
-            CountdownCancelled?.Invoke(this, cancelled);
+            beforeAnnounce?.Invoke();
         }
-
-        if (upgraded is not null)
+        finally
         {
-            LogUpgraded(upgraded.UpsTitle, upgraded.Trigger);
-            CountdownChanged?.Invoke(this, upgraded);
-        }
-
-        if (started is not null)
-        {
-            Announce(started);
+            Publish(new Outcome(Started: started, Upgraded: upgraded, Cancelled: cancelled));
         }
     }
 
@@ -331,7 +330,8 @@ public sealed partial class ShutdownCoordinator : IDisposable
     /// <summary>Skips the rest of the countdown.</summary>
     public void ExecuteNow() => OnDeadline();
 
-    private void EvaluateAll(UpsProfile profile, UpsSnapshot snapshot, PowerSettings settings, ShutdownLimits limits)
+    private void EvaluateAll(UpsProfile profile, UpsSnapshot snapshot, PowerSettings settings, ShutdownLimits limits,
+        Action? beforeAnnounce)
     {
         Outcome outcome;
         lock (_sync)
@@ -374,7 +374,14 @@ public sealed partial class ShutdownCoordinator : IDisposable
             outcome = DecideAllLocked(settings, reason);
         }
 
-        Publish(outcome);
+        try
+        {
+            beforeAnnounce?.Invoke();
+        }
+        finally
+        {
+            Publish(outcome);
+        }
     }
 
     /// <summary>Starts, upgrades or cancels the countdown from the state of every UPS (all mode).</summary>
