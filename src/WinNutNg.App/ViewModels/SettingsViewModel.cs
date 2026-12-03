@@ -136,6 +136,12 @@ public sealed partial class SettingsViewModel : ObservableObject
         new(PowerAction.Sleep, Loc.Get("PowerAction_Sleep")),
     ];
 
+    public IReadOnlyList<Choice<PowerRedundancy>> RedundancyChoices { get; } =
+    [
+        new(PowerRedundancy.Any, Loc.Get("Redundancy_Any")),
+        new(PowerRedundancy.All, Loc.Get("Redundancy_All")),
+    ];
+
     public IReadOnlyList<Choice<AppTheme>> Themes { get; } =
     [
         new(AppTheme.System, Loc.Get("Theme_System")),

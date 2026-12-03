@@ -376,5 +376,11 @@
   "Validate_EmailTo": "請為動作「{0}」輸入有效的收件者地址。",
   "Validate_EmailPassword": "請輸入動作「{0}」的密碼，或將使用者名稱留空。",
   "Power_Defaults_Help": "這些是為本電腦供電的每台 UPS 的預設限值。可在「UPS」頁為某台 UPS 單獨設定限值。",
-  "Limits_Own": "使用單獨的關機限值，而不是「關機」頁上的預設限值"
+  "Limits_Own": "使用單獨的關機限值，而不是「關機」頁上的預設限值",
+  "Section_Redundancy": "多台 UPS",
+  "Power_Redundancy": "關機條件",
+  "Redundancy_Any": "任一 UPS 達到其限值",
+  "Redundancy_All": "所有 UPS 均無法再為本電腦供電",
+  "Power_Redundancy_Help": "僅當本電腦由多台 UPS 供電時才有意義。對於備援電源分別接在不同 UPS 上的電腦，請選擇第二項：只有當一台 UPS 達到其限值且其他 UPS 都無法再為其供電時才會關機。無法連線的 UPS 在 30 秒後不再阻止關機；FSD 只對其所屬的 UPS 有效。",
+  "Reason_AllDown": "為本電腦供電的 UPS 都已無法繼續供電：{0}。"
 }

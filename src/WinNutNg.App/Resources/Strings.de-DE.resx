@@ -778,6 +778,12 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Power_OnBatteryLimit" xml:space="preserve">
     <value>Die USV ist im Akkubetrieb seit</value>
   </data>
+  <data name="Power_Redundancy" xml:space="preserve">
+    <value>Herunterfahren, wenn</value>
+  </data>
+  <data name="Power_Redundancy_Help" xml:space="preserve">
+    <value>Nur wichtig, wenn mehr als eine USV diesen Computer versorgt. Für einen Computer mit redundanten Netzteilen an getrennten USVs wählen Sie die zweite Option: Er wird dann erst heruntergefahren, wenn eine USV ihre Grenzwerte erreicht hat und keine der anderen ihn noch versorgen kann. Eine nicht erreichbare USV hält das Herunterfahren nach 30 Sekunden nicht mehr auf, und ein FSD gilt nur für die eigene USV.</value>
+  </data>
   <data name="Power_RespectFsd" xml:space="preserve">
     <value>Der NUT-Server ordnet ein erzwungenes Herunterfahren an (FSD)</value>
   </data>
@@ -808,6 +814,9 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Power_When_Help" xml:space="preserve">
     <value>Solange eine USV, die diesen Computer versorgt, im Akkubetrieb ist, wird gehandelt, wenn eine dieser Bedingungen zutrifft:</value>
   </data>
+  <data name="Reason_AllDown" xml:space="preserve">
+    <value>Keine der USVs, die diesen Computer versorgen, kann ihn noch länger versorgen: {0}.</value>
+  </data>
   <data name="Reason_Charge" xml:space="preserve">
     <value>{0} ist im Akkubetrieb und die Ladung beträgt {1} % und liegt damit bei oder unter Ihrem Grenzwert von {2} %.</value>
   </data>
@@ -825,6 +834,12 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   </data>
   <data name="Reason_TimeOnBattery" xml:space="preserve">
     <value>{0} ist seit {1} im Akkubetrieb, Ihrem eingestellten Grenzwert. Der Ladestand beträgt {2} %.</value>
+  </data>
+  <data name="Redundancy_All" xml:space="preserve">
+    <value>keine USV diesen Computer mehr versorgen kann</value>
+  </data>
+  <data name="Redundancy_Any" xml:space="preserve">
+    <value>eine USV ihre Grenzwerte erreicht</value>
   </data>
   <data name="Registration_No" xml:space="preserve">
     <value>Nein</value>
@@ -861,6 +876,9 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   </data>
   <data name="Section_Program" xml:space="preserve">
     <value>Programm</value>
+  </data>
+  <data name="Section_Redundancy" xml:space="preserve">
+    <value>Mehrere USVs</value>
   </data>
   <data name="Section_ServerLost" xml:space="preserve">
     <value>Wenn der Server nicht erreichbar ist</value>

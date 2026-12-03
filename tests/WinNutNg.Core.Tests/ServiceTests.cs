@@ -81,14 +81,14 @@ public sealed class ServiceTests : IAsyncLifetime
     }
 
     private ServiceHost StartHost(PowerSettings? power = null, bool admin = false, Action<UpsProfile>? configure = null,
-        List<EventAction>? actions = null)
+        List<EventAction>? actions = null, IEnumerable<UpsProfile>? more = null)
     {
         var profile = Profile();
         configure?.Invoke(profile);
         Directory.CreateDirectory(_dataDirectory);
         new SettingsStore(Path.Combine(_dataDirectory, "settings.json")).Save(new AppSettings
         {
-            Ups = [profile],
+            Ups = [profile, .. more ?? []],
             Power = power ?? new PowerSettings(),
             Actions = actions ?? [],
         });
@@ -359,6 +359,28 @@ public sealed class ServiceTests : IAsyncLifetime
         Assert.Equal(ShutdownCancelReason.User, cancelled.Single().Reason);
         Assert.Null(host.Engine.Pending);
         Assert.Empty(_executed);
+    }
+
+    [Fact]
+    public async Task With_redundant_upses_the_countdown_waits_for_both_and_names_them()
+    {
+        var second = _nut.AddUps("ups2").WithTypicalVariables();
+        var other = Profile();
+        other.UpsName = "ups2";
+        var host = StartHost(new PowerSettings { Redundancy = PowerRedundancy.All, BatteryChargeFloorPercent = 30, CountdownSeconds = 600 },
+            more: [other]);
+        var client = await ConnectAsync();
+
+        _ups.Set("ups.status", "OB DISCHRG").Set("battery.charge", "20");
+        await Until(() => client.Upses.Any(u => u.Snapshot?.BatteryCharge == 20), "the first UPS to run low");
+        await Task.Delay(500);
+        Assert.Null(client.Pending);  // the second one still carries the computer
+
+        second.Set("ups.status", "OB DISCHRG").Set("battery.charge", "25");
+        await Until(() => client.Pending is not null, "the countdown");
+        Assert.Equal(2, client.Pending!.Upses.Count);
+        Assert.Contains(other.Id, client.Pending.Upses);
+        Assert.Equal(host.Engine.Pending!.UpsTitle, client.Pending.UpsTitle);
     }
 
     [Fact]

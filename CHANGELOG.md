@@ -6,6 +6,10 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ### Added
 - Shutdown limits per UPS. The limits on the Shutdown page are now the defaults, and a UPS that powers this computer can have its own on the UPSes page: charge, runtime, time on battery, the low-battery flag, FSD, estimated values and the server-lost fail-safe. Settings files from earlier versions keep their limits as the defaults.
+- Redundant power supplies (upstream #90). **Shutdown → Several UPSes** can shut down only when no UPS that powers this computer can carry it any longer: at least one has reached its limits and the others have too, or can't be reached for 30 seconds. An FSD then counts only for its own UPS. The countdown names every UPS that is down, and is cancelled as soon as one can carry the computer again. The default stays: any UPS that reaches its limits starts a shutdown.
+
+### Changed
+- The service pipe protocol is now version 3: a countdown carries every UPS behind it. The app and the service must be the same version.
 
 ## [3.0.0-beta.2] - 2026-12-02
 

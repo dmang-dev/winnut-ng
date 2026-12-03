@@ -17,7 +17,7 @@ What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes 
 | UPSes | One | Any number. Each one can be marked as powering this computer or as monitored only. |
 | Encryption | None | STARTTLS, with optional certificate pinning (SHA-256) |
 | Look | WinForms, fixed light theme | WPF Fluent with light/dark/system themes, per-monitor DPI, and a tray icon that shows charge and state |
-| Shutdown triggers | Charge or runtime below a limit, forced shutdown (FSD) | The same, plus the UPS's own low-battery flag, a time-on-battery limit, and an optional fail-safe for when the server is lost during an outage. Each UPS can have its own limits. A trigger from any UPS that powers this computer counts. |
+| Shutdown triggers | Charge or runtime below a limit, forced shutdown (FSD) | The same, plus the UPS's own low-battery flag, a time-on-battery limit, and an optional fail-safe for when the server is lost during an outage. Each UPS can have its own limits. With several UPSes, shut down when any of them triggers, or only when none can carry the computer (redundant power supplies). |
 | Windows service | – | Optional. The service monitors and shuts down even when nobody is logged on; the app in each session shows its data and countdown. See [Service mode](#service-mode). |
 | Test mode | – | The whole countdown runs but nothing is shut down. Use it to check your limits safely. |
 | Event actions | – | Run a program, call a webhook (ntfy, Discord, Slack, Home Assistant, Gotify…) or send an email on a power failure, low battery and other events, optionally after a delay, and run a command just before shutting down. See [Event actions](#event-actions). |
@@ -66,6 +66,7 @@ To check that a download wasn't changed on its way to you, compare its SHA-256 h
 The shutdown logic, in short:
 
 - Only UPSes marked as powering this computer can trigger anything.
+- With several such UPSes, **Shutdown → Several UPSes** chooses between shutting down when *any* of them reaches its limits (the default) and only when *none* can carry the computer any longer, for a computer with redundant power supplies on separate UPSes. In the second mode, a countdown starts once at least one UPS has reached its limits and every other one has too, or can't be reached. A UPS that can't be reached holds the shutdown back for 30 seconds first, so a slow server isn't taken for a dead UPS. A UPS that reached its limits counts as down until it is back on mains, and an FSD counts only for its own UPS. The countdown is cancelled as soon as one UPS can carry the computer again.
 - The limits under **Shutdown** are the defaults for every such UPS. A UPS can have its own instead: on the **UPSes** page, under **This computer is powered by this UPS**, tick **Use its own shutdown limits**. Its own limits start as a copy of the defaults.
 - A limit is checked only while that UPS is on battery. Set a limit to 0 to turn it off.
 - Charge and runtime that WinNUT-ng had to estimate, because the UPS doesn't report them, count only if you turn on **Also act on charge and runtime that WinNUT-ng estimated**.

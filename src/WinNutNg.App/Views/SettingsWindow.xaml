@@ -212,6 +212,15 @@
                         <ContentControl Focusable="False" Content="{Binding DataContext.DefaultLimits, RelativeSource={RelativeSource AncestorType=Window}}"
                                         ContentTemplate="{StaticResource LimitsTemplate}" />
 
+                        <TextBlock Text="{loc:Tr Section_Redundancy}" Style="{StaticResource SectionHeader}" />
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{loc:Tr Power_Redundancy}" Style="{StaticResource FieldLabel}" />
+                            <ComboBox MinWidth="320" DisplayMemberPath="Label" SelectedValuePath="Value"
+                                      ItemsSource="{Binding DataContext.RedundancyChoices, RelativeSource={RelativeSource AncestorType=Window}}"
+                                      SelectedValue="{Binding Redundancy}" />
+                        </StackPanel>
+                        <TextBlock Text="{loc:Tr Power_Redundancy_Help}" Style="{StaticResource Help}" Margin="0,6,0,0" />
+
                         <TextBlock Text="{loc:Tr Section_What}" Style="{StaticResource SectionHeader}" />
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{loc:Tr Power_Action}" Style="{StaticResource FieldLabel}" />

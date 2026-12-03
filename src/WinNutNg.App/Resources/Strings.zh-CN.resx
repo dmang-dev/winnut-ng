@@ -778,6 +778,12 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Power_OnBatteryLimit" xml:space="preserve">
     <value>UPS 使用电池的时间达到</value>
   </data>
+  <data name="Power_Redundancy" xml:space="preserve">
+    <value>关机条件</value>
+  </data>
+  <data name="Power_Redundancy_Help" xml:space="preserve">
+    <value>仅当本计算机由多台 UPS 供电时才有意义。对于冗余电源分别接在不同 UPS 上的计算机，请选择第二项：只有当一台 UPS 达到其限值且其他 UPS 都无法再为其供电时才会关机。无法连接的 UPS 在 30 秒后不再阻止关机；FSD 只对其所属的 UPS 有效。</value>
+  </data>
   <data name="Power_RespectFsd" xml:space="preserve">
     <value>NUT 服务器下达强制关机 (FSD) 命令</value>
   </data>
@@ -808,6 +814,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Power_When_Help" xml:space="preserve">
     <value>当为此计算机供电的 UPS 使用电池时，满足以下任一条件即执行操作：</value>
   </data>
+  <data name="Reason_AllDown" xml:space="preserve">
+    <value>为本计算机供电的 UPS 都已无法继续供电：{0}。</value>
+  </data>
   <data name="Reason_Charge" xml:space="preserve">
     <value>{0} 正在使用电池，电量为 {1} %，已等于或低于你设置的 {2} % 限值。</value>
   </data>
@@ -825,6 +834,12 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Reason_TimeOnBattery" xml:space="preserve">
     <value>{0} 已使用电池 {1}，达到你设置的限值。当前电量为 {2} %。</value>
+  </data>
+  <data name="Redundancy_All" xml:space="preserve">
+    <value>所有 UPS 均无法再为本计算机供电</value>
+  </data>
+  <data name="Redundancy_Any" xml:space="preserve">
+    <value>任一 UPS 达到其限值</value>
   </data>
   <data name="Registration_No" xml:space="preserve">
     <value>否</value>
@@ -861,6 +876,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Section_Program" xml:space="preserve">
     <value>程序</value>
+  </data>
+  <data name="Section_Redundancy" xml:space="preserve">
+    <value>多台 UPS</value>
   </data>
   <data name="Section_ServerLost" xml:space="preserve">
     <value>服务器失联时</value>

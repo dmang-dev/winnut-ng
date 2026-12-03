@@ -19,7 +19,7 @@ public static class ServiceProtocol
     public const string DefaultPipeName = "WinNUT-ng";
 
     /// <summary>Bump when a change would confuse the other side; the client refuses a server it doesn't understand.</summary>
-    public const int Version = 2;
+    public const int Version = 3;
 
     /// <summary>Stands in for a stored password in settings sent to a client; the password itself never leaves the service.</summary>
     public const string StoredPasswordMarker = "(stored)";

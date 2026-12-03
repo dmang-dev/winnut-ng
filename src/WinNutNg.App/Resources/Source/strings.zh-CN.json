@@ -376,5 +376,11 @@
   "Validate_EmailTo": "请为操作“{0}”输入有效的收件人地址。",
   "Validate_EmailPassword": "请输入操作“{0}”的密码，或将用户名留空。",
   "Power_Defaults_Help": "这些是为本计算机供电的每台 UPS 的默认限值。可在“UPS”页为某台 UPS 单独设置限值。",
-  "Limits_Own": "使用单独的关机限值，而不是“关机”页上的默认限值"
+  "Limits_Own": "使用单独的关机限值，而不是“关机”页上的默认限值",
+  "Section_Redundancy": "多台 UPS",
+  "Power_Redundancy": "关机条件",
+  "Redundancy_Any": "任一 UPS 达到其限值",
+  "Redundancy_All": "所有 UPS 均无法再为本计算机供电",
+  "Power_Redundancy_Help": "仅当本计算机由多台 UPS 供电时才有意义。对于冗余电源分别接在不同 UPS 上的计算机，请选择第二项：只有当一台 UPS 达到其限值且其他 UPS 都无法再为其供电时才会关机。无法连接的 UPS 在 30 秒后不再阻止关机；FSD 只对其所属的 UPS 有效。",
+  "Reason_AllDown": "为本计算机供电的 UPS 都已无法继续供电：{0}。"
 }

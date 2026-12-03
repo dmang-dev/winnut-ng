@@ -376,5 +376,11 @@
   "Validate_EmailTo": "Enter valid recipient addresses for the action “{0}”.",
   "Validate_EmailPassword": "Enter the password for the action “{0}”, or leave the username empty.",
   "Power_Defaults_Help": "These are the default limits for every UPS that powers this computer. A UPS can have its own on the UPSes page.",
-  "Limits_Own": "Use its own shutdown limits instead of the defaults on the Shutdown page"
+  "Limits_Own": "Use its own shutdown limits instead of the defaults on the Shutdown page",
+  "Section_Redundancy": "Several UPSes",
+  "Power_Redundancy": "Shut down when",
+  "Redundancy_Any": "any UPS reaches its limits",
+  "Redundancy_All": "no UPS can carry this computer any longer",
+  "Power_Redundancy_Help": "Only matters when more than one UPS powers this computer. For a computer with redundant power supplies on separate UPSes, choose the second option: it then shuts down only once one UPS has reached its limits and none of the others can still carry it. A UPS that can't be reached stops holding the shutdown back after 30 seconds, and an FSD counts only for its own UPS.",
+  "Reason_AllDown": "None of the UPSes that power this computer can carry it any longer: {0}."
 }

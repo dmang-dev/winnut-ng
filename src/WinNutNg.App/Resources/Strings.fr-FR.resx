@@ -778,6 +778,12 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Power_OnBatteryLimit" xml:space="preserve">
     <value>L'onduleur est sur batterie depuis</value>
   </data>
+  <data name="Power_Redundancy" xml:space="preserve">
+    <value>Arrêter quand</value>
+  </data>
+  <data name="Power_Redundancy_Help" xml:space="preserve">
+    <value>Ne compte que si plusieurs onduleurs alimentent cet ordinateur. Pour un ordinateur à alimentations redondantes sur des onduleurs distincts, choisissez la seconde option : il ne s’arrête alors qu’une fois qu’un onduleur a atteint ses limites et qu’aucun des autres ne peut plus l’alimenter. Un onduleur injoignable ne retient plus l’arrêt après 30 secondes, et un FSD ne compte que pour son propre onduleur.</value>
+  </data>
   <data name="Power_RespectFsd" xml:space="preserve">
     <value>Le serveur NUT ordonne un arrêt forcé (FSD)</value>
   </data>
@@ -808,6 +814,9 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Power_When_Help" xml:space="preserve">
     <value>Tant qu'un onduleur alimentant cet ordinateur est sur batterie, agir dès que l'une de ces conditions est remplie :</value>
   </data>
+  <data name="Reason_AllDown" xml:space="preserve">
+    <value>Aucun des onduleurs qui alimentent cet ordinateur ne peut plus l’alimenter : {0}.</value>
+  </data>
   <data name="Reason_Charge" xml:space="preserve">
     <value>{0} est sur batterie et la charge est de {1} %, inférieure ou égale à votre limite de {2} %.</value>
   </data>
@@ -825,6 +834,12 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   </data>
   <data name="Reason_TimeOnBattery" xml:space="preserve">
     <value>{0} est sur batterie depuis {1}, la limite que vous avez fixée. La charge est de {2} %.</value>
+  </data>
+  <data name="Redundancy_All" xml:space="preserve">
+    <value>plus aucun onduleur ne peut alimenter cet ordinateur</value>
+  </data>
+  <data name="Redundancy_Any" xml:space="preserve">
+    <value>un onduleur atteint ses limites</value>
   </data>
   <data name="Registration_No" xml:space="preserve">
     <value>Non</value>
@@ -861,6 +876,9 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   </data>
   <data name="Section_Program" xml:space="preserve">
     <value>Programme</value>
+  </data>
+  <data name="Section_Redundancy" xml:space="preserve">
+    <value>Plusieurs onduleurs</value>
   </data>
   <data name="Section_ServerLost" xml:space="preserve">
     <value>Si le serveur est perdu</value>

@@ -85,7 +85,14 @@ public sealed partial class MonitoringEngine : IUpsEngine
         _coordinator.CountdownStarted += (_, p) =>
         {
             CountdownStarted?.Invoke(this, p);
-            Raise(UpsEventKind.ShutdownStarting, p.ProfileId, p.UpsTitle, Find(p.ProfileId)?.Latest, p.Trigger.ToString());
+            var e = Raise(UpsEventKind.ShutdownStarting, p.ProfileId, p.UpsTitle, Find(p.ProfileId)?.Latest, p.Trigger.ToString());
+
+            // In all mode the other UPSes that are down share the countdown: their outages record it too, but actions
+            // run once.
+            foreach (var other in p.Upses.Where(id => id != p.ProfileId))
+            {
+                _recorder?.OnEvent(e with { ProfileId = other, Snapshot = Find(other)?.Latest });
+            }
         };
         _coordinator.CountdownChanged += (_, p) => CountdownChanged?.Invoke(this, p);
         _coordinator.CountdownCancelled += (_, c) =>
@@ -97,6 +104,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
         _coordinator.ExecuteRequested += (_, p) => _ = ExecuteAsync(p);
 
         _monitors = Build(profiles);
+        _coordinator.SetUpses(_monitors.Select(m => m.Profile));
     }
 
     public IReadOnlyList<UpsInfo> Upses
@@ -165,6 +173,8 @@ public sealed partial class MonitoringEngine : IUpsEngine
             _lastSnapshots.Clear();
             _lastStates.Clear();
         }
+
+        _coordinator.SetUpses(fresh.Select(m => m.Profile));
 
         _recorder?.OnReconfigured(fresh.Select(m => m.Profile.Id));
         if (actions is not null)

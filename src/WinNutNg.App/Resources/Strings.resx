@@ -778,6 +778,12 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Power_OnBatteryLimit" xml:space="preserve">
     <value>The UPS has been on battery for</value>
   </data>
+  <data name="Power_Redundancy" xml:space="preserve">
+    <value>Shut down when</value>
+  </data>
+  <data name="Power_Redundancy_Help" xml:space="preserve">
+    <value>Only matters when more than one UPS powers this computer. For a computer with redundant power supplies on separate UPSes, choose the second option: it then shuts down only once one UPS has reached its limits and none of the others can still carry it. A UPS that can't be reached stops holding the shutdown back after 30 seconds, and an FSD counts only for its own UPS.</value>
+  </data>
   <data name="Power_RespectFsd" xml:space="preserve">
     <value>The NUT server orders a forced shutdown (FSD)</value>
   </data>
@@ -808,6 +814,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Power_When_Help" xml:space="preserve">
     <value>While a UPS that powers this computer is on battery, act when any of these is true:</value>
   </data>
+  <data name="Reason_AllDown" xml:space="preserve">
+    <value>None of the UPSes that power this computer can carry it any longer: {0}.</value>
+  </data>
   <data name="Reason_Charge" xml:space="preserve">
     <value>{0} is on battery and the charge is {1} %, at or below your limit of {2} %.</value>
   </data>
@@ -825,6 +834,12 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Reason_TimeOnBattery" xml:space="preserve">
     <value>{0} has been on battery for {1}, the limit you set. The charge is {2} %.</value>
+  </data>
+  <data name="Redundancy_All" xml:space="preserve">
+    <value>no UPS can carry this computer any longer</value>
+  </data>
+  <data name="Redundancy_Any" xml:space="preserve">
+    <value>any UPS reaches its limits</value>
   </data>
   <data name="Registration_No" xml:space="preserve">
     <value>No</value>
@@ -861,6 +876,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Section_Program" xml:space="preserve">
     <value>Program</value>
+  </data>
+  <data name="Section_Redundancy" xml:space="preserve">
+    <value>Several UPSes</value>
   </data>
   <data name="Section_ServerLost" xml:space="preserve">
     <value>If the server is lost</value>

@@ -52,9 +52,12 @@ Each UPS that powers this computer is, at any moment, one of:
 - **Healthy**: fresh data and no trigger. Being on battery above the limits still counts as healthy.
 - **Unknown**: no fresh data (not connected yet, lost, stale) and no server-lost trigger.
 
-In `All` mode a countdown starts when **at least one UPS is triggered and none is healthy**. An unknown UPS doesn't hold the shutdown back, because a UPS that died takes its server's answers with it, and it doesn't start one, because a network fault on both servers mustn't shut a computer down that is on mains. If every UPS is unknown, nothing happens unless the server-lost fail-safe is on, as in `Any` mode.
+In `All` mode a countdown starts when **at least one UPS is triggered and none is healthy**, and no UPS became unknown less than 30 s ago (see below). An unknown UPS doesn't hold the shutdown back, because a UPS that died takes its server's answers with it, and it doesn't start one, because a network fault on both servers mustn't shut a computer down that is on mains. If every UPS is unknown, nothing happens unless the server-lost fail-safe is on, as in `Any` mode.
 
-The countdown is cancelled as soon as one UPS is healthy again (reason `PowerRestored`).
+The countdown is cancelled as soon as one UPS is healthy again (reason `PowerRestored`, or `ServerReachable` when it was down because its server was lost).
+
+- **Down is sticky.** A triggered UPS stays down until `ShouldCancel` says it is back on mains (with FSD cleared), or, if its server was lost, until it answers. Otherwise a runtime reading that rises when the load drops would stop and start the countdown.
+- **A grace period for unknown UPSes** (found while building). At start, and after Save restarts the monitors, the UPSes don't all answer at once. If a low UPS answered before a healthy one, "unknown doesn't hold back" would shut the computer down. So a UPS that has just become unknown (not answered yet since its monitor started, or just lost) still holds a shutdown back for `ShutdownCoordinator.UnknownGrace`, 30 s. The engine tells the coordinator the UPS list with `SetUpses` at start and on every settings change.
 
 - **FSD** in `All` mode counts as that UPS being triggered, not as an order for this computer: the primary is about to cut that UPS's output, and the other power supply carries on. If you registered this computer with that UPS (`LOGIN`), the primary waits for it at most its `HOSTSYNC` time (15 s by default) and then goes ahead.
 - **Cancel** suppresses the user's own limits on every triggered UPS, each until it is back on mains. A low-battery flag or FSD that remains keeps that UPS triggered.

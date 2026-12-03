@@ -376,5 +376,11 @@
   "Validate_EmailTo": "Geben Sie gültige Empfängeradressen für die Aktion „{0}“ ein.",
   "Validate_EmailPassword": "Geben Sie das Passwort für die Aktion „{0}“ ein oder lassen Sie den Benutzernamen leer.",
   "Power_Defaults_Help": "Dies sind die Standardgrenzwerte für jede USV, die diesen Computer versorgt. Eine USV kann auf der Seite „USVs“ eigene haben.",
-  "Limits_Own": "Eigene Grenzwerte statt der Standardwerte von der Seite „Herunterfahren“ verwenden"
+  "Limits_Own": "Eigene Grenzwerte statt der Standardwerte von der Seite „Herunterfahren“ verwenden",
+  "Section_Redundancy": "Mehrere USVs",
+  "Power_Redundancy": "Herunterfahren, wenn",
+  "Redundancy_Any": "eine USV ihre Grenzwerte erreicht",
+  "Redundancy_All": "keine USV diesen Computer mehr versorgen kann",
+  "Power_Redundancy_Help": "Nur wichtig, wenn mehr als eine USV diesen Computer versorgt. Für einen Computer mit redundanten Netzteilen an getrennten USVs wählen Sie die zweite Option: Er wird dann erst heruntergefahren, wenn eine USV ihre Grenzwerte erreicht hat und keine der anderen ihn noch versorgen kann. Eine nicht erreichbare USV hält das Herunterfahren nach 30 Sekunden nicht mehr auf, und ein FSD gilt nur für die eigene USV.",
+  "Reason_AllDown": "Keine der USVs, die diesen Computer versorgen, kann ihn noch länger versorgen: {0}."
 }

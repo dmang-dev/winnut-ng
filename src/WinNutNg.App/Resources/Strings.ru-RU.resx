@@ -778,6 +778,12 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Power_OnBatteryLimit" xml:space="preserve">
     <value>ИБП работает от батареи не меньше</value>
   </data>
+  <data name="Power_Redundancy" xml:space="preserve">
+    <value>Выключать, когда</value>
+  </data>
+  <data name="Power_Redundancy_Help" xml:space="preserve">
+    <value>Важно, только если этот компьютер питают несколько ИБП. Для компьютера с резервированными блоками питания на разных ИБП выберите второй вариант: тогда он выключается, только когда один ИБП достиг своих пределов, а ни один из остальных уже не может его питать. Недоступный ИБП перестаёт удерживать выключение через 30 секунд, а FSD учитывается только для своего ИБП.</value>
+  </data>
   <data name="Power_RespectFsd" xml:space="preserve">
     <value>Сервер NUT приказывает принудительно выключить питание (FSD)</value>
   </data>
@@ -808,6 +814,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Power_When_Help" xml:space="preserve">
     <value>Когда ИБП, питающий этот компьютер, работает от батареи, действовать при выполнении любого из условий:</value>
   </data>
+  <data name="Reason_AllDown" xml:space="preserve">
+    <value>Ни один из ИБП, питающих этот компьютер, больше не может его питать: {0}.</value>
+  </data>
   <data name="Reason_Charge" xml:space="preserve">
     <value>{0} работает от батареи, заряд {1} % — не выше заданного предела {2} %.</value>
   </data>
@@ -825,6 +834,12 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Reason_TimeOnBattery" xml:space="preserve">
     <value>{0} работает от батареи уже {1} — это заданный вами предел. Заряд: {2} %.</value>
+  </data>
+  <data name="Redundancy_All" xml:space="preserve">
+    <value>ни один ИБП больше не может его питать</value>
+  </data>
+  <data name="Redundancy_Any" xml:space="preserve">
+    <value>любой ИБП достигает своих пределов</value>
   </data>
   <data name="Registration_No" xml:space="preserve">
     <value>Нет</value>
@@ -861,6 +876,9 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Section_Program" xml:space="preserve">
     <value>Программа</value>
+  </data>
+  <data name="Section_Redundancy" xml:space="preserve">
+    <value>Несколько ИБП</value>
   </data>
   <data name="Section_ServerLost" xml:space="preserve">
     <value>Если сервер недоступен</value>

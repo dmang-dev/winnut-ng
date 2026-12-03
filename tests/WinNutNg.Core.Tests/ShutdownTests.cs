@@ -392,3 +392,193 @@ public class ShutdownCoordinatorTests
         Assert.Equal(["started:ChargeBelowThreshold", "execute"], _events);
     }
 }
+
+public class AllModeCoordinatorTests
+{
+    private readonly FakeTimeProvider _time = new(DateTimeOffset.Parse("2026-12-01T12:00:00Z", System.Globalization.CultureInfo.InvariantCulture));
+    private readonly PowerSettings _settings = new() { Redundancy = PowerRedundancy.All, CountdownSeconds = 30 };
+    private readonly UpsProfile _a = new() { DisplayName = "A" };
+    private readonly UpsProfile _b = new() { DisplayName = "B" };
+    private readonly List<string> _events = [];
+    private readonly ShutdownCoordinator _sut;
+
+    public AllModeCoordinatorTests()
+    {
+        _sut = new ShutdownCoordinator(() => _settings, _time);
+        _sut.CountdownStarted += (_, p) => _events.Add($"started:{p.Trigger}");
+        _sut.CountdownChanged += (_, p) => _events.Add($"changed:{p.Trigger}");
+        _sut.CountdownCancelled += (_, c) => _events.Add($"cancelled:{c.Reason}");
+        _sut.ExecuteRequested += (_, _) => _events.Add("execute");
+        _sut.SetUpses([_a, _b]);
+    }
+
+    private void Feed(UpsProfile ups, string status, double? charge = null, double? runtime = null) =>
+        _sut.Evaluate(ups, ShutdownPolicyTests.Snap(status, charge, runtime));
+
+    [Fact]
+    public void One_low_while_the_other_is_on_mains_does_nothing()
+    {
+        Feed(_a, "OB", 20);
+        Feed(_b, "OL", 100);
+        _time.Advance(TimeSpan.FromMinutes(5));
+        Feed(_a, "OB", 10);
+
+        Assert.Empty(_events);
+    }
+
+    [Fact]
+    public void One_low_while_the_other_is_on_battery_above_its_limits_does_nothing()
+    {
+        Feed(_a, "OB", 20);
+        Feed(_b, "OB", 80);
+        _time.Advance(TimeSpan.FromMinutes(5));
+
+        Assert.Empty(_events);
+    }
+
+    [Fact]
+    public void Both_low_starts_one_countdown_for_both()
+    {
+        Feed(_a, "OB", 20);
+        Feed(_b, "OB", 25);
+
+        Assert.Equal(["started:ChargeBelowThreshold"], _events);
+        Assert.Equal([_a.Id, _b.Id], _sut.Pending!.Upses);
+        Assert.Equal("A, B", _sut.Pending.UpsTitle);
+        _time.Advance(TimeSpan.FromSeconds(30));
+        Assert.Equal(["started:ChargeBelowThreshold", "execute"], _events);
+    }
+
+    [Fact]
+    public void A_ups_that_never_answers_holds_back_only_for_the_grace_period()
+    {
+        Feed(_a, "OB", 20);
+        _time.Advance(ShutdownCoordinator.UnknownGrace - TimeSpan.FromSeconds(1));
+        Assert.Empty(_events);
+
+        _time.Advance(TimeSpan.FromSeconds(1));
+        Assert.Equal(["started:ChargeBelowThreshold"], _events);
+        Assert.Equal([_a.Id], _sut.Pending!.Upses);
+    }
+
+    [Fact]
+    public void A_healthy_ups_that_is_lost_stops_holding_back_after_the_grace_period()
+    {
+        Feed(_a, "OB", 20);
+        Feed(_b, "OL", 100);
+        _time.Advance(TimeSpan.FromMinutes(5));
+        _sut.ReportConnectionLost(_b, ShutdownPolicyTests.Snap("OL", 100));
+        _time.Advance(ShutdownCoordinator.UnknownGrace - TimeSpan.FromSeconds(1));
+        Assert.Empty(_events);
+
+        _time.Advance(TimeSpan.FromSeconds(1));
+        Assert.Equal(["started:ChargeBelowThreshold"], _events);
+    }
+
+    [Fact]
+    public void Both_lost_on_mains_does_nothing()
+    {
+        Feed(_a, "OL", 100);
+        Feed(_b, "OL", 100);
+        _sut.ReportConnectionLost(_a, ShutdownPolicyTests.Snap("OL", 100));
+        _sut.ReportConnectionLost(_b, ShutdownPolicyTests.Snap("OL", 100));
+        _time.Advance(TimeSpan.FromMinutes(10));
+
+        Assert.Empty(_events);
+    }
+
+    [Fact]
+    public void One_coming_back_on_mains_cancels_the_countdown()
+    {
+        Feed(_a, "OB", 20);
+        Feed(_b, "OB", 20);
+        _time.Advance(TimeSpan.FromSeconds(10));
+        Feed(_b, "OL CHRG", 21);
+        _time.Advance(TimeSpan.FromMinutes(5));
+
+        Assert.Equal(["started:ChargeBelowThreshold", "cancelled:PowerRestored"], _events);
+    }
+
+    [Fact]
+    public void A_ups_stays_down_while_its_runtime_rises_on_battery()
+    {
+        Feed(_a, "OB", 80, 100);  // runtime under the default 120 s
+        Feed(_b, "OB", 20);
+        Feed(_a, "OB", 80, 400);  // the load dropped: more runtime, but still on battery
+        _time.Advance(TimeSpan.FromSeconds(30));
+
+        Assert.Equal(["started:RuntimeBelowThreshold", "execute"], _events);
+    }
+
+    [Fact]
+    public void Fsd_on_one_ups_waits_for_the_other()
+    {
+        Feed(_a, "OB FSD", 100);
+        Feed(_b, "OL", 100);
+        _time.Advance(TimeSpan.FromMinutes(5));
+        Assert.Empty(_events);
+
+        Feed(_b, "OB", 20);
+        Assert.Equal(["started:ForcedShutdown"], _events);
+        Assert.False(_sut.Pending!.CanCancel);
+    }
+
+    [Fact]
+    public void Low_battery_on_one_ups_takes_over_a_cancellable_countdown()
+    {
+        Feed(_a, "OB", 20);
+        Feed(_b, "OB", 20);
+        Feed(_b, "OB LB", 10);
+
+        Assert.Equal(["started:ChargeBelowThreshold", "changed:LowBatteryFlag"], _events);
+        Assert.Equal(_b.Id, _sut.Pending!.ProfileId);
+        Assert.False(_sut.Cancel());
+    }
+
+    [Fact]
+    public void Cancel_silences_both_until_one_reports_low_battery()
+    {
+        Feed(_a, "OB", 20);
+        Feed(_b, "OB", 20);
+        Assert.True(_sut.Cancel());
+
+        Feed(_a, "OB", 15);
+        Feed(_b, "OB", 15);
+        _time.Advance(TimeSpan.FromMinutes(5));
+        Assert.Equal(["started:ChargeBelowThreshold", "cancelled:User"], _events);
+
+        Feed(_a, "OB LB", 10);
+        Assert.Equal(["started:ChargeBelowThreshold", "cancelled:User", "started:LowBatteryFlag"], _events);
+        Assert.Equal([_a.Id], _sut.Pending!.Upses);
+    }
+
+    [Fact]
+    public void A_lost_ups_comes_back_and_cancels_as_server_reachable()
+    {
+        _settings.ServerLostSeconds = 60;
+        Feed(_a, "OB", 80);
+        Feed(_b, "OB", 80);
+        _sut.ReportConnectionLost(_a, ShutdownPolicyTests.Snap("OB", 80));
+        _time.Advance(TimeSpan.FromSeconds(60));
+        Assert.Empty(_events);  // B still carries it
+
+        Feed(_b, "OB", 20);
+        Assert.Equal(["started:ServerLost"], _events);
+        Feed(_a, "OB", 79);
+        Assert.Equal(["started:ServerLost", "cancelled:ServerReachable"], _events);
+    }
+
+    [Fact]
+    public void A_settings_change_gives_every_ups_a_new_grace_period()
+    {
+        Feed(_a, "OB", 20);
+        Feed(_b, "OL", 100);
+        _sut.SetUpses([_a, _b]);  // monitors restart
+        Feed(_a, "OB", 20);       // A answers first
+        _time.Advance(TimeSpan.FromSeconds(5));
+        Feed(_b, "OL", 100);
+        _time.Advance(TimeSpan.FromMinutes(5));
+
+        Assert.Empty(_events);
+    }
+}

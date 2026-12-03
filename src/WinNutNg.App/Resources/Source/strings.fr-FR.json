@@ -376,5 +376,11 @@
   "Validate_EmailTo": "Indiquez des adresses de destinataires valides pour l’action « {0} ».",
   "Validate_EmailPassword": "Indiquez le mot de passe de l’action « {0} », ou laissez le nom d’utilisateur vide.",
   "Power_Defaults_Help": "Voici les limites par défaut pour chaque onduleur qui alimente cet ordinateur. Un onduleur peut avoir les siennes dans la page Onduleurs.",
-  "Limits_Own": "Utiliser ses propres limites au lieu de celles par défaut de la page Arrêt"
+  "Limits_Own": "Utiliser ses propres limites au lieu de celles par défaut de la page Arrêt",
+  "Section_Redundancy": "Plusieurs onduleurs",
+  "Power_Redundancy": "Arrêter quand",
+  "Redundancy_Any": "un onduleur atteint ses limites",
+  "Redundancy_All": "plus aucun onduleur ne peut alimenter cet ordinateur",
+  "Power_Redundancy_Help": "Ne compte que si plusieurs onduleurs alimentent cet ordinateur. Pour un ordinateur à alimentations redondantes sur des onduleurs distincts, choisissez la seconde option : il ne s’arrête alors qu’une fois qu’un onduleur a atteint ses limites et qu’aucun des autres ne peut plus l’alimenter. Un onduleur injoignable ne retient plus l’arrêt après 30 secondes, et un FSD ne compte que pour son propre onduleur.",
+  "Reason_AllDown": "Aucun des onduleurs qui alimentent cet ordinateur ne peut plus l’alimenter : {0}."
 }

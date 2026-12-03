@@ -174,6 +174,9 @@ public sealed class PowerSettings
     /// <summary>Go through the whole sequence but only log the action. For testing a configuration safely.</summary>
     public bool TestMode { get; set; }
 
+    /// <summary>With several UPSes powering this computer: shut down when any of them triggers, or only when all are down.</summary>
+    public PowerRedundancy Redundancy { get; set; }
+
     /// <summary>
     /// The default limits, for every UPS without <see cref="UpsProfile.Limits"/> of its own. They stay flat in this class
     /// so that a settings file from beta.2 and older keeps its meaning both ways.
@@ -210,6 +213,18 @@ public sealed class PowerSettings
         ArgumentNullException.ThrowIfNull(profile);
         return profile.Limits ?? Defaults;
     }
+}
+
+/// <summary>How the UPSes that power this computer combine. See <see cref="Shutdown.ShutdownCoordinator"/>.</summary>
+public enum PowerRedundancy
+{
+    /// <summary>Any UPS that triggers starts a shutdown.</summary>
+    Any,
+
+    /// <summary>
+    /// Redundant power supplies: shut down only when at least one UPS has triggered and none can still carry the computer.
+    /// </summary>
+    All,
 }
 
 /// <summary>When a UPS that powers this computer should start a shutdown. See <see cref="Shutdown.ShutdownPolicy"/>.</summary>

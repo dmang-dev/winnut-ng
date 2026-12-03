@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using WinNutNg.Core.Monitoring;
@@ -12,10 +13,18 @@ public sealed record PendingShutdown(
     ShutdownTrigger Trigger,
     DateTimeOffset StartedAt,
     DateTimeOffset Deadline,
-    bool CanExtend)
+    bool CanExtend,
+    IReadOnlyList<Guid>? ProfileIds = null)
 {
     /// <summary>Whether the user may call this countdown off (see <see cref="ShutdownPolicy.CanBeCancelledByUser"/>).</summary>
     public bool CanCancel => ShutdownPolicy.CanBeCancelledByUser(Trigger);
+
+    /// <summary>
+    /// Every UPS behind the countdown: in <see cref="PowerRedundancy.All"/> mode, all that are down; otherwise the one
+    /// in <see cref="ProfileId"/>.
+    /// </summary>
+    [JsonIgnore]
+    public IReadOnlyList<Guid> Upses => ProfileIds is { Count: > 0 } ids ? ids : [ProfileId];
 }
 
 public enum ShutdownCancelReason
@@ -40,8 +49,17 @@ public sealed record ShutdownCancellation(PendingShutdown Pending, ShutdownCance
 /// countdown. Raises <see cref="ExecuteRequested"/> exactly once per triggered shutdown. Thread-safe.
 /// </summary>
 /// <remarks>
+/// <para>
 /// After the user cancels a countdown, the limits they set themselves no longer trigger for that UPS until it is back
 /// on mains. FSD and the UPS's low-battery flag still do.
+/// </para>
+/// <para>
+/// In <see cref="PowerRedundancy.All"/> mode each UPS is <em>down</em> once it triggers, and stays down until
+/// <see cref="ShutdownPolicy.ShouldCancel"/> says it recovered (or, for <see cref="ShutdownTrigger.ServerLost"/>, until
+/// it answers); <em>healthy</em> while it has fresh data and isn't down; and <em>unknown</em> otherwise. A countdown
+/// starts when at least one UPS is down (and not cancelled by the user), none is healthy, and none became unknown less
+/// than <see cref="UnknownGrace"/> ago. It is cancelled as soon as one is healthy. An FSD counts only for its own UPS.
+/// </para>
 /// </remarks>
 public sealed partial class ShutdownCoordinator : IDisposable
 {
@@ -52,8 +70,17 @@ public sealed partial class ShutdownCoordinator : IDisposable
     private readonly HashSet<Guid> _cancelledByUser = [];
     private readonly Dictionary<Guid, ITimer> _lostTimers = [];
     private ITimer? _timer;
+    private readonly Dictionary<Guid, UpsTrack> _tracks = [];
+    private ITimer? _graceTimer;
     private PendingShutdown? _pending;
     private bool _executed;
+
+    /// <summary>
+    /// In <see cref="PowerRedundancy.All"/> mode, how long a UPS that has just become unknown (not connected yet after a
+    /// start or a settings change, or just lost) still holds a shutdown back, so a healthy UPS that is a little slower to
+    /// answer than a low one doesn't count as gone.
+    /// </summary>
+    public static readonly TimeSpan UnknownGrace = TimeSpan.FromSeconds(30);
 
     public ShutdownCoordinator(Func<PowerSettings> settings, TimeProvider? timeProvider = null, ILogger? logger = null)
     {
@@ -104,6 +131,12 @@ public sealed partial class ShutdownCoordinator : IDisposable
 
         var settings = _settings();
         var limits = settings.LimitsFor(profile);
+        if (settings.Redundancy == PowerRedundancy.All)
+        {
+            EvaluateAll(profile, snapshot, settings, limits);
+            return;
+        }
+
         PendingShutdown? started = null;
         PendingShutdown? upgraded = null;
         ShutdownCancellation? cancelled = null;
@@ -178,15 +211,53 @@ public sealed partial class ShutdownCoordinator : IDisposable
     public void ReportConnectionLost(UpsProfile profile, UpsSnapshot? lastSnapshot)
     {
         ArgumentNullException.ThrowIfNull(profile);
-        if (!profile.PowersThisComputer || lastSnapshot is null)
+        if (!profile.PowersThisComputer)
         {
             return;
         }
 
-        var limits = _settings().LimitsFor(profile);
+        var settings = _settings();
+        var limits = settings.LimitsFor(profile);
+        Outcome outcome = default;
         lock (_sync)
         {
-            ArmServerLostLocked(profile, lastSnapshot, limits);
+            if (lastSnapshot is not null)
+            {
+                ArmServerLostLocked(profile, lastSnapshot, limits);
+            }
+
+            if (settings.Redundancy == PowerRedundancy.All)
+            {
+                TrackLocked(profile).MakeUnknown(_time.GetUtcNow());
+                outcome = DecideAllLocked(settings, ShutdownCancelReason.PowerRestored);
+            }
+        }
+
+        Publish(outcome);
+    }
+
+    /// <summary>
+    /// The UPSes to watch, at start and after every settings change. In <see cref="PowerRedundancy.All"/> mode, each one
+    /// that powers this computer is unknown until it reports, and holds a shutdown back for <see cref="UnknownGrace"/>.
+    /// </summary>
+    public void SetUpses(IEnumerable<UpsProfile> profiles)
+    {
+        ArgumentNullException.ThrowIfNull(profiles);
+        var now = _time.GetUtcNow();
+        lock (_sync)
+        {
+            var powering = profiles.Where(p => p.PowersThisComputer).ToList();
+            foreach (var id in _tracks.Keys.Except(powering.Select(p => p.Id)).ToList())
+            {
+                _tracks.Remove(id);
+            }
+
+            foreach (var profile in powering)
+            {
+                var track = TrackLocked(profile);
+                track.Profile = profile;
+                track.Restart(now);
+            }
         }
     }
 
@@ -196,6 +267,10 @@ public sealed partial class ShutdownCoordinator : IDisposable
         lock (_sync)
         {
             DisarmServerLostLocked(profileId);
+            if (_tracks.TryGetValue(profileId, out var track))
+            {
+                track.MakeUnknown(_time.GetUtcNow());
+            }
         }
     }
 
@@ -236,7 +311,15 @@ public sealed partial class ShutdownCoordinator : IDisposable
             }
 
             ClearPendingLocked();
-            _cancelledByUser.Add(pending.ProfileId);
+            foreach (var id in pending.Upses)
+            {
+                _cancelledByUser.Add(id);
+                if (_tracks.TryGetValue(id, out var track) && track.Down is { } down && ShutdownPolicy.CanBeCancelledByUser(down))
+                {
+                    track.Suppressed = true;
+                }
+            }
+
             cancelled = new ShutdownCancellation(pending, ShutdownCancelReason.User);
         }
 
@@ -248,20 +331,228 @@ public sealed partial class ShutdownCoordinator : IDisposable
     /// <summary>Skips the rest of the countdown.</summary>
     public void ExecuteNow() => OnDeadline();
 
+    private void EvaluateAll(UpsProfile profile, UpsSnapshot snapshot, PowerSettings settings, ShutdownLimits limits)
+    {
+        Outcome outcome;
+        lock (_sync)
+        {
+            var track = TrackLocked(profile);
+            track.Profile = profile;
+            var reason = ShutdownCancelReason.PowerRestored;
+            if (snapshot.IsStale)
+            {
+                ArmServerLostLocked(profile, snapshot, limits);
+                track.MakeUnknown(_time.GetUtcNow());
+            }
+            else
+            {
+                DisarmServerLostLocked(profile.Id);
+                track.Fresh = true;
+                if (snapshot.IsOnline && !snapshot.IsOnBattery)
+                {
+                    _cancelledByUser.Remove(profile.Id);
+                }
+
+                // A UPS stays down until it has recovered for good, so a runtime reading that rises and falls around a
+                // limit can't stop and start the countdown.
+                if (track.Down == ShutdownTrigger.ServerLost)
+                {
+                    track.Recover();
+                    reason = ShutdownCancelReason.ServerReachable;
+                }
+                else if (track.Down is { } down && ShutdownPolicy.ShouldCancel(snapshot, down))
+                {
+                    track.Recover();
+                }
+
+                if (ShutdownPolicy.Evaluate(snapshot, limits) is var trigger and not ShutdownTrigger.None)
+                {
+                    track.MarkDown(trigger, IsSuppressedLocked(profile.Id, trigger));
+                }
+            }
+
+            outcome = DecideAllLocked(settings, reason);
+        }
+
+        Publish(outcome);
+    }
+
+    /// <summary>Starts, upgrades or cancels the countdown from the state of every UPS (all mode).</summary>
+    private Outcome DecideAllLocked(PowerSettings settings, ShutdownCancelReason reason)
+    {
+        var now = _time.GetUtcNow();
+        var healthy = _tracks.Values.Any(t => t.Fresh && t.Down is null);
+        var active = _tracks.Values.Where(t => t.Down is not null && !t.Suppressed).ToList();
+        var strongest = active.FirstOrDefault(t => !ShutdownPolicy.CanBeCancelledByUser(t.Down!.Value)) ?? active.FirstOrDefault();
+
+        if (_pending is { } pending)
+        {
+            if (healthy)
+            {
+                ClearPendingLocked();
+                return new Outcome(Cancelled: new ShutdownCancellation(pending, reason));
+            }
+
+            if (pending.CanCancel && !_executed && strongest?.Down is { } stronger && !ShutdownPolicy.CanBeCancelledByUser(stronger))
+            {
+                // FSD or low battery arrived on one of them during a countdown the user could cancel.
+                var profiles = active.Select(t => t.Profile).ToList();
+                _pending = pending with
+                {
+                    ProfileId = strongest.Profile.Id,
+                    UpsTitle = JoinTitles(profiles),
+                    Trigger = stronger,
+                    ProfileIds = [.. profiles.Select(p => p.Id)],
+                };
+                return new Outcome(Upgraded: _pending);
+            }
+
+            return default;
+        }
+
+        if (strongest is null || healthy)
+        {
+            return default;
+        }
+
+        // A UPS that has only just become unknown may be a healthy one that is a little slower to answer.
+        var waitUntil = _tracks.Values
+            .Where(t => !t.Fresh && t.Down is null && t.UnknownSince + UnknownGrace > now)
+            .Select(t => (DateTimeOffset?)(t.UnknownSince + UnknownGrace))
+            .Max();
+        if (waitUntil is { } until)
+        {
+            _graceTimer?.Dispose();
+            _graceTimer = _time.CreateTimer(_ => OnGraceOver(), null, until - now, Timeout.InfiniteTimeSpan);
+            return default;
+        }
+
+        return new Outcome(Started: StartLocked(strongest.Profile, strongest.Down!.Value, settings, [.. active.Select(t => t.Profile)]));
+    }
+
+    private void OnGraceOver()
+    {
+        Outcome outcome = default;
+        lock (_sync)
+        {
+            var settings = _settings();
+            if (settings.Redundancy == PowerRedundancy.All)
+            {
+                outcome = DecideAllLocked(settings, ShutdownCancelReason.PowerRestored);
+            }
+        }
+
+        Publish(outcome);
+    }
+
+    private UpsTrack TrackLocked(UpsProfile profile)
+    {
+        if (!_tracks.TryGetValue(profile.Id, out var track))
+        {
+            _tracks[profile.Id] = track = new UpsTrack(profile);
+        }
+
+        return track;
+    }
+
+    private static string JoinTitles(IEnumerable<UpsProfile> profiles) => string.Join(", ", profiles.Select(p => p.Title));
+
+    /// <summary>Raises the events for a decision made under the lock, after it is released.</summary>
+    private void Publish(Outcome outcome)
+    {
+        if (outcome.Cancelled is { } cancelled)
+        {
+            LogCancelled(cancelled.Pending.UpsTitle, cancelled.Reason);
+            CountdownCancelled?.Invoke(this, cancelled);
+        }
+
+        if (outcome.Upgraded is { } upgraded)
+        {
+            LogUpgraded(upgraded.UpsTitle, upgraded.Trigger);
+            CountdownChanged?.Invoke(this, upgraded);
+        }
+
+        if (outcome.Started is { } started)
+        {
+            Announce(started);
+        }
+    }
+
+    private readonly record struct Outcome(
+        PendingShutdown? Started = null,
+        PendingShutdown? Upgraded = null,
+        ShutdownCancellation? Cancelled = null);
+
+    /// <summary>What all mode knows about one UPS that powers this computer.</summary>
+    private sealed class UpsTrack(UpsProfile profile)
+    {
+        public UpsProfile Profile { get; set; } = profile;
+
+        /// <summary>It has reported data that isn't stale since it last became unknown.</summary>
+        public bool Fresh { get; set; }
+
+        public DateTimeOffset UnknownSince { get; private set; } = DateTimeOffset.MinValue;
+
+        /// <summary>The trigger that put it down; null while it is healthy or unknown.</summary>
+        public ShutdownTrigger? Down { get; private set; }
+
+        /// <summary>Down, but only by limits the user cancelled: it neither starts nor holds back a shutdown.</summary>
+        public bool Suppressed { get; set; }
+
+        /// <summary>Its monitor is starting again: unknown, with a fresh grace period, whatever it was before.</summary>
+        public void Restart(DateTimeOffset now)
+        {
+            Fresh = false;
+            UnknownSince = now;
+        }
+
+        public void MakeUnknown(DateTimeOffset now)
+        {
+            if (Fresh || UnknownSince == DateTimeOffset.MinValue)
+            {
+                UnknownSince = now;
+            }
+
+            Fresh = false;
+        }
+
+        /// <summary>Marks it down, keeping the stronger of the old and new trigger.</summary>
+        public void MarkDown(ShutdownTrigger trigger, bool suppressed)
+        {
+            if (Down is not { } current || (ShutdownPolicy.CanBeCancelledByUser(current) && !ShutdownPolicy.CanBeCancelledByUser(trigger)))
+            {
+                Down = trigger;
+                Suppressed = suppressed;
+            }
+            else if (Suppressed && !suppressed)
+            {
+                Suppressed = false;
+            }
+        }
+
+        public void Recover()
+        {
+            Down = null;
+            Suppressed = false;
+        }
+    }
+
     private bool IsSuppressedLocked(Guid profileId, ShutdownTrigger trigger) =>
         _cancelledByUser.Contains(profileId) && ShutdownPolicy.CanBeCancelledByUser(trigger);
 
-    private PendingShutdown StartLocked(UpsProfile profile, ShutdownTrigger trigger, PowerSettings settings)
+    private PendingShutdown StartLocked(UpsProfile profile, ShutdownTrigger trigger, PowerSettings settings,
+        IReadOnlyList<UpsProfile>? all = null)
     {
         var now = _time.GetUtcNow();
         var delay = settings.Immediate ? TimeSpan.Zero : TimeSpan.FromSeconds(settings.CountdownSeconds);
         _pending = new PendingShutdown(
             profile.Id,
-            profile.Title,
+            all is null ? profile.Title : JoinTitles(all),
             trigger,
             now,
             now + delay,
-            CanExtend: !settings.Immediate && settings.AllowExtension && settings.ExtensionSeconds > 0);
+            CanExtend: !settings.Immediate && settings.AllowExtension && settings.ExtensionSeconds > 0,
+            all is null ? null : [.. all.Select(p => p.Id)]);
         _executed = false;
         return _pending;
     }
@@ -313,6 +604,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
     private void OnServerLost(UpsProfile profile)
     {
         PendingShutdown? started = null;
+        Outcome outcome = default;
         lock (_sync)
         {
             if (!_lostTimers.Remove(profile.Id, out var timer))
@@ -321,9 +613,16 @@ public sealed partial class ShutdownCoordinator : IDisposable
             }
 
             timer.Dispose();
-            if (_pending is null && !IsSuppressedLocked(profile.Id, ShutdownTrigger.ServerLost))
+            var settings = _settings();
+            if (settings.Redundancy == PowerRedundancy.All)
             {
-                started = StartLocked(profile, ShutdownTrigger.ServerLost, _settings());
+                var track = TrackLocked(profile);
+                track.MarkDown(ShutdownTrigger.ServerLost, IsSuppressedLocked(profile.Id, ShutdownTrigger.ServerLost));
+                outcome = DecideAllLocked(settings, ShutdownCancelReason.PowerRestored);
+            }
+            else if (_pending is null && !IsSuppressedLocked(profile.Id, ShutdownTrigger.ServerLost))
+            {
+                started = StartLocked(profile, ShutdownTrigger.ServerLost, settings);
             }
         }
 
@@ -331,6 +630,8 @@ public sealed partial class ShutdownCoordinator : IDisposable
         {
             Announce(started);
         }
+
+        Publish(outcome);
     }
 
     private void OnDeadline()
@@ -359,6 +660,8 @@ public sealed partial class ShutdownCoordinator : IDisposable
         {
             _timer?.Dispose();
             _timer = null;
+            _graceTimer?.Dispose();
+            _graceTimer = null;
             foreach (var timer in _lostTimers.Values)
             {
                 timer.Dispose();

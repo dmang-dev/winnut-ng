@@ -778,6 +778,12 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Power_OnBatteryLimit" xml:space="preserve">
     <value>ДБЖ працює від батареї щонайменше</value>
   </data>
+  <data name="Power_Redundancy" xml:space="preserve">
+    <value>Вимикати, коли</value>
+  </data>
+  <data name="Power_Redundancy_Help" xml:space="preserve">
+    <value>Важливо, лише якщо цей комп’ютер живлять кілька ДБЖ. Для комп’ютера з резервованими блоками живлення на різних ДБЖ виберіть другий варіант: тоді він вимикається, лише коли один ДБЖ досяг своїх порогів, а жоден з інших уже не може його живити. Недоступний ДБЖ перестає утримувати вимкнення через 30 секунд, а FSD враховується лише для свого ДБЖ.</value>
+  </data>
   <data name="Power_RespectFsd" xml:space="preserve">
     <value>Сервер NUT наказує примусове вимкнення (FSD)</value>
   </data>
@@ -808,6 +814,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Power_When_Help" xml:space="preserve">
     <value>Поки ДБЖ, що живить цей комп’ютер, працює від батареї, діяти, якщо виконується будь-яка з умов:</value>
   </data>
+  <data name="Reason_AllDown" xml:space="preserve">
+    <value>Жоден із ДБЖ, що живлять цей комп’ютер, більше не може його живити: {0}.</value>
+  </data>
   <data name="Reason_Charge" xml:space="preserve">
     <value>{0} працює від батареї, заряд {1} % не вищий за ваш поріг {2} %.</value>
   </data>
@@ -825,6 +834,12 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   </data>
   <data name="Reason_TimeOnBattery" xml:space="preserve">
     <value>{0} працює від батареї вже {1} — це ваш поріг. Заряд: {2} %.</value>
+  </data>
+  <data name="Redundancy_All" xml:space="preserve">
+    <value>жоден ДБЖ більше не може його живити</value>
+  </data>
+  <data name="Redundancy_Any" xml:space="preserve">
+    <value>будь-який ДБЖ досягає своїх порогів</value>
   </data>
   <data name="Registration_No" xml:space="preserve">
     <value>Ні</value>
@@ -861,6 +876,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   </data>
   <data name="Section_Program" xml:space="preserve">
     <value>Програма</value>
+  </data>
+  <data name="Section_Redundancy" xml:space="preserve">
+    <value>Кілька ДБЖ</value>
   </data>
   <data name="Section_ServerLost" xml:space="preserve">
     <value>Якщо сервер недоступний</value>

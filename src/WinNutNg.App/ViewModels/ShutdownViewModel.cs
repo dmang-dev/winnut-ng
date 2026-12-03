@@ -148,6 +148,11 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
         var limits = ups is null ? _settings.Defaults : _settings.LimitsFor(ups.Profile);
         var charge = ups?.ChargeText ?? "—";
         var runtime = ups?.Snapshot?.BatteryRuntime is { } r ? UpsViewModel.FormatDuration(r) : "—";
+        if (Pending.Upses.Count > 1)
+        {
+            return Loc.Format("Reason_AllDown", Pending.UpsTitle);
+        }
+
         return Pending.Trigger switch
         {
             ShutdownTrigger.ForcedShutdown => Loc.Format("Reason_Fsd", Pending.UpsTitle),
