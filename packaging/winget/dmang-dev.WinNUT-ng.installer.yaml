@@ -1,0 +1,27 @@
+# Created with tools/make_winget.py from packaging/winget. Template values are in {{double braces}}.
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.12.0.schema.json
+
+PackageIdentifier: dmang-dev.WinNUT-ng
+PackageVersion: {{Version}}
+InstallerType: wix
+Scope: machine
+InstallModes:
+  - interactive
+  - silent
+  - silentWithProgress
+UpgradeBehavior: install
+ReleaseDate: {{ReleaseDate}}
+AppsAndFeaturesEntries:
+  - DisplayName: WinNUT-ng
+    Publisher: {{Manufacturer}}
+    DisplayVersion: {{MsiVersion}}
+    UpgradeCode: '{{{UpgradeCode}}}'
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/dmang-dev/winnut-ng/releases/download/v{{Version}}/WinNUT-ng-{{Version}}-x64.msi
+    InstallerSha256: {{Sha256X64}}
+  - Architecture: arm64
+    InstallerUrl: https://github.com/dmang-dev/winnut-ng/releases/download/v{{Version}}/WinNUT-ng-{{Version}}-arm64.msi
+    InstallerSha256: {{Sha256Arm64}}
+ManifestType: installer
+ManifestVersion: 1.12.0

@@ -70,5 +70,5 @@ The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
 
 ## Distribution
 
-- Publish a WinGet package with a manifest submitted from CI; `winget install` still delivers WinNUT 2.0.
+- Publish a WinGet package; `winget install` still delivers WinNUT 2.0. The manifests are ready (`packaging/winget`, filled in by `tools/make_winget.py`), but winget-pkgs is slow to accept a project only months old, so submit them with 3.0.0 or later, once the project has been around a while.
 - Once in beta, ask the authors of popular install guides (Synoforum, Unraid) to mention WinNUT-ng.

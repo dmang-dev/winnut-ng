@@ -247,6 +247,7 @@ $env:WINNUTNG_HOME = "$env:TEMP\winnut-ng-test"; dotnet run --project src/WinNut
 | `tools/FakeUpsd` | The simulated `upsd` described above |
 | `tools/make_icon.py` | Draws the app icon (`src/WinNutNg.App/Assets/WinNutNg.ico` and `docs/icon.png`); needs Pillow |
 | `installer/` | WiX v5 MSI project |
+| `packaging/winget/` | WinGet manifest templates; `python tools/make_winget.py <version>` fills them in from a published release and validates them |
 
 ## Translations
 

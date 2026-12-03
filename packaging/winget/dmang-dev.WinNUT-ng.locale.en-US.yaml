@@ -1,0 +1,31 @@
+# Created with tools/make_winget.py from packaging/winget. Template values are in {{double braces}}.
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.12.0.schema.json
+
+PackageIdentifier: dmang-dev.WinNUT-ng
+PackageVersion: {{Version}}
+PackageLocale: en-US
+Publisher: {{Manufacturer}}
+PublisherUrl: https://github.com/dmang-dev
+PublisherSupportUrl: https://github.com/dmang-dev/winnut-ng/issues
+PackageName: WinNUT-ng
+PackageUrl: https://github.com/dmang-dev/winnut-ng
+License: GPL-3.0-or-later
+LicenseUrl: https://github.com/dmang-dev/winnut-ng/blob/v{{Version}}/LICENSE.txt
+Copyright: {{Copyright}}
+ShortDescription: A Windows client for Network UPS Tools (NUT) that shuts the computer down safely before the UPS battery runs out.
+Description: |-
+  WinNUT-ng watches one or more UPSes through a NUT server (upsd), shows their state, and shuts this computer down safely before the battery runs out.
+  It is an independent rewrite of WinNUT-Client in C# on .NET 10, with STARTTLS, per-UPS shutdown limits, support for redundant power supplies, event actions (programs, webhooks, email), an outage history and an optional Windows service.
+  To install the Windows service as well, add: --custom "SERVICE=1"
+Moniker: winnut-ng
+Tags:
+  - nut
+  - network-ups-tools
+  - ups
+  - upsmon
+  - shutdown
+  - power
+  - battery
+ReleaseNotesUrl: https://github.com/dmang-dev/winnut-ng/releases/tag/v{{Version}}
+ManifestType: defaultLocale
+ManifestVersion: 1.12.0
