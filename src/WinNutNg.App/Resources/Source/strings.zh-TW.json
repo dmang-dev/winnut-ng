@@ -250,6 +250,7 @@
   "Service_NeedsAdmin": "變更服務設定需要系統管理員權限。",
   "Service_RequestFailed": "WinNUT-ng 服務無法完成此操作：{0}",
   "Event_ShutdownCancelledServiceStopped": "與負責倒數的 WinNUT-ng 服務失去連線。請檢查服務是否正在執行。",
+  "Event_ShutdownEndedOnWake": "電腦已喚醒。已執行完的倒數已結束；如果 UPS 仍需要關機，將開始新的倒數。",
   "Action_History": "停電紀錄",
   "History_Title": "停電紀錄",
   "History_Export_Tip": "將顯示的停電紀錄儲存為 CSV 檔案",

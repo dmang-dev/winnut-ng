@@ -371,6 +371,9 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
     <value>Lost the connection to the WinNUT-ng service, which runs the countdown. Check that the service is running.</value>
   </data>
+  <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
+    <value>The computer woke up. The countdown that already ran is over; if a UPS still calls for a shutdown, a new one starts.</value>
+  </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Shutdown condition reached; countdown started.</value>
   </data>

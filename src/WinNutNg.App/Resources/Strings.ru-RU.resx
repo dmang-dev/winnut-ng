@@ -371,6 +371,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
     <value>Потеряно соединение со службой WinNUT-ng, которая ведёт обратный отсчёт. Проверьте, что служба работает.</value>
   </data>
+  <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
+    <value>Компьютер вышел из сна. Уже завершившийся обратный отсчёт закрыт; если ИБП по-прежнему требует выключения, начнётся новый.</value>
+  </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Условие выключения выполнено, начат обратный отсчёт.</value>
   </data>

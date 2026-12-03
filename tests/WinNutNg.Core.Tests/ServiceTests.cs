@@ -156,6 +156,32 @@ public sealed class ServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Waking_on_battery_after_going_to_sleep_for_the_ups_goes_to_sleep_again()
+    {
+        var engine = new MonitoringEngine([Profile()], new PowerSettings { CountdownSeconds = 1, Action = PowerAction.Sleep },
+            options: EngineOptions());
+        _cleanup.Add(engine);
+        var started = 0;
+        var cancelled = new ConcurrentQueue<ShutdownCancellation>();
+        var events = new ConcurrentQueue<UpsEvent>();
+        engine.CountdownStarted += (_, _) => Interlocked.Increment(ref started);
+        engine.CountdownCancelled += (_, c) => cancelled.Enqueue(c);
+        engine.EventRaised += (_, e) => events.Enqueue(e);
+        engine.Start();
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
+        await Until(() => _executed.Count == 1, "going to sleep");
+
+        // Windows reports the sleep the engine asked for, then wakes the computer while the UPS is still low.
+        await engine.SuspendAsync();
+        engine.Resume();
+        await Until(() => _executed.Count == 2, "going to sleep again");
+
+        Assert.Equal(2, started);
+        Assert.Equal(ShutdownCancelReason.Resumed, Assert.Single(cancelled).Reason);
+        Assert.DoesNotContain(events, e => e.Kind == UpsEventKind.ShutdownCancelled); // it ran; nothing was cancelled
+    }
+
+    [Fact]
     public async Task Engine_apply_replaces_the_ups_list()
     {
         var engine = new MonitoringEngine([Profile()], new PowerSettings(), options: EngineOptions());

@@ -371,6 +371,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
     <value>与负责倒计时的 WinNUT-ng 服务失去连接。请检查服务是否正在运行。</value>
   </data>
+  <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
+    <value>计算机已唤醒。已执行完的倒计时已结束；如果 UPS 仍需要关机，将开始新的倒计时。</value>
+  </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>已达到关机条件，开始倒计时。</value>
   </data>

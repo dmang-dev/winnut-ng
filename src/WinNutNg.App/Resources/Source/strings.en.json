@@ -250,6 +250,7 @@
   "Service_NeedsAdmin": "Changing the service's settings needs administrator rights.",
   "Service_RequestFailed": "The WinNUT-ng service couldn't do that: {0}",
   "Event_ShutdownCancelledServiceStopped": "Lost the connection to the WinNUT-ng service, which runs the countdown. Check that the service is running.",
+  "Event_ShutdownEndedOnWake": "The computer woke up. The countdown that already ran is over; if a UPS still calls for a shutdown, a new one starts.",
   "Action_History": "Outage history",
   "History_Title": "Outage history",
   "History_Export_Tip": "Save the outages shown as a CSV file",

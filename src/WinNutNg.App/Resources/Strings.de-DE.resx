@@ -371,6 +371,9 @@ WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokol
   <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
     <value>Die Verbindung zum WinNUT-ng-Dienst, der den Countdown ausführt, ist verloren. Prüfen Sie, ob der Dienst läuft.</value>
   </data>
+  <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
+    <value>Der Computer ist aufgewacht. Der bereits abgelaufene Countdown ist beendet; verlangt eine USV weiterhin ein Herunterfahren, beginnt ein neuer.</value>
+  </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Bedingung zum Herunterfahren erreicht; Countdown gestartet.</value>
   </data>

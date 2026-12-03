@@ -156,6 +156,67 @@ public class ShutdownCoordinatorTests
     }
 
     [Fact]
+    public void A_countdown_pauses_while_the_computer_sleeps()
+    {
+        Feed("OB", 20);
+        _time.Advance(TimeSpan.FromSeconds(10));
+        _sut.Suspend();
+        _time.Advance(TimeSpan.FromHours(2)); // Windows timers don't count sleep; the fake clock does
+        _sut.Resume();
+
+        Assert.Equal(["started:ChargeBelowThreshold", "changed"], _events);
+        Assert.Equal(_time.GetUtcNow() + TimeSpan.FromSeconds(20), _sut.Pending!.Deadline);
+        Assert.Equal(TimeSpan.FromSeconds(30), _sut.Pending.Deadline - _sut.Pending.StartedAt);
+        _time.Advance(TimeSpan.FromSeconds(19));
+        Assert.DoesNotContain("execute", _events);
+        _time.Advance(TimeSpan.FromSeconds(1));
+        Assert.Equal(["started:ChargeBelowThreshold", "changed", "execute"], _events);
+    }
+
+    [Fact]
+    public void Postponing_after_sleep_adds_to_the_time_that_was_left()
+    {
+        Feed("OB", 20);
+        _time.Advance(TimeSpan.FromSeconds(10));
+        _sut.Suspend();
+        _time.Advance(TimeSpan.FromHours(2));
+        _sut.Resume();
+
+        Assert.True(_sut.Extend());
+        _time.Advance(TimeSpan.FromSeconds(79));
+        Assert.DoesNotContain("execute", _events);
+        _time.Advance(TimeSpan.FromSeconds(1));
+        Assert.Contains("execute", _events);
+    }
+
+    [Fact]
+    public void Waking_after_the_power_action_lets_a_new_countdown_start()
+    {
+        // The action was Sleep or Hibernate (or a shutdown that failed), and the UPS is still low on waking.
+        Feed("OB", 20);
+        _time.Advance(TimeSpan.FromSeconds(30));
+        _sut.Suspend();
+        _time.Advance(TimeSpan.FromMinutes(10));
+        _sut.Resume();
+
+        Assert.Null(_sut.Pending);
+        Assert.False(_sut.HasExecuted);
+        Feed("OB", 15);
+        _time.Advance(TimeSpan.FromSeconds(30));
+        Assert.Equal(["started:ChargeBelowThreshold", "execute", "cancelled:Resumed", "started:ChargeBelowThreshold", "execute"], _events);
+    }
+
+    [Fact]
+    public void Resume_without_sleep_changes_nothing()
+    {
+        Feed("OB", 20);
+        _sut.Resume();
+        _time.Advance(TimeSpan.FromSeconds(30));
+
+        Assert.Equal(["started:ChargeBelowThreshold", "execute"], _events);
+    }
+
+    [Fact]
     public void Power_returning_cancels_the_countdown()
     {
         Feed("OB", 20);
@@ -414,6 +475,28 @@ public class AllModeCoordinatorTests
 
     private void Feed(UpsProfile ups, string status, double? charge = null, double? runtime = null) =>
         _sut.Evaluate(ups, ShutdownPolicyTests.Snap(status, charge, runtime));
+
+    [Fact]
+    public void Waking_on_battery_after_the_power_action_shuts_down_again_when_both_are_still_low()
+    {
+        Feed(_a, "OB", 20);
+        Feed(_b, "OB", 25);
+        _time.Advance(TimeSpan.FromSeconds(30));
+
+        // What the engine does around sleep: stop the monitors, and start them again on waking.
+        _sut.Suspend();
+        _sut.ReportMonitorStopped(_a.Id);
+        _sut.ReportMonitorStopped(_b.Id);
+        _time.Advance(TimeSpan.FromMinutes(10));
+        _sut.Resume();
+        _sut.ReportMonitorStarting(_a.Id);
+        _sut.ReportMonitorStarting(_b.Id);
+        Feed(_a, "OB", 15);
+        Feed(_b, "OB", 18);
+        _time.Advance(TimeSpan.FromSeconds(30));
+
+        Assert.Equal(["started:ChargeBelowThreshold", "execute", "cancelled:Resumed", "started:ChargeBelowThreshold", "execute"], _events);
+    }
 
     [Fact]
     public void One_low_while_the_other_is_on_mains_does_nothing()

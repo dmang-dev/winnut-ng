@@ -40,6 +40,12 @@ public enum ShutdownCancelReason
 
     /// <summary>The app lost its connection to the WinNUT-ng service, which runs the countdown.</summary>
     ServiceStopped,
+
+    /// <summary>
+    /// The computer woke up after the power action had run (sleep or hibernate, a shutdown that failed, or test mode).
+    /// That countdown is over, and the next readings decide afresh. Nothing was cancelled.
+    /// </summary>
+    Resumed,
 }
 
 public sealed record ShutdownCancellation(PendingShutdown Pending, ShutdownCancelReason Reason);
@@ -74,6 +80,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
     private ITimer? _graceTimer;
     private PendingShutdown? _pending;
     private bool _executed;
+    private DateTimeOffset? _asleepSince;
 
     /// <summary>
     /// In <see cref="PowerRedundancy.All"/> mode, how long a UPS that has just become unknown (not connected yet after a
@@ -358,6 +365,81 @@ public sealed partial class ShutdownCoordinator : IDisposable
     /// <summary>Skips the rest of the countdown.</summary>
     public void ExecuteNow() => OnDeadline();
 
+    /// <summary>
+    /// The computer is going to sleep. A countdown that hasn't run out pauses, as Windows timers do, so that its deadline
+    /// (what the countdown window shows, and what Postpone adds to) stays true.
+    /// </summary>
+    public void Suspend()
+    {
+        lock (_sync)
+        {
+            if (_asleepSince is not null)
+            {
+                return;
+            }
+
+            _asleepSince = _time.GetUtcNow();
+            _timer?.Dispose();
+            _timer = null;
+        }
+    }
+
+    /// <summary>
+    /// The computer woke up. A paused countdown goes on with the time it had left. One whose power action already ran
+    /// (sleep or hibernate, a shutdown that failed, or test mode) is over, with <see cref="ShutdownCancelReason.Resumed"/>:
+    /// the next readings decide afresh, so a computer woken while the UPS is still low is protected again.
+    /// </summary>
+    public void Resume()
+    {
+        PendingShutdown? changed = null;
+        ShutdownCancellation? ended = null;
+        lock (_sync)
+        {
+            if (_asleepSince is not { } since)
+            {
+                return;
+            }
+
+            _asleepSince = null;
+            if (_pending is not { } pending)
+            {
+                return;
+            }
+
+            if (_executed)
+            {
+                ClearPendingLocked();
+                ended = new ShutdownCancellation(pending, ShutdownCancelReason.Resumed);
+            }
+            else
+            {
+                // A countdown that started while the computer was already on its way to sleep has lost no time.
+                var now = _time.GetUtcNow();
+                var slept = now - (pending.StartedAt > since ? pending.StartedAt : since);
+                if (slept < TimeSpan.Zero)
+                {
+                    slept = TimeSpan.Zero;
+                }
+
+                _pending = changed = pending with { StartedAt = pending.StartedAt + slept, Deadline = pending.Deadline + slept };
+                var due = changed.Deadline - now;
+                _timer?.Dispose();
+                _timer = _time.CreateTimer(_ => OnDeadline(), null, due > TimeSpan.Zero ? due : TimeSpan.Zero, Timeout.InfiniteTimeSpan);
+            }
+        }
+
+        if (changed is not null)
+        {
+            CountdownChanged?.Invoke(this, changed);
+        }
+
+        if (ended is not null)
+        {
+            LogCancelled(ended.Pending.UpsTitle, ended.Reason);
+            CountdownCancelled?.Invoke(this, ended);
+        }
+    }
+
     private void EvaluateAll(UpsProfile profile, UpsSnapshot snapshot, PowerSettings settings, ShutdownLimits limits,
         Action? beforeAnnounce)
     {
@@ -611,10 +693,11 @@ public sealed partial class ShutdownCoordinator : IDisposable
         LogStarted(started.UpsTitle, started.Trigger, (started.Deadline - started.StartedAt).TotalSeconds);
         CountdownStarted?.Invoke(this, started);
 
-        // Arm the timer only after listeners know about the countdown, so they never see "execute" first.
+        // Arm the timer only after listeners know about the countdown, so they never see "execute" first. While the
+        // computer is going to sleep, Resume arms it.
         lock (_sync)
         {
-            if (ReferenceEquals(_pending, started) && !_executed)
+            if (ReferenceEquals(_pending, started) && !_executed && _asleepSince is null)
             {
                 var due = started.Deadline - _time.GetUtcNow();
                 _timer = _time.CreateTimer(_ => OnDeadline(), null, due > TimeSpan.Zero ? due : TimeSpan.Zero, Timeout.InfiniteTimeSpan);

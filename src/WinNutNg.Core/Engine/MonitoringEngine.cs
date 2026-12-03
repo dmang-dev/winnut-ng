@@ -99,6 +99,11 @@ public sealed partial class MonitoringEngine : IUpsEngine
         _coordinator.CountdownCancelled += (_, c) =>
         {
             CountdownCancelled?.Invoke(this, c);
+            if (c.Reason == ShutdownCancelReason.Resumed)
+            {
+                return; // The power action ran: "shutdown cancelled" actions and history don't apply.
+            }
+
             Raise(UpsEventKind.ShutdownCancelled, c.Pending.ProfileId, c.Pending.UpsTitle, Find(c.Pending.ProfileId)?.Latest,
                 c.Reason.ToString());
         };
@@ -197,6 +202,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
     {
         _suspended = true;
         LogSuspend(_log);
+        _coordinator.Suspend();
         await Task.WhenAll(Monitors().Select(m => m.StopAsync())).ConfigureAwait(false);
     }
 
@@ -209,6 +215,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
         _suspended = false;
         LogResume(_log);
+        _coordinator.Resume();
         Start();
     }
 

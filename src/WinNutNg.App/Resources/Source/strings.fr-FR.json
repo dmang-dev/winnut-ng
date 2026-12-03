@@ -250,6 +250,7 @@
   "Service_NeedsAdmin": "Modifier les paramètres du service nécessite les droits d'administrateur.",
   "Service_RequestFailed": "Le service WinNUT-ng n'a pas pu le faire : {0}",
   "Event_ShutdownCancelledServiceStopped": "Connexion perdue avec le service WinNUT-ng, qui gère le compte à rebours. Vérifiez que le service fonctionne.",
+  "Event_ShutdownEndedOnWake": "L'ordinateur s'est réveillé. Le compte à rebours déjà écoulé est terminé ; si un onduleur exige encore un arrêt, un nouveau commence.",
   "Action_History": "Historique des coupures",
   "History_Title": "Historique des coupures",
   "History_Export_Tip": "Enregistrer les coupures affichées dans un fichier CSV",

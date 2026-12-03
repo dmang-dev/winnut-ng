@@ -427,12 +427,16 @@ public sealed partial class AppController : IAsyncDisposable
             ShutdownCancelReason.User => "Event_ShutdownCancelledByUser",
             ShutdownCancelReason.ServerReachable => "Event_ShutdownCancelledServerBack",
             ShutdownCancelReason.ServiceStopped => "Event_ShutdownCancelledServiceStopped",
+            ShutdownCancelReason.Resumed => "Event_ShutdownEndedOnWake",
             _ => "Event_ShutdownCancelled",
         });
         var pending = cancellation.Pending;
-        Activity.Add(pending.UpsTitle, message, cancellation.Reason is ShutdownCancelReason.User or ShutdownCancelReason.ServiceStopped
-            ? Severity.Caution
-            : Severity.Success);
+        Activity.Add(pending.UpsTitle, message, cancellation.Reason switch
+        {
+            ShutdownCancelReason.User or ShutdownCancelReason.ServiceStopped => Severity.Caution,
+            ShutdownCancelReason.Resumed => Severity.Neutral,
+            _ => Severity.Success,
+        });
         Notify(pending.UpsTitle, message, important: false);
         _shutdownWindow?.ForceClose();
         _shutdownWindow = null;

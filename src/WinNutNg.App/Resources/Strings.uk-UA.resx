@@ -371,6 +371,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
     <value>Втрачено з'єднання зі службою WinNUT-ng, яка веде зворотний відлік. Перевірте, що служба працює.</value>
   </data>
+  <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
+    <value>Комп'ютер вийшов зі сну. Уже завершений зворотний відлік закрито; якщо ДБЖ і далі потребує вимкнення, почнеться новий.</value>
+  </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Умову вимкнення досягнуто; відлік розпочато.</value>
   </data>

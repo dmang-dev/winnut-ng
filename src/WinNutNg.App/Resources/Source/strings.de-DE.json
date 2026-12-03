@@ -250,6 +250,7 @@
   "Service_NeedsAdmin": "Zum Ändern der Diensteinstellungen sind Administratorrechte nötig.",
   "Service_RequestFailed": "Der WinNUT-ng-Dienst konnte das nicht ausführen: {0}",
   "Event_ShutdownCancelledServiceStopped": "Die Verbindung zum WinNUT-ng-Dienst, der den Countdown ausführt, ist verloren. Prüfen Sie, ob der Dienst läuft.",
+  "Event_ShutdownEndedOnWake": "Der Computer ist aufgewacht. Der bereits abgelaufene Countdown ist beendet; verlangt eine USV weiterhin ein Herunterfahren, beginnt ein neuer.",
   "Action_History": "Stromausfälle",
   "History_Title": "Stromausfälle",
   "History_Export_Tip": "Die angezeigten Ausfälle als CSV-Datei speichern",

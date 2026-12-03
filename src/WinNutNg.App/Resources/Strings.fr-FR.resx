@@ -371,6 +371,9 @@ WinNUT-ng continue de fonctionner et de surveiller. Les détails se trouvent dan
   <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
     <value>Connexion perdue avec le service WinNUT-ng, qui gère le compte à rebours. Vérifiez que le service fonctionne.</value>
   </data>
+  <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
+    <value>L'ordinateur s'est réveillé. Le compte à rebours déjà écoulé est terminé ; si un onduleur exige encore un arrêt, un nouveau commence.</value>
+  </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Condition d'arrêt atteinte ; compte à rebours lancé.</value>
   </data>

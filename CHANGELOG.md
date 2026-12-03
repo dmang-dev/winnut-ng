@@ -4,6 +4,13 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+- With **Sleep** or **Hibernate** as the action, a computer woken while the UPS was still low (or still on battery past your limits) was no longer protected: the countdown that had sent it to sleep counted as still running, so no new one could start until mains power returned. Waking now ends that countdown, and the next readings start a new one if it is still needed. The same goes for a shutdown that failed, or one test mode only pretended to do.
+- A countdown that was running when the computer went to sleep paused, as Windows timers do, but the countdown window counted on: after waking it showed 0:00 while time was still left, and **Postpone** could shut down at once. The countdown now pauses everywhere and goes on with the time it had left.
+
+### Changed
+- The service pipe protocol is now version 4, for the countdown that ends on waking. As before, the app and the service must be the same version; the MSI upgrades both.
+
 ## [3.0.0-rc.2] - 2026-12-03
 
 ### Changed
