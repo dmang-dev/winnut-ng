@@ -6,7 +6,7 @@ A Windows client for [Network UPS Tools](https://networkupstools.org/) (NUT). It
 
 WinNUT-ng is a rewrite of [WinNUT-Client](https://github.com/nutdotnet/WinNUT-Client) in C# on .NET 10 with a WPF Fluent interface. It keeps the 2.x features, can import 2.x settings, and adds the items listed below.
 
-> **Status:** 3.0.0-beta. It is tested against a simulated `upsd` (see [Trying it without a UPS](#trying-it-without-a-ups)) and a real UPS, in tray mode and as a Windows service. Before you rely on it, run it in test mode against your own NUT server.
+> **Status:** 3.0.0 release candidate. It is tested against a simulated `upsd` (see [Trying it without a UPS](#trying-it-without-a-ups)) and a real UPS, in tray mode and as a Windows service. Before you rely on it, run it in test mode against your own NUT server.
 
 What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes next is in [ROADMAP.md](ROADMAP.md).
 

@@ -4,6 +4,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.0.0-rc.1] - 2026-12-03
+
 ### Added
 - Shutdown limits per UPS. The limits on the Shutdown page are now the defaults, and a UPS that powers this computer can have its own on the UPSes page: charge, runtime, time on battery, the low-battery flag, FSD, estimated values and the server-lost fail-safe. Settings files from earlier versions keep their limits as the defaults.
 - Redundant power supplies (upstream #90). **Shutdown → Several UPSes** can shut down only when no UPS that powers this computer can carry it any longer: at least one has reached its limits and the others have too, or can't be reached for 30 seconds. An FSD then counts only for its own UPS. The countdown names every UPS that is down, and is cancelled as soon as one can carry the computer again. The default stays: any UPS that reaches its limits starts a shutdown.
@@ -131,7 +133,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-beta.2...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.1...HEAD
+[3.0.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-beta.2...v3.0.0-rc.1
 [3.0.0-beta.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-beta.1...v3.0.0-beta.2
 [3.0.0-beta.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.4...v3.0.0-beta.1
 [3.0.0-alpha.4]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-alpha.3...v3.0.0-alpha.4

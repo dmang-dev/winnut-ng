@@ -8,7 +8,8 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0-alpha.4 | Harden the NUT client | Released |
 | 3.0.0-beta.1 | Windows service mode | Released |
 | 3.0.0-beta.2 | Event actions and outage history | Released |
-| 3.0.0 | Per-UPS power policy | Built, to be released as 3.0.0-rc.1 |
+| 3.0.0-rc.1 | Per-UPS power policy | Released |
+| 3.0.0 | Fixes only, after rc.1 | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
 
@@ -49,7 +50,7 @@ Design (agreed): [docs/design-beta.2.md](docs/design-beta.2.md).
 - **Event actions** (upstream #92, #68, discussion #236): run a program or script, call a webhook, or send an email on online, on battery, low battery, FSD, connection lost or restored, and shutdown starting. Each action can have a delay and can be cancelled if the condition clears. Actions honour test mode. A pre-shutdown command runs before the shutdown.
 - **Outage history** (upstream #245): start, end, duration, lowest charge and runtime, and whether a shutdown happened, with CSV export. A chart can follow later.
 
-## 3.0.0: per-UPS power policy
+## 3.0.0-rc.1: per-UPS power policy (released)
 
 The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
 
