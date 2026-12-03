@@ -139,6 +139,7 @@ The app only ever sees secrets masked as `(stored)`, so it can't export them its
 - The monitor then skips the login and keeps monitoring, with the warning: "The password for this UPS was saved by another Windows user or computer and can't be read here. Enter it again in Settings."
 - On the UPSes page, the password box is empty instead of showing as stored, with the same warning under it. Saving with a new password replaces it.
 - Webhook and email actions already report this when they run. The Actions page gains the same warning for them.
+- As built: in service mode the app only sees markers, so the service sends a second one, `(unreadable)`, for a secret it can't decrypt (`ServiceProtocol.MaskSecret`). Sent back unchanged it is kept, like `(stored)`, so the warning stays until a new value is entered. `SecretProtector.IsUnreadable` covers both.
 
 ## 6. Pipe protocol
 

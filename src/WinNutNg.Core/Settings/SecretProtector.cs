@@ -36,6 +36,15 @@ public static class SecretProtector
         return Convert.ToBase64String(bytes);
     }
 
+    /// <summary>
+    /// Whether a secret is stored but can't be decrypted here: encrypted by another Windows user or computer (#224), or
+    /// marked so by the service. A <see cref="Remote.ServiceProtocol.StoredPasswordMarker"/> is readable, by the service.
+    /// </summary>
+    public static bool IsUnreadable(string? protectedValue) =>
+        protectedValue == Remote.ServiceProtocol.UnreadableSecretMarker
+        || (!string.IsNullOrEmpty(protectedValue) && protectedValue != Remote.ServiceProtocol.StoredPasswordMarker
+            && Unprotect(protectedValue) is null);
+
     /// <summary>Returns null if the value is missing or cannot be decrypted (for example, copied from another user).</summary>
     public static string? Unprotect(string? protectedValue)
     {

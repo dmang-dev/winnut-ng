@@ -396,5 +396,6 @@
   "Validate_Number": "「{0}」的某個額定功率或電池值不是數字。請更正，或將該欄位留空。",
   "Validate_RatedPower": "「{0}」的額定功率必須大於 0。",
   "Validate_PowerFactor": "「{0}」的功率因數必須介於 0.1 到 1 之間。",
-  "Validate_BatteryVoltages": "「{0}」的電池電壓必須大於 0，且耗盡電壓須低於充飽電壓。"
+  "Validate_BatteryVoltages": "「{0}」的電池電壓必須大於 0，且耗盡電壓須低於充飽電壓。",
+  "Secret_Unreadable": "此值由其他 Windows 使用者或在其他電腦上儲存，在此無法讀取。請重新輸入。"
 }

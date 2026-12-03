@@ -522,7 +522,18 @@ public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> d
 
     public string? Username { get => Model.Username; set => Set(Model.Username, value, (m, v) => m.Username = string.IsNullOrWhiteSpace(v) ? null : v); }
 
-    public string? Password { get => Model.Password; set => Set(Model.Password, value, (m, v) => m.Password = v); }
+    public string? Password
+    {
+        get => Model.Password;
+        set
+        {
+            Set(Model.Password, value, (m, v) => m.Password = v);
+            OnPropertyChanged(nameof(PasswordUnreadable));
+        }
+    }
+
+    /// <summary>The stored password was encrypted by another Windows user or computer (#224); typing one replaces it.</summary>
+    public bool PasswordUnreadable => Model.PasswordUnreadable;
 
     /// <summary>The service keeps a password for this UPS that isn't shown here (service mode).</summary>
     public bool HasStoredPassword => Model.ProtectedPassword == WinNutNg.Core.Remote.ServiceProtocol.StoredPasswordMarker;

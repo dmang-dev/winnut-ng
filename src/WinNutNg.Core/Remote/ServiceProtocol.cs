@@ -24,6 +24,21 @@ public static class ServiceProtocol
     /// <summary>Stands in for a stored password in settings sent to a client; the password itself never leaves the service.</summary>
     public const string StoredPasswordMarker = "(stored)";
 
+    /// <summary>
+    /// Stands in for a stored secret the service itself can't decrypt, for example in settings copied from another
+    /// computer. The app asks for it again; saved back unchanged, the service keeps what it has.
+    /// </summary>
+    public const string UnreadableSecretMarker = "(unreadable)";
+
+    /// <summary>Whether a value from the service is a marker rather than an encrypted secret.</summary>
+    public static bool IsMarker(string? value) => value is StoredPasswordMarker or UnreadableSecretMarker;
+
+    /// <summary>Service side: the marker to send an app in place of a stored secret, or null if there is none.</summary>
+    public static string? MaskSecret(string? protectedValue) =>
+        string.IsNullOrEmpty(protectedValue) ? null
+        : SecretProtector.IsUnreadable(protectedValue) ? UnreadableSecretMarker
+        : StoredPasswordMarker;
+
     /// <summary>The longest line either side accepts. Settings with many UPSes stay far below this.</summary>
     public const int MaxLineLength = 1024 * 1024;
 

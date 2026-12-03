@@ -617,7 +617,7 @@ public sealed partial class AppController : IAsyncDisposable
         var passwords = new Dictionary<Guid, string>();
         foreach (var profile in saved.Ups)
         {
-            if (profile.ProtectedPassword is null or ServiceProtocol.StoredPasswordMarker)
+            if (profile.ProtectedPassword is null || ServiceProtocol.IsMarker(profile.ProtectedPassword))
             {
                 continue;
             }

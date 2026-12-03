@@ -147,8 +147,12 @@
                                 <TextBlock Grid.Row="6" Text="{loc:Tr Field_Username}" Style="{StaticResource FieldLabel}" />
                                 <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" />
 
-                                <TextBlock Grid.Row="8" Text="{loc:Tr Field_Password}" Style="{StaticResource FieldLabel}" />
-                                <PasswordBox Grid.Row="8" Grid.Column="1" x:Name="PasswordInput" PasswordChanged="OnPasswordChanged" />
+                                <TextBlock Grid.Row="8" Text="{loc:Tr Field_Password}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,6,12,0" />
+                                <StackPanel Grid.Row="8" Grid.Column="1">
+                                    <PasswordBox x:Name="PasswordInput" PasswordChanged="OnPasswordChanged" />
+                                    <TextBlock Text="{loc:Tr Secret_Unreadable}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                               Visibility="{Binding PasswordUnreadable, Converter={StaticResource VisibleWhen}}" />
+                                </StackPanel>
 
                                 <TextBlock Grid.Row="10" Text="{loc:Tr Field_PollInterval}" Style="{StaticResource FieldLabel}" />
                                 <StackPanel Grid.Row="10" Grid.Column="1" Orientation="Horizontal">
@@ -452,6 +456,8 @@
                                     <StackPanel Grid.Row="3" Grid.Column="1">
                                         <TextBlock Text="{loc:Tr Action_StoredHint}" Style="{StaticResource Help}"
                                                    Visibility="{Binding WebhookUrlStored, Converter={StaticResource VisibleWhen}}" />
+                                        <TextBlock Text="{loc:Tr Secret_Unreadable}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                                   Visibility="{Binding WebhookUrlUnreadable, Converter={StaticResource VisibleWhen}}" />
                                         <TextBlock Text="{loc:Tr Action_HttpWarning}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
                                                    Visibility="{Binding HttpWarning, Converter={StaticResource VisibleWhen}}" />
                                     </StackPanel>
@@ -475,6 +481,8 @@
                                     <StackPanel Grid.Row="10" Grid.Column="1">
                                         <TextBlock Text="{loc:Tr Action_StoredHint}" Style="{StaticResource Help}"
                                                    Visibility="{Binding WebhookHeadersStored, Converter={StaticResource VisibleWhen}}" />
+                                        <TextBlock Text="{loc:Tr Secret_Unreadable}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                                   Visibility="{Binding WebhookHeadersUnreadable, Converter={StaticResource VisibleWhen}}" />
                                         <TextBlock Text="{loc:Tr Field_WebhookHeaders_Help}" Style="{StaticResource Help}" />
                                     </StackPanel>
                                 </Grid>
@@ -515,6 +523,8 @@
                                     <PasswordBox Grid.Row="6" Grid.Column="1" x:Name="EmailPasswordInput" PasswordChanged="OnEmailPasswordChanged" />
                                     <TextBlock Grid.Row="7" Grid.Column="1" Text="{loc:Tr Action_StoredHint}" Style="{StaticResource Help}"
                                                Visibility="{Binding EmailPasswordStored, Converter={StaticResource VisibleWhen}}" />
+                                    <TextBlock Grid.Row="7" Grid.Column="1" Text="{loc:Tr Secret_Unreadable}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap"
+                                               Visibility="{Binding EmailPasswordUnreadable, Converter={StaticResource VisibleWhen}}" />
                                     <TextBlock Grid.Row="9" Text="{loc:Tr Field_EmailFrom}" Style="{StaticResource FieldLabel}" />
                                     <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding From, UpdateSourceTrigger=PropertyChanged}" />
                                     <TextBlock Grid.Row="11" Text="{loc:Tr Field_EmailTo}" Style="{StaticResource FieldLabel}" />

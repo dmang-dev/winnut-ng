@@ -490,6 +490,47 @@ public sealed class ServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task A_password_the_service_cant_decrypt_is_reported_kept_and_replaceable()
+    {
+        var host = StartHost(admin: true, configure: p =>
+        {
+            p.Username = "monuser";
+            p.ProtectedPassword = SettingsTests.ForeignSecret(machine: true);
+        });
+        var client = await ConnectAsync();
+
+        // The monitor says so instead of logging in with no password, and keeps monitoring.
+        await Until(() => client.Upses is [{ LastError: ErrorText.PasswordUnreadable, Snapshot: not null }], "the warning to reach the app");
+
+        // Settings show it as unreadable, not as stored; sent back unchanged, it is kept and goes on being reported.
+        var settings = await client.GetSettingsAsync();
+        Assert.Equal(ServiceProtocol.UnreadableSecretMarker, settings.Ups[0].ProtectedPassword);
+        Assert.True(settings.Ups[0].PasswordUnreadable);
+        var unreadable = host.Settings.Ups[0].ProtectedPassword;
+        await client.SetSettingsAsync(settings, new Dictionary<Guid, string>());
+        Assert.Equal(unreadable, host.Settings.Ups[0].ProtectedPassword);
+
+        // A new password replaces it.
+        await client.SetSettingsAsync(settings, new Dictionary<Guid, string> { [settings.Ups[0].Id] = "new" });
+        Assert.Equal("new", host.Settings.Ups[0].Password);
+        Assert.Equal(ServiceProtocol.StoredPasswordMarker, (await client.GetSettingsAsync()).Ups[0].ProtectedPassword);
+    }
+
+    [Fact]
+    public async Task An_action_secret_the_service_cant_decrypt_is_marked_as_unreadable()
+    {
+        var action = new EventAction { Name = "Hook", Type = EventActionType.Webhook, Events = [UpsEventKind.OnBattery] };
+        action.Webhook.ProtectedUrl = SettingsTests.ForeignSecret(machine: true);
+        var host = StartHost(admin: true, actions: [action]);
+        var client = await ConnectAsync();
+
+        var settings = await client.GetSettingsAsync();
+        Assert.Equal(ServiceProtocol.UnreadableSecretMarker, settings.Actions[0].Webhook.ProtectedUrl);
+        await client.SetSettingsAsync(settings, new Dictionary<Guid, string>());
+        Assert.Equal(action.Webhook.ProtectedUrl, host.Settings.Actions[0].Webhook.ProtectedUrl);
+    }
+
+    [Fact]
     public async Task Webhook_secrets_are_masked_kept_and_replaced_like_passwords()
     {
         var action = new EventAction { Name = "Hook", Type = EventActionType.Webhook, Events = [UpsEventKind.OnBattery] };

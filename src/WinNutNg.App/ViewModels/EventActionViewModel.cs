@@ -179,7 +179,8 @@ public sealed partial class EventActionViewModel : ObservableObject
 
         value.ApplyTo(Model.Webhook);
         foreach (var name in new[] { nameof(WebhookUrl), nameof(WebhookUrlStored), nameof(WebhookMethod), nameof(ContentType), nameof(WebhookBody),
-                     nameof(WebhookHeaders), nameof(WebhookHeadersStored), nameof(HttpWarning) })
+                     nameof(WebhookHeaders), nameof(WebhookHeadersStored), nameof(HttpWarning), nameof(WebhookUrlUnreadable),
+                     nameof(WebhookHeadersUnreadable) })
         {
             OnPropertyChanged(name);
         }
@@ -201,11 +202,15 @@ public sealed partial class EventActionViewModel : ObservableObject
             // No change notice for the box being typed in: it would move the caret.
             Model.Webhook.ProtectedUrl = string.IsNullOrWhiteSpace(value) ? null : WinNutNg.Core.Settings.SecretProtector.Protect(value);
             OnPropertyChanged(nameof(WebhookUrlStored));
+            OnPropertyChanged(nameof(WebhookUrlUnreadable));
             OnPropertyChanged(nameof(HttpWarning));
         }
     }
 
     public bool WebhookUrlStored => Model.Webhook.ProtectedUrl == ServiceProtocol.StoredPasswordMarker;
+
+    /// <summary>Saved by another Windows user or computer, so it can't be read here (#224).</summary>
+    public bool WebhookUrlUnreadable => WinNutNg.Core.Settings.SecretProtector.IsUnreadable(Model.Webhook.ProtectedUrl);
 
     public bool HttpWarning => WebhookUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase);
 
@@ -237,10 +242,13 @@ public sealed partial class EventActionViewModel : ObservableObject
 
             Model.Webhook.ProtectedHeaders = string.IsNullOrWhiteSpace(value) ? null : WinNutNg.Core.Settings.SecretProtector.Protect(value);
             OnPropertyChanged(nameof(WebhookHeadersStored));
+            OnPropertyChanged(nameof(WebhookHeadersUnreadable));
         }
     }
 
     public bool WebhookHeadersStored => Model.Webhook.ProtectedHeaders == ServiceProtocol.StoredPasswordMarker;
+
+    public bool WebhookHeadersUnreadable => WinNutNg.Core.Settings.SecretProtector.IsUnreadable(Model.Webhook.ProtectedHeaders);
 
     #endregion
 
@@ -284,10 +292,13 @@ public sealed partial class EventActionViewModel : ObservableObject
 
             Model.Email.Password = string.IsNullOrEmpty(value) ? null : value;
             OnPropertyChanged(nameof(EmailPasswordStored));
+            OnPropertyChanged(nameof(EmailPasswordUnreadable));
         }
     }
 
     public bool EmailPasswordStored => Model.Email.ProtectedPassword == ServiceProtocol.StoredPasswordMarker;
+
+    public bool EmailPasswordUnreadable => WinNutNg.Core.Settings.SecretProtector.IsUnreadable(Model.Email.ProtectedPassword);
 
     public string From { get => Model.Email.From; set => Set(Model.Email.From, value, v => Model.Email.From = v); }
 

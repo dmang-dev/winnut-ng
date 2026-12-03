@@ -89,6 +89,10 @@ public sealed class UpsProfile
         set => ProtectedPassword = SecretProtector.Protect(value);
     }
 
+    /// <summary>A password is stored but can't be decrypted here (saved by another Windows user or computer).</summary>
+    [JsonIgnore]
+    public bool PasswordUnreadable => SecretProtector.IsUnreadable(ProtectedPassword);
+
     public bool UseTls { get; set; }
 
     public bool AllowUntrustedCertificate { get; set; }

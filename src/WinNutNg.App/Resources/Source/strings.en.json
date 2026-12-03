@@ -396,5 +396,6 @@
   "Validate_Number": "A rated power or battery value for “{0}” isn't a number. Correct it, or leave the field empty.",
   "Validate_RatedPower": "The rated power for “{0}” must be more than 0.",
   "Validate_PowerFactor": "The power factor for “{0}” must be between 0.1 and 1.",
-  "Validate_BatteryVoltages": "The battery voltages for “{0}” must be more than 0, with the empty voltage lower than the full one."
+  "Validate_BatteryVoltages": "The battery voltages for “{0}” must be more than 0, with the empty voltage lower than the full one.",
+  "Secret_Unreadable": "Saved by another Windows user or on another computer, so it can't be read here. Enter it again."
 }

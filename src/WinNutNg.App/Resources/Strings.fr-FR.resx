@@ -883,6 +883,9 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Runtime_Unknown" xml:space="preserve">
     <value>Autonomie non signalée</value>
   </data>
+  <data name="Secret_Unreadable" xml:space="preserve">
+    <value>Enregistré par un autre utilisateur Windows ou sur un autre ordinateur, donc illisible ici. Saisissez la valeur à nouveau.</value>
+  </data>
   <data name="Section_ActionWhen" xml:space="preserve">
     <value>Quand</value>
   </data>

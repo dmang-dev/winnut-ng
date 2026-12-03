@@ -883,6 +883,9 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Runtime_Unknown" xml:space="preserve">
     <value>Laufzeit nicht gemeldet</value>
   </data>
+  <data name="Secret_Unreadable" xml:space="preserve">
+    <value>Von einem anderen Windows-Benutzer oder auf einem anderen Computer gespeichert und hier nicht lesbar. Bitte erneut eingeben.</value>
+  </data>
   <data name="Section_ActionWhen" xml:space="preserve">
     <value>Wann</value>
   </data>

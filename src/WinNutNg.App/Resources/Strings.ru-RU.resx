@@ -883,6 +883,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Runtime_Unknown" xml:space="preserve">
     <value>Время работы не сообщается</value>
   </data>
+  <data name="Secret_Unreadable" xml:space="preserve">
+    <value>Сохранено другим пользователем Windows или на другом компьютере, поэтому здесь не читается. Введите заново.</value>
+  </data>
   <data name="Section_ActionWhen" xml:space="preserve">
     <value>Когда</value>
   </data>

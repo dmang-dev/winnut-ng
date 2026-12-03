@@ -126,6 +126,8 @@ An action's success or failure appears in Activity and the log. A failed action 
 
 Read-only monitoring usually works without a username. To have the NUT primary wait for this computer during a forced shutdown, add a user in `upsd.users` with `upsmon secondary`, enter it in WinNUT-ng, and turn on **Register with the server as a powered client (LOGIN)**.
 
+Passwords, webhook URLs and headers are encrypted with DPAPI for your Windows account (for the computer in service mode), so a `settings.json` copied to another account or computer loads without them. WinNUT-ng then says so: the UPS keeps being monitored without logging in, and the settings page asks for each one again.
+
 ### Encryption
 
 Turn on **Encrypt the connection (STARTTLS)** when `upsd` has `CERTFILE` configured. If the server uses a self-signed certificate, click **Test connection** and then **Trust this certificate**. This pins its SHA-256 fingerprint, and connections to a server that presents any other certificate are refused.

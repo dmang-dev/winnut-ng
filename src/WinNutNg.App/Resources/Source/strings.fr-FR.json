@@ -396,5 +396,6 @@
   "Validate_Number": "Une valeur de puissance nominale ou de batterie de « {0} » n’est pas un nombre. Corrigez-la ou laissez le champ vide.",
   "Validate_RatedPower": "La puissance nominale de « {0} » doit être supérieure à 0.",
   "Validate_PowerFactor": "Le facteur de puissance de « {0} » doit être compris entre 0,1 et 1.",
-  "Validate_BatteryVoltages": "Les tensions de batterie de « {0} » doivent être supérieures à 0, la tension à vide étant inférieure à la tension pleine."
+  "Validate_BatteryVoltages": "Les tensions de batterie de « {0} » doivent être supérieures à 0, la tension à vide étant inférieure à la tension pleine.",
+  "Secret_Unreadable": "Enregistré par un autre utilisateur Windows ou sur un autre ordinateur, donc illisible ici. Saisissez la valeur à nouveau."
 }

@@ -120,7 +120,7 @@ public sealed partial class ServiceHost : IAsyncDisposable
         var copy = SettingsStore.Clone(_settings);
         foreach (var profile in copy.Ups)
         {
-            profile.ProtectedPassword = string.IsNullOrEmpty(profile.ProtectedPassword) ? null : ServiceProtocol.StoredPasswordMarker;
+            profile.ProtectedPassword = ServiceProtocol.MaskSecret(profile.ProtectedPassword);
         }
 
         // Webhook URLs and the like hold tokens: like passwords, only whether one is stored leaves the service.
@@ -146,8 +146,9 @@ public sealed partial class ServiceHost : IAsyncDisposable
                 {
                     profile.ProtectedPassword = SecretProtector.ProtectForMachine(password);
                 }
-                else if (profile.ProtectedPassword == ServiceProtocol.StoredPasswordMarker)
+                else if (ServiceProtocol.IsMarker(profile.ProtectedPassword))
                 {
+                    // Stored, or stored but unreadable: keep it, so an unreadable one goes on being reported until replaced.
                     profile.ProtectedPassword = current.Ups.FirstOrDefault(p => p.Id == profile.Id)?.ProtectedPassword;
                 }
                 else

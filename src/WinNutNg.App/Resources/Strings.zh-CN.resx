@@ -883,6 +883,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Runtime_Unknown" xml:space="preserve">
     <value>未报告运行时间</value>
   </data>
+  <data name="Secret_Unreadable" xml:space="preserve">
+    <value>此值由其他 Windows 用户或在其他计算机上保存，在此无法读取。请重新输入。</value>
+  </data>
   <data name="Section_ActionWhen" xml:space="preserve">
     <value>触发条件</value>
   </data>

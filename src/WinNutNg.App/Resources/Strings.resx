@@ -883,6 +883,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Runtime_Unknown" xml:space="preserve">
     <value>Runtime not reported</value>
   </data>
+  <data name="Secret_Unreadable" xml:space="preserve">
+    <value>Saved by another Windows user or on another computer, so it can't be read here. Enter it again.</value>
+  </data>
   <data name="Section_ActionWhen" xml:space="preserve">
     <value>When</value>
   </data>

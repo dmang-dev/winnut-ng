@@ -131,6 +131,31 @@ public sealed class SettingsTests : IDisposable
         Assert.Equal(120, profile.Limits.RuntimeFloorSeconds);
     }
 
+    /// <summary>A password as another Windows user or computer would have saved it: valid DPAPI data this one can't open.</summary>
+    internal static string ForeignSecret(bool machine = false) =>
+        (machine ? "m:" : string.Empty) + Convert.ToBase64String(ProtectedData.Protect("pw"u8.ToArray(), "someone else"u8.ToArray(),
+            machine ? DataProtectionScope.LocalMachine : DataProtectionScope.CurrentUser));
+
+    [Fact]
+    public void A_password_from_another_user_or_computer_is_reported_as_unreadable()
+    {
+        Assert.True(new UpsProfile { ProtectedPassword = ForeignSecret() }.PasswordUnreadable);
+        Assert.True(new UpsProfile { ProtectedPassword = ForeignSecret(machine: true) }.PasswordUnreadable);
+        Assert.True(new UpsProfile { ProtectedPassword = "not base64!" }.PasswordUnreadable);
+        Assert.True(new UpsProfile { ProtectedPassword = WinNutNg.Core.Remote.ServiceProtocol.UnreadableSecretMarker }.PasswordUnreadable);
+
+        Assert.False(new UpsProfile().PasswordUnreadable);
+        Assert.False(new UpsProfile { Password = "pw" }.PasswordUnreadable);
+        Assert.False(new UpsProfile { ProtectedPassword = WinNutNg.Core.Remote.ServiceProtocol.StoredPasswordMarker }.PasswordUnreadable);
+
+        // A copied settings file still loads; the password is just missing.
+        var store = new SettingsStore(Path.Combine(_dir, "settings.json"));
+        store.Save(new AppSettings { Ups = [new UpsProfile { Username = "monuser", ProtectedPassword = ForeignSecret() }] });
+        var loaded = store.Load();
+        Assert.Null(loaded.Ups[0].Password);
+        Assert.True(loaded.Ups[0].PasswordUnreadable);
+    }
+
     [Fact]
     public void Imports_winnut_client_2_settings_including_protected_credentials()
     {

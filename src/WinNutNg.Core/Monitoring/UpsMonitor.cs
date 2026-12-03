@@ -274,6 +274,14 @@ public sealed partial class UpsMonitor : IAsyncDisposable
             return;
         }
 
+        if (Profile.PasswordUnreadable)
+        {
+            // Logging in without it would only earn an ACCESS-DENIED that points at the wrong fix (#224).
+            LastError = _loginWarning = ErrorText.PasswordUnreadable;
+            LogPasswordUnreadable(Profile.Title);
+            return;
+        }
+
         try
         {
             await client.AuthenticateAsync(Profile.Username, Profile.Password, ct).ConfigureAwait(false);
@@ -387,6 +395,9 @@ public sealed partial class UpsMonitor : IAsyncDisposable
 
     [LoggerMessage(LogLevel.Warning, "{Ups}: login failed ({Code}); continuing without registering as a client")]
     private partial void LogLoginFailed(string ups, NutErrorCode code);
+
+    [LoggerMessage(LogLevel.Warning, "{Ups}: the stored password can't be decrypted here (saved by another user or computer); not logging in")]
+    private partial void LogPasswordUnreadable(string ups);
 
     [LoggerMessage(LogLevel.Warning, "{Ups}: server reports {Code}")]
     private partial void LogStale(string ups, NutErrorCode code);

@@ -396,5 +396,6 @@
   "Validate_Number": "Ein Wert für Nennleistung oder Akku von „{0}“ ist keine Zahl. Korrigieren Sie ihn oder lassen Sie das Feld leer.",
   "Validate_RatedPower": "Die Nennleistung von „{0}“ muss größer als 0 sein.",
   "Validate_PowerFactor": "Der Leistungsfaktor von „{0}“ muss zwischen 0,1 und 1 liegen.",
-  "Validate_BatteryVoltages": "Die Akkuspannungen von „{0}“ müssen größer als 0 sein, und die Spannung für leer muss unter der für voll liegen."
+  "Validate_BatteryVoltages": "Die Akkuspannungen von „{0}“ müssen größer als 0 sein, und die Spannung für leer muss unter der für voll liegen.",
+  "Secret_Unreadable": "Von einem anderen Windows-Benutzer oder auf einem anderen Computer gespeichert und hier nicht lesbar. Bitte erneut eingeben."
 }

@@ -10,6 +10,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 - Rated power and battery values per UPS (upstream #69, PR #241, #136). On the UPSes page you can enter a UPS's rated watts, rated VA, power factor, and battery voltages when empty and full. Your rated values replace the UPS's own in the watts estimate; measured watts still come first. Your voltages are used for the charge estimate and the battery voltage gauge.
 
+### Fixed
+- A password saved by another Windows user or on another computer (a copied `settings.json`, upstream #224) failed quietly: WinNUT-ng logged in without it and showed the server's ACCESS-DENIED. Now it doesn't try, says the password must be entered again, and keeps monitoring. The settings page shows the same warning under the password, and under a webhook URL, webhook headers or email password that can't be read. In service mode the service marks such a secret as unreadable instead of stored, and keeps it until it is replaced.
+
 ### Changed
 - When a UPS reports no charge but reports `battery.voltage.low` and `battery.voltage.high`, the charge is now estimated between those, instead of from a guess of 12 V blocks.
 - The service pipe protocol is now version 3: a countdown carries every UPS behind it. The app and the service must be the same version.

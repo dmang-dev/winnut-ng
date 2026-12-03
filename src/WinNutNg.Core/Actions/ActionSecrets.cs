@@ -16,7 +16,7 @@ public static class ActionSecrets
         ArgumentNullException.ThrowIfNull(action);
         foreach (var secret in action.Secrets())
         {
-            secret.Set(string.IsNullOrEmpty(secret.Get()) ? null : ServiceProtocol.StoredPasswordMarker);
+            secret.Set(ServiceProtocol.MaskSecret(secret.Get()));
         }
     }
 
@@ -32,7 +32,7 @@ public static class ActionSecrets
         {
             foreach (var secret in action.Secrets())
             {
-                if (secret.Get() is null or ServiceProtocol.StoredPasswordMarker)
+                if (secret.Get() is null || ServiceProtocol.IsMarker(secret.Get()))
                 {
                     continue;
                 }
@@ -51,7 +51,7 @@ public static class ActionSecrets
 
     /// <summary>
     /// Service side: gives <paramref name="incoming"/> its secrets: a supplied one encrypted for the machine (empty
-    /// clears it), a marked one kept from <paramref name="current"/>, anything else (encrypted for some user, which the
+    /// clears it), a marked one (stored or unreadable) kept from <paramref name="current"/>, anything else (encrypted for some user, which the
     /// service can't read) cleared.
     /// </summary>
     public static void Merge(EventAction incoming, EventAction? current, IReadOnlyDictionary<string, string> secrets)
@@ -65,7 +65,7 @@ public static class ActionSecrets
             {
                 secret.Set(string.IsNullOrEmpty(plain) ? null : SecretProtector.ProtectForMachine(plain));
             }
-            else if (secret.Get() == ServiceProtocol.StoredPasswordMarker)
+            else if (ServiceProtocol.IsMarker(secret.Get()))
             {
                 secret.Set(before?.FirstOrDefault(s => s.Name == secret.Name)?.Get());
             }

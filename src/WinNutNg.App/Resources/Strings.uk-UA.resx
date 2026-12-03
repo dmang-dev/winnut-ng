@@ -883,6 +883,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Runtime_Unknown" xml:space="preserve">
     <value>Час роботи не повідомляється</value>
   </data>
+  <data name="Secret_Unreadable" xml:space="preserve">
+    <value>Збережено іншим користувачем Windows або на іншому комп’ютері, тому тут не читається. Введіть знову.</value>
+  </data>
   <data name="Section_ActionWhen" xml:space="preserve">
     <value>Коли</value>
   </data>

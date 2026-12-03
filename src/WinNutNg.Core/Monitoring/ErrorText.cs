@@ -11,6 +11,10 @@ public static class ErrorText
     private const string SynologyAllowList =
         "On a Synology NAS, add this PC's IP address under Control Panel > Hardware & Power > UPS > Permitted DiskStation Devices.";
 
+    public const string PasswordUnreadable =
+        "The password for this UPS was saved by another Windows user or computer and can't be read here. Enter it again in "
+        + "Settings. Monitoring works without it, but this computer isn't logged in to the server.";
+
     public static string Describe(Exception ex, UpsProfile profile)
     {
         ArgumentNullException.ThrowIfNull(ex);
