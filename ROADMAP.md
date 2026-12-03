@@ -72,4 +72,3 @@ The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
 
 - Publish a WinGet package with a manifest submitted from CI; `winget install` still delivers WinNUT 2.0.
 - Once in beta, ask the authors of popular install guides (Synoforum, Unraid) to mention WinNUT-ng.
-- Note in the README that WinNUT-ng is an independent project, not the official nutdotnet successor.
