@@ -9,6 +9,11 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ### Fixed
 - When the first reading on battery already reached a limit (the UPS went straight to low battery, say), the countdown was announced before the power failure. The outage history then didn't record that a countdown ran or why, "on battery" actions ran after "shutdown starting" ones, and the Activity list showed the countdown first. The decision is still made first; it is now announced after the reading's own events.
+- **Several UPSes → Shut down when no UPS can carry this computer any longer** (new in rc.1):
+  - **Cancel could be undone.** A UPS that ran low after the countdown started wasn't named in it, so after Cancel it started a new countdown, which then shut the computer down. Cancel now covers every UPS that is down by limits the user may cancel.
+  - **Waking from sleep could shut down too soon.** The 30-second wait for a UPS that hasn't answered yet counted from when the computer went to sleep, not from when it woke. A low UPS that answered first after resume started the countdown at once, or with **Act immediately, without a countdown**, shut down while the other UPS could still carry the computer. Each UPS now gets a fresh wait whenever its monitoring starts. What a UPS reported before sleep, a settings change or a Disconnect no longer counts.
+  - After a settings change, a UPS that was removed or no longer powers this computer could briefly come back into the decision.
+- A UPS that reported stale data (DATA-STALE) for a while was compared with that stale reading once fresh data came back. Still on battery, it went "on battery" again: a second notification, and "on battery" actions ran again. Back on mains during the stale spell, "Power restored" was never reported and its actions never ran.
 - In service mode, every restart of the service, including the one during an upgrade, showed "Can't reach the WinNUT-ng service. Start it in Services" at once. The app now waits 15 seconds for the service to come back before saying so.
 
 ## [3.0.0-rc.1] - 2026-12-03

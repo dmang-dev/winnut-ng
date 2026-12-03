@@ -70,10 +70,12 @@ The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
 
 ## 3.0.0: fixes only (in progress)
 
-- Fixes for anything reported against rc.1. So far, from the logs of a real upgrade and drill:
-  - Done: a countdown that starts with the first reading on battery is announced after that reading's events, so the outage history records it.
-  - Done: no "start the service" warning while the service restarts, as it does during an upgrade.
-- Test two UPSes against the real service, with both any-or-all modes.
+- Fixes for anything reported against rc.1. Done so far, from the logs of a real upgrade, a review of the rc.1 changes, and drills:
+  - A countdown that starts with the first reading on battery is announced after that reading's events, so the outage history records it.
+  - No "start the service" warning while the service restarts, as it does during an upgrade.
+  - "Only when no UPS can carry this computer": Cancel covers a UPS that went down during the countdown; each UPS gets a fresh 30-second wait after sleep; nothing is decided on data from before sleep or a settings change.
+  - Stale data no longer repeats "on battery" or hides "power restored".
+- Done: two UPSes against the real service (`--service-console`) and app, in both modes, with scripted FakeUpsd drills. Not covered: real sleep and resume, which the tests cover only in the coordinator.
 - After the release: commit `bucket/winnut-ng.json` (Scoop) and push the Chocolatey package. Submit to WinGet once the project is old enough (see Distribution).
 
 From 3.1 on, each minor release gets one `-rc.1` on GitHub first. Package managers get the stable releases only.

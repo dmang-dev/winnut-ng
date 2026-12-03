@@ -211,6 +211,36 @@ public sealed class ServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Stale_data_neither_repeats_nor_hides_power_events()
+    {
+        var engine = new MonitoringEngine([Profile()], new PowerSettings { CountdownSeconds = 600 }, options: EngineOptions());
+        _cleanup.Add(engine);
+        var events = new ConcurrentQueue<UpsEvent>();
+        engine.EventRaised += (_, e) => events.Enqueue(e);
+        engine.Start();
+        await Until(() => engine.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "connected");
+
+        _ups.Set("ups.status", "OB DISCHRG").Set("battery.charge", "80");
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.OnBattery), "on battery");
+
+        // Still on battery after a stale spell: not a second power failure.
+        _ups.DataStale = true;
+        await Until(() => engine.Upses[0].Snapshot?.IsStale == true, "stale");
+        _ups.DataStale = false;
+        _ups.Set("battery.charge", "79");
+        await Until(() => engine.Upses[0].Snapshot is { IsStale: false, BatteryCharge: 79 }, "fresh again");
+
+        // Mains back while the data was stale: still reported.
+        _ups.DataStale = true;
+        await Until(() => engine.Upses[0].Snapshot?.IsStale == true, "stale again");
+        _ups.Set("ups.status", "OL CHRG");
+        _ups.DataStale = false;
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.OnLine), "power back");
+
+        Assert.Single(events, e => e.Kind == UpsEventKind.OnBattery);
+    }
+
+    [Fact]
     public async Task Engine_raises_before_shutdown_ahead_of_the_power_action()
     {
         var engine = new MonitoringEngine([Profile()], new PowerSettings { CountdownSeconds = 1 }, options: EngineOptions());

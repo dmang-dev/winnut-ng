@@ -581,4 +581,55 @@ public class AllModeCoordinatorTests
 
         Assert.Empty(_events);
     }
+
+    [Fact]
+    public void Cancel_also_covers_a_ups_that_went_down_during_the_countdown()
+    {
+        Feed(_a, "OB", 20);
+        _time.Advance(ShutdownCoordinator.UnknownGrace);  // B hasn't answered: the countdown names only A
+        Assert.Equal([_a.Id], _sut.Pending!.Upses);
+        Feed(_b, "OB", 20);                                // B answers, down too
+
+        Assert.True(_sut.Cancel());
+        Feed(_a, "OB", 19);
+        Feed(_b, "OB", 19);
+        _time.Advance(TimeSpan.FromMinutes(5));
+
+        Assert.Equal(["started:ChargeBelowThreshold", "cancelled:User"], _events);
+    }
+
+    [Fact]
+    public void After_sleep_every_ups_gets_a_new_grace_period_and_its_old_state_is_forgotten()
+    {
+        Feed(_a, "OB", 20);
+        Feed(_b, "OL", 100);
+        _sut.ReportMonitorStopped(_a.Id);  // the computer goes to sleep
+        _sut.ReportMonitorStopped(_b.Id);
+        _time.Advance(TimeSpan.FromHours(1));
+
+        _sut.ReportMonitorStarting(_a.Id);  // and wakes up during an outage
+        _sut.ReportMonitorStarting(_b.Id);
+        Feed(_a, "OB", 20);                  // A answers first
+        Assert.Empty(_events);
+        _time.Advance(TimeSpan.FromSeconds(2));
+        Feed(_b, "OB", 90);
+        _time.Advance(TimeSpan.FromMinutes(5));
+        Assert.Empty(_events);
+    }
+
+    [Fact]
+    public void Being_down_before_a_restart_does_not_count_while_nothing_answers()
+    {
+        Feed(_a, "OB", 20);
+        Feed(_b, "OL", 100);
+        _sut.ReportMonitorStopped(_a.Id);
+        _sut.ReportMonitorStopped(_b.Id);
+        _time.Advance(TimeSpan.FromHours(1));
+        _sut.ReportMonitorStarting(_a.Id);
+        _sut.ReportMonitorStarting(_b.Id);
+
+        // The network isn't back yet: neither server answers, so there is nothing to act on.
+        _time.Advance(TimeSpan.FromMinutes(5));
+        Assert.Empty(_events);
+    }
 }

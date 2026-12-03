@@ -50,6 +50,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private readonly TimeProvider _time;
     private readonly OutageRecorder? _recorder;
     private readonly ActionDispatcher _actions;
+    /// <summary>The last fresh reading of each UPS, for <see cref="UpsEventDetector"/>.</summary>
     private readonly Dictionary<Guid, UpsSnapshot> _lastSnapshots = [];
     private readonly Dictionary<Guid, MonitorState> _lastStates = [];
     private List<UpsMonitor> _monitors = [];
@@ -174,15 +175,16 @@ public sealed partial class MonitoringEngine : IUpsEngine
             _lastStates.Clear();
         }
 
-        _coordinator.SetUpses(fresh.Select(m => m.Profile));
-
         _recorder?.OnReconfigured(fresh.Select(m => m.Profile.Id));
         if (actions is not null)
         {
             _actions.SetActions(actions);
         }
 
+        // Only once the old monitors are quiet: one of them reporting in between would bring back the track of a UPS
+        // that is gone or no longer powers this computer.
         await StopAllAsync(old).ConfigureAwait(false);
+        _coordinator.SetUpses(fresh.Select(m => m.Profile));
         Reconfigured?.Invoke(this, EventArgs.Empty);
         if (!_suspended)
         {
@@ -335,8 +337,14 @@ public sealed partial class MonitoringEngine : IUpsEngine
         UpsSnapshot? previous;
         lock (_sync)
         {
+            // Events compare with the last fresh reading: a stale one says nothing about the flags, so a UPS that stays on
+            // battery through a stale spell mustn't go "on battery" again, and power that came back during one must
+            // still be reported.
             _lastSnapshots.TryGetValue(monitor.Profile.Id, out previous);
-            _lastSnapshots[monitor.Profile.Id] = snapshot;
+            if (!snapshot.IsStale)
+            {
+                _lastSnapshots[monitor.Profile.Id] = snapshot;
+            }
         }
 
         // Decide on the monitor thread, before anyone else hears about the data, so a slow listener can't delay it. The
@@ -372,6 +380,9 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
         switch (state)
         {
+            case MonitorState.Connecting:
+                _coordinator.ReportMonitorStarting(monitor.Profile.Id);
+                break;
             case MonitorState.Reconnecting or MonitorState.Faulted:
                 _coordinator.ReportConnectionLost(monitor.Profile, monitor.Latest);
                 break;

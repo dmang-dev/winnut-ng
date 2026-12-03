@@ -260,7 +260,27 @@ public sealed partial class ShutdownCoordinator : IDisposable
         }
     }
 
-    /// <summary>The monitor was stopped on purpose (sleep, settings change, disconnect): forget its fail-safe timer.</summary>
+    /// <summary>
+    /// A monitor is starting: at start-up, after sleep, after a settings change, or on the user's Connect. In
+    /// <see cref="PowerRedundancy.All"/> mode its UPS is unknown again, with a fresh <see cref="UnknownGrace"/>, and what
+    /// it reported before no longer counts.
+    /// </summary>
+    public void ReportMonitorStarting(Guid profileId)
+    {
+        lock (_sync)
+        {
+            if (_tracks.TryGetValue(profileId, out var track))
+            {
+                track.Restart(_time.GetUtcNow());
+            }
+        }
+    }
+
+    /// <summary>
+    /// The monitor was stopped on purpose (sleep, settings change, disconnect): forget its fail-safe timer. In
+    /// <see cref="PowerRedundancy.All"/> mode its UPS is unknown, and no longer down: nothing is decided on data from
+    /// before it stopped, which matters most while the computer sleeps.
+    /// </summary>
     public void ReportMonitorStopped(Guid profileId)
     {
         lock (_sync)
@@ -269,6 +289,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
             if (_tracks.TryGetValue(profileId, out var track))
             {
                 track.MakeUnknown(_time.GetUtcNow());
+                track.Recover();
             }
         }
     }
@@ -313,8 +334,15 @@ public sealed partial class ShutdownCoordinator : IDisposable
             foreach (var id in pending.Upses)
             {
                 _cancelledByUser.Add(id);
-                if (_tracks.TryGetValue(id, out var track) && track.Down is { } down && ShutdownPolicy.CanBeCancelledByUser(down))
+            }
+
+            // In all mode, also a UPS that went down after the countdown started and so isn't named in it: the user
+            // cancelled the shutdown, so it mustn't start the next one.
+            foreach (var track in _tracks.Values)
+            {
+                if (track.Down is { } down && ShutdownPolicy.CanBeCancelledByUser(down))
                 {
+                    _cancelledByUser.Add(track.Profile.Id);
                     track.Suppressed = true;
                 }
             }
@@ -506,11 +534,17 @@ public sealed partial class ShutdownCoordinator : IDisposable
         /// <summary>Down, but only by limits the user cancelled: it neither starts nor holds back a shutdown.</summary>
         public bool Suppressed { get; set; }
 
-        /// <summary>Its monitor is starting again: unknown, with a fresh grace period, whatever it was before.</summary>
+        /// <summary>
+        /// Its monitor is starting again: unknown, with a fresh grace period, whatever it was before. Being down from
+        /// before sleep or before a settings change no longer counts: the next reading decides. A user's Cancel still
+        /// does, through the coordinator's list.
+        /// </summary>
         public void Restart(DateTimeOffset now)
         {
             Fresh = false;
             UnknownSince = now;
+            Down = null;
+            Suppressed = false;
         }
 
         public void MakeUnknown(DateTimeOffset now)
