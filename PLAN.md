@@ -182,7 +182,7 @@ This is the biggest gap in the field and the most requested feature.
 
 ### After 3.0.0
 
-The releases after 3.0.0 (languages, setup, UPS control, history, complex power policy) are planned in [ROADMAP.md](ROADMAP.md).
+The releases after 3.0.0 (languages and right-to-left, updates from inside the app, setup, UPS control, history, MQTT and Prometheus, complex power policy) are planned in [ROADMAP.md](ROADMAP.md). The 3.1 language list there replaces the waves below.
 
 ## Distribution and reach
 
