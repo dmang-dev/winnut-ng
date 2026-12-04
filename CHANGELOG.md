@@ -4,6 +4,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.0.0-rc.4] - 2026-12-04
+
 ### Fixed
 - With **Sleep** or **Hibernate** as the action, on a computer that can't do it (hibernation turned off, which is common, or no sleep state, as on many servers and virtual machines), nothing happened when the time came: WinNUT-ng reported the failure and the computer ran on battery until the UPS cut power. The same happened if Windows refused at that moment. WinNUT-ng now shuts the computer down instead, and says so. **Settings** warns when the chosen action isn't available on this computer, and the countdown window names what will actually happen. Test mode reports the shutdown it would fall back to.
 
@@ -164,7 +166,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.3...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.4...HEAD
+[3.0.0-rc.4]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.3...v3.0.0-rc.4
 [3.0.0-rc.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.2...v3.0.0-rc.3
 [3.0.0-rc.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.1...v3.0.0-rc.2
 [3.0.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-beta.2...v3.0.0-rc.1

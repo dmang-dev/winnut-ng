@@ -11,7 +11,8 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0-rc.1 | Per-UPS power policy | Released |
 | 3.0.0-rc.2 | Fixes after rc.1 | Released |
 | 3.0.0-rc.3 | Sleep and wake | Released |
-| 3.0.0 | Fixes only, after rc.3 | Planned |
+| 3.0.0-rc.4 | Shut down when sleep or hibernate isn't possible | Released |
+| 3.0.0 | Fixes only, after rc.4 | Planned |
 | 3.1.0 | 25 languages, with right-to-left layout | Planned |
 | 3.2.0 | Updates from inside the app | Planned |
 | 3.3.0 | Easier setup and deployment | Planned |
@@ -88,11 +89,15 @@ The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
   - A power action that sleep and waking overtook (while pre-shutdown programs ran) is called off.
 - Tested: unit and engine tests for each case, including the Windows registration; `--service-console` runs with it. Not covered: a real sleep, as this development machine supports no sleep state.
 
+## 3.0.0-rc.4: shut down when sleep or hibernate isn't possible (released)
+
+- With Sleep or Hibernate as the action, a computer that can't do it, or where Windows refuses, shuts down instead of staying on battery until the UPS cuts power. Settings warns, and the countdown window names the action that will happen.
+- Tested: engine tests for an unavailable action, a refused one and test mode; the capability check on this development machine (shutdown only); the Settings warning rendered off-screen. Not covered: the capability check on a computer that can sleep.
+
 ## 3.0.0: fixes only (planned)
 
-- Fixes for anything reported against rc.3.
-- Done: sleep or hibernate that isn't available, or that Windows refuses, falls back to shutting down, instead of leaving the computer on battery until the UPS cuts power.
-- Before the release: sleep and resume on a real computer, with two UPSes in "only when no UPS can carry this computer" mode, with Sleep as the action, and with a wake by timer while nobody is at the computer.
+- Fixes for anything reported against rc.4.
+- Before the release: sleep and resume on a real computer that can sleep, with rc.4, so that its new check of what the computer can do runs there too, with two UPSes in "only when no UPS can carry this computer" mode, with Sleep as the action, and with a wake by timer while nobody is at the computer.
 - After the release: commit `bucket/winnut-ng.json` (Scoop) and push the Chocolatey package. Submit to WinGet once the project is old enough (see Distribution).
 
 From 3.1 on, each minor release gets one `-rc.1` on GitHub first. Package managers get the stable releases only.
