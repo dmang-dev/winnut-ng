@@ -52,6 +52,7 @@ public sealed partial class AppController : IAsyncDisposable
     private MainWindow? _mainWindow;
     private ShutdownWindow? _shutdownWindow;
     private SettingsWindow? _settingsWindow;
+    private SetupWindow? _setupWindow;
     private HistoryWindow? _historyWindow;
     private bool _exiting;
 
@@ -157,6 +158,12 @@ public sealed partial class AppController : IAsyncDisposable
         if (showWindow || Settings.Ups.Count == 0)
         {
             ShowMainWindow();
+        }
+
+        // Nothing to watch yet: walk the user through setting up a UPS.
+        if (Settings.Ups.Count == 0 && _engine is MonitoringEngine)
+        {
+            AddUps();
         }
 
         // At start, then every hour, so that a PC that stays on for weeks still hears of a new version within a day.
@@ -572,6 +579,36 @@ public sealed partial class AppController : IAsyncDisposable
         {
             _mainWindow.Hide();
         }
+    }
+
+    /// <summary>
+    /// The first UPS in tray mode gets the setup, which finds the server on the network; any other, and the service's,
+    /// get Settings.
+    /// </summary>
+    public void AddUps()
+    {
+        if (_setupWindow is not null)
+        {
+            _setupWindow.Activate();
+            return;
+        }
+
+        if (Settings.Ups.Count > 0 || _engine is not MonitoringEngine || IsDemo)
+        {
+            OpenSettings(addNew: true);
+            return;
+        }
+
+        var vm = new SetupViewModel(Settings);
+        _setupWindow = new SetupWindow(vm) { Owner = _mainWindow is { IsVisible: true } ? _mainWindow : null };
+        vm.Finished += async (_, finished) =>
+        {
+            _setupWindow?.Close();
+            await ApplySettingsAsync(finished);
+        };
+        _setupWindow.Closed += (_, _) => _setupWindow = null;
+        _setupWindow.Show();
+        _setupWindow.Activate();
     }
 
     public void OpenSettings(bool addNew = false)

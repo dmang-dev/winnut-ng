@@ -18,6 +18,14 @@ internal static class ServiceMode
     {
         get
         {
+#if DEBUG
+            // Development on a computer that has the service installed: run in tray mode anyway.
+            if (Environment.GetEnvironmentVariable("WINNUTNG_TRAY") == "1")
+            {
+                return false;
+            }
+#endif
+
             if (IsPipeOverridden)
             {
                 return true;

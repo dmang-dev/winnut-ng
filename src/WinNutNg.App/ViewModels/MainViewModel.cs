@@ -84,7 +84,7 @@ public sealed partial class MainViewModel : ObservableObject
     private void OpenSettings() => _controller.OpenSettings();
 
     [RelayCommand]
-    private void AddUps() => _controller.OpenSettings(addNew: true);
+    private void AddUps() => _controller.AddUps();
 
     [RelayCommand]
     private void OpenVariables()
