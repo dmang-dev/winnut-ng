@@ -151,9 +151,10 @@ Done:
 - Automatic install in service mode, at an hour an administrator picks: the service checks, downloads into its locked-down data folder, holds back during an outage (retrying for two hours), asks the apps in every session to close (ending any that don't within a minute), runs the MSI silently, and the new service starts the apps again in those sessions as their users. Windows Installer can't close apps in other sessions itself. Tested: the window rule, the setting's round trip and the notice to apps, and the new service finishing a pending update; not yet a real install.
 - The new strings in all 24 languages (machine translations, like the rest until reviewed).
 - **Update now** and **Check for updates** in About. Tested end to end: a portable copy labelled 3.1.0-rc.2 updated itself from About to the published 3.2.0-rc.1, which then removed the old exe and the download.
+- **Update now** with the MSI, tested on a real install with the service: 3.2.0-rc.1 updated itself to rc.2 from the banner. Windows asked for permission, the app closed and started again, the service was upgraded and kept running, and the download was removed.
 
 To do:
-- Try both MSI paths against a real installed copy: **Update now** (the permission prompt, Restart Manager closing and restarting the app, the service kept) and the service's automatic install (apps closed and started again in each session).
+- Try the service's automatic install on a real installed copy: the apps closed and started again in each session, and the service's log.
 
 ## 3.3.0: easier setup and deployment
 
