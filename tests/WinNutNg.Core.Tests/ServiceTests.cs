@@ -182,6 +182,42 @@ public sealed class ServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task A_power_action_that_sleep_and_waking_overtook_is_called_off()
+    {
+        var release = new TaskCompletionSource();
+        var started = new TaskCompletionSource();
+        var action = new EventAction { Name = "Save the VMs", Events = [UpsEventKind.BeforeShutdown], Program = { Path = @"C:\tools\save.cmd" } };
+        var engine = new MonitoringEngine([Profile()], new PowerSettings { CountdownSeconds = 1 }, options: EngineOptions() with
+        {
+            ActionRunner = async (_, _, _) =>
+            {
+                started.TrySetResult();
+                await release.Task;
+                return new ActionResult(ActionOutcome.Succeeded);
+            },
+        }, actions: [action]);
+        _cleanup.Add(engine);
+        var cancelled = new ConcurrentQueue<ShutdownCancellation>();
+        engine.CountdownCancelled += (_, c) => cancelled.Enqueue(c);
+        engine.Start();
+        await Until(() => engine.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "connected");
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
+        await started.Task.WaitAsync(Wait);
+
+        // The computer sleeps while the pre-shutdown program runs, and wakes after mains power came back.
+        await engine.SuspendAsync();
+        _ups.Set("ups.status", "OL CHRG").Set("battery.charge", "40");
+        engine.Resume();
+        await Until(() => engine.Upses is [{ State: MonitorState.Connected, Snapshot.IsOnline: true }], "back on mains");
+        release.SetResult();
+        await Task.Delay(500);
+
+        Assert.Empty(_executed);
+        Assert.Equal(ShutdownCancelReason.Resumed, Assert.Single(cancelled).Reason);
+        Assert.Equal(MonitorState.Connected, engine.Upses.Single().State);
+    }
+
+    [Fact]
     public async Task Engine_apply_replaces_the_ups_list()
     {
         var engine = new MonitoringEngine([Profile()], new PowerSettings(), options: EngineOptions());

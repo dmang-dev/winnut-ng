@@ -116,6 +116,14 @@ public sealed partial class ServiceHost : IAsyncDisposable
 
     public void Resume() => _engine?.Resume();
 
+    /// <summary>
+    /// Follows Windows' sleep and wake until disposed. Sleep waits (up to 5 seconds) for the monitors to stop and the
+    /// countdown to pause, so nothing acts on data from before it.
+    /// </summary>
+    public IDisposable FollowSleep() => new WinNutNg.Core.Platform.SleepNotifications(
+        () => SuspendAsync().Wait(TimeSpan.FromSeconds(5)),
+        Resume);
+
     private ServiceSettings GetSettingsForClient()
     {
         var copy = SettingsStore.Clone(_settings);

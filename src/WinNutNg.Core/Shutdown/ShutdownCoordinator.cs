@@ -89,6 +89,12 @@ public sealed partial class ShutdownCoordinator : IDisposable
     /// </summary>
     public static readonly TimeSpan UnknownGrace = TimeSpan.FromSeconds(30);
 
+    /// <summary>
+    /// The least time a countdown that was paused by sleep still runs after waking, so the monitors can reconnect and a
+    /// UPS that is back on mains can call it off before anything happens.
+    /// </summary>
+    public static readonly TimeSpan ResumeGrace = TimeSpan.FromSeconds(30);
+
     public ShutdownCoordinator(Func<PowerSettings> settings, TimeProvider? timeProvider = null, ILogger? logger = null)
     {
         _settings = settings ?? throw new ArgumentNullException(nameof(settings));
@@ -366,6 +372,18 @@ public sealed partial class ShutdownCoordinator : IDisposable
     public void ExecuteNow() => OnDeadline();
 
     /// <summary>
+    /// Whether the power action for <paramref name="pending"/> is still wanted: its countdown ran out and nothing has
+    /// ended it since, as waking from sleep does. The engine checks this after each wait before the action.
+    /// </summary>
+    public bool IsDue(PendingShutdown pending)
+    {
+        lock (_sync)
+        {
+            return _executed && ReferenceEquals(_pending, pending);
+        }
+    }
+
+    /// <summary>
     /// The computer is going to sleep. A countdown that hasn't run out pauses, as Windows timers do, so that its deadline
     /// (what the countdown window shows, and what Postpone adds to) stays true.
     /// </summary>
@@ -385,7 +403,8 @@ public sealed partial class ShutdownCoordinator : IDisposable
     }
 
     /// <summary>
-    /// The computer woke up. A paused countdown goes on with the time it had left. One whose power action already ran
+    /// The computer woke up. A paused countdown goes on with the time it had left, but at least
+    /// <see cref="ResumeGrace"/>, so fresh readings decide whether it still runs out. One whose power action already ran
     /// (sleep or hibernate, a shutdown that failed, or test mode) is over, with <see cref="ShutdownCancelReason.Resumed"/>:
     /// the next readings decide afresh, so a computer woken while the UPS is still low is protected again.
     /// </summary>
@@ -413,18 +432,21 @@ public sealed partial class ShutdownCoordinator : IDisposable
             }
             else
             {
-                // A countdown that started while the computer was already on its way to sleep has lost no time.
-                var now = _time.GetUtcNow();
-                var slept = now - (pending.StartedAt > since ? pending.StartedAt : since);
-                if (slept < TimeSpan.Zero)
+                // The time that was left when sleep began, from times taken before it, so a clock set while asleep
+                // can't change it. (A countdown that started on the way to sleep has lost none.) It runs at least
+                // ResumeGrace after waking: the first fresh reading must be able to call it off, as mains power may have
+                // come back during sleep.
+                var total = pending.Deadline - pending.StartedAt;
+                var left = pending.Deadline - (pending.StartedAt > since ? pending.StartedAt : since);
+                if (left < ResumeGrace)
                 {
-                    slept = TimeSpan.Zero;
+                    left = ResumeGrace;
                 }
 
-                _pending = changed = pending with { StartedAt = pending.StartedAt + slept, Deadline = pending.Deadline + slept };
-                var due = changed.Deadline - now;
+                var deadline = _time.GetUtcNow() + left;
+                _pending = changed = pending with { StartedAt = deadline - (total > left ? total : left), Deadline = deadline };
                 _timer?.Dispose();
-                _timer = _time.CreateTimer(_ => OnDeadline(), null, due > TimeSpan.Zero ? due : TimeSpan.Zero, Timeout.InfiniteTimeSpan);
+                _timer = _time.CreateTimer(_ => OnDeadline(), null, left, Timeout.InfiniteTimeSpan);
             }
         }
 

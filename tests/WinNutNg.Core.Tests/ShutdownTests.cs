@@ -158,35 +158,66 @@ public class ShutdownCoordinatorTests
     [Fact]
     public void A_countdown_pauses_while_the_computer_sleeps()
     {
+        _settings.CountdownSeconds = 120;
         Feed("OB", 20);
-        _time.Advance(TimeSpan.FromSeconds(10));
+        _time.Advance(TimeSpan.FromSeconds(30));
         _sut.Suspend();
         _time.Advance(TimeSpan.FromHours(2)); // Windows timers don't count sleep; the fake clock does
         _sut.Resume();
 
         Assert.Equal(["started:ChargeBelowThreshold", "changed"], _events);
-        Assert.Equal(_time.GetUtcNow() + TimeSpan.FromSeconds(20), _sut.Pending!.Deadline);
-        Assert.Equal(TimeSpan.FromSeconds(30), _sut.Pending.Deadline - _sut.Pending.StartedAt);
-        _time.Advance(TimeSpan.FromSeconds(19));
+        Assert.Equal(_time.GetUtcNow() + TimeSpan.FromSeconds(90), _sut.Pending!.Deadline);
+        Assert.Equal(TimeSpan.FromSeconds(120), _sut.Pending.Deadline - _sut.Pending.StartedAt);
+        _time.Advance(TimeSpan.FromSeconds(89));
         Assert.DoesNotContain("execute", _events);
         _time.Advance(TimeSpan.FromSeconds(1));
         Assert.Equal(["started:ChargeBelowThreshold", "changed", "execute"], _events);
     }
 
     [Fact]
-    public void Postponing_after_sleep_adds_to_the_time_that_was_left()
+    public void After_waking_a_countdown_leaves_time_for_a_fresh_reading_to_call_it_off()
     {
         Feed("OB", 20);
-        _time.Advance(TimeSpan.FromSeconds(10));
+        _time.Advance(TimeSpan.FromSeconds(28));
+        _sut.Suspend();
+        _time.Advance(TimeSpan.FromHours(8));
+        _sut.Resume();
+
+        Assert.Equal(_time.GetUtcNow() + ShutdownCoordinator.ResumeGrace, _sut.Pending!.Deadline);
+        _time.Advance(TimeSpan.FromSeconds(10)); // reconnecting after waking
+        Feed("OL", 60);                           // mains came back while it slept
+        _time.Advance(TimeSpan.FromMinutes(1));
+        Assert.Equal(["started:ChargeBelowThreshold", "changed", "cancelled:PowerRestored"], _events);
+    }
+
+    [Fact]
+    public void Postponing_after_sleep_adds_to_the_time_that_was_left()
+    {
+        _settings.CountdownSeconds = 120;
+        Feed("OB", 20);
+        _time.Advance(TimeSpan.FromSeconds(30));
         _sut.Suspend();
         _time.Advance(TimeSpan.FromHours(2));
         _sut.Resume();
 
         Assert.True(_sut.Extend());
-        _time.Advance(TimeSpan.FromSeconds(79));
+        _time.Advance(TimeSpan.FromSeconds(149));
         Assert.DoesNotContain("execute", _events);
         _time.Advance(TimeSpan.FromSeconds(1));
         Assert.Contains("execute", _events);
+    }
+
+    [Fact]
+    public void A_countdown_that_waking_ended_is_no_longer_due()
+    {
+        Feed("OB", 20);
+        _time.Advance(TimeSpan.FromSeconds(30));
+        var pending = _sut.Pending!;
+        Assert.True(_sut.IsDue(pending));
+
+        _sut.Suspend();
+        _sut.Resume();
+        Assert.False(_sut.IsDue(pending));
     }
 
     [Fact]
@@ -496,6 +527,26 @@ public class AllModeCoordinatorTests
         _time.Advance(TimeSpan.FromSeconds(30));
 
         Assert.Equal(["started:ChargeBelowThreshold", "execute", "cancelled:Resumed", "started:ChargeBelowThreshold", "execute"], _events);
+    }
+
+    [Fact]
+    public void After_waking_a_countdown_is_cancelled_as_soon_as_one_ups_reports_on_mains()
+    {
+        Feed(_a, "OB", 20);
+        Feed(_b, "OB", 25);
+        _time.Advance(TimeSpan.FromSeconds(25));
+        _sut.Suspend();
+        _sut.ReportMonitorStopped(_a.Id);
+        _sut.ReportMonitorStopped(_b.Id);
+        _time.Advance(TimeSpan.FromHours(8));
+        _sut.Resume();
+        _sut.ReportMonitorStarting(_a.Id);
+        _sut.ReportMonitorStarting(_b.Id);
+        _time.Advance(TimeSpan.FromSeconds(10));
+        Feed(_b, "OL", 80);
+        _time.Advance(TimeSpan.FromMinutes(1));
+
+        Assert.Equal(["started:ChargeBelowThreshold", "changed:ChargeBelowThreshold", "cancelled:PowerRestored"], _events);
     }
 
     [Fact]

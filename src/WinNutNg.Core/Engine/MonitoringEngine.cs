@@ -55,7 +55,8 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private readonly Dictionary<Guid, MonitorState> _lastStates = [];
     private List<UpsMonitor> _monitors = [];
     private PowerSettings _power;
-    private bool _suspended;
+    private readonly Lock _sleepSync = new();
+    private volatile bool _suspended;
     private bool _disposed;
 
     public MonitoringEngine(IEnumerable<UpsProfile> profiles, PowerSettings power, ILoggerFactory? loggers = null,
@@ -200,7 +201,16 @@ public sealed partial class MonitoringEngine : IUpsEngine
     /// <summary>The computer is going to sleep: close the connections so nothing acts on data from before it.</summary>
     public async Task SuspendAsync()
     {
-        _suspended = true;
+        lock (_sleepSync)
+        {
+            if (_suspended)
+            {
+                return;
+            }
+
+            _suspended = true;
+        }
+
         LogSuspend(_log);
         _coordinator.Suspend();
         await Task.WhenAll(Monitors().Select(m => m.StopAsync())).ConfigureAwait(false);
@@ -208,12 +218,16 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
     public void Resume()
     {
-        if (!_suspended)
+        lock (_sleepSync)
         {
-            return;
+            if (!_suspended)
+            {
+                return;
+            }
+
+            _suspended = false;
         }
 
-        _suspended = false;
         LogResume(_log);
         _coordinator.Resume();
         Start();
@@ -444,6 +458,14 @@ public sealed partial class MonitoringEngine : IUpsEngine
             power = Power;
         }
 
+        // The computer may have slept and woken while the programs ran: then this countdown is over, and the readings
+        // since decide whether a new one runs.
+        if (!_coordinator.IsDue(pending))
+        {
+            LogCalledOff(_log, power.Action, pending.UpsTitle);
+            return;
+        }
+
         if (power.TestMode || _options.SimulateOnly)
         {
             LogSimulated(_log, power.Action, pending.UpsTitle);
@@ -459,6 +481,17 @@ public sealed partial class MonitoringEngine : IUpsEngine
         await Task.WhenAll(Monitors().Select(m => m.StopAsync()))
             .WaitAsync(_options.StopTimeoutBeforeAction)
             .ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+        if (!_coordinator.IsDue(pending))
+        {
+            LogCalledOff(_log, power.Action, pending.UpsTitle);
+            if (!_suspended)
+            {
+                Start(); // The stop above may have come after waking restarted them.
+            }
+
+            return;
+        }
+
         try
         {
             (_options.ExecutePowerAction ?? PowerActions.Execute)(power.Action, power.ForceCloseApplications);
@@ -486,6 +519,9 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
     [LoggerMessage(LogLevel.Critical, "Executing {Action} because of {Ups} ({Trigger})")]
     private static partial void LogExecuting(ILogger logger, PowerAction action, string ups, ShutdownTrigger trigger);
+
+    [LoggerMessage(LogLevel.Warning, "Called off {Action} for {Ups}: the computer slept and woke before it ran")]
+    private static partial void LogCalledOff(ILogger logger, PowerAction action, string ups);
 
     [LoggerMessage(LogLevel.Critical, "Power action {Action} failed")]
     private static partial void LogPowerActionFailed(ILogger logger, Exception ex, PowerAction action);

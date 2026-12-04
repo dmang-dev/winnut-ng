@@ -10,6 +10,7 @@ public sealed class WinNutService : ServiceBase
     private readonly string _version;
     private readonly Func<WinNutNg.Core.Engine.UpsEvent, string>? _describeEvent;
     private ServiceHost? _host;
+    private IDisposable? _sleep;
 
     /// <param name="describeEvent">Words an event for <c>{message}</c> in actions; English if not given.</param>
     public WinNutService(string version, Func<WinNutNg.Core.Engine.UpsEvent, string>? describeEvent = null)
@@ -17,7 +18,8 @@ public sealed class WinNutService : ServiceBase
         _version = version;
         _describeEvent = describeEvent;
         ServiceName = ServiceHost.ServiceName;
-        CanHandlePowerEvent = true;
+        // Sleep and wake come from ServiceHost.FollowSleep instead: .NET queues OnPowerEvent on the thread pool, so it
+        // neither holds sleep up nor keeps suspend and resume in order.
         CanShutdown = true;
         CanStop = true;
     }
@@ -30,30 +32,16 @@ public sealed class WinNutService : ServiceBase
             Engine = new WinNutNg.Core.Engine.MonitoringEngineOptions { DescribeEvent = _describeEvent },
         });
         _host.Start();
+        _sleep = _host.FollowSleep();
     }
 
     protected override void OnStop() => StopHost();
 
     protected override void OnShutdown() => StopHost();
 
-    protected override bool OnPowerEvent(PowerBroadcastStatus powerStatus)
-    {
-        switch (powerStatus)
-        {
-            case PowerBroadcastStatus.Suspend:
-                // Windows waits for this to return before sleeping; don't hold it up for long.
-                _host?.SuspendAsync().Wait(TimeSpan.FromSeconds(5));
-                break;
-            case PowerBroadcastStatus.ResumeSuspend or PowerBroadcastStatus.ResumeAutomatic:
-                _host?.Resume();
-                break;
-        }
-
-        return true;
-    }
-
     private void StopHost()
     {
+        Interlocked.Exchange(ref _sleep, null)?.Dispose();
         var host = Interlocked.Exchange(ref _host, null);
         host?.DisposeAsync().AsTask().Wait(StopTimeout);
     }

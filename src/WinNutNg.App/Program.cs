@@ -30,6 +30,7 @@ public static class Program
                 Engine = new WinNutNg.Core.Engine.MonitoringEngineOptions { DescribeEvent = Localization.EventText.Describe },
             });
             host.Start();
+            using var sleep = host.FollowSleep();
             Thread.Sleep(Timeout.Infinite);
             GC.KeepAlive(host);
             return 0;

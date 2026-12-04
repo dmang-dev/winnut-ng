@@ -53,7 +53,11 @@ public sealed partial class AppController : IAsyncDisposable
     private int _serviceLoss;
     private bool _settingsOnly;
     private Task? _savingSettings;
-    private bool _suspended;
+    /// <summary>Read on the UI thread, to keep quiet about the monitors that sleep stops.</summary>
+    private volatile bool _suspended;
+
+    /// <summary>Tray mode: Windows' sleep and wake, which the service follows by itself.</summary>
+    private SleepNotifications? _sleep;
 
     public AppController(SettingsStore store, AppSettings settings, ILoggerFactory loggers, IUpsEngine engine)
     {
@@ -112,7 +116,7 @@ public sealed partial class AppController : IAsyncDisposable
         if (_engine is MonitoringEngine local)
         {
             local.Start();
-            SystemEvents.PowerModeChanged += OnPowerModeChanged;
+            _sleep = new SleepNotifications(() => OnSuspending(local), () => OnResumed(local));
         }
         else if (_engine is EngineClient client)
         {
@@ -376,27 +380,26 @@ public sealed partial class AppController : IAsyncDisposable
         }
     }
 
-    // Tray mode only: the service hears about sleep from Windows itself.
-    private void OnPowerModeChanged(object sender, PowerModeChangedEventArgs e)
+    // Tray mode only, on Windows' thread: sleep waits for this, so the monitors stop and the countdown pauses first.
+    private void OnSuspending(MonitoringEngine local)
     {
-        if (_engine is not MonitoringEngine local)
+        _suspended = true;
+        try
         {
-            return;
+            local.SuspendAsync().Wait(TimeSpan.FromSeconds(5));
         }
-
-        _dispatcher.BeginInvoke(async () =>
+        catch (AggregateException)
         {
-            if (e.Mode == PowerModes.Suspend)
-            {
-                _suspended = true;
-                await local.SuspendAsync();
-            }
-            else if (e.Mode == PowerModes.Resume && _suspended)
-            {
-                _suspended = false;
-                local.Resume();
-            }
-        });
+            // A monitor that fails to stop cleanly is closed anyway by sleep; going to sleep matters more.
+        }
+    }
+
+    private void OnResumed(MonitoringEngine local)
+    {
+        local.Resume();
+
+        // After the "stopped" updates that sleep queued for the UI thread, so they still count as sleep.
+        _dispatcher.BeginInvoke(() => _suspended = false);
     }
 
     #endregion
@@ -899,7 +902,8 @@ public sealed partial class AppController : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        SystemEvents.PowerModeChanged -= OnPowerModeChanged;
+        _sleep?.Dispose();
+        _sleep = null;
         await _engine.DisposeAsync();
         _tray?.Dispose();
         _tray = null;
