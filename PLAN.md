@@ -12,7 +12,7 @@ Issue numbers like #46 refer to nutdotnet/WinNUT-Client unless stated otherwise.
 
 ## Where things stand
 
-- **Released:** [3.0.0-rc.4](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.0.0-rc.4), with x64 and ARM64 MSIs and portable builds. CI builds, tests and drafts releases from tags.
+- **Released:** [3.0.0](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.0.0), with x64 and ARM64 MSIs and portable builds. CI builds, tests and drafts releases from tags.
 - **Has:**
   - several UPSes
   - an async NUT client with reconnect
@@ -23,7 +23,7 @@ Issue numbers like #46 refer to nutdotnet/WinNUT-Client unless stated otherwise.
   - a variables browser
   - 2.3+ settings import
   - seven languages
-- **In alpha.3:** a pinned certificate is enforced, and the whole [alpha.3 roadmap](#300-alpha3-make-shutdown-decisions-trustworthy) is done. **In alpha.4:** the remaining NUT client problems are fixed. **In beta.1:** Windows service mode. **In beta.2:** event actions and outage history. **In rc.1:** per-UPS limits, redundant power supplies, rated power and battery values, settings export and import. **In rc.2:** fixes to the countdown order, Cancel and sleep with redundant UPSes, stale data, and the service warning during upgrades. **In rc.3:** sleep and wake: the countdown pauses, a computer woken on battery is protected again, and wakes with nobody present are noticed. **In rc.4:** sleep or hibernate that isn't possible shuts down instead. See [CHANGELOG.md](CHANGELOG.md).
+- **In alpha.3:** a pinned certificate is enforced, and the whole [alpha.3 roadmap](#300-alpha3-make-shutdown-decisions-trustworthy) is done. **In alpha.4:** the remaining NUT client problems are fixed. **In beta.1:** Windows service mode. **In beta.2:** event actions and outage history. **In rc.1:** per-UPS limits, redundant power supplies, rated power and battery values, settings export and import. **In rc.2:** fixes to the countdown order, Cancel and sleep with redundant UPSes, stale data, and the service warning during upgrades. **In rc.3:** sleep and wake: the countdown pauses, a computer woken on battery is protected again, and wakes with nobody present are noticed. **In rc.4:** sleep or hibernate that isn't possible shuts down instead. **3.0.0** is rc.4 as a stable release. See [CHANGELOG.md](CHANGELOG.md).
 - **Decided:** releases stay unsigned. Azure Artifact Signing and SignPath were tried on other projects and weren't viable. The README covers SmartScreen and checking hashes instead.
 
 ## The landscape

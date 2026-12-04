@@ -8,7 +8,7 @@ WinNUT-ng is a rewrite of [WinNUT-Client](https://github.com/nutdotnet/WinNUT-Cl
 
 WinNUT-ng is an independent project. It isn't made or endorsed by the WinNUT-Client maintainers (nutdotnet) or by the Network UPS Tools project, and it isn't the official successor to WinNUT-Client. Please report problems with WinNUT-ng [here](https://github.com/dmang-dev/winnut-ng/issues), not to those projects.
 
-> **Status:** 3.0.0 release candidate. It is tested against a simulated `upsd` (see [Trying it without a UPS](#trying-it-without-a-ups)) and a real UPS, in tray mode and as a Windows service. Before you rely on it, run it in test mode against your own NUT server.
+> **Status:** 3.0.0, the first stable release. It is tested against a simulated `upsd` (see [Trying it without a UPS](#trying-it-without-a-ups)) and a real UPS, in tray mode and as a Windows service. Sleep and wake are covered by tests but haven't yet been tried on a computer that can sleep. Before you rely on it, run it in test mode against your own NUT server.
 
 What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes next is in [ROADMAP.md](ROADMAP.md).
 

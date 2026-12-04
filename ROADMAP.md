@@ -12,7 +12,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0-rc.2 | Fixes after rc.1 | Released |
 | 3.0.0-rc.3 | Sleep and wake | Released |
 | 3.0.0-rc.4 | Shut down when sleep or hibernate isn't possible | Released |
-| 3.0.0 | Fixes only, after rc.4 | Planned |
+| 3.0.0 | Stable release, the same as rc.4 | Released |
 | 3.1.0 | 25 languages, with right-to-left layout | Planned |
 | 3.2.0 | Updates from inside the app | Planned |
 | 3.3.0 | Easier setup and deployment | Planned |
@@ -20,6 +20,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.5.0 | History chart and event log | Planned |
 | 3.6.0 | MQTT, Prometheus and the protocol library | Planned |
 | 3.7.0 | Power policy for complex setups | Planned |
+| After 3.7.0 | A real sleep and wake test | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
 
@@ -94,10 +95,9 @@ The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
 - With Sleep or Hibernate as the action, a computer that can't do it, or where Windows refuses, shuts down instead of staying on battery until the UPS cuts power. Settings warns, and the countdown window names the action that will happen.
 - Tested: engine tests for an unavailable action, a refused one and test mode; the capability check on this development machine (shutdown only); the Settings warning rendered off-screen. Not covered: the capability check on a computer that can sleep.
 
-## 3.0.0: fixes only (planned)
+## 3.0.0: stable release (released)
 
-- Fixes for anything reported against rc.4.
-- Before the release: sleep and resume on a real computer that can sleep, with rc.4, so that its new check of what the computer can do runs there too, with two UPSes in "only when no UPS can carry this computer" mode, with Sleep as the action, and with a wake by timer while nobody is at the computer.
+- The same as rc.4, with the version changed. The real sleep test moved to [after 3.7.0](#after-370-a-real-sleep-and-wake-test).
 - After the release: commit `bucket/winnut-ng.json` (Scoop) and push the Chocolatey package. Submit to WinGet once the project is old enough (see Distribution).
 
 From 3.1 on, each minor release gets one `-rc.1` on GitHub first. Package managers get the stable releases only.
@@ -188,6 +188,13 @@ What the Linux tools (Eneru, nutalert, nutwatch) offer, from the Windows side: t
 - **Scheduled shutdown and restart** (PowerChute has it): like Task Scheduler, but with the countdown, Cancel and the pre-shutdown actions that a power event gets.
 
 Already covered, so no release needed: product information that vanished after a driver restart (upstream #117), since every poll reads the full variable list again.
+
+## After 3.7.0: a real sleep and wake test
+
+Sleep and wake (rc.3) and the check of what the computer can do (rc.4) are covered by tests, but haven't been tried on a computer that can sleep: the development machine supports no sleep state. Moved here from 3.0.0. Reports from users with Sleep as the action can bring it forward.
+
+- Sleep and resume on a real computer that can sleep, with two UPSes in "only when no UPS can carry this computer" mode, with Sleep as the action, and with a wake by timer while nobody is at the computer.
+- On a computer with Modern Standby, and on one with S3, so that both answers of the capability check are seen.
 
 ## Distribution
 
