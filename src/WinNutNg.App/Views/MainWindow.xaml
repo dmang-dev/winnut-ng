@@ -109,10 +109,18 @@
             <Border Style="{StaticResource Card}" Padding="12,8" Margin="0,0,0,10" Background="#302EA043"
                     Visibility="{Binding UpdateMessage, Converter={StaticResource VisibleWhen}}">
                 <DockPanel>
-                    <Button DockPanel.Dock="Right" Content="{loc:Tr Action_Dismiss}" Command="{Binding DismissUpdateCommand}" Margin="6,0,0,0" />
-                    <Button DockPanel.Dock="Right" Content="{loc:Tr Action_ViewRelease}" Command="{Binding OpenUpdateCommand}" />
-                    <TextBlock Style="{StaticResource Icon}" Text="&#xE895;" Margin="0,0,10,0" />
-                    <TextBlock Text="{Binding UpdateMessage}" VerticalAlignment="Center" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Tr Action_Dismiss}" Command="{Binding DismissUpdateCommand}" Margin="6,0,0,0" VerticalAlignment="Center"
+                            Visibility="{Binding IsUpdating, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Tr Action_ViewRelease}" Command="{Binding OpenUpdateCommand}" Margin="6,0,0,0" VerticalAlignment="Center" />
+                    <Button DockPanel.Dock="Right" Content="{loc:Tr Action_UpdateNow}" Command="{Binding InstallUpdateCommand}" VerticalAlignment="Center"
+                            Style="{DynamicResource AccentButtonStyle}" />
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE895;" Margin="0,0,10,0" VerticalAlignment="Center" />
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                        <TextBlock Text="{Binding UpdateMessage}" TextWrapping="Wrap" />
+                        <ProgressBar Margin="0,6,0,0" Minimum="0" Maximum="1" Value="{Binding UpdateProgress, TargetNullValue=0, Mode=OneWay}"
+                                     IsIndeterminate="{Binding IsUpdateProgressUnknown}" AutomationProperties.Name="{Binding UpdateMessage}"
+                                     Visibility="{Binding IsUpdating, Converter={StaticResource VisibleWhen}}" />
+                    </StackPanel>
                 </DockPanel>
             </Border>
             <Border Style="{StaticResource Card}" Padding="12,8" Margin="0,0,0,10" Background="#30D98E04"

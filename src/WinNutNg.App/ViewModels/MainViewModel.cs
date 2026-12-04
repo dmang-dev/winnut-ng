@@ -31,6 +31,18 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private Uri? _updateUrl;
 
+    /// <summary>While an update downloads and installs: the banner shows its progress and can't be dismissed.</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(InstallUpdateCommand), nameof(DismissUpdateCommand))]
+    private bool _isUpdating;
+
+    /// <summary>The download's progress from 0 to 1, or null while the installer runs and there is none to show.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsUpdateProgressUnknown))]
+    private double? _updateProgress;
+
+    public bool IsUpdateProgressUnknown => UpdateProgress is null;
+
     [ObservableProperty]
     private string? _settingsWarning;
 
@@ -89,8 +101,13 @@ public sealed partial class MainViewModel : ObservableObject
         }
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(IsNotUpdating))]
+    private Task InstallUpdateAsync() => _controller.InstallUpdateAsync();
+
+    [RelayCommand(CanExecute = nameof(IsNotUpdating))]
     private void DismissUpdate() => UpdateMessage = null;
+
+    private bool IsNotUpdating() => !IsUpdating;
 
     [RelayCommand]
     private void DismissSettingsWarning() => SettingsWarning = null;

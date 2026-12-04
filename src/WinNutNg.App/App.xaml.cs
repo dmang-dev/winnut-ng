@@ -37,6 +37,9 @@ public partial class App : Application
 
         if (!settingsOnly)
         {
+            // Started by the previous version after a portable update: let it exit first, then clear it away.
+            Updater.FinishPortableUpdate(e.Args);
+
             _instance = new SingleInstance();
             if (!_instance.IsFirst)
             {
@@ -50,6 +53,9 @@ public partial class App : Application
                 Shutdown();
                 return;
             }
+
+            // The installer or zip of an update that has been installed, or failed: either way, not needed any more.
+            Updater.DeleteDownloads();
         }
 
         var store = new SettingsStore();

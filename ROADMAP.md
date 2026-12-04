@@ -14,7 +14,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0-rc.4 | Shut down when sleep or hibernate isn't possible | Released |
 | 3.0.0 | Stable release, the same as rc.4 | Released |
 | 3.1.0 | 25 languages, with right-to-left layout | rc.3 in testing |
-| 3.2.0 | Updates from inside the app | Planned |
+| 3.2.0 | Updates from inside the app | In progress |
 | 3.3.0 | Easier setup and deployment | Planned |
 | 3.4.0 | UPS control | Planned |
 | 3.5.0 | History chart and event log | Planned |
@@ -145,6 +145,14 @@ Today WinNUT-ng only says that a new release exists; users then download it from
 - **Never during an outage:** not while any UPS is on battery, a countdown is running or the connection is lost.
 - **Channel:** stable only, or prereleases too, as the update check offers today.
 - **Without code signing**, the SHA-256 check protects against a broken or swapped download, but not against someone who takes over the GitHub account. Say so in the docs.
+
+Done:
+- The daily check, and **Update now** in the banner: picks the release file for the kind of install and the architecture, refuses a file without a published SHA-256 or one that doesn't match, and installs it. Portable tested end to end (a build labelled rc.2 updated itself to rc.3 from GitHub, and the next start removed the old exe and the download). Scoop and Chocolatey get their command, copied to the clipboard. Nothing happens while a UPS is on battery or reconnecting, or a countdown runs. The README's **Updating** section explains what the checksum does and doesn't protect against.
+
+To do:
+- Try the MSI path against a real installed copy: the permission prompt, Restart Manager closing and restarting the app, and the service kept.
+- **Update now** from About as well, and the optional automatic install in service mode.
+- Translate the new strings (before the release, in one batch).
 
 ## 3.3.0: easier setup and deployment
 

@@ -1,5 +1,8 @@
+using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Extensions.Logging;
@@ -31,6 +34,9 @@ public sealed partial class AppController : IAsyncDisposable
 
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20) };
 
+    /// <summary>For update files, which take longer than the 20 seconds a release check may.</summary>
+    private static readonly HttpClient Downloads = new() { Timeout = TimeSpan.FromMinutes(30) };
+
     /// <summary>How long the service may be away, as it is while it restarts, before the user is told.</summary>
     private static readonly TimeSpan ServiceRestartGrace = TimeSpan.FromSeconds(15);
 
@@ -48,6 +54,10 @@ public sealed partial class AppController : IAsyncDisposable
     private SettingsWindow? _settingsWindow;
     private HistoryWindow? _historyWindow;
     private bool _exiting;
+
+    /// <summary>The newer release the last check found, which "Update now" installs.</summary>
+    private UpdateInfo? _pendingUpdate;
+    private DispatcherTimer? _updateTimer;
 
     /// <summary>Counts changes of the connection to the service, on the UI thread.</summary>
     private int _serviceLoss;
@@ -135,7 +145,15 @@ public sealed partial class AppController : IAsyncDisposable
             ShowMainWindow();
         }
 
-        if (Settings.Updates.CheckOnStartup && (Settings.Updates.LastChecked is not { } last || DateTimeOffset.Now - last > TimeSpan.FromHours(20)))
+        // At start, then every hour, so that a PC that stays on for weeks still hears of a new version within a day.
+        _updateTimer = new DispatcherTimer(TimeSpan.FromHours(1), DispatcherPriority.Background, (_, _) => CheckForUpdatesIfDue(), _dispatcher);
+        CheckForUpdatesIfDue();
+    }
+
+    private void CheckForUpdatesIfDue()
+    {
+        if (Settings.Updates.CheckOnStartup && !Main.IsUpdating
+            && (Settings.Updates.LastChecked is not { } last || DateTimeOffset.Now - last > TimeSpan.FromHours(20)))
         {
             _ = CheckForUpdatesAsync(userInitiated: false);
         }
@@ -863,11 +881,20 @@ public sealed partial class AppController : IAsyncDisposable
             Settings.Updates.LastChecked = DateTimeOffset.Now;
             SaveUserSettings();
 
-            if (update is not null)
+            if (Main.IsUpdating)
             {
+                // Installing what an earlier check found: leave the banner showing that.
+            }
+            else if (update is not null)
+            {
+                var known = _pendingUpdate?.Version == update.Version;
+                _pendingUpdate = update;
                 Main.UpdateMessage = Loc.Format("Update_Available", update.Version);
                 Main.UpdateUrl = update.Page;
-                Activity.Add("WinNUT-ng", Main.UpdateMessage, Severity.Success);
+                if (!known)
+                {
+                    Activity.Add("WinNUT-ng", Main.UpdateMessage, Severity.Success);
+                }
             }
             else if (userInitiated)
             {
@@ -884,6 +911,142 @@ public sealed partial class AppController : IAsyncDisposable
         }
     }
 
+    /// <summary>
+    /// Downloads the release found by the last check, checks it against the SHA-256 GitHub published and installs it: the
+    /// MSI upgrades in place, a portable copy swaps its exe and starts again. A package manager's install is left to the
+    /// package manager. Never while a UPS is on battery or a shutdown is pending, when a restart could cost the shutdown.
+    /// </summary>
+    public async Task InstallUpdateAsync()
+    {
+        if (_pendingUpdate is not { } update || Main.IsUpdating)
+        {
+            return;
+        }
+
+        if (_shutdownWindow is not null || Main.Upses.Any(u => u.Snapshot?.IsOnBattery == true || u.State == MonitorState.Reconnecting))
+        {
+            Dialog.Show(_mainWindow, Loc.Get("Update_NotDuringOutage"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        var kind = Updater.Kind;
+        if (UpdatePackage.PackageManagerCommand(kind) is { } command)
+        {
+            try
+            {
+                Clipboard.SetText(command);
+            }
+            catch (ExternalException)
+            {
+                // Another app has the clipboard open; the command is in the message anyway.
+            }
+
+            Dialog.Show(_mainWindow, Loc.Format("Update_PackageManager", command), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        if (UpdatePackage.PickAsset(update, kind, RuntimeInformation.ProcessArchitecture) is not { } asset)
+        {
+            Dialog.Show(_mainWindow, Loc.Get("Update_NoFile"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        Main.IsUpdating = true;
+        Main.UpdateProgress = 0;
+        Main.UpdateMessage = Loc.Format("Update_Downloading", update.Version);
+        try
+        {
+            var file = await UpdatePackage.DownloadAsync(Downloads, asset, Updater.DownloadFolder, new Progress<double>(p => Main.UpdateProgress = p));
+            Main.UpdateProgress = null;
+            Main.UpdateMessage = Loc.Format("Update_Installing", update.Version);
+            LogInstallingUpdate(_log, update.Version, kind, file);
+            if (kind == InstallKind.Msi)
+            {
+                await InstallMsiAsync(update, file);
+            }
+            else
+            {
+                await InstallPortableAsync(file);
+            }
+        }
+        catch (UpdateException ex)
+        {
+            LogUpdateInstallFailed(_log, ex);
+            var message = ex.Failure switch
+            {
+                UpdateFailure.Download => Loc.Format("Update_DownloadFailed", ex.Message),
+                UpdateFailure.NoChecksum => Loc.Get("Update_NoChecksum"),
+                UpdateFailure.ChecksumMismatch => Loc.Get("Update_ChecksumMismatch"),
+                _ => Loc.Format("Update_InstallFailed", ex.Message),
+            };
+            Dialog.Show(_mainWindow, message, "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or Win32Exception)
+        {
+            LogUpdateInstallFailed(_log, ex);
+            Dialog.Show(_mainWindow, Loc.Format("Update_InstallFailed", ex.Message), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+        finally
+        {
+            if (!_exiting)
+            {
+                Main.IsUpdating = false;
+                Main.UpdateProgress = null;
+                Main.UpdateMessage = Loc.Format("Update_Available", update.Version);
+            }
+        }
+    }
+
+    private async Task InstallMsiAsync(UpdateInfo update, string msi)
+    {
+        var log = Path.Combine(Updater.DownloadFolder, "install.log");
+        int code;
+        using (var installer = Updater.StartMsi(msi, log))
+        {
+            // Restart Manager usually closes this app part way through, and starts the new version afterwards.
+            await installer.WaitForExitAsync();
+            code = installer.ExitCode;
+        }
+
+        LogMsiFinished(_log, code);
+        switch (code)
+        {
+            case 0:
+                // Still running, so Restart Manager didn't need to close this copy: start the new one.
+                Updater.StartReplacement();
+                await ExitAsync();
+                break;
+            case 3010:
+                Dialog.Show(_mainWindow, Loc.Format("Update_RestartWindows", update.Version), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Information);
+                break;
+            case 1602:
+                // Cancelled, at the permission prompt or in the installer's window.
+                break;
+            default:
+                Dialog.Show(_mainWindow, Loc.Format("Update_MsiFailed", code, log), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+                break;
+        }
+    }
+
+    private async Task InstallPortableAsync(string zip)
+    {
+        var exe = UpdatePackage.ExtractPortableExe(zip, Path.Combine(Updater.DownloadFolder, "new"));
+        try
+        {
+            Updater.ReplacePortableExe(exe);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Most likely a folder that needs administrator rights to change, such as Program Files.
+            LogUpdateInstallFailed(_log, ex);
+            Dialog.Show(_mainWindow, Loc.Format("Update_PortableFailed", ex.Message), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        Updater.StartReplacement();
+        await ExitAsync();
+    }
+
     public async Task ExitAsync()
     {
         if (_exiting)
@@ -892,6 +1055,7 @@ public sealed partial class AppController : IAsyncDisposable
         }
 
         _exiting = true;
+        _updateTimer?.Stop();
         Settings.General.SelectedUps = Main.Selected?.Profile.Id;
         try
         {
@@ -918,6 +1082,15 @@ public sealed partial class AppController : IAsyncDisposable
 
     [LoggerMessage(LogLevel.Warning, "Update check failed")]
     private static partial void LogUpdateFailed(ILogger logger, Exception ex);
+
+    [LoggerMessage(LogLevel.Information, "Installing WinNUT-ng {Version} ({Kind}) from {File}")]
+    private static partial void LogInstallingUpdate(ILogger logger, string version, InstallKind kind, string file);
+
+    [LoggerMessage(LogLevel.Information, "The installer finished with code {Code}")]
+    private static partial void LogMsiFinished(ILogger logger, int code);
+
+    [LoggerMessage(LogLevel.Warning, "Update failed")]
+    private static partial void LogUpdateInstallFailed(ILogger logger, Exception ex);
 
     [LoggerMessage(LogLevel.Error, "Could not save settings")]
     private static partial void LogSaveFailed(ILogger logger, Exception ex);
