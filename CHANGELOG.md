@@ -7,6 +7,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 ### Added
 - **Update now:** when a newer release is out, the banner offers to install it. WinNUT-ng downloads the MSI or the portable zip for this computer, checks it against the SHA-256 checksum GitHub publishes, and installs it: the MSI upgrades in place and keeps the service, and a portable copy replaces its exe and restarts. A copy installed with Scoop or Chocolatey shows the command that updates it instead. Updates wait while a UPS is on battery or has lost its connection, or a shutdown countdown is running.
 
+- **Automatic updates in service mode:** the service can install new versions by itself, every day at an hour an administrator picks, unless a UPS is on battery or out of touch or a shutdown is pending. It closes WinNUT-ng in every session while the new version installs, and starts it again afterwards.
+
 ### Changed
 - The update check runs every day while WinNUT-ng runs, not only when it starts. The setting is now **Check for new versions every day**.
 

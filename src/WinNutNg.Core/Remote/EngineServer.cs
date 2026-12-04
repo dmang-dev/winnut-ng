@@ -378,6 +378,12 @@ public sealed partial class EngineServer : IAsyncDisposable
         }
     }
 
+    /// <summary>
+    /// Tells every app that the service is about to install <paramref name="version"/>: they close, so that the
+    /// installer can replace their files, and the service starts them again afterwards.
+    /// </summary>
+    public void NotifyUpdating(string version) => Broadcast(ServiceProtocol.Ops.Updating, new UpdatingDto(version));
+
     private void Broadcast(string op, object data)
     {
         var line = Envelope.Serialize(null, op, data);

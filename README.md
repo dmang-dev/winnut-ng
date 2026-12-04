@@ -70,6 +70,8 @@ With **Settings → General → Check for new versions every day** on, WinNUT-ng
 
 WinNUT-ng doesn't update while a UPS is on battery or has lost its connection, or while a shutdown countdown is running.
 
+In [service mode](#service-mode), an administrator can also turn on **Let the service install new versions every day at** (Settings → General) and pick an hour. At that hour the service looks for a new version and installs it without asking, which suits a computer nobody watches. If a UPS is on battery or out of touch, or a shutdown is pending, it tries again for two hours and otherwise waits for the next day. Windows Installer can't close programs in other users' sessions, so the service asks WinNUT-ng to close in every session first, and starts it there again once the new version is in. A stable version installs only stable releases; a pre-release also installs newer pre-releases. The service's log says what it did.
+
 The checksum catches a download that was damaged or swapped on its way to you. Because the releases aren't code-signed, it can't catch a release published by someone who has taken over the GitHub account, since they would publish matching checksums. The same is true when you download by hand.
 
 ## Using it

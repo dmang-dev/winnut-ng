@@ -656,6 +656,15 @@
                         <TextBlock Text="{loc:Tr Section_Updates}" Style="{StaticResource SectionHeader}" />
                         <CheckBox Content="{loc:Tr Updates_CheckOnStartup}" IsChecked="{Binding Updates.CheckOnStartup}" />
                         <CheckBox Content="{loc:Tr Updates_Prereleases}" IsChecked="{Binding Updates.IncludePrereleases}" />
+                        <StackPanel Margin="0,8,0,0" Visibility="{Binding IsServiceMode, Converter={StaticResource VisibleWhen}}">
+                            <WrapPanel>
+                                <CheckBox x:Name="AutoUpdateBox" Content="{loc:Tr AutoUpdate_Enabled}" IsChecked="{Binding AutoUpdate.Enabled}" VerticalAlignment="Center" />
+                                <ComboBox MinWidth="110" Margin="8,0,0,0" ItemsSource="{Binding Hours}" DisplayMemberPath="Label"
+                                          SelectedValuePath="Value" SelectedValue="{Binding AutoUpdate.Hour}"
+                                          IsEnabled="{Binding IsChecked, ElementName=AutoUpdateBox}" AutomationProperties.Name="{loc:Tr AutoUpdate_Hour}" />
+                            </WrapPanel>
+                            <TextBlock Text="{loc:Tr AutoUpdate_Help}" Style="{StaticResource Help}" />
+                        </StackPanel>
 
                         <TextBlock Text="{loc:Tr Section_Transfer}" Style="{StaticResource SectionHeader}" />
                         <StackPanel Orientation="Horizontal">

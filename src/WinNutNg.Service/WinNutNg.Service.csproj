@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
     <RootNamespace>WinNutNg.Service</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Description>Runs WinNUT-ng as a Windows service: monitoring, shutdown decisions and power actions for every session.</Description>
   </PropertyGroup>
   <ItemGroup>

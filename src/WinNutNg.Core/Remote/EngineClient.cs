@@ -108,6 +108,9 @@ public sealed partial class EngineClient : IUpsEngine
 
     public event EventHandler<ActionNotice>? ActionReported;
 
+    /// <summary>The service is about to install this version and asks the app to close; it starts the app again afterwards.</summary>
+    public event EventHandler<string>? UpdateInstalling;
+
     public void Start() => _loop ??= Task.Run(() => RunAsync(_stopping.Token));
 
     /// <summary>Waits until the first connection attempt has either succeeded or failed.</summary>
@@ -364,6 +367,9 @@ public sealed partial class EngineClient : IUpsEngine
                 break;
             case ServiceProtocol.Ops.Action when e.Read<ActionNotice>() is { } an:
                 ActionReported?.Invoke(this, an);
+                break;
+            case ServiceProtocol.Ops.Updating when e.Read<UpdatingDto>() is { } u:
+                UpdateInstalling?.Invoke(this, u.Version);
                 break;
         }
     }

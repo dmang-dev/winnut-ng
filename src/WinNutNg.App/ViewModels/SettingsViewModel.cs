@@ -72,6 +72,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             General = Working.General,
             Logging = Working.Logging,
             Updates = Working.Updates,
+            AutoUpdate = Working.AutoUpdate,
             Actions = [.. Actions.Select(a => a.Model)],
         });
         copy.Power.Defaults = DefaultLimits.Clone();
@@ -109,6 +110,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         Working.General = imported.General;
         Working.Logging = imported.Logging;
         Working.Updates = imported.Updates;
+        Working.AutoUpdate = imported.AutoUpdate;
         Working.Actions = imported.Actions;
         DefaultLimits = imported.Power.Defaults;
         TestResult = null;
@@ -208,6 +210,13 @@ public sealed partial class SettingsViewModel : ObservableObject
     public LoggingSettings Logging => Working.Logging;
 
     public UpdateSettings Updates => Working.Updates;
+
+    /// <summary>The service's automatic updates, shown in service mode only.</summary>
+    public AutoUpdateSettings AutoUpdate => Working.AutoUpdate;
+
+    /// <summary>The hours of the day, in the user's time format.</summary>
+    public IReadOnlyList<Choice<int>> Hours { get; } =
+        [.. Enumerable.Range(0, 24).Select(h => new Choice<int>(h, new DateTime(2000, 1, 1, h, 0, 0, DateTimeKind.Local).ToString("t", System.Globalization.CultureInfo.CurrentCulture)))];
 
     public IReadOnlyList<Choice<PowerAction>> PowerActions { get; } =
     [

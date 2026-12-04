@@ -59,6 +59,7 @@ public static class ServiceProtocol
         public const string PowerAction = "powerAction";
         public const string Event = "event";
         public const string Action = "action";
+        public const string Updating = "updating";
 
         // Requests, client to server.
         public const string Start = "start";
@@ -119,6 +120,9 @@ public sealed class ServiceSettings
     public LoggingSettings Logging { get; set; } = new();
 
     public List<WinNutNg.Core.Actions.EventAction> Actions { get; set; } = [];
+
+    /// <summary>Null from an app that doesn't know it, which leaves the service's as they are.</summary>
+    public AutoUpdateSettings? AutoUpdate { get; set; }
 }
 
 /// <summary>
@@ -138,6 +142,8 @@ internal sealed record TestActionRequest(WinNutNg.Core.Actions.EventAction Actio
 internal sealed record ExportSecretsRequest(string Passphrase, List<string> Stored, Dictionary<string, string>? Typed);
 
 internal sealed record ProfileRequest(Guid Id);
+
+internal sealed record UpdatingDto(string Version);
 
 internal sealed record DescriptionsRequest(Guid Id, List<string> Names);
 

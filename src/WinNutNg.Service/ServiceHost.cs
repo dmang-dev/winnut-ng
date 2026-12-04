@@ -24,6 +24,9 @@ public sealed class ServiceHostOptions
 
     public Func<NamedPipeServerStream, bool>? IsAdministrator { get; init; }
 
+    /// <summary>Install new versions when <see cref="AutoUpdateSettings"/> says so. Only the installed service does.</summary>
+    public bool AutoUpdate { get; init; }
+
     /// <summary>Use these loggers instead of writing log files.</summary>
     public ILoggerFactory? Loggers { get; init; }
 }
@@ -46,6 +49,7 @@ public sealed partial class ServiceHost : IAsyncDisposable
     private ILogger _log;
     private MonitoringEngine? _engine;
     private EngineServer? _server;
+    private AutoUpdater? _autoUpdater;
 
     public ServiceHost(ServiceHostOptions? options = null)
     {
@@ -60,6 +64,8 @@ public sealed partial class ServiceHost : IAsyncDisposable
     public IUpsEngine Engine => _engine ?? throw new InvalidOperationException("The service hasn't started.");
 
     public AppSettings Settings => _settings;
+
+    internal EngineServer Server => _server ?? throw new InvalidOperationException("The service hasn't started.");
 
     public void Start()
     {
@@ -110,6 +116,13 @@ public sealed partial class ServiceHost : IAsyncDisposable
         // The monitors wait for valid data before anything is decided, so starting before the network is up is safe:
         // they keep retrying, and a UPS nobody has heard from can't trigger a shutdown.
         _engine.Start();
+
+        if (_options.AutoUpdate)
+        {
+            _autoUpdater = new AutoUpdater(() => _settings.AutoUpdate, _engine, _server, _options.Version, DataDirectory,
+                _loggers.CreateLogger("WinNUT-ng.Update"));
+            _autoUpdater.Start();
+        }
     }
 
     public Task SuspendAsync() => _engine?.SuspendAsync() ?? Task.CompletedTask;
@@ -139,7 +152,7 @@ public sealed partial class ServiceHost : IAsyncDisposable
             ActionSecrets.Mask(action);
         }
 
-        return new ServiceSettings { Ups = copy.Ups, Power = copy.Power, Logging = copy.Logging, Actions = copy.Actions };
+        return new ServiceSettings { Ups = copy.Ups, Power = copy.Power, Logging = copy.Logging, Actions = copy.Actions, AutoUpdate = copy.AutoUpdate };
     }
 
     private async Task ApplySettingsAsync(ServiceSettings incoming, IReadOnlyDictionary<Guid, string> passwords,
@@ -178,6 +191,7 @@ public sealed partial class ServiceHost : IAsyncDisposable
             updated.Power = incoming.Power ?? new PowerSettings();
             updated.Logging = incoming.Logging ?? new LoggingSettings();
             updated.Actions = incoming.Actions ?? [];
+            updated.AutoUpdate = incoming.AutoUpdate ?? current.AutoUpdate;
             updated.Normalize();
             _store.Save(updated);
             _settings = updated;
@@ -223,6 +237,11 @@ public sealed partial class ServiceHost : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         LogStopping(_log);
+        if (_autoUpdater is not null)
+        {
+            await _autoUpdater.DisposeAsync().ConfigureAwait(false);
+        }
+
         if (_server is not null)
         {
             await _server.DisposeAsync().ConfigureAwait(false);

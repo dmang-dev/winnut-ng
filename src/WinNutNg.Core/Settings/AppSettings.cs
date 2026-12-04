@@ -25,6 +25,9 @@ public sealed class AppSettings
 
     public UpdateSettings Updates { get; set; } = new();
 
+    /// <summary>The service's: installing new versions by itself. Unused in tray mode.</summary>
+    public AutoUpdateSettings AutoUpdate { get; set; } = new();
+
     /// <summary>Programs, webhooks and emails to run on UPS events.</summary>
     public List<EventAction> Actions { get; set; } = [];
 
@@ -37,6 +40,8 @@ public sealed class AppSettings
         General ??= new();
         Logging ??= new();
         Updates ??= new();
+        AutoUpdate ??= new();
+        AutoUpdate.Hour = Math.Clamp(AutoUpdate.Hour, 0, 23);
         Actions ??= [];
         foreach (var action in Actions)
         {
@@ -402,4 +407,16 @@ public sealed class UpdateSettings
     public bool IncludePrereleases { get; set; }
 
     public DateTimeOffset? LastChecked { get; set; }
+}
+
+/// <summary>
+/// Service mode: the service looks for a new version once a day and installs it by itself. A stable version installs
+/// only stable releases; a prerelease also installs newer prereleases.
+/// </summary>
+public sealed class AutoUpdateSettings
+{
+    public bool Enabled { get; set; }
+
+    /// <summary>The hour of the day, in local time (0 to 23), when the service looks.</summary>
+    public int Hour { get; set; } = 3;
 }

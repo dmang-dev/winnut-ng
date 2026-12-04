@@ -30,7 +30,7 @@ namespace WinNutNg.App;
 public sealed partial class AppController : IAsyncDisposable
 {
     /// <summary>GitHub repository checked for new releases. Only releases newer than this build are offered.</summary>
-    public const string UpdateRepository = "dmang-dev/winnut-ng";
+    public const string UpdateRepository = UpdatePackage.Repository;
 
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20) };
 
@@ -95,7 +95,18 @@ public sealed partial class AppController : IAsyncDisposable
         if (_engine is EngineClient client)
         {
             client.ConnectionChanged += (_, _) => _dispatcher.BeginInvoke(OnServiceConnectionChanged);
+            client.UpdateInstalling += (_, version) => _dispatcher.BeginInvoke(() => OnServiceInstallingUpdate(version));
         }
+    }
+
+    /// <summary>
+    /// The service is about to install a new version and needs this app's files: close. The service starts the app again
+    /// in this session once the new version is in.
+    /// </summary>
+    private void OnServiceInstallingUpdate(string version)
+    {
+        LogClosingForUpdate(_log, version);
+        _ = ExitAsync();
     }
 
     public AppSettings Settings { get; private set; }
@@ -633,6 +644,7 @@ public sealed partial class AppController : IAsyncDisposable
         working.Power = remote.Power;
         working.Logging = remote.Logging;
         working.Actions = remote.Actions;
+        working.AutoUpdate = remote.AutoUpdate ?? new AutoUpdateSettings();
         if (working.Ups.Count == 0 && _userUps.Count > 0)
         {
             // A new service: start from the UPSes this user set up in tray mode. Their passwords are encrypted for this
@@ -691,7 +703,10 @@ public sealed partial class AppController : IAsyncDisposable
 
         try
         {
-            await client.SetSettingsAsync(new ServiceSettings { Ups = saved.Ups, Power = saved.Power, Logging = saved.Logging, Actions = saved.Actions },
+            await client.SetSettingsAsync(new ServiceSettings
+                {
+                    Ups = saved.Ups, Power = saved.Power, Logging = saved.Logging, Actions = saved.Actions, AutoUpdate = saved.AutoUpdate,
+                },
                 passwords, secrets);
         }
         catch (ServiceRequestException ex)
@@ -1079,6 +1094,9 @@ public sealed partial class AppController : IAsyncDisposable
         _tray = null;
         _shutdownWindow?.ForceClose();
     }
+
+    [LoggerMessage(LogLevel.Information, "Closing: the service is installing WinNUT-ng {Version} and starts the app again afterwards")]
+    private static partial void LogClosingForUpdate(ILogger logger, string version);
 
     [LoggerMessage(LogLevel.Warning, "Update check failed")]
     private static partial void LogUpdateFailed(ILogger logger, Exception ex);

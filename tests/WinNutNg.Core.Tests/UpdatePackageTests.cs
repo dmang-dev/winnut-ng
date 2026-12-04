@@ -1,8 +1,10 @@
+using System.Globalization;
 using System.IO.Compression;
 using System.Net;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
+using WinNutNg.Core.Settings;
 using WinNutNg.Core.Updates;
 
 namespace WinNutNg.Core.Tests;
@@ -129,6 +131,29 @@ public sealed class UpdatePackageTests : IDisposable
 
         Assert.Equal(UpdateFailure.Download, ex.Failure);
         Assert.Empty(Directory.GetFiles(_dir));
+    }
+
+    [Theory]
+    [InlineData("2026-12-04 02:59", 3, null)]
+    [InlineData("2026-12-04 03:00", 3, "2026-12-04 03:00")]
+    [InlineData("2026-12-04 04:59", 3, "2026-12-04 03:00")]
+    [InlineData("2026-12-04 05:00", 3, null)]
+    [InlineData("2026-12-04 23:10", 23, "2026-12-04 23:00")]
+    [InlineData("2026-12-05 00:30", 23, "2026-12-04 23:00")]
+    [InlineData("2026-12-05 01:00", 23, null)]
+    [InlineData("2026-12-04 00:00", 0, "2026-12-04 00:00")]
+    public void The_service_installs_within_two_hours_of_the_set_hour(string now, int hour, string? expected)
+    {
+        var window = AutoUpdateSchedule.CurrentWindow(DateTime.Parse(now, CultureInfo.InvariantCulture), hour);
+        Assert.Equal(expected is null ? null : DateTime.Parse(expected, CultureInfo.InvariantCulture), window);
+    }
+
+    [Fact]
+    public void Automatic_updates_are_off_by_default_and_the_hour_is_kept_to_a_day()
+    {
+        Assert.False(new AppSettings().AutoUpdate.Enabled);
+        Assert.Equal(23, new AppSettings { AutoUpdate = new() { Hour = 30 } }.Normalize().AutoUpdate.Hour);
+        Assert.Equal(0, new AppSettings { AutoUpdate = new() { Hour = -1 } }.Normalize().AutoUpdate.Hour);
     }
 
     [Fact]

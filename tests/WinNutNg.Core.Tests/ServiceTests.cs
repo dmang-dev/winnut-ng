@@ -81,7 +81,7 @@ public sealed class ServiceTests : IAsyncLifetime
     }
 
     private ServiceHost StartHost(PowerSettings? power = null, bool admin = false, Action<UpsProfile>? configure = null,
-        List<EventAction>? actions = null, IEnumerable<UpsProfile>? more = null)
+        List<EventAction>? actions = null, IEnumerable<UpsProfile>? more = null, bool autoUpdate = false)
     {
         var profile = Profile();
         configure?.Invoke(profile);
@@ -102,6 +102,7 @@ public sealed class ServiceTests : IAsyncLifetime
             Engine = EngineOptions(),
             IsAdministrator = _ => admin,
             Loggers = NullLoggerFactory.Instance,
+            AutoUpdate = autoUpdate,
         });
         host.Start();
         _cleanup.Add(host);
@@ -614,6 +615,55 @@ public sealed class ServiceTests : IAsyncLifetime
 
         await Until(() => !started.IsEmpty, "the late app to get the countdown");
         Assert.Equal(early.Pending, late.Pending);
+    }
+
+    [Fact]
+    public async Task An_administrator_sets_automatic_updates_and_an_older_app_leaves_them_alone()
+    {
+        var host = StartHost(admin: true);
+        var client = await ConnectAsync();
+        var settings = await client.GetSettingsAsync();
+        Assert.False(settings.AutoUpdate?.Enabled);
+
+        settings.AutoUpdate = new AutoUpdateSettings { Enabled = true, Hour = 4 };
+        await client.SetSettingsAsync(settings, new Dictionary<Guid, string>());
+        Assert.True(host.Settings.AutoUpdate.Enabled);
+        Assert.Equal(4, host.Settings.AutoUpdate.Hour);
+
+        // An app from before automatic updates sends no such section, which keeps the service's.
+        var again = await client.GetSettingsAsync();
+        Assert.Equal(4, again.AutoUpdate?.Hour);
+        again.AutoUpdate = null;
+        await client.SetSettingsAsync(again, new Dictionary<Guid, string>());
+        Assert.True(host.Settings.AutoUpdate.Enabled);
+    }
+
+    [Fact]
+    public async Task Apps_are_told_when_the_service_installs_an_update()
+    {
+        var host = StartHost();
+        var client = await ConnectAsync();
+        string? installing = null;
+        client.UpdateInstalling += (_, version) => installing = version;
+
+        host.Server.NotifyUpdating("9.9.10");
+
+        await Until(() => installing == "9.9.10", "the notice to reach the app");
+    }
+
+    [Fact]
+    public async Task A_service_that_finds_its_update_installed_clears_it_away()
+    {
+        var update = Path.Combine(_dataDirectory, "update");
+        var marker = Path.Combine(_dataDirectory, "update-pending.json");
+        Directory.CreateDirectory(update);
+        await File.WriteAllTextAsync(Path.Combine(update, "WinNUT-ng-9.9.9-test-x64.msi"), "msi");
+        await File.WriteAllTextAsync(marker, """{"Version":"9.9.9-test","Sessions":[],"Log":"install.log"}""");
+
+        StartHost(autoUpdate: true);
+
+        await Until(() => !File.Exists(marker), "the pending update to be finished");
+        await Until(() => !Directory.Exists(update), "the installer to be cleared away");
     }
 
     [Fact]

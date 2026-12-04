@@ -29,6 +29,7 @@ public sealed class WinNutService : ServiceBase
         _host = new ServiceHost(new ServiceHostOptions
         {
             Version = _version,
+            AutoUpdate = true,
             Engine = new WinNutNg.Core.Engine.MonitoringEngineOptions { DescribeEvent = _describeEvent },
         });
         _host.Start();

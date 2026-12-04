@@ -24,6 +24,9 @@ public static class UpdatePackage
 {
     public const string ExeName = "WinNUT-ng.exe";
 
+    /// <summary>The GitHub repository whose releases are offered.</summary>
+    public const string Repository = "dmang-dev/winnut-ng";
+
     /// <summary>
     /// Works out the kind of install from where the exe runs. <paramref name="msiExePath"/> is where the installed MSI
     /// put the app (null if it isn't installed); <paramref name="chocolateyPackage"/> is whether Chocolatey has a
@@ -153,6 +156,28 @@ public static class UpdatePackage
         var target = Path.Combine(folder, ExeName);
         entry.ExtractToFile(target, overwrite: true);
         return target;
+    }
+}
+
+/// <summary>When the service installs updates by itself (<see cref="Settings.AutoUpdateSettings"/>).</summary>
+public static class AutoUpdateSchedule
+{
+    /// <summary>How long after the set hour the service may still install, when an outage held it back at first.</summary>
+    public static readonly TimeSpan Window = TimeSpan.FromHours(2);
+
+    /// <summary>
+    /// The start of the window that <paramref name="now"/> (local time) falls in, or null outside one. A window that
+    /// starts at 23:00 runs past midnight and still belongs to the day before.
+    /// </summary>
+    public static DateTime? CurrentWindow(DateTime now, int hour)
+    {
+        var start = now.Date.AddHours(Math.Clamp(hour, 0, 23));
+        if (start > now)
+        {
+            start = start.AddDays(-1);
+        }
+
+        return now - start < Window ? start : null;
     }
 }
 

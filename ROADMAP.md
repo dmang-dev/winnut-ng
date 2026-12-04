@@ -149,9 +149,11 @@ Today WinNUT-ng only says that a new release exists; users then download it from
 Done:
 - The daily check, and **Update now** in the banner: picks the release file for the kind of install and the architecture, refuses a file without a published SHA-256 or one that doesn't match, and installs it. Portable tested end to end (a build labelled rc.2 updated itself to rc.3 from GitHub, and the next start removed the old exe and the download). Scoop and Chocolatey get their command, copied to the clipboard. Nothing happens while a UPS is on battery or reconnecting, or a countdown runs. The README's **Updating** section explains what the checksum does and doesn't protect against.
 
+- Automatic install in service mode, at an hour an administrator picks: the service checks, downloads into its locked-down data folder, holds back during an outage (retrying for two hours), asks the apps in every session to close (ending any that don't within a minute), runs the MSI silently, and the new service starts the apps again in those sessions as their users. Windows Installer can't close apps in other sessions itself. Tested: the window rule, the setting's round trip and the notice to apps, and the new service finishing a pending update; not yet a real install.
+
 To do:
-- Try the MSI path against a real installed copy: the permission prompt, Restart Manager closing and restarting the app, and the service kept.
-- **Update now** from About as well, and the optional automatic install in service mode.
+- Try both MSI paths against a real installed copy: **Update now** (the permission prompt, Restart Manager closing and restarting the app, the service kept) and the service's automatic install (apps closed and started again in each session).
+- **Update now** from About as well.
 - Translate the new strings (before the release, in one batch).
 
 ## 3.3.0: easier setup and deployment
