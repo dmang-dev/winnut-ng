@@ -304,6 +304,13 @@ public sealed partial class EngineServer : IAsyncDisposable
                 // Open to every local user, like the UPS data itself.
                 var h = request.Read<HistoryRequest>();
                 return await _engine.GetHistoryAsync(h?.Since, h?.Until).ConfigureAwait(false);
+            case ServiceProtocol.Ops.Events:
+                // Open to every local user, like the outage history.
+                var ev = request.Read<HistoryRequest>();
+                return await _engine.GetEventsAsync(ev?.Since, ev?.Until).ConfigureAwait(false);
+            case ServiceProtocol.Ops.Samples:
+                var sr = Require<SamplesRequest>(request);
+                return await _engine.GetSamplesAsync(sr.Id, sr.Since, sr.Until, sr.MaxPoints).ConfigureAwait(false);
             case ServiceProtocol.Ops.Commands:
                 // Open to every local user, like the UPS data: listing needs no login.
                 return await _engine.ListCommandsAsync(Require<ProfileRequest>(request).Id).ConfigureAwait(false);

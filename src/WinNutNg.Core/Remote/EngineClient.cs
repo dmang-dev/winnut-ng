@@ -181,6 +181,21 @@ public sealed partial class EngineClient : IUpsEngine
         return reply.Read<List<OutageRecord>>() ?? [];
     }
 
+    public async Task<IReadOnlyList<EventRecord>> GetEventsAsync(DateTimeOffset? since = null, DateTimeOffset? until = null,
+        CancellationToken cancellationToken = default)
+    {
+        var reply = await RequestAsync(ServiceProtocol.Ops.Events, new HistoryRequest(since, until), cancellationToken).ConfigureAwait(false);
+        return reply.Read<List<EventRecord>>() ?? [];
+    }
+
+    public async Task<SampleSeries> GetSamplesAsync(Guid profileId, DateTimeOffset since, DateTimeOffset until, int maxPoints,
+        CancellationToken cancellationToken = default)
+    {
+        var reply = await RequestAsync(ServiceProtocol.Ops.Samples, new SamplesRequest(profileId, since, until, maxPoints), cancellationToken)
+            .ConfigureAwait(false);
+        return reply.Read<SampleSeries>() ?? SampleSeries.Empty;
+    }
+
     /// <summary>The service's settings, with stored passwords shown as <see cref="ServiceProtocol.StoredPasswordMarker"/>. Administrators only.</summary>
     public async Task<ServiceSettings> GetSettingsAsync(CancellationToken cancellationToken = default) =>
         (await RequestAsync(ServiceProtocol.Ops.GetSettings, cancellationToken: cancellationToken).ConfigureAwait(false)).Read<ServiceSettings>()

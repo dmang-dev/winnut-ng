@@ -9,6 +9,7 @@ using WinNutNg.Core.Engine;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
 using WinNutNg.Core.Settings;
+using WinNutNg.Core.Shutdown;
 using WinNutNg.Nut;
 
 namespace WinNutNg.App.ViewModels;
@@ -43,7 +44,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         Profiles.Clear();
         foreach (var profile in Working.Ups)
         {
-            Profiles.Add(new UpsProfileViewModel(profile, () => DefaultLimits));
+            Profiles.Add(new UpsProfileViewModel(profile, () => DefaultLimits, () => Working.Power));
         }
 
         Actions.Clear();
@@ -130,6 +131,11 @@ public sealed partial class SettingsViewModel : ObservableObject
     private int _selectedTab;
 
     public const int ActionsTab = 2;
+
+    // The countdown and the default limits are on another tab; coming back shows the warning as they are now.
+    partial void OnSelectedTabChanged(int value) => SelectedProfile?.RefreshServerOrder();
+
+    partial void OnSelectedProfileChanged(UpsProfileViewModel? value) => value?.RefreshServerOrder();
 
     public ObservableCollection<EventActionViewModel> Actions { get; } = [];
 
@@ -262,7 +268,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     public void AddProfile()
     {
-        var vm = new UpsProfileViewModel(new UpsProfile { PowersThisComputer = Profiles.Count == 0 }, () => DefaultLimits);
+        var vm = new UpsProfileViewModel(new UpsProfile { PowersThisComputer = Profiles.Count == 0 }, () => DefaultLimits, () => Working.Power);
         Profiles.Add(vm);
         SelectedProfile = vm;
     }
@@ -518,7 +524,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 }
 
 /// <summary>Write-through wrapper so the list title updates while typing.</summary>
-public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> defaultLimits) : ObservableObject
+public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> defaultLimits, Func<PowerSettings>? power = null) : ObservableObject
 {
     public UpsProfile Model { get; } = model;
 
@@ -606,6 +612,7 @@ public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> d
             Model.Limits = value ? defaultLimits().Clone() : null;
             OnPropertyChanged();
             OnPropertyChanged(nameof(Limits));
+            RefreshServerOrder();
         }
     }
 
@@ -662,7 +669,11 @@ public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> d
     public bool PowersThisComputer
     {
         get => Model.PowersThisComputer;
-        set => Set(Model.PowersThisComputer, value, (m, v) => m.PowersThisComputer = v);
+        set
+        {
+            Set(Model.PowersThisComputer, value, (m, v) => m.PowersThisComputer = v);
+            RefreshServerOrder();
+        }
     }
 
     public bool RegisterAsClient
@@ -682,6 +693,39 @@ public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> d
         get => Model.BatteryTestHour;
         set => Set(Model.BatteryTestHour, value, (m, v) => m.BatteryTestHour = v);
     }
+
+    public int ServerShutdownMinutes
+    {
+        get => Model.ServerShutdownMinutes;
+        set
+        {
+            Set(Model.ServerShutdownMinutes, Math.Clamp(value, 0, 1_440), (m, v) => m.ServerShutdownMinutes = v);
+            RefreshServerOrder();
+        }
+    }
+
+    /// <summary>Why this computer might still be running when the NUT server shuts itself down, or null.</summary>
+    public string? ServerOrderWarning
+    {
+        get
+        {
+            if (power is null || ShutdownForecast.CheckOrder(Model, power(), Model.Limits ?? defaultLimits()) is not { } problem)
+            {
+                return null;
+            }
+
+            var server = (int)problem.Server.TotalMinutes;
+            var fix = problem.MostMinutes > 0
+                ? Loc.Format("ServerOrder_SetLimit", problem.MostMinutes)
+                : Loc.Get("ServerOrder_ShortenCountdown");
+            return problem.Reason == ServerOrderReason.NoTimeLimit
+                ? $"{Loc.Format("ServerOrder_NoTimeLimit", server)} {fix}"
+                : $"{Loc.Format("ServerOrder_TooLate", server, UpsViewModel.FormatDuration(problem.Computer))} {fix}";
+        }
+    }
+
+    /// <summary>The warning depends on limits and the countdown, which are edited elsewhere without notifications.</summary>
+    public void RefreshServerOrder() => OnPropertyChanged(nameof(ServerOrderWarning));
 
     private void Set<T>(T current, T value, Action<UpsProfile, T> apply, [System.Runtime.CompilerServices.CallerMemberName] string? name = null)
     {

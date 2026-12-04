@@ -54,6 +54,7 @@ public sealed class AppSettings
             ups.PollIntervalSeconds = Math.Clamp(ups.PollIntervalSeconds, 0.5, 300);
             ups.BatteryTestDays = Math.Clamp(ups.BatteryTestDays, 0, 365);
             ups.BatteryTestHour = Math.Clamp(ups.BatteryTestHour, 0, 23);
+            ups.ServerShutdownMinutes = Math.Clamp(ups.ServerShutdownMinutes, 0, 1_440);
             ups.Host = (ups.Host ?? string.Empty).Trim();
             ups.UpsName = (ups.UpsName ?? string.Empty).Trim();
             ups.Limits?.Normalize();
@@ -131,6 +132,12 @@ public sealed class UpsProfile
 
     /// <summary>The hour of the day, in local time, when a scheduled battery test may start.</summary>
     public int BatteryTestHour { get; set; } = 10;
+
+    /// <summary>
+    /// After how many minutes on battery the NUT server shuts itself down (a NAS often does), or 0 if unknown. Shown
+    /// beside this computer's time left, and Settings warns when this computer might go second.
+    /// </summary>
+    public int ServerShutdownMinutes { get; set; }
 
     [JsonIgnore]
     public string Title => string.IsNullOrWhiteSpace(DisplayName) ? $"{UpsName}@{Host}" : DisplayName;

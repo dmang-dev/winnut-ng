@@ -69,6 +69,16 @@
                 <Setter Property="FlowDirection" Value="LeftToRight" />
             </Style>
 
+            <SolidColorBrush x:Key="OutageShadeBrush" Color="#59D98E04" />
+            <Style TargetType="controls:TimeChart">
+                <Setter Property="LineBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                <Setter Property="OutageBrush" Value="{StaticResource OutageShadeBrush}" />
+                <Setter Property="GridBrush" Value="{StaticResource GaugeTrackBrush}" />
+                <Setter Property="SecondaryBrush" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                <!-- Time runs left to right in every language, like the gauges. -->
+                <Setter Property="FlowDirection" Value="LeftToRight" />
+            </Style>
+
             <!-- Grid cells with text from the UPS or Windows (names, values, dates): left to right in every language. -->
             <Style x:Key="LeftToRightCell" TargetType="TextBlock" BasedOn="{x:Static DataGridTextColumn.DefaultElementStyle}">
                 <Setter Property="FlowDirection" Value="LeftToRight" />

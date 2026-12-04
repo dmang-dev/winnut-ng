@@ -24,7 +24,7 @@ What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes 
 | Test mode | – | The whole countdown runs but nothing is shut down. Use it to check your limits safely. |
 | Event actions | – | Run a program, call a webhook (ntfy, Discord, Slack, Home Assistant, Gotify…) or send an email on a power failure, low battery and other events, optionally after a delay, and run a command just before shutting down. See [Event actions](#event-actions). |
 | Watts and charge | Hard-coded power factor and 12 V batteries | Measured watts when the UPS reports them, else estimated from its rated values. You can enter a UPS's rated watts, VA, power factor and battery voltages yourself when it reports them wrongly or not at all. See [Rated power and battery](#rated-power-and-battery). |
-| Outage history | – | Every outage with its length, lowest charge and runtime, and what happened to the computer; exportable as CSV. See [Outage history](#outage-history). |
+| History | – | A chart of charge, runtime, load and input voltage per UPS over the last day, week or month, with outages marked; an event log kept for a year; and every outage with its length, lowest charge and runtime, and what happened to the computer. The event log and outages export to CSV. See [History](#history). |
 | Settings | `user.config` (2.3) or the registry (2.2 and older) | `settings.json`, written atomically. Passwords are encrypted with DPAPI for your Windows account. 2.x settings are imported on first run. Export and import to move settings to another computer, with the passwords left out or encrypted with a passphrase. See [Moving settings to another computer](#moving-settings-to-another-computer). |
 | Connection | Synchronous, can freeze the UI | Asynchronous, with timeouts and automatic reconnect (exponential backoff) |
 | NUT `LOGIN` | – | Optional, so the NUT primary waits for this computer before it cuts power |
@@ -103,6 +103,8 @@ The shutdown logic, in short:
 - If this computer can't sleep or hibernate (hibernation is often turned off; `powercfg /a` lists what it can do), or Windows refuses when the time comes, WinNUT-ng shuts it down instead. **Settings** warns about this when you pick the action.
 - **Cancel** appears for the limits you set yourself (charge, runtime, time on battery, server lost). After you cancel, those limits stay quiet for that UPS until mains power returns. The UPS's low-battery flag and FSD still apply, and they can't be cancelled.
 
+**When the NUT server shuts down first.** Many NAS boxes that act as the NUT server shut themselves down after a fixed time on battery, and cut the UPS's power when they do. Enter that time under **Settings → UPSes → The NUT server shuts down after … minutes**. While the UPS is on battery, the Battery card then shows about how long this computer and the server have left, and so does the tray tooltip ("PC 2:10 · server 3:40"). Settings warns when this computer could still be running when the server goes: when it has no time-on-battery limit (charge and runtime limits may come late on a fresh battery), or when that limit plus the countdown and postponement leaves less than a minute to spare, and says which limit would do. This computer's time left counts the first limit it will reach plus the countdown; the low-battery flag and FSD can't be foreseen.
+
 ### Rated power and battery
 
 Many UPSes don't measure their output power, so WinNUT-ng estimates it from the load and the rated power. When the UPS reports no rated power, or a wrong one, enter it under **Settings → UPSes → Rated power and battery**:
@@ -144,9 +146,17 @@ An action's success or failure appears in Activity and the log. A failed action 
 - Because of that, the service refuses a program, or a `.bat`/`.cmd`/`.ps1`, that anyone other than Administrators, SYSTEM or TrustedInstaller can change, or that sits in a folder they can change. Put scripts in a folder under `C:\Program Files\`, which only administrators can change. A new folder under `C:\ProgramData\` isn't enough: by default every user can add files to it. The settings page warns when a program would be refused.
 - **Test** in service mode runs the action in the service, as SYSTEM, and needs administrator rights like the other service settings.
 
-### Outage history
+### History
 
-**⋯ → Outage history** lists every time a UPS ran on battery: when it started and ended, how long it lasted, the lowest charge and runtime, whether a countdown started, and whether the computer was shut down. Filter by UPS and length, see totals for the last 30 days and 12 months, and **Export…** to CSV. The history is kept for 5 years. In service mode the service records it, so it covers the time nobody was logged on.
+**History** in the main window opens a window with three tabs:
+
+- **Chart:** charge, runtime, load and input voltage of one UPS over the last 24 hours, 7 days or 30 days, with the time on battery shaded and gaps left where nothing was recorded. Hover to read the values at a moment; the summary counts the outages and the time on battery. WinNUT-ng records the readings every minute while connected, and every 10 seconds on battery, and keeps them for 35 days, up to 100 MB.
+- **Event log:** power, connection and shutdown events, and what event actions did, kept across restarts for a year (up to 20 MB). Filter by UPS, period, type and text, and **Export…** what is shown to CSV. **Show all** beside Recent events, and **⋯ → Event log**, open it.
+- **Outages:** see below.
+
+In service mode the service records the chart's readings and the event log, so they cover the time nobody was logged on.
+
+**⋯ → Outage history** (or the **Outages** tab) lists every time a UPS ran on battery: when it started and ended, how long it lasted, the lowest charge and runtime, whether a countdown started, and whether the computer was shut down. Filter by UPS and length, see totals for the last 30 days and 12 months, and **Export…** to CSV. The history is kept for 5 years. In service mode the service records it, so it covers the time nobody was logged on.
 
 ### Commands and battery tests
 
@@ -239,6 +249,7 @@ To remove the service later, run the MSI again (or **Change** in Installed apps)
 | Settings | `%APPDATA%\WinNUT-ng\settings.json` |
 | Logs | `%LOCALAPPDATA%\WinNUT-ng\logs\` |
 | Outage history | `history.jsonl` beside the settings (in `%APPDATA%\WinNUT-ng\`, or the service's folder in service mode) |
+| Event log and chart readings | `events.jsonl` and `samples\<UPS>\<day>.csv`, beside the outage history |
 | Service settings, history and logs (service mode) | `%ProgramData%\WinNUT-ng\`, readable by Administrators and SYSTEM only. Passwords, webhook URLs and headers and email passwords are encrypted with DPAPI for the machine. |
 
 Set the environment variable `WINNUTNG_HOME` to a folder to keep both settings and logs there instead. This is useful for a portable copy or for testing.

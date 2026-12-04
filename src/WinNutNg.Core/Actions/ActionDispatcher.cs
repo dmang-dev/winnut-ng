@@ -254,7 +254,7 @@ public sealed partial class ActionDispatcher : IDisposable
         if (testMode && !action.RunInTestMode)
         {
             LogSimulated(_log, action.Title, e.Kind, e.UpsTitle);
-            return Task.FromResult(Report(new ActionNotice(action.Id, action.Title, e.Kind, e.UpsTitle, ActionOutcome.Simulated)));
+            return Task.FromResult(Report(new ActionNotice(action.Id, action.Title, e.Kind, e.UpsTitle, ActionOutcome.Simulated, ProfileId: e.ProfileId)));
         }
 
         return RunAsync(action, e, testMode, _stopping.Token);
@@ -267,7 +267,7 @@ public sealed partial class ActionDispatcher : IDisposable
             if (!_running.Add(action.Id))
             {
                 LogSkipped(_log, action.Title, e.Kind);
-                return Report(new ActionNotice(action.Id, action.Title, e.Kind, e.UpsTitle, ActionOutcome.Skipped));
+                return Report(new ActionNotice(action.Id, action.Title, e.Kind, e.UpsTitle, ActionOutcome.Skipped, ProfileId: e.ProfileId));
             }
         }
 
@@ -304,7 +304,7 @@ public sealed partial class ActionDispatcher : IDisposable
                 break;
         }
 
-        return Report(new ActionNotice(action.Id, action.Title, e.Kind, e.UpsTitle, result.Outcome, result.Detail));
+        return Report(new ActionNotice(action.Id, action.Title, e.Kind, e.UpsTitle, result.Outcome, result.Detail, e.ProfileId));
     }
 
     private string Describe(UpsEvent e)

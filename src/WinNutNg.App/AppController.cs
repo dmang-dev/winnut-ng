@@ -197,7 +197,7 @@ public sealed partial class AppController : IAsyncDisposable
         _previousStates.Clear();
         foreach (var info in upses)
         {
-            Main.Upses.Add(new UpsViewModel(info, () => Settings));
+            Main.Upses.Add(new UpsViewModel(info, () => Settings, () => _engine.Pending));
             _previousStates[info.Profile.Id] = info.State;
         }
 
@@ -264,14 +264,7 @@ public sealed partial class AppController : IAsyncDisposable
     {
         // The detail can hold the program's output; the first line says what happened, the log has the rest.
         var detail = notice.Detail?.Split('\n', 2)[0];
-        var (message, severity) = notice.Outcome switch
-        {
-            ActionOutcome.Succeeded => (Loc.Format("Action_Succeeded", notice.ActionName), Severity.Neutral),
-            ActionOutcome.Simulated => (Loc.Format("Action_Simulated", notice.ActionName), Severity.Neutral),
-            ActionOutcome.Skipped => (Loc.Format("Action_Skipped", notice.ActionName), Severity.Caution),
-            ActionOutcome.Refused => (Loc.Format("Action_Refused", notice.ActionName, detail), Severity.Critical),
-            _ => (Loc.Format("Action_Failed", notice.ActionName, detail), Severity.Caution),
-        };
+        var (message, severity) = EventPresentation.DescribeAction(notice.Outcome, notice.ActionName, detail);
         Activity.Add(notice.UpsTitle, message, severity);
         if (severity >= Severity.Caution)
         {
@@ -411,7 +404,7 @@ public sealed partial class AppController : IAsyncDisposable
             return;
         }
 
-        var tooltip = string.Join("\n", Main.Upses.Select(u => u.Summary));
+        var tooltip = string.Join("\n", Main.Upses.Select(u => u.TimeLeftShort is { } left ? $"{u.Summary} — {left}" : u.Summary));
         _tray.Update(primary.TrayState, primary.Charge, tooltip);
     }
 
@@ -831,15 +824,20 @@ public sealed partial class AppController : IAsyncDisposable
         window.Show();
     }
 
-    public void OpenHistory()
+    public void OpenHistory(HistoryTab tab)
     {
         if (_historyWindow is { IsLoaded: true })
         {
+            _historyWindow.SelectTab(tab);
             _historyWindow.Activate();
             return;
         }
 
-        _historyWindow = new HistoryWindow(new HistoryViewModel(_engine)) { Owner = _mainWindow is { IsVisible: true } ? _mainWindow : null };
+        _historyWindow = new HistoryWindow(new ChartViewModel(_engine, Main.Selected?.Profile.Id), new EventLogViewModel(_engine),
+            new HistoryViewModel(_engine), tab)
+        {
+            Owner = _mainWindow is { IsVisible: true } ? _mainWindow : null,
+        };
         _historyWindow.Closed += (_, _) => _historyWindow = null;
         _historyWindow.Show();
     }

@@ -9,6 +9,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 - **Changing values:** variables the UPS lets clients change have a pencil button in Variables. The dialog offers the values the UPS accepts, or its range or length, and checks the new value before sending it.
 - **Logins for commands:** when the UPS has no login, or the server refuses it, WinNUT-ng asks for one and names the `upsd.users` line it needs (`instcmds = …` or `actions = SET`). A login typed in is kept only until WinNUT-ng closes. In service mode, using the service's stored login needs administrator rights.
 - **Scheduled battery test:** every week, two weeks, month or three months at an hour you pick, only while the UPS is on mains with at least 90 % charge and no shutdown is pending. The result appears in Recent events, and actions can send it.
+- **History window:** a **History** button opens a chart of charge, runtime, load and input voltage per UPS over the last 24 hours, 7 days or 30 days, with the time on battery shaded and a count of outages and time on battery. Readings are recorded every minute (every 10 seconds on battery) and kept for 35 days, up to 100 MB.
+- **Event log:** power, connection and shutdown events and what event actions did are kept across restarts for a year, filterable by UPS, period, type and text, and exportable to CSV. **Show all** beside Recent events opens it. The outage history is the window's third tab.
+- **The NUT server's time left** (upstream #244): a per-UPS setting for when the server shuts itself down on battery, as many NAS boxes do. On battery, the main window and the tray tooltip show about how long this computer and the server have left, and Settings warns when this computer's limits could let the server go first.
 
 ## [3.3.0-rc.1] - 2026-12-04
 

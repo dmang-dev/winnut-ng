@@ -133,4 +133,12 @@ public interface IUpsEngine : IAsyncDisposable
     /// <summary>Outages that started in the range (finished ones oldest first, then any still going).</summary>
     Task<IReadOnlyList<OutageRecord>> GetHistoryAsync(DateTimeOffset? since = null, DateTimeOffset? until = null,
         CancellationToken cancellationToken = default);
+
+    /// <summary>The event log in the range, oldest first.</summary>
+    Task<IReadOnlyList<EventRecord>> GetEventsAsync(DateTimeOffset? since = null, DateTimeOffset? until = null,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Chart samples of one UPS in the range, in at most about <paramref name="maxPoints"/> buckets.</summary>
+    Task<SampleSeries> GetSamplesAsync(Guid profileId, DateTimeOffset since, DateTimeOffset until, int maxPoints,
+        CancellationToken cancellationToken = default);
 }

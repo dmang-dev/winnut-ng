@@ -53,6 +53,8 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private readonly ShutdownCoordinator _coordinator;
     private readonly TimeProvider _time;
     private readonly OutageRecorder? _recorder;
+    private readonly SampleRecorder? _samples;
+    private readonly EventJournal? _journal;
     private readonly ActionDispatcher _actions;
     /// <summary>The last fresh reading of each UPS, for <see cref="UpsEventDetector"/>.</summary>
     private readonly Dictionary<Guid, UpsSnapshot> _lastSnapshots = [];
@@ -78,6 +80,8 @@ public sealed partial class MonitoringEngine : IUpsEngine
         if (_options.HistoryDirectory is { } historyDirectory)
         {
             _recorder = new OutageRecorder(new HistoryStore(historyDirectory), _time, _loggers.CreateLogger<OutageRecorder>());
+            _samples = new SampleRecorder(new SampleStore(historyDirectory), _time, _loggers.CreateLogger<SampleRecorder>());
+            _journal = new EventJournal(historyDirectory, _time, _loggers.CreateLogger<EventJournal>());
         }
 
         _actions = new ActionDispatcher(
@@ -88,7 +92,16 @@ public sealed partial class MonitoringEngine : IUpsEngine
             _loggers.CreateLogger<ActionDispatcher>(),
             _options.DescribeEvent);
         _actions.SetActions(actions ?? []);
-        _actions.ActionReported += (_, n) => ActionReported?.Invoke(this, n);
+        _actions.ActionReported += (_, n) =>
+        {
+            // The Test button's runs are answered in the settings page; they aren't events.
+            if (n.Event != UpsEventKind.Test)
+            {
+                _journal?.Add(EventRecord.Of(n, _time.GetUtcNow()));
+            }
+
+            ActionReported?.Invoke(this, n);
+        };
 
         _coordinator = new ShutdownCoordinator(() => Power, _options.TimeProvider, _loggers.CreateLogger<ShutdownCoordinator>());
         _coordinator.CountdownStarted += (_, p) =>
@@ -365,6 +378,14 @@ public sealed partial class MonitoringEngine : IUpsEngine
         CancellationToken cancellationToken = default) =>
         Task.FromResult(_recorder?.Read(since, until) ?? []);
 
+    public Task<IReadOnlyList<EventRecord>> GetEventsAsync(DateTimeOffset? since = null, DateTimeOffset? until = null,
+        CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<EventRecord>>(_journal?.Read(since, until) ?? []);
+
+    public Task<SampleSeries> GetSamplesAsync(Guid profileId, DateTimeOffset since, DateTimeOffset until, int maxPoints,
+        CancellationToken cancellationToken = default) =>
+        Task.FromResult(_samples?.Read(profileId, since, until, maxPoints) ?? SampleSeries.Empty);
+
     public async ValueTask DisposeAsync()
     {
         List<UpsMonitor> monitors;
@@ -452,6 +473,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
         {
             var info = UpsInfo.Of(monitor, snapshot);
             _recorder?.OnUpsChanged(info);
+            _samples?.OnUpsChanged(info);
             UpsChanged?.Invoke(this, info);
 
             foreach (var kind in UpsEventDetector.Detect(previous, snapshot))
@@ -512,6 +534,11 @@ public sealed partial class MonitoringEngine : IUpsEngine
     {
         var e = new UpsEvent(kind, profileId, title, _time.GetUtcNow(), snapshot, detail, cleared);
         _recorder?.OnEvent(e);
+        if (!cleared)
+        {
+            _journal?.Add(EventRecord.Of(e));
+        }
+
         EventRaised?.Invoke(this, e);
         _actions.OnEvent(e);
         return e;
@@ -520,6 +547,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private void Report(PowerActionNotice notice)
     {
         _recorder?.OnPowerAction(notice);
+        _journal?.Add(EventRecord.Of(notice, _time.GetUtcNow()));
         PowerActionReported?.Invoke(this, notice);
     }
 

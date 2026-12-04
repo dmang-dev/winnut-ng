@@ -116,7 +116,7 @@
 
                     <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto"
                                   Visibility="{Binding HasSelection, Converter={StaticResource VisibleWhen}}">
-                        <StackPanel DataContext="{Binding SelectedProfile}" Margin="0,0,12,0">
+                        <StackPanel DataContext="{Binding SelectedProfile}" Margin="0,0,12,0" TextBoxBase.TextChanged="OnProfileTextChanged">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" MinWidth="140" />
@@ -179,6 +179,15 @@
                                 </CheckBox>
                                 <ContentControl Focusable="False" Margin="0,8,0,0" Content="{Binding Limits}" ContentTemplate="{StaticResource LimitsTemplate}"
                                                 Visibility="{Binding HasOwnLimits, Converter={StaticResource VisibleWhen}}" />
+                                <WrapPanel Margin="0,10,0,0">
+                                    <TextBlock Text="{loc:Tr Field_ServerShutdown}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Style="{StaticResource Num}" Text="{Binding ServerShutdownMinutes, UpdateSourceTrigger=PropertyChanged}"
+                                             AutomationProperties.Name="{loc:Tr Field_ServerShutdown}" />
+                                    <TextBlock Text="{loc:Tr Unit_Minutes}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                </WrapPanel>
+                                <TextBlock Text="{loc:Tr Field_ServerShutdown_Help}" Style="{StaticResource Help}" />
+                                <TextBlock Text="{Binding ServerOrderWarning}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                           Visibility="{Binding ServerOrderWarning, Converter={StaticResource VisibleWhen}}" />
                             </StackPanel>
                             <CheckBox Content="{loc:Tr Field_AutoReconnect}" IsChecked="{Binding AutoReconnect}" />
                             <CheckBox Content="{loc:Tr Field_RegisterAsClient}" IsChecked="{Binding RegisterAsClient}" />

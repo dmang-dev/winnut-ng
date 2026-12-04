@@ -17,7 +17,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.2.0 | Updates from inside the app | Released |
 | 3.3.0 | Easier setup and deployment | rc.1 in testing |
 | 3.4.0 | UPS control | In progress |
-| 3.5.0 | History chart and event log | Planned |
+| 3.5.0 | History chart and event log | In progress |
 | 3.6.0 | MQTT, Prometheus and the protocol library | Planned |
 | 3.7.0 | Power policy for complex setups | Planned |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
@@ -207,6 +207,17 @@ The Rust and Electron clients have charts.
 - **A chart** of charge, runtime, load and input voltage, per UPS, over the last day, week or month, with outages marked. Needs sampled storage beside the outage history, with a size limit.
 - **An event log** that is kept across restarts, filterable, and exportable to CSV. Today the activity list lasts only until the app closes; the log file has the same events, mixed in with diagnostics.
 - **The primary's time left** (upstream #244): an optional per-UPS setting "the server shuts down after N minutes on battery". The tray tooltip then shows both, such as "PC: 2:10, NAS: 3:40", and Settings warns when the PC's own limits would let the server go first.
+
+Done:
+- **Sampled storage:** the engine (the service, in service mode) writes a reading every 60 seconds on mains, every 10 seconds on battery and at once when the power changes, only from fresh readings of a connected UPS. One CSV file per UPS and UTC day, kept 35 days and trimmed to 100 MB. Reads average the samples into at most 1500 points, at least a minute apart, and count outages and time on battery from the raw samples.
+- **Chart:** four panels sharing one time axis and one hover line, outages shaded, gaps (no readings for over 2.5 steps) left blank. Day, week and month; refreshed every minute.
+- **Event log:** `events.jsonl` with UPS events, action results and power actions, kept a year and trimmed to 20 MB; cleared events and **Test** runs left out. Filter by UPS, period, type and text; CSV export. In service mode apps read it from the service, like the chart's samples; both are open to every local user.
+- **The primary's time left:** the computer's time is the countdown under way, or the first limit it will reach (time on battery, runtime, or charge assuming it falls evenly over the runtime) plus the countdown. Settings warns when there is no time-on-battery limit or when that limit, the countdown and the postponement leave less than a minute before the server goes, and gives the longest limit that would do.
+- **Translations** of the new strings into all 24 languages.
+- Tried in the app with a seeded week (three outages and a gap) and against FakeUpsd: the chart, the hover, the filters, and both times left on battery.
+
+To do:
+- Try it in service mode, and let it record a few real outages.
 
 ## 3.6.0: MQTT, Prometheus and the protocol library
 

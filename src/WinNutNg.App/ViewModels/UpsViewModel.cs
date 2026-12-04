@@ -6,6 +6,7 @@ using WinNutNg.App.Services;
 using WinNutNg.Core.Engine;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Settings;
+using WinNutNg.Core.Shutdown;
 using WinNutNg.Nut;
 
 namespace WinNutNg.App.ViewModels;
@@ -19,7 +20,7 @@ public enum Severity
 }
 
 /// <summary>Display state for one UPS. Lives on the UI thread; call <see cref="Update"/> when the engine reports a change.</summary>
-public sealed partial class UpsViewModel(UpsInfo info, Func<AppSettings> settings) : ObservableObject
+public sealed partial class UpsViewModel(UpsInfo info, Func<AppSettings> settings, Func<PendingShutdown?>? pending = null) : ObservableObject
 {
     public UpsInfo Info { get; private set; } = info;
 
@@ -238,6 +239,37 @@ public sealed partial class UpsViewModel(UpsInfo info, Func<AppSettings> setting
     public string LastUpdatedText => Snapshot is { } s
         ? Loc.Format("LastUpdated", s.Timestamp.ToLocalTime().ToString("T", CultureInfo.CurrentCulture))
         : string.Empty;
+
+    /// <summary>About how long until this computer's power action, while on battery; see <see cref="ShutdownForecast"/>.</summary>
+    public TimeSpan? ComputerTimeLeft =>
+        ShutdownForecast.ComputerTimeLeft(Profile, IsConnected ? Snapshot : null, settings().Power, pending?.Invoke(), DateTimeOffset.UtcNow);
+
+    /// <summary>About how long until the NUT server shuts itself down, if the user said when.</summary>
+    public TimeSpan? ServerTimeLeft => ShutdownForecast.ServerTimeLeft(Profile, IsConnected ? Snapshot : null, DateTimeOffset.UtcNow);
+
+    /// <summary>The two times left for the Battery card, one per line; empty on mains.</summary>
+    public string TimeLeftText => string.Join(Environment.NewLine, new[]
+    {
+        ComputerTimeLeft is { } pc ? Loc.Format("TimeLeft_Computer", FormatDuration(pc)) : null,
+        ServerTimeLeft is { } server ? Loc.Format("TimeLeft_Server", FormatDuration(server)) : null,
+    }.OfType<string>());
+
+    /// <summary>The two times left for the tray, short: "PC 2:10 · server 3:40".</summary>
+    public string? TimeLeftShort
+    {
+        get
+        {
+            var parts = new[]
+            {
+                ComputerTimeLeft is { } pc ? Loc.Format("Tray_ComputerLeft", Clock(pc)) : null,
+                ServerTimeLeft is { } server ? Loc.Format("Tray_ServerLeft", Clock(server)) : null,
+            }.OfType<string>().ToList();
+            return parts.Count == 0 ? null : string.Join(" · ", parts);
+        }
+    }
+
+    private static string Clock(TimeSpan t) =>
+        $"{((int)t.TotalMinutes).ToString(CultureInfo.CurrentCulture)}:{t.Seconds.ToString("00", CultureInfo.CurrentCulture)}";
 
     /// <summary>One line for the tray tooltip and notifications.</summary>
     public string Summary => Snapshot is { } s && IsConnected

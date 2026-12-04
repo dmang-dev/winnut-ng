@@ -24,6 +24,11 @@ public partial class SettingsWindow : Window
 
     public event EventHandler<AppSettings>? Saved;
 
+    // The UPS's own limits are plain settings without change notifications; after the binding has written a change,
+    // check again whether the server might shut down first.
+    private void OnProfileTextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e) =>
+        Dispatcher.BeginInvoke(() => _vm.SelectedProfile?.RefreshServerOrder(), System.Windows.Threading.DispatcherPriority.Background);
+
     // PasswordBox does not support binding (by design), so copy the value by hand.
     private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
     {

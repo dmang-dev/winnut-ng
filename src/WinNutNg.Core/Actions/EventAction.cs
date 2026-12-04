@@ -225,5 +225,6 @@ public enum ActionOutcome
 
 /// <summary>What became of one run of an action.</summary>
 /// <param name="Detail">Why it failed or was refused, or a short summary of what it did.</param>
+/// <param name="ProfileId">The UPS of the event; empty from a service older than 3.5.</param>
 public sealed record ActionNotice(Guid ActionId, string ActionName, UpsEventKind Event, string UpsTitle, ActionOutcome Outcome,
-    string? Detail = null);
+    string? Detail = null, Guid ProfileId = default);

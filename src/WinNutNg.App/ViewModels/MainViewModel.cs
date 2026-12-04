@@ -105,7 +105,13 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void OpenHistory() => _controller.OpenHistory();
+    private void OpenHistory() => _controller.OpenHistory(Views.HistoryTab.Outages);
+
+    [RelayCommand]
+    private void OpenChart() => _controller.OpenHistory(Views.HistoryTab.Chart);
+
+    [RelayCommand]
+    private void OpenEventLog() => _controller.OpenHistory(Views.HistoryTab.Events);
 
     [RelayCommand]
     private void OpenAbout() => _controller.OpenAbout();

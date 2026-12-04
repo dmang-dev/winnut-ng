@@ -5,95 +5,246 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:loc="clr-namespace:WinNutNg.App.Localization"
         xmlns:vm="clr-namespace:WinNutNg.App.ViewModels"
+        xmlns:controls="clr-namespace:WinNutNg.App.Controls"
         mc:Ignorable="d"
-        d:DataContext="{d:DesignInstance vm:HistoryViewModel}"
-        Title="{loc:Tr History_Title}"
+        Title="{loc:Tr HistoryWindow_Title}"
         Icon="/Assets/WinNutNg.ico"
-        Width="1000" Height="640" MinWidth="640" MinHeight="360"
+        Width="1000" Height="720" MinWidth="640" MinHeight="420"
         WindowStartupLocation="CenterOwner">
-    <Grid Margin="20,12,20,16">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+    <TabControl x:Name="Tabs" Margin="12,8,12,12" SelectionChanged="OnTabChanged">
 
-        <DockPanel Margin="0,0,0,10">
-            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                <Button AutomationProperties.Name="{loc:Tr Action_Export}" Click="OnExport" Margin="8,0,0,0" ToolTip="{loc:Tr History_Export_Tip}">
+        <!-- Chart -->
+        <TabItem Header="{loc:Tr Tab_Chart}" x:Name="ChartTab" d:DataContext="{d:DesignInstance vm:ChartViewModel}">
+            <Grid Margin="8,12,8,4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Margin="0,0,0,10">
+                    <Button DockPanel.Dock="Right" AutomationProperties.Name="{loc:Tr History_Refresh_Tip}" Command="{Binding LoadCommand}"
+                            ToolTip="{loc:Tr History_Refresh_Tip}">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" />
+                    </Button>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource Icon}" Text="&#xE74E;" Margin="0,0,6,0" />
-                        <TextBlock Text="{loc:Tr Action_Export}" />
+                        <ComboBox ItemsSource="{Binding Upses}" SelectedItem="{Binding SelectedUps}" DisplayMemberPath="Title" MinWidth="160"
+                                  AutomationProperties.Name="{loc:Tr History_Ups}" />
+                        <ComboBox ItemsSource="{Binding Ranges}" SelectedItem="{Binding SelectedRange}" DisplayMemberPath="Title" MinWidth="160" Margin="8,0,0,0"
+                                  AutomationProperties.Name="{loc:Tr Chart_Range}" />
                     </StackPanel>
-                </Button>
-                <Button AutomationProperties.Name="{loc:Tr History_Refresh_Tip}" Command="{Binding LoadCommand}" Margin="6,0,0,0" ToolTip="{loc:Tr History_Refresh_Tip}">
-                    <TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" />
-                </Button>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal">
-                <ComboBox ItemsSource="{Binding Upses}" SelectedItem="{Binding SelectedUps}" DisplayMemberPath="Title" MinWidth="160"
-                          AutomationProperties.Name="{loc:Tr History_UpsFilter}" />
-                <ComboBox ItemsSource="{Binding Lengths}" SelectedItem="{Binding SelectedLength}" DisplayMemberPath="Title" MinWidth="160" Margin="8,0,0,0"
-                          AutomationProperties.Name="{loc:Tr History_LengthFilter}" />
-            </StackPanel>
-        </DockPanel>
+                </DockPanel>
 
-        <Grid Grid.Row="1" Margin="0,0,0,10">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Border Style="{StaticResource Card}" Margin="0,0,6,0">
-                <StackPanel>
-                    <TextBlock Text="{loc:Tr History_Last30Days_Title}" Style="{StaticResource CardTitle}" />
-                    <TextBlock Text="{Binding Last30DaysText}" TextWrapping="Wrap" />
-                </StackPanel>
-            </Border>
-            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="6,0,0,0">
-                <StackPanel>
-                    <TextBlock Text="{loc:Tr History_Last12Months_Title}" Style="{StaticResource CardTitle}" />
-                    <TextBlock Text="{Binding Last12MonthsText}" TextWrapping="Wrap" />
-                </StackPanel>
-            </Border>
-        </Grid>
+                <Border Grid.Row="1" Style="{StaticResource Card}" Padding="12,8,12,8">
+                    <Grid>
+                        <ItemsControl ItemsSource="{Binding Panels}" x:Name="PanelList">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <!-- Each shown panel takes an equal share of the height. -->
+                                    <UniformGrid Columns="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemContainerStyle>
+                                <Style TargetType="ContentPresenter">
+                                    <Setter Property="Visibility" Value="{Binding HasData, Converter={StaticResource VisibleWhen}}" />
+                                </Style>
+                            </ItemsControl.ItemContainerStyle>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="vm:ChartPanel">
+                                    <controls:TimeChart Title="{Binding Title}" ValueOf="{Binding ValueOf}" FormatValue="{Binding FormatValue}"
+                                                        Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" ShowTimeAxis="{Binding ShowTimeAxis}"
+                                                        Series="{Binding DataContext.Series, ElementName=PanelList}"
+                                                        From="{Binding DataContext.From, ElementName=PanelList}"
+                                                        To="{Binding DataContext.To, ElementName=PanelList}"
+                                                        HoverTime="{Binding DataContext.HoverTime, ElementName=PanelList}"
+                                                        AutomationProperties.Name="{Binding Title}" Margin="0,2" MinHeight="90" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{loc:Tr Chart_Empty}" Style="{StaticResource Caption}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   TextWrapping="Wrap" MaxWidth="460" TextAlignment="Center" IsHitTestVisible="False"
+                                   Visibility="{Binding IsEmpty, Converter={StaticResource VisibleWhen}}" />
+                    </Grid>
+                </Border>
 
-        <DataGrid Grid.Row="2" x:Name="Grid" ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True"
-                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" SelectionMode="Extended"
-                  CanUserResizeRows="False" EnableRowVirtualization="True" LoadingRow="OnLoadingRow"
-                  AutomationProperties.Name="{loc:Tr History_Title}">
-            <!-- Each column has a minimum width, so that a narrow window scrolls the table sideways rather than squeezing the
-                 dates and the outcome to a few letters. -->
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="{loc:Tr History_Start}" Binding="{Binding StartText}" ElementStyle="{StaticResource LeftToRightCell}" SortMemberPath="Start" Width="150" MinWidth="150" />
-                <DataGridTextColumn Header="{loc:Tr History_End}" Binding="{Binding EndText}" ElementStyle="{StaticResource LeftToRightCell}" SortMemberPath="Record.End" Width="150" MinWidth="150" />
-                <DataGridTextColumn Header="{loc:Tr History_Duration}" Binding="{Binding DurationText}" SortMemberPath="Duration" Width="Auto" MinWidth="110" />
-                <DataGridTextColumn Header="{loc:Tr History_Ups}" Binding="{Binding Ups}" ElementStyle="{StaticResource LeftToRightCell}" Width="150" MinWidth="100" />
-                <DataGridTextColumn Header="{loc:Tr History_LowestCharge}" Binding="{Binding LowestChargeText}" SortMemberPath="Record.LowestCharge" Width="Auto" MinWidth="110" />
-                <DataGridTextColumn Header="{loc:Tr History_LowestRuntime}" Binding="{Binding LowestRuntimeText}" SortMemberPath="Record.LowestRuntimeSeconds" Width="Auto" MinWidth="120" />
-                <DataGridTextColumn Header="{loc:Tr History_Outcome}" Binding="{Binding OutcomeText}" Width="*" MinWidth="110">
-                    <!-- A long outcome ends in an ellipsis; the tooltip has all of it. -->
-                    <DataGridTextColumn.ElementStyle>
-                        <Style TargetType="TextBlock" BasedOn="{x:Static DataGridTextColumn.DefaultElementStyle}">
-                            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-                            <Setter Property="ToolTip" Value="{Binding OutcomeText}" />
-                        </Style>
-                    </DataGridTextColumn.ElementStyle>
-                </DataGridTextColumn>
-            </DataGrid.Columns>
-        </DataGrid>
+                <DockPanel Grid.Row="2" Margin="0,8,0,0">
+                    <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="100" VerticalAlignment="Center"
+                                 Visibility="{Binding IsLoading, Converter={StaticResource VisibleWhen}}" />
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0" VerticalAlignment="Center">
+                        <Rectangle Width="14" Height="10" Fill="{StaticResource OutageShadeBrush}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                        <TextBlock Text="{loc:Tr Chart_OnBatteryLegend}" Style="{StaticResource Caption}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding Error}" Foreground="{StaticResource CriticalBrush}" TextWrapping="Wrap"
+                               Visibility="{Binding Error, Converter={StaticResource VisibleWhen}}" />
+                    <TextBlock Text="{Binding Summary}" Style="{StaticResource Caption}" TextWrapping="Wrap"
+                               Visibility="{Binding Error, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
+                </DockPanel>
+            </Grid>
+        </TabItem>
 
-        <TextBlock Grid.Row="2" Text="{loc:Tr History_Empty}" Style="{StaticResource Caption}" HorizontalAlignment="Center" VerticalAlignment="Center"
-                   TextWrapping="Wrap" MaxWidth="420" TextAlignment="Center" IsHitTestVisible="False"
-                   Visibility="{Binding IsEmpty, Converter={StaticResource VisibleWhen}}" />
+        <!-- Event log -->
+        <TabItem Header="{loc:Tr Tab_Events}" x:Name="EventsTab" d:DataContext="{d:DesignInstance vm:EventLogViewModel}">
+            <Grid Margin="8,12,8,4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
 
-        <DockPanel Grid.Row="3" Margin="0,8,0,0">
-            <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="100" VerticalAlignment="Center"
-                         Visibility="{Binding IsLoading, Converter={StaticResource VisibleWhen}}" />
-            <TextBlock Text="{Binding Error}" Foreground="{StaticResource CriticalBrush}" TextWrapping="Wrap"
-                       Visibility="{Binding Error, Converter={StaticResource VisibleWhen}}" />
-            <TextBlock Text="{Binding CountText}" Style="{StaticResource Caption}"
-                       Visibility="{Binding Error, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
-        </DockPanel>
-    </Grid>
+                <DockPanel Margin="0,0,0,10">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button AutomationProperties.Name="{loc:Tr Action_Export}" Click="OnExportEvents" Margin="8,0,0,0" ToolTip="{loc:Tr Events_Export_Tip}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE74E;" Margin="0,0,6,0" />
+                                <TextBlock Text="{loc:Tr Action_Export}" />
+                            </StackPanel>
+                        </Button>
+                        <Button AutomationProperties.Name="{loc:Tr History_Refresh_Tip}" Command="{Binding LoadCommand}" Margin="6,0,0,0" ToolTip="{loc:Tr History_Refresh_Tip}">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" />
+                        </Button>
+                    </StackPanel>
+                    <WrapPanel>
+                        <ComboBox ItemsSource="{Binding Upses}" SelectedItem="{Binding SelectedUps}" DisplayMemberPath="Title" MinWidth="140" Margin="0,0,8,0"
+                                  AutomationProperties.Name="{loc:Tr History_UpsFilter}" />
+                        <ComboBox ItemsSource="{Binding Periods}" SelectedItem="{Binding SelectedPeriod}" DisplayMemberPath="Title" MinWidth="140" Margin="0,0,8,0"
+                                  AutomationProperties.Name="{loc:Tr Chart_Range}" />
+                        <ComboBox ItemsSource="{Binding Groups}" SelectedItem="{Binding SelectedGroup}" DisplayMemberPath="Title" MinWidth="140" Margin="0,0,8,0"
+                                  AutomationProperties.Name="{loc:Tr Events_TypeFilter}" />
+                        <Grid Width="200">
+                            <TextBox x:Name="EventFilterBox" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" Padding="30,5,8,5"
+                                     AutomationProperties.Name="{loc:Tr Events_Search}" />
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" Margin="10,0,0,0" IsHitTestVisible="False" FontSize="14"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Left" />
+                        </Grid>
+                    </WrapPanel>
+                </DockPanel>
+
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True"
+                          HeadersVisibility="Column" GridLinesVisibility="Horizontal" SelectionMode="Extended"
+                          CanUserResizeRows="False" EnableRowVirtualization="True" AutomationProperties.Name="{loc:Tr Tab_Events}">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="Auto" CanUserSort="True" SortMemberPath="Severity">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Ellipse Width="8" Height="8" Margin="8,0,4,0" VerticalAlignment="Center"
+                                             Fill="{Binding Severity, Converter={StaticResource SeverityBrush}}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="{loc:Tr Events_Time}" Binding="{Binding TimeText}" ElementStyle="{StaticResource LeftToRightCell}" SortMemberPath="Time" Width="150" MinWidth="130" />
+                        <DataGridTextColumn Header="{loc:Tr History_Ups}" Binding="{Binding Ups}" ElementStyle="{StaticResource LeftToRightCell}" Width="140" MinWidth="90" />
+                        <DataGridTextColumn Header="{loc:Tr Events_Event}" Binding="{Binding Message}" Width="*" MinWidth="200">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock" BasedOn="{x:Static DataGridTextColumn.DefaultElementStyle}">
+                                    <Setter Property="TextWrapping" Value="Wrap" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Grid.Row="1" Text="{loc:Tr Events_Empty}" Style="{StaticResource Caption}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextWrapping="Wrap" MaxWidth="420" TextAlignment="Center" IsHitTestVisible="False"
+                           Visibility="{Binding IsEmpty, Converter={StaticResource VisibleWhen}}" />
+
+                <DockPanel Grid.Row="2" Margin="0,8,0,0">
+                    <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="100" VerticalAlignment="Center"
+                                 Visibility="{Binding IsLoading, Converter={StaticResource VisibleWhen}}" />
+                    <TextBlock Text="{Binding Error}" Foreground="{StaticResource CriticalBrush}" TextWrapping="Wrap"
+                               Visibility="{Binding Error, Converter={StaticResource VisibleWhen}}" />
+                    <TextBlock Text="{Binding CountText}" Style="{StaticResource Caption}"
+                               Visibility="{Binding Error, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
+                </DockPanel>
+            </Grid>
+        </TabItem>
+
+        <!-- Outages -->
+        <TabItem Header="{loc:Tr Tab_Outages}" x:Name="OutagesTab" d:DataContext="{d:DesignInstance vm:HistoryViewModel}">
+            <Grid Margin="8,12,8,4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Margin="0,0,0,10">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button AutomationProperties.Name="{loc:Tr Action_Export}" Click="OnExport" Margin="8,0,0,0" ToolTip="{loc:Tr History_Export_Tip}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE74E;" Margin="0,0,6,0" />
+                                <TextBlock Text="{loc:Tr Action_Export}" />
+                            </StackPanel>
+                        </Button>
+                        <Button AutomationProperties.Name="{loc:Tr History_Refresh_Tip}" Command="{Binding LoadCommand}" Margin="6,0,0,0" ToolTip="{loc:Tr History_Refresh_Tip}">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" />
+                        </Button>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox ItemsSource="{Binding Upses}" SelectedItem="{Binding SelectedUps}" DisplayMemberPath="Title" MinWidth="160"
+                                  AutomationProperties.Name="{loc:Tr History_UpsFilter}" />
+                        <ComboBox ItemsSource="{Binding Lengths}" SelectedItem="{Binding SelectedLength}" DisplayMemberPath="Title" MinWidth="160" Margin="8,0,0,0"
+                                  AutomationProperties.Name="{loc:Tr History_LengthFilter}" />
+                    </StackPanel>
+                </DockPanel>
+
+                <Grid Grid.Row="1" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource Card}" Margin="0,0,6,0">
+                        <StackPanel>
+                            <TextBlock Text="{loc:Tr History_Last30Days_Title}" Style="{StaticResource CardTitle}" />
+                            <TextBlock Text="{Binding Last30DaysText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Card}" Margin="6,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{loc:Tr History_Last12Months_Title}" Style="{StaticResource CardTitle}" />
+                            <TextBlock Text="{Binding Last12MonthsText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <DataGrid Grid.Row="2" x:Name="Grid" ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True"
+                          HeadersVisibility="Column" GridLinesVisibility="Horizontal" SelectionMode="Extended"
+                          CanUserResizeRows="False" EnableRowVirtualization="True" LoadingRow="OnLoadingRow"
+                          AutomationProperties.Name="{loc:Tr History_Title}">
+                    <!-- Each column has a minimum width, so that a narrow window scrolls the table sideways rather than squeezing the
+                         dates and the outcome to a few letters. -->
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{loc:Tr History_Start}" Binding="{Binding StartText}" ElementStyle="{StaticResource LeftToRightCell}" SortMemberPath="Start" Width="150" MinWidth="150" />
+                        <DataGridTextColumn Header="{loc:Tr History_End}" Binding="{Binding EndText}" ElementStyle="{StaticResource LeftToRightCell}" SortMemberPath="Record.End" Width="150" MinWidth="150" />
+                        <DataGridTextColumn Header="{loc:Tr History_Duration}" Binding="{Binding DurationText}" SortMemberPath="Duration" Width="Auto" MinWidth="110" />
+                        <DataGridTextColumn Header="{loc:Tr History_Ups}" Binding="{Binding Ups}" ElementStyle="{StaticResource LeftToRightCell}" Width="150" MinWidth="100" />
+                        <DataGridTextColumn Header="{loc:Tr History_LowestCharge}" Binding="{Binding LowestChargeText}" SortMemberPath="Record.LowestCharge" Width="Auto" MinWidth="110" />
+                        <DataGridTextColumn Header="{loc:Tr History_LowestRuntime}" Binding="{Binding LowestRuntimeText}" SortMemberPath="Record.LowestRuntimeSeconds" Width="Auto" MinWidth="120" />
+                        <DataGridTextColumn Header="{loc:Tr History_Outcome}" Binding="{Binding OutcomeText}" Width="*" MinWidth="110">
+                            <!-- A long outcome ends in an ellipsis; the tooltip has all of it. -->
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock" BasedOn="{x:Static DataGridTextColumn.DefaultElementStyle}">
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                    <Setter Property="ToolTip" Value="{Binding OutcomeText}" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Grid.Row="2" Text="{loc:Tr History_Empty}" Style="{StaticResource Caption}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextWrapping="Wrap" MaxWidth="420" TextAlignment="Center" IsHitTestVisible="False"
+                           Visibility="{Binding IsEmpty, Converter={StaticResource VisibleWhen}}" />
+
+                <DockPanel Grid.Row="3" Margin="0,8,0,0">
+                    <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="100" VerticalAlignment="Center"
+                                 Visibility="{Binding IsLoading, Converter={StaticResource VisibleWhen}}" />
+                    <TextBlock Text="{Binding Error}" Foreground="{StaticResource CriticalBrush}" TextWrapping="Wrap"
+                               Visibility="{Binding Error, Converter={StaticResource VisibleWhen}}" />
+                    <TextBlock Text="{Binding CountText}" Style="{StaticResource Caption}"
+                               Visibility="{Binding Error, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
+                </DockPanel>
+            </Grid>
+        </TabItem>
+    </TabControl>
 </Window>

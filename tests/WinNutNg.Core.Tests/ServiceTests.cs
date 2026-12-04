@@ -500,6 +500,7 @@ public sealed class ServiceTests : IAsyncLifetime
         await Until(() => notices.Any(n => n.ActionId == action.Id && n.Outcome == ActionOutcome.Succeeded), "the action's result over the pipe");
         Assert.Equal($"ups@127.0.0.1:{_nut.Port}", Assert.Single(_actionRuns).UpsId);
         Assert.Equal("ran", notices.Single().Detail);
+        Assert.Equal(client.Upses[0].Profile.Id, notices.Single().ProfileId);
 
         var settings = await client.GetSettingsAsync();
         var copy = Assert.Single(settings.Actions);
@@ -532,6 +533,32 @@ public sealed class ServiceTests : IAsyncLifetime
         Assert.Equal(64, outage.LowestCharge);
         Assert.Empty(await client.GetHistoryAsync(since: DateTimeOffset.UtcNow.AddHours(1)));
         Assert.True(File.Exists(Path.Combine(_dataDirectory, "history.jsonl")));
+    }
+
+    [Fact]
+    public async Task Apps_read_the_service_event_log_and_chart_samples()
+    {
+        StartHost();
+        var client = await ConnectAsync();
+        await Until(() => client.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "data over the pipe");
+        var id = client.Upses[0].Profile.Id;
+
+        _ups.Set("ups.status", "OB DISCHRG").Set("battery.charge", "64");
+        await Until(() => client.Upses[0].Snapshot?.BatteryCharge == 64, "on battery");
+        _ups.Set("ups.status", "OL CHRG").Set("battery.charge", "65");
+        await Until(() => client.Upses[0].Snapshot?.BatteryCharge == 65, "power back");
+
+        var events = await client.GetEventsAsync(since: DateTimeOffset.UtcNow.AddHours(-1));
+        Assert.Equal([UpsEventKind.OnBattery, UpsEventKind.OnLine], events.Select(e => e.Event));
+        Assert.Equal(64, events[0].Charge);
+        Assert.Equal(id, events[0].ProfileId);
+        Assert.Empty(await client.GetEventsAsync(since: DateTimeOffset.UtcNow.AddHours(1)));
+
+        // The first reading, going on battery and coming back are each sampled at once.
+        var series = await client.GetSamplesAsync(id, DateTimeOffset.UtcNow.AddHours(-1), DateTimeOffset.UtcNow.AddMinutes(1), 1000);
+        Assert.Contains(series.Samples, s => s.OnBattery);
+        Assert.Equal(TimeSpan.FromMinutes(1), series.Resolution);
+        Assert.Empty((await client.GetSamplesAsync(Guid.NewGuid(), DateTimeOffset.UtcNow.AddHours(-1), DateTimeOffset.UtcNow, 100)).Samples);
     }
 
     [Fact]
