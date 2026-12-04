@@ -270,7 +270,7 @@ To add a language, copy `strings.en.json` to `strings.<culture>.json`, translate
 
 New translations start as machine drafts, and the language picker marks them "machine translation, not reviewed yet". Once a native speaker has gone through one, add its culture to `reviewed` in `Translations/languages.json`.
 
-The files are in Weblate's "JSON file" format (component `app`: file mask `src/WinNutNg.App/Translations/strings.*.json`, base file `strings.en.json`). Weblate can't read comments from them, so after changing `context.json`, run `tools/weblate_context.py` to copy the comments to Weblate.
+The files are in Weblate's "JSON file" format (component [`winnut-ng`](https://hosted.weblate.org/projects/winnut-ng/winnut-ng/): file mask `src/WinNutNg.App/Translations/strings.*.json`, base file `strings.en.json`). Weblate can't read comments from them, so after changing `context.json`, run `python tools/weblate_context.py https://hosted.weblate.org winnut-ng winnut-ng` with your Weblate API token in `WEBLATE_TOKEN` to copy the comments to Weblate.
 
 To check that longer text fits, set `"language": "qps-ploc"` in a test `settings.json` (see [Trying it without a UPS](#trying-it-without-a-ups)) and run a Debug build. It shows every string accented, 40 % longer and in brackets, so text that is cut off or not translated stands out.
 
