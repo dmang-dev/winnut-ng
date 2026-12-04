@@ -36,6 +36,11 @@ public static class Program
             return 0;
         }
 
+        if (Services.CommandLineImport.IsRequested(args))
+        {
+            return Services.CommandLineImport.Run(args);
+        }
+
         var app = new App();
         app.InitializeComponent();
         return app.Run();

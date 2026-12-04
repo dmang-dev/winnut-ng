@@ -131,16 +131,20 @@ public static class SettingsTransfer
         return keys;
     }
 
-    /// <summary>Gives the settings these secrets, encrypted with DPAPI for the current user as if typed in.</summary>
-    public static void ApplySecrets(AppSettings settings, IReadOnlyDictionary<string, string> secrets)
+    /// <summary>
+    /// Gives the settings these secrets, encrypted with DPAPI as if typed in: for the current user, or with
+    /// <paramref name="forMachine"/> for this computer (the service's settings, and the defaults for new users).
+    /// </summary>
+    public static void ApplySecrets(AppSettings settings, IReadOnlyDictionary<string, string> secrets, bool forMachine = false)
     {
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(secrets);
+        Func<string?, string?> protect = forMachine ? SecretProtector.ProtectForMachine : SecretProtector.Protect;
         foreach (var ups in settings.Ups)
         {
             if (secrets.TryGetValue(UpsPasswordKey(ups.Id), out var password))
             {
-                ups.Password = password;
+                ups.ProtectedPassword = protect(password);
             }
         }
 
@@ -150,7 +154,7 @@ public static class SettingsTransfer
             {
                 if (secrets.TryGetValue(secret.Key(action.Id), out var value))
                 {
-                    secret.Set(SecretProtector.Protect(value));
+                    secret.Set(protect(value));
                 }
             }
         }

@@ -100,5 +100,32 @@
          on uninstall. Closing the window only hides the app to the tray, so ask it the way Windows does at logoff:
          it saves and exits, and Restart Manager starts it again after an upgrade. -->
     <util:CloseApplication Id="CloseWinNut" Target="WinNUT-ng.exe" EndSessionMessage="yes" RebootPrompt="no" />
+
+    <!--
+      Deployment: msiexec /i WinNUT-ng.msi SETTINGSFILE=C:\path\settings.winnut-ng.json [SETTINGSPASSPHRASE=...] imports a
+      settings export as the machine's settings (WinNUT-ng.exe import with machine scope): the service's, or in tray mode
+      the ones each new user starts from. It runs as SYSTEM once the service is registered and before it starts. A file
+      that can't be imported fails the install. With a passphrase it runs through WixSilentExec, which logs neither the
+      command line nor its output, and the passphrase is kept out of the MSI log.
+    -->
+    <Property Id="SETTINGSFILE" Secure="yes" />
+    <Property Id="SETTINGSPASSPHRASE" Secure="yes" Hidden="yes" />
+    <Property Id="ImportSettingsSilent" Hidden="yes" />
+    <SetProperty Id="ImportSettings" Sequence="execute" Before="ImportSettings"
+                 Value="&quot;[INSTALLFOLDER]WinNUT-ng.exe&quot; --import &quot;[SETTINGSFILE]&quot; --machine"
+                 Condition="SETTINGSFILE AND NOT SETTINGSPASSPHRASE AND NOT REMOVE~=&quot;ALL&quot;" />
+    <SetProperty Id="ImportSettingsSilent" Sequence="execute" Before="ImportSettingsSilent"
+                 Value="&quot;[INSTALLFOLDER]WinNUT-ng.exe&quot; --import &quot;[SETTINGSFILE]&quot; --machine --passphrase &quot;[SETTINGSPASSPHRASE]&quot;"
+                 Condition="SETTINGSFILE AND SETTINGSPASSPHRASE AND NOT REMOVE~=&quot;ALL&quot;" />
+    <CustomAction Id="ImportSettings" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
+                  Execute="deferred" Impersonate="no" Return="check" />
+    <CustomAction Id="ImportSettingsSilent" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixSilentExec"
+                  Execute="deferred" Impersonate="no" Return="check" HideTarget="yes" />
+    <InstallExecuteSequence>
+      <Custom Action="ImportSettings" After="InstallServices"
+              Condition="SETTINGSFILE AND NOT SETTINGSPASSPHRASE AND NOT REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="ImportSettingsSilent" After="ImportSettings"
+              Condition="SETTINGSFILE AND SETTINGSPASSPHRASE AND NOT REMOVE~=&quot;ALL&quot;" />
+    </InstallExecuteSequence>
   </Package>
 </Wix>

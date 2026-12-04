@@ -120,6 +120,9 @@ public sealed partial class AppController : IAsyncDisposable
 
     public ActivityLog Activity { get; }
 
+    /// <summary>Demo mode (<c>--demo</c>): a simulated UPS, nothing kept, nothing written outside the demo's folder.</summary>
+    public static bool IsDemo { get; set; }
+
     public static string Version =>
         typeof(AppController).Assembly
             .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
@@ -163,7 +166,7 @@ public sealed partial class AppController : IAsyncDisposable
 
     private void CheckForUpdatesIfDue()
     {
-        if (Settings.Updates.CheckOnStartup && !Main.IsUpdating
+        if (!IsDemo && Settings.Updates.CheckOnStartup && !Main.IsUpdating
             && (Settings.Updates.LastChecked is not { } last || DateTimeOffset.Now - last > TimeSpan.FromHours(20)))
         {
             _ = CheckForUpdatesAsync(userInitiated: false);
@@ -850,6 +853,12 @@ public sealed partial class AppController : IAsyncDisposable
     /// </summary>
     private void SyncStartupEntry()
     {
+        // The demo's settings are thrown away; an entry would start the real app without them.
+        if (IsDemo)
+        {
+            return;
+        }
+
         try
         {
             if (Environment.ProcessPath is { } exe)

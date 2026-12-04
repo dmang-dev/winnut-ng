@@ -7,15 +7,17 @@ namespace WinNutNg.Service;
 /// <summary>
 /// Keeps <c>%ProgramData%\WinNUT-ng</c> readable and writable by Administrators and SYSTEM only. It holds the UPS
 /// password, encrypted for the machine, so no other account may read it, and the settings decide when this computer
-/// shuts down, so no other account may change them.
+/// shuts down, so no other account may change them. Without the service, an installer import may let users read it, as
+/// the settings each new user starts from.
 /// </summary>
-internal static class MachineFolder
+public static class MachineFolder
 {
     private static readonly SecurityIdentifier System = new(WellKnownSidType.LocalSystemSid, null);
     private static readonly SecurityIdentifier Administrators = new(WellKnownSidType.BuiltinAdministratorsSid, null);
+    private static readonly SecurityIdentifier Users = new(WellKnownSidType.BuiltinUsersSid, null);
 
     /// <summary>Creates the folder, or locks down an existing one. Returns a note to log when something was set aside.</summary>
-    public static string? Secure(string path)
+    public static string? Secure(string path, bool readableByUsers = false)
     {
         string? note = null;
         var folder = new DirectoryInfo(path);
@@ -29,7 +31,7 @@ internal static class MachineFolder
             folder = new DirectoryInfo(path);
         }
 
-        var security = Locked();
+        var security = Locked(readableByUsers);
         if (!folder.Exists)
         {
             folder.Create(security);
@@ -42,7 +44,7 @@ internal static class MachineFolder
         return note;
     }
 
-    private static DirectorySecurity Locked()
+    private static DirectorySecurity Locked(bool readableByUsers)
     {
         var security = new DirectorySecurity();
         security.SetOwner(Administrators);
@@ -50,6 +52,12 @@ internal static class MachineFolder
         foreach (var sid in new[] { System, Administrators })
         {
             security.AddAccessRule(new FileSystemAccessRule(sid, FileSystemRights.FullControl,
+                InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
+        }
+
+        if (readableByUsers)
+        {
+            security.AddAccessRule(new FileSystemAccessRule(Users, FileSystemRights.ReadAndExecute,
                 InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
         }
 

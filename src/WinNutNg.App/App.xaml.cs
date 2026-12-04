@@ -7,6 +7,7 @@ using Microsoft.Extensions.Logging;
 using WinNutNg.App.Localization;
 using WinNutNg.Core.Logging;
 using WinNutNg.App.Services;
+using WinNutNg.Core.Demo;
 using WinNutNg.Core.Engine;
 using WinNutNg.Core.Remote;
 using WinNutNg.Core.Settings;
@@ -22,6 +23,7 @@ public partial class App : Application
     private ILoggerFactory? _loggers;
     private ILogger? _log;
     private AppController? _controller;
+    private DemoServer? _demo;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -35,10 +37,19 @@ public partial class App : Application
             Environment.SetEnvironmentVariable(ServiceProtocol.PipeNameVariable, e.Args[pipeIndex + 1]);
         }
 
-        if (!settingsOnly)
+        // Demo mode keeps its data in a folder of its own, so it runs beside the real app and leaves its settings alone.
+        var demo = !settingsOnly && e.Args.Any(a => a.Equals(DemoMode.Switch, StringComparison.OrdinalIgnoreCase));
+        var demoLook = demo ? DemoMode.Enter() : default;
+        AppController.IsDemo = demo;
+
+        if (!settingsOnly && !demo)
         {
             // Started by the previous version after a portable update: let it exit first, then clear it away.
             Updater.FinishPortableUpdate(e.Args);
+        }
+
+        if (!settingsOnly)
+        {
 
             _instance = new SingleInstance();
             if (!_instance.IsFirst)
@@ -54,13 +65,36 @@ public partial class App : Application
                 return;
             }
 
-            // The installer or zip of an update that has been installed, or failed: either way, not needed any more.
-            Updater.DeleteDownloads();
+            if (demo)
+            {
+                DemoMode.Clear();
+            }
+            else
+            {
+                // The installer or zip of an update that has been installed, or failed: either way, not needed any more.
+                Updater.DeleteDownloads();
+            }
         }
 
         var store = new SettingsStore();
         var settings = store.Load();
         var firstRun = !store.Exists;
+        if (demo)
+        {
+            _demo = new DemoServer().Start();
+            settings = DemoMode.CreateSettings(_demo.Port, demoLook.Language, demoLook.Theme);
+            store.Save(settings);
+            firstRun = false;
+        }
+
+        // A new user in tray mode starts from the settings an administrator or the installer imported for the computer,
+        // if any (else from WinNUT-Client's, below).
+        if (firstRun && !settingsOnly && !ServiceMode.IsInstalled && SettingsDeployment.MachineDefaults() is { } deployed)
+        {
+            settings = deployed;
+            store.Save(settings);
+            firstRun = false;
+        }
 
         ApplyLanguage(settings.General.Language);
 
@@ -85,12 +119,12 @@ public partial class App : Application
 
         ApplyTheme(settings.General.Theme);
 
-        IUpsEngine engine = settingsOnly || ServiceMode.IsInstalled
+        IUpsEngine engine = !demo && (settingsOnly || ServiceMode.IsInstalled)
             ? new EngineClient(requireService: !ServiceMode.IsPipeOverridden, logger: _loggers.CreateLogger<EngineClient>())
             : new MonitoringEngine(settings.Ups, settings.Power, _loggers, new MonitoringEngineOptions
             {
-                // Never shut down the developer's machine from the debugger.
-                SimulateOnly = Debugger.IsAttached && AppController.IsDebugBuild,
+                // Never shut down the developer's machine from the debugger, nor anyone's from the demo.
+                SimulateOnly = demo || (Debugger.IsAttached && AppController.IsDebugBuild),
                 HistoryDirectory = AppPaths.RoamingDataDirectory,
                 DescribeEvent = EventText.Describe,
             }, settings.Actions);
@@ -106,11 +140,19 @@ public partial class App : Application
             _controller.Main.SettingsWarning = loadError;
         }
 
+        if (demo)
+        {
+            _controller.Main.SettingsWarning = Loc.Get("Demo_Notice");
+        }
+
         _instance!.ListenForActivation(() => Dispatcher.BeginInvoke(_controller.ShowMainWindow));
 
         // An installer upgrade closes the app through Restart Manager; this has it started again afterwards, in the
         // tray. Not after a crash, a hang or a reboot: the logon entry covers the reboot.
-        _ = RegisterApplicationRestart("--autostart", RestartNoCrash | RestartNoHang | RestartNoReboot);
+        if (!demo)
+        {
+            _ = RegisterApplicationRestart("--autostart", RestartNoCrash | RestartNoHang | RestartNoReboot);
+        }
 
         // Started with Windows (--autostart) or asked to (--minimized): go straight to the tray.
         var startHidden = settings.General.StartMinimized
@@ -135,6 +177,7 @@ public partial class App : Application
 
         _loggers?.Dispose();
         _instance?.Dispose();
+        _demo?.DisposeAsync().AsTask().Wait(TimeSpan.FromSeconds(2));
         base.OnExit(e);
     }
 

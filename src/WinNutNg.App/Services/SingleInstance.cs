@@ -29,6 +29,21 @@ public sealed class SingleInstance : IDisposable
 
     public bool IsFirst { get; }
 
+    /// <summary>A copy is running in this session with these data folders.</summary>
+    public static bool IsRunning
+    {
+        get
+        {
+            if (!Mutex.TryOpenExisting(MutexName, out var mutex))
+            {
+                return false;
+            }
+
+            mutex.Dispose();
+            return true;
+        }
+    }
+
     public void SignalFirstInstance() => _activate?.Set();
 
     public void ListenForActivation(Action onActivate)
