@@ -4,6 +4,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.0.0-rc.3] - 2026-12-04
+
 ### Fixed
 - With **Sleep** or **Hibernate** as the action, a computer woken while the UPS was still low (or still on battery past your limits) was no longer protected: the countdown that had sent it to sleep counted as still running, so no new one could start until mains power returned. Waking now ends that countdown, and the next readings start a new one if it is still needed. The same goes for a shutdown that failed, or one test mode only pretended to do.
 - A countdown that was running when the computer went to sleep paused, as Windows timers do, but the countdown window counted on: after waking it showed 0:00 while time was still left, and **Postpone** could shut down at once. The countdown now pauses everywhere and goes on with the time it had left, but at least 30 seconds after waking, so a UPS that is back on mains can call it off first. A countdown for an FSD gets no extra time: mains power doesn't call it off.
@@ -156,7 +158,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.2...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.3...HEAD
+[3.0.0-rc.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.2...v3.0.0-rc.3
 [3.0.0-rc.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.1...v3.0.0-rc.2
 [3.0.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-beta.2...v3.0.0-rc.1
 [3.0.0-beta.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-beta.1...v3.0.0-beta.2

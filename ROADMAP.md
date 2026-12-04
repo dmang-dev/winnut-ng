@@ -10,7 +10,8 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0-beta.2 | Event actions and outage history | Released |
 | 3.0.0-rc.1 | Per-UPS power policy | Released |
 | 3.0.0-rc.2 | Fixes after rc.1 | Released |
-| 3.0.0 | Fixes only, after rc.2 | Planned |
+| 3.0.0-rc.3 | Sleep and wake | Released |
+| 3.0.0 | Fixes only, after rc.3 | Planned |
 | 3.1.0 | 25 languages, with right-to-left layout | Planned |
 | 3.2.0 | Updates from inside the app | Planned |
 | 3.3.0 | Easier setup and deployment | Planned |
@@ -78,14 +79,19 @@ The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
   - Stale data no longer repeats "on battery" or hides "power restored".
 - Tested: two UPSes against the real service (`--service-console`) and app, in both modes, with scripted FakeUpsd drills. Not covered: real sleep and resume, which the tests cover only in the coordinator.
 
-## 3.0.0: fixes only (planned)
+## 3.0.0-rc.3: sleep and wake (released)
 
-- Fixes for anything reported against rc.2. Done so far, from a review of how sleep is handled:
+- Fixes from a review of how sleep is handled, and two independent reviews of those fixes:
   - With Sleep or Hibernate as the action, a computer woken on battery is protected again: waking ends the countdown that sent it to sleep.
   - A countdown pauses while the computer sleeps, in the window and for Postpone as well as in the timer, and runs at least 30 seconds after waking (not for an FSD).
   - Sleep and wake come from `PowerRegisterSuspendResumeNotification` in both modes: in order, with sleep waiting for the monitors to stop, and including wakes with nobody at the computer.
   - A power action that sleep and waking overtook (while pre-shutdown programs ran) is called off.
-- Before the release: sleep and resume on a real computer (this development machine supports no sleep state), with two UPSes in "only when no UPS can carry this computer" mode, with Sleep as the action, and with a wake by timer while nobody is at the computer.
+- Tested: unit and engine tests for each case, including the Windows registration; `--service-console` runs with it. Not covered: a real sleep, as this development machine supports no sleep state.
+
+## 3.0.0: fixes only (planned)
+
+- Fixes for anything reported against rc.3.
+- Before the release: sleep and resume on a real computer, with two UPSes in "only when no UPS can carry this computer" mode, with Sleep as the action, and with a wake by timer while nobody is at the computer.
 - After the release: commit `bucket/winnut-ng.json` (Scoop) and push the Chocolatey package. Submit to WinGet once the project is old enough (see Distribution).
 
 From 3.1 on, each minor release gets one `-rc.1` on GitHub first. Package managers get the stable releases only.
