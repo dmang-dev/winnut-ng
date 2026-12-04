@@ -5,7 +5,14 @@ using System.Text.Json.Serialization;
 
 namespace WinNutNg.Core.Updates;
 
-public sealed record UpdateInfo(string Version, string Name, Uri Page, bool IsPrerelease, DateTimeOffset? Published);
+public sealed record UpdateInfo(string Version, string Name, Uri Page, bool IsPrerelease, DateTimeOffset? Published)
+{
+    /// <summary>The release's files, with the SHA-256 that GitHub computed when each was uploaded.</summary>
+    public IReadOnlyList<UpdateAsset> Assets { get; init; } = [];
+}
+
+/// <summary>A file of a release. <see cref="Sha256"/> is lower-case hex, or null if GitHub didn't publish one.</summary>
+public sealed record UpdateAsset(string Name, Uri Url, long Size, string? Sha256);
 
 /// <summary>Looks for a newer release on GitHub. Sends no user data, only an anonymous API request.</summary>
 public sealed class UpdateChecker(HttpClient http, string repository)
@@ -30,7 +37,11 @@ public sealed class UpdateChecker(HttpClient http, string repository)
             .Where(r => !r.Draft && (includePrereleases || !r.Prerelease) && !string.IsNullOrEmpty(r.TagName))
             .Where(r => CompareVersions(r.TagName!, currentVersion) > 0)
             .OrderByDescending(r => r.TagName!, Comparer<string>.Create(CompareVersions))
-            .Select(r => new UpdateInfo(r.TagName!.TrimStart('v', 'V'), r.Name ?? r.TagName!, r.HtmlUrl!, r.Prerelease, r.PublishedAt))
+            .Select(r => new UpdateInfo(r.TagName!.TrimStart('v', 'V'), r.Name ?? r.TagName!, r.HtmlUrl!, r.Prerelease, r.PublishedAt)
+            {
+                Assets = [.. (r.Assets ?? []).Where(a => a.Name is not null && a.Url is not null)
+                    .Select(a => new UpdateAsset(a.Name!, a.Url!, a.Size, Sha256Of(a.Digest)))],
+            })
             .FirstOrDefault();
     }
 
@@ -101,6 +112,12 @@ public sealed class UpdateChecker(HttpClient http, string repository)
         }
     }
 
+    /// <summary>GitHub writes an asset's digest as "sha256:&lt;hex&gt;".</summary>
+    private static string? Sha256Of(string? digest) =>
+        digest is not null && digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase) && digest.Length == 7 + 64
+            ? digest[7..].ToLowerInvariant()
+            : null;
+
     private sealed class GitHubRelease
     {
         [JsonPropertyName("tag_name")]
@@ -120,5 +137,23 @@ public sealed class UpdateChecker(HttpClient http, string repository)
 
         [JsonPropertyName("published_at")]
         public DateTimeOffset? PublishedAt { get; set; }
+
+        [JsonPropertyName("assets")]
+        public List<GitHubAsset>? Assets { get; set; }
+    }
+
+    private sealed class GitHubAsset
+    {
+        [JsonPropertyName("name")]
+        public string? Name { get; set; }
+
+        [JsonPropertyName("browser_download_url")]
+        public Uri? Url { get; set; }
+
+        [JsonPropertyName("size")]
+        public long Size { get; set; }
+
+        [JsonPropertyName("digest")]
+        public string? Digest { get; set; }
     }
 }
