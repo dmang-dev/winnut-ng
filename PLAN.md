@@ -12,7 +12,7 @@ Issue numbers like #46 refer to nutdotnet/WinNUT-Client unless stated otherwise.
 
 ## Where things stand
 
-- **Released:** [3.0.0](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.0.0), with x64 and ARM64 MSIs and portable builds. CI builds, tests and drafts releases from tags. In testing: [3.1.0-rc.3](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.1.0-rc.3), with 25 languages and right-to-left layout, and [3.2.0-rc.3](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.2.0-rc.3), with updates from inside the app.
+- **Released:** [3.2.0](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.2.0), with x64 and ARM64 MSIs and portable builds: 25 languages with right-to-left layout, and updates from inside the app. 3.1.0 went no further than its release candidates. CI builds, tests and drafts releases from tags.
 - **Has:**
   - several UPSes
   - an async NUT client with reconnect
@@ -22,8 +22,9 @@ Issue numbers like #46 refer to nutdotnet/WinNUT-Client unless stated otherwise.
   - the Fluent UI, tray icon and toasts
   - a variables browser
   - 2.3+ settings import
-  - seven languages
-- **In alpha.3:** a pinned certificate is enforced, and the whole [alpha.3 roadmap](#300-alpha3-make-shutdown-decisions-trustworthy) is done. **In alpha.4:** the remaining NUT client problems are fixed. **In beta.1:** Windows service mode. **In beta.2:** event actions and outage history. **In rc.1:** per-UPS limits, redundant power supplies, rated power and battery values, settings export and import. **In rc.2:** fixes to the countdown order, Cancel and sleep with redundant UPSes, stale data, and the service warning during upgrades. **In rc.3:** sleep and wake: the countdown pauses, a computer woken on battery is protected again, and wakes with nobody present are noticed. **In rc.4:** sleep or hibernate that isn't possible shuts down instead. **3.0.0** is rc.4 as a stable release. See [CHANGELOG.md](CHANGELOG.md).
+  - 25 languages, with right-to-left layout
+  - updates from inside the app, and automatic updates in service mode
+- **In alpha.3:** a pinned certificate is enforced, and the whole [alpha.3 roadmap](#300-alpha3-make-shutdown-decisions-trustworthy) is done. **In alpha.4:** the remaining NUT client problems are fixed. **In beta.1:** Windows service mode. **In beta.2:** event actions and outage history. **In rc.1:** per-UPS limits, redundant power supplies, rated power and battery values, settings export and import. **In rc.2:** fixes to the countdown order, Cancel and sleep with redundant UPSes, stale data, and the service warning during upgrades. **In rc.3:** sleep and wake: the countdown pauses, a computer woken on battery is protected again, and wakes with nobody present are noticed. **In rc.4:** sleep or hibernate that isn't possible shuts down instead. **3.0.0** is rc.4 as a stable release. **3.2.0** adds 25 languages, right-to-left layout and updates from inside the app. See [CHANGELOG.md](CHANGELOG.md).
 - **Decided:** releases stay unsigned. Azure Artifact Signing and SignPath were tried on other projects and weren't viable. The README covers SmartScreen and checking hashes instead.
 
 ## The landscape

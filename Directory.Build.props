@@ -12,7 +12,7 @@
     <Product>WinNUT-ng</Product>
     <Company>WinNUT-ng contributors</Company>
     <Copyright>Copyright © 2019-2026 Gawindx, NUTDotNet and WinNUT-ng contributors. GPL-3.0-or-later.</Copyright>
-    <Version>3.2.0-rc.3</Version>
+    <Version>3.2.0</Version>
     <RepositoryUrl>https://github.com/dmang-dev/winnut-ng</RepositoryUrl>
     <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
     <Deterministic>true</Deterministic>

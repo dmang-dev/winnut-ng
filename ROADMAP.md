@@ -13,14 +13,14 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0-rc.3 | Sleep and wake | Released |
 | 3.0.0-rc.4 | Shut down when sleep or hibernate isn't possible | Released |
 | 3.0.0 | Stable release, the same as rc.4 | Released |
-| 3.1.0 | 25 languages, with right-to-left layout | rc.3 in testing |
-| 3.2.0 | Updates from inside the app | rc.3 in testing |
+| 3.1.0 | 25 languages, with right-to-left layout | Released in 3.2.0 |
+| 3.2.0 | Updates from inside the app | Released |
 | 3.3.0 | Easier setup and deployment | Planned |
 | 3.4.0 | UPS control | Planned |
 | 3.5.0 | History chart and event log | Planned |
 | 3.6.0 | MQTT, Prometheus and the protocol library | Planned |
 | 3.7.0 | Power policy for complex setups | Planned |
-| After 3.7.0 | A real sleep and wake test | Planned |
+| After 3.7.0 | Real-world tests and what else is open | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
 
@@ -97,12 +97,14 @@ The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
 
 ## 3.0.0: stable release (released)
 
-- The same as rc.4, with the version changed. The real sleep test moved to [after 3.7.0](#after-370-a-real-sleep-and-wake-test).
+- The same as rc.4, with the version changed. The real sleep test moved to [after 3.7.0](#after-370-real-world-tests-and-what-else-is-open).
 - After the release: commit `bucket/winnut-ng.json` (Scoop) and push the Chocolatey package. Submit to WinGet once the project is old enough (see Distribution).
 
 From 3.1 on, each minor release gets one `-rc.1` on GitHub first. Package managers get the stable releases only.
 
-## 3.1.0: 25 languages, with right-to-left layout
+## 3.1.0: 25 languages, with right-to-left layout (released in 3.2.0)
+
+3.1.0 had three release candidates but no stable release: its languages shipped in 3.2.0.
 
 WinNUT-ng ships 7 languages, as do upstream and Coco.Nut. The most among the other Windows clients is 22 (Electron Easy UPS Client); Synology DSM has 21. 3.1 goes to 25.
 
@@ -114,7 +116,7 @@ WinNUT-ng ships 7 languages, as do upstream and Coco.Nut. The most among the oth
 - Done: **pseudo-localization** (+40 % length, accented characters; `"language": "qps-ploc"` in a Debug build) and fixes for what it found: gauge names ran into the scale values, and two History headers were cut off. The Settings list (240 px), the dashboard's left column (300 px), the Variables columns and the countdown window (520 px) held. Checked again with all 25 languages, in every window and at each window's smallest width: check box labels and the dashboard's device labels now wrap, and a long status or History outcome ends in "…" with a tooltip.
 - Done: **translator context:** a comment for each string that has placeholders or could be read two ways, in `Translations/context.json`.
 - Done: **the JSON files are what the app reads** (embedded, no generated `.resx`), so a change on Weblate needs no build step; `TranslationTests` checks keys and placeholders. `Loc.AvailableLanguages` comes from the files.
-- **Hosted Weblate** (Libre plan), with `strings.en.json` as the source. Done: the project [winnut-ng](https://hosted.weblate.org/projects/winnut-ng/), on a Libre trial until 2026-12-17, connected through the Weblate GitHub app (which brings its own webhook and opens pull requests), and the component `winnut-ng` with all 25 languages (432 strings each) and the 79 translator comments (`tools/weblate_context.py`). To do: Weblate's approval. The Libre plan asks for three months of active development, which WinNUT-ng reaches about March 2027, so approval may have to wait until then.
+- **Hosted Weblate** (Libre plan), with `strings.en.json` as the source. Done: the project [winnut-ng](https://hosted.weblate.org/projects/winnut-ng/), on a Libre trial until 2026-12-17, connected through the Weblate GitHub app (which brings its own webhook and opens pull requests), and the component `winnut-ng` with all 25 languages (432 strings each) and the 79 translator comments (`tools/weblate_context.py`). Weblate's approval moved to [after 3.7.0](#after-370-real-world-tests-and-what-else-is-open): the Libre plan asks for three months of active development, which WinNUT-ng reaches about March 2027.
 
 **Right-to-left layout**, for Arabic and Hebrew:
 
@@ -132,7 +134,7 @@ WinNUT-ng ships 7 languages, as do upstream and Coco.Nut. The most among the oth
 
 The new ones cover Synology DSM's 21 languages (except pt-PT) plus Arabic, which has a volunteer (upstream #246), and the most-used languages in the [Steam survey](https://store.steampowered.com/hwsurvey/). They start as machine drafts, as the first six did, and the language picker marks a language "not reviewed yet" until a native speaker has gone through it on Weblate. Review order: German first (users criticised the 2.x translation), then es, pt-BR, ja and ar, whose communities asked or offered.
 
-## 3.2.0: updates from inside the app
+## 3.2.0: updates from inside the app (released)
 
 Today WinNUT-ng only says that a new release exists; users then download it from GitHub. UPS-Hub and WinNutCPlus update themselves.
 
@@ -153,8 +155,7 @@ Done:
 - **Update now** and **Check for updates** in About. Tested end to end: a portable copy labelled 3.1.0-rc.2 updated itself from About to the published 3.2.0-rc.1, which then removed the old exe and the download.
 - **Update now** with the MSI, tested on a real install with the service: 3.2.0-rc.1 updated itself to rc.2 from the banner. Windows asked for permission, the app closed and started again, the service was upgraded and kept running, and the download was removed.
 
-To do:
-- Try the service's automatic install on a real installed copy: the apps closed and started again in each session, and the service's log.
+Released without a real test of the service's automatic install, which moved to [after 3.7.0](#after-370-real-world-tests-and-what-else-is-open).
 
 ## 3.3.0: easier setup and deployment
 
@@ -200,12 +201,22 @@ What the Linux tools (Eneru, nutalert, nutwatch) offer, from the Windows side: t
 
 Already covered, so no release needed: product information that vanished after a driver restart (upstream #117), since every poll reads the full variable list again.
 
-## After 3.7.0: a real sleep and wake test
+## After 3.7.0: real-world tests and what else is open
 
-Sleep and wake (rc.3) and the check of what the computer can do (rc.4) are covered by tests, but haven't been tried on a computer that can sleep: the development machine supports no sleep state. Moved here from 3.0.0. Reports from users with Sleep as the action can bring it forward.
+What earlier releases left open. Reports from users can bring any of it forward.
+
+**A real sleep and wake test.** Sleep and wake (3.0.0-rc.3) and the check of what the computer can do (rc.4) are covered by tests, but haven't been tried on a computer that can sleep: the development machine supports no sleep state. Moved here from 3.0.0.
 
 - Sleep and resume on a real computer that can sleep, with two UPSes in "only when no UPS can carry this computer" mode, with Sleep as the action, and with a wake by timer while nobody is at the computer.
 - On a computer with Modern Standby, and on one with S3, so that both answers of the capability check are seen.
+
+**The service's automatic install on a real installed copy** (from 3.2.0). Covered by tests (the hour window, the setting's round trip, the notice to apps, the new service finishing a pending update), and **Update now** with the MSI was tried on a real install, but the service installing an update by itself was not.
+
+- At the set hour, the service downloads and installs the new version, and its log (`%ProgramData%\WinNUT-ng\logs`) says so.
+- WinNUT-ng closes in each session, including another user's, and starts again there afterwards.
+- It holds back while a UPS is on battery, and tries again within the two hours.
+
+**Weblate's approval** (from 3.1.0). The project runs on a Libre trial that ends 2026-12-17; the Libre plan asks for three months of active development, which WinNUT-ng reaches about March 2027. Apply again then, or move to another plan or host if the trial lapses first.
 
 ## Distribution
 

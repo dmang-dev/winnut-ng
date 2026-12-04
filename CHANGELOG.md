@@ -4,6 +4,16 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-04
+
+WinNUT-ng now updates itself, and speaks 25 languages, with right-to-left layout for Arabic and Hebrew. 3.1.0 had release candidates but no stable release, so 3.2.0 brings both. It is the same as 3.2.0-rc.3; the details are in the release candidate entries below.
+
+- **Update now**, in the banner and in About, downloads the new version, checks it against the SHA-256 checksum GitHub publishes, and installs it: the MSI upgrades in place and keeps the service, a portable copy replaces its exe, and Scoop or Chocolatey get their command. Never while a UPS is on battery or out of touch or a shutdown is pending.
+- **Automatic updates in service mode**, at an hour an administrator picks, off by default.
+- The update check runs **every day** while WinNUT-ng runs.
+- **18 more languages**, machine translations like the first six, marked "not reviewed yet" until a native speaker has gone through them. Arabic and Hebrew are laid out right to left.
+- Regional variants of a language (Austrian German, Canadian French, Hong Kong Chinese and so on) get that language instead of English, and fixes to layout in long languages, dark mode and the outage history.
+
 ## [3.2.0-rc.3] - 2026-12-04
 
 No changes from rc.2. It gives rc.2's automatic install in service mode a newer version to install.
@@ -218,7 +228,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0-rc.3...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0...v3.2.0
 [3.2.0-rc.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0-rc.2...v3.2.0-rc.3
 [3.2.0-rc.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0-rc.1...v3.2.0-rc.2
 [3.2.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.1.0-rc.3...v3.2.0-rc.1
