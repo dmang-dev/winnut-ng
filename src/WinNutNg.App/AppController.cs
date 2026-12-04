@@ -794,7 +794,7 @@ public sealed partial class AppController : IAsyncDisposable
         _historyWindow.Show();
     }
 
-    public void OpenAbout() => new AboutWindow { Owner = _mainWindow }.ShowDialog();
+    public void OpenAbout() => new AboutWindow { Owner = _mainWindow, DataContext = Main }.ShowDialog();
 
     public static void OpenUrl(Uri url) =>
         Process.Start(new ProcessStartInfo(url.AbsoluteUri) { UseShellExecute = true })?.Dispose();
@@ -904,6 +904,7 @@ public sealed partial class AppController : IAsyncDisposable
             {
                 var known = _pendingUpdate?.Version == update.Version;
                 _pendingUpdate = update;
+                Main.AvailableUpdate = update.Version;
                 Main.UpdateMessage = Loc.Format("Update_Available", update.Version);
                 Main.UpdateUrl = update.Page;
                 if (!known)

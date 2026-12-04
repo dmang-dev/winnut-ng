@@ -12,6 +12,23 @@
                 <TextBlock x:Name="VersionText" Style="{StaticResource Secondary}" />
             </StackPanel>
         </DockPanel>
+        <!-- Updates: the version on offer with Update now, or Check for updates; the banner's progress while it installs. -->
+        <DockPanel Margin="0,16,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="{loc:Tr Action_UpdateNow}" Command="{Binding InstallUpdateCommand}" Margin="8,0,0,0"
+                        Style="{DynamicResource AccentButtonStyle}"
+                        Visibility="{Binding AvailableUpdate, Converter={StaticResource VisibleWhen}}" />
+                <Button Content="{loc:Tr Action_CheckUpdates}" Command="{Binding CheckForUpdatesCommand}" Margin="8,0,0,0"
+                        Visibility="{Binding AvailableUpdate, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding AboutUpdateText}" TextWrapping="Wrap"
+                           Visibility="{Binding AboutUpdateText, Converter={StaticResource VisibleWhen}}" />
+                <ProgressBar Margin="0,6,0,0" Minimum="0" Maximum="1" Value="{Binding UpdateProgress, TargetNullValue=0, Mode=OneWay}"
+                             IsIndeterminate="{Binding IsUpdateProgressUnknown}" AutomationProperties.Name="{Binding UpdateMessage}"
+                             Visibility="{Binding IsUpdating, Converter={StaticResource VisibleWhen}}" />
+            </StackPanel>
+        </DockPanel>
         <TextBlock Text="{loc:Tr About_Description}" TextWrapping="Wrap" Margin="0,16,0,0" />
         <TextBlock Text="{loc:Tr About_Credits}" TextWrapping="Wrap" Margin="0,12,0,0" Style="{StaticResource Secondary}" />
         <TextBlock Margin="0,12,0,0">

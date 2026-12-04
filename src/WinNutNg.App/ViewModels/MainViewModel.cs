@@ -26,7 +26,13 @@ public sealed partial class MainViewModel : ObservableObject
     private UpsViewModel? _selected;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AboutUpdateText))]
     private string? _updateMessage;
+
+    /// <summary>The newer version the last check found, even after the banner was dismissed. About offers it.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AboutUpdateText))]
+    private string? _availableUpdate;
 
     [ObservableProperty]
     private Uri? _updateUrl;
@@ -34,6 +40,7 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>While an update downloads and installs: the banner shows its progress and can't be dismissed.</summary>
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(InstallUpdateCommand), nameof(DismissUpdateCommand))]
+    [NotifyPropertyChangedFor(nameof(AboutUpdateText))]
     private bool _isUpdating;
 
     /// <summary>The download's progress from 0 to 1, or null while the installer runs and there is none to show.</summary>
@@ -42,6 +49,11 @@ public sealed partial class MainViewModel : ObservableObject
     private double? _updateProgress;
 
     public bool IsUpdateProgressUnknown => UpdateProgress is null;
+
+    /// <summary>About's line on updates: the download or install under way, or the version on offer.</summary>
+    public string? AboutUpdateText => IsUpdating ? UpdateMessage
+        : AvailableUpdate is { } version ? Localization.Loc.Format("Update_Available", version)
+        : null;
 
     [ObservableProperty]
     private string? _settingsWarning;

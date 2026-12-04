@@ -4,6 +4,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- **About** shows a newer version with **Update now**, even after the banner was dismissed, and otherwise has **Check for updates**. It shows the download's progress like the banner.
+
 ## [3.2.0-rc.1] - 2026-12-04
 
 ### Added
