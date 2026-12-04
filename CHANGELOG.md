@@ -4,6 +4,11 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- **Setup:** the first time WinNUT-ng starts without a UPS (in tray mode), it walks you through setting one up in three steps. It looks for NUT servers on your network and lists them with their UPSes as they answer, or you type the address; then the optional login and the UPS; then when to shut down and whether to start with Windows. Synology's allow list and user, Synology's and Asustor's UPS names, and UniFi's login are explained where they matter.
+- **Demo mode:** `WinNUT-ng.exe --demo`, or the link in the setup, shows WinNUT-ng with a simulated UPS that loses power every few minutes, so you can see the countdown without a NUT server. It never shuts the computer down, and keeps nothing.
+- **Settings for many computers:** `WinNUT-ng.exe --import file` imports a settings export without opening a window. With `--machine`, an administrator sets the computer's settings: the service's, or without the service the ones each new user starts from. The MSI does the same with `SETTINGSFILE` (and `SETTINGSPASSPHRASE` for the passwords).
+
 ## [3.2.0] - 2026-12-04
 
 WinNUT-ng now updates itself, and speaks 25 languages, with right-to-left layout for Arabic and Hebrew. 3.1.0 had release candidates but no stable release, so 3.2.0 brings both. It is the same as 3.2.0-rc.3; the details are in the release candidate entries below.

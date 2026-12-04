@@ -15,7 +15,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0 | Stable release, the same as rc.4 | Released |
 | 3.1.0 | 25 languages, with right-to-left layout | Released in 3.2.0 |
 | 3.2.0 | Updates from inside the app | Released |
-| 3.3.0 | Easier setup and deployment | Planned |
+| 3.3.0 | Easier setup and deployment | In progress |
 | 3.4.0 | UPS control | Planned |
 | 3.5.0 | History chart and event log | Planned |
 | 3.6.0 | MQTT, Prometheus and the protocol library | Planned |
@@ -166,6 +166,17 @@ New users arriving from WinGet, Scoop and Chocolatey meet the setup problems tha
 - **Demo mode** (`--demo`): a simulated UPS that goes on battery, so people can try WinNUT-ng, and the countdown, without a server. It also helps screenshots and testing.
 - **Command-line import for deployment:** `WinNUT-ng.exe --import settings.json` and an MSI property (`SETTINGSFILE=...`) that imports on install, using the 3.0.0 export format.
 
+Done:
+- **Demo mode:** a small upsd inside the app, on 127.0.0.1, serving a UPS that loses power every four minutes and drains to the default limit in 40 seconds. The demo's data lives in `%TEMP%\WinNUT-ng-demo`, empty at each start; it runs beside the real app, never uses the service, and always only simulates the power action. Tried: the countdown, the low-battery flag, the simulated shutdown and the power coming back.
+- **Import from the command line:** `--import` for the user (tray mode), `--machine` for the computer (the service's settings, or the start for new users), with the passphrase from a file, the command line or `WINNUTNG_PASSPHRASE`; exit codes for scripts. The MSI's `SETTINGSFILE` and `SETTINGSPASSPHRASE` run it as SYSTEM between registering and starting the service, without logging the passphrase. Tried: the messages and exit codes, and the MSI's tables. Not tried: `--machine` and the MSI import themselves, which need an elevated install.
+- **LAN discovery:** this computer, the gateways and DNS servers, then each local subnet (whole up to /20), 256 at a time; version and UPSes for each server, and whether it refuses this computer or wants a login first. Tried on this development machine, a Hyper-V guest on a /20 whose server is the host: found in seconds.
+- **First-run setup:** server, login and UPS, then the limits, action, countdown and start with Windows. Tried end to end against a real upsd 2.8.5.
+
+- **Translations** of the new strings into all 24 languages. The Synology menu names in the other languages are best guesses, since DSM's own translations weren't at hand.
+
+To do:
+- A release candidate.
+
 ## 3.4.0: UPS control
 
 The protocol library already supports both; this adds the UI. The Rust client has INSTCMD.
@@ -210,11 +221,11 @@ What earlier releases left open. Reports from users can bring any of it forward.
 - Sleep and resume on a real computer that can sleep, with two UPSes in "only when no UPS can carry this computer" mode, with Sleep as the action, and with a wake by timer while nobody is at the computer.
 - On a computer with Modern Standby, and on one with S3, so that both answers of the capability check are seen.
 
-**The service's automatic install on a real installed copy** (from 3.2.0). Covered by tests (the hour window, the setting's round trip, the notice to apps, the new service finishing a pending update), and **Update now** with the MSI was tried on a real install, but the service installing an update by itself was not.
+**The rest of the service's automatic install** (from 3.2.0). Tried on a real install: set to 1:00, the service updated 3.2.0-rc.2 to 3.2.0 by itself at 1:00, kept running as an automatic service, and WinNUT-ng closed and started again in the logged-on user's session. Still to see:
 
-- At the set hour, the service downloads and installs the new version, and its log (`%ProgramData%\WinNUT-ng\logs`) says so.
-- WinNUT-ng closes in each session, including another user's, and starts again there afterwards.
-- It holds back while a UPS is on battery, and tries again within the two hours.
+- The service's log (`%ProgramData%\WinNUT-ng\logs`) for that install, which needs an administrator to read.
+- WinNUT-ng closing and starting again in another user's session too.
+- Holding back while a UPS is on battery, and trying again within the two hours.
 
 **Weblate's approval** (from 3.1.0). The project runs on a Libre trial that ends 2026-12-17; the Libre plan asks for three months of active development, which WinNUT-ng reaches about March 2027. Apply again then, or move to another plan or host if the trial lapses first.
 

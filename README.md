@@ -76,6 +76,14 @@ The checksum catches a download that was damaged or swapped on its way to you. B
 
 ## Using it
 
+The first time WinNUT-ng starts without a UPS, it walks you through setting one up:
+
+1. **The NUT server.** WinNUT-ng looks for NUT servers on your network: it tries port 3493 on this computer, on the gateway and DNS servers, and on every address of each local subnet (up to a /20; on a larger network, the /24 around this computer). Servers show up as they answer, with their version and UPSes. Pick one, or type the address. A server that refuses this computer is shown with the fix: on a Synology NAS, add this computer under **Control Panel → Hardware & Power → UPS → Permitted DiskStation Devices**. One that lists its UPSes only after a login, as a UniFi UPS does, says so.
+2. **Login and UPS.** Logging in is optional for watching a UPS (Synology's user is `monuser` with the password `secret`). WinNUT-ng connects, lists the server's UPSes and checks the login. Synology names the UPS `ups`, and Asustor `asustor`.
+3. **When to shut down:** the charge and runtime limits, shut down, hibernate or sleep, the countdown, and starting with Windows.
+
+No server yet? The first step also offers the [demo](#demo-mode). To add more UPSes later, or to change anything else:
+
 1. Open **Settings → UPSes**, enter the NUT server's host name and port (3493 by default), and click **Discover** to list the UPS names on that server. Then click **Test connection**.
 2. Leave **This computer is powered by this UPS** on for the UPS that feeds this PC. Turn it off for UPSes you only want to watch.
 3. Under **Shutdown**, set when to act (charge %, runtime, time on battery, low-battery flag, FSD) and what to do (shut down, sleep or hibernate). Turn on **Test mode**, pull the UPS plug, and watch the countdown. Turn test mode off when you're satisfied.
@@ -152,6 +160,36 @@ Passwords, webhook URLs and headers and email passwords are encrypted with DPAPI
 
 **Import settings…** loads such a file into the Settings window, replacing what's there. Nothing changes until you press **Save**, so you can review it first. Enter the passphrase to import the secrets too, or skip them and type them in. In service mode the service encrypts the secrets it keeps, and both need administrator rights.
 
+### Setting up many computers
+
+Set up one computer, export its settings, then import the file on the others without opening a window:
+
+```powershell
+WinNUT-ng.exe --import "settings.winnut-ng.json" --passphrase-file "passphrase.txt"
+```
+
+This replaces the settings of the user who runs it, in tray mode. Close WinNUT-ng first. Without a passphrase the file's passwords are left out; the passphrase can also come from the `WINNUTNG_PASSPHRASE` environment variable, or `--passphrase`, which other programs on the computer can see while it runs.
+
+With `--machine`, from an elevated prompt, the file becomes the computer's settings in `%ProgramData%\WinNUT-ng\settings.json`. With the service installed, the service uses them (it is restarted if it runs). Without it, each user who starts WinNUT-ng for the first time on that computer starts with them. The file is then readable by every user, and the passwords in it are encrypted for the computer, so every account on it could read them too.
+
+The MSI does the same as it installs:
+
+```powershell
+msiexec /i WinNUT-ng-<version>-x64.msi /qn SERVICE=1 SETTINGSFILE="\\server\share\settings.winnut-ng.json" SETTINGSPASSPHRASE="…"
+```
+
+The import runs as SYSTEM after the service is registered and before it starts, and a file that can't be imported fails the install. `SETTINGSPASSPHRASE` is kept out of the installer's log.
+
+The command prints what it did to the console it was started from, and its exit code says how it went:
+
+| Code | Meaning |
+|---|---|
+| 0 | Imported |
+| 1 | The file couldn't be read or isn't a WinNUT-ng settings file |
+| 2 | Wrong passphrase |
+| 3 | Not possible here: WinNUT-ng is running, or the service holds the settings (use `--machine`) |
+| 4 | `--machine` needs an administrator |
+
 ### Encryption
 
 Turn on **Encrypt the connection (STARTTLS)** when `upsd` has `CERTFILE` configured. If the server uses a self-signed certificate, click **Test connection** and then **Trust this certificate**. This pins its SHA-256 fingerprint, and connections to a server that presents any other certificate are refused.
@@ -192,6 +230,8 @@ Set the environment variable `WINNUTNG_HOME` to a folder to keep both settings a
 | `--service` | Run as the Windows service. Only the Service Control Manager should use this. |
 | `--service-settings` | Open only the service's settings window. The app starts itself this way, elevated, from **Settings** in service mode. |
 | `--service-console` | Run the service's work in a normal process, for development. With `WINNUTNG_PIPE` set (to the same name for the app), the app connects to it instead of an installed service. |
+| `--demo` | [Demo mode](#demo-mode): a simulated UPS, apart from your settings. |
+| `--import file` | Import a settings export without opening a window. See [Setting up many computers](#setting-up-many-computers). |
 
 Starting WinNUT-ng a second time brings the running copy to the front, unless it was started with `--autostart`.
 
@@ -224,6 +264,14 @@ dotnet build installer -c Release -p:Platform=x64
 The MSI ends up in `installer/bin/x64/Release/`. CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) builds and tests every push. For a `v*` tag it also produces x64 and ARM64 MSIs and portable zips, and attaches them to a draft GitHub release.
 
 ## Trying it without a UPS
+
+### Demo mode
+
+`WinNUT-ng.exe --demo`, or the link on the first step of the setup, starts WinNUT-ng with a simulated UPS. Every four minutes it loses power for 100 seconds: the battery drains to the default 30 % limit in 40 seconds, the countdown runs, and the power comes back and the battery recharges. Test mode is always on, so the computer is never shut down or put to sleep.
+
+The demo serves its UPS from a small NUT server inside WinNUT-ng, on 127.0.0.1 only. It keeps its settings, history and logs in `%TEMP%\WinNUT-ng-demo`, which starts empty each time, and it runs beside your normal WinNUT-ng without touching its settings or the service.
+
+### FakeUpsd
 
 `tools/FakeUpsd` is a small simulated `upsd` with two UPSes: `ups` (an APC Back-UPS) and `rack` (an Eaton 5P).
 
