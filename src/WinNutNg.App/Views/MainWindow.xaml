@@ -70,23 +70,30 @@
                 </Button>
             </StackPanel>
 
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <!-- A grid, not a stack panel, so that a long status (Russian, at the window's smallest width) ends in "..." rather than
+                 running under the buttons. -->
+            <Grid VerticalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
                 <ComboBox ItemsSource="{Binding Upses}" SelectedItem="{Binding Selected}" MinWidth="220"
                           DisplayMemberPath="Title" FontSize="16" Margin="0,0,12,0"
                           Visibility="{Binding HasMultipleUps, Converter={StaticResource VisibleWhen}}" />
-                <TextBlock Text="{Binding Selected.Title}" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"
+                <TextBlock Grid.Column="1" Text="{Binding Selected.Title}" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"
                            Visibility="{Binding HasMultipleUps, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}" />
-                <Border CornerRadius="12" Padding="10,3" VerticalAlignment="Center"
+                <Border Grid.Column="2" HorizontalAlignment="Left" CornerRadius="12" Padding="10,3" VerticalAlignment="Center"
                         Background="{Binding Selected.StatusSeverity, Converter={StaticResource SeverityTint}}"
                         BorderBrush="{Binding Selected.StatusSeverity, Converter={StaticResource SeverityBrush}}" BorderThickness="1"
                         Visibility="{Binding HasUps, Converter={StaticResource VisibleWhen}}">
-                    <StackPanel Orientation="Horizontal">
+                    <DockPanel>
                         <Ellipse Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center"
                                  Fill="{Binding Selected.StatusSeverity, Converter={StaticResource SeverityBrush}}" />
-                        <TextBlock Text="{Binding Selected.StatusText}" FontWeight="SemiBold" />
-                    </StackPanel>
+                        <TextBlock Text="{Binding Selected.StatusText}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Selected.StatusText}" />
+                    </DockPanel>
                 </Border>
-            </StackPanel>
+            </Grid>
         </DockPanel>
 
         <!-- Banners -->
@@ -201,8 +208,7 @@
                         <TextBlock Text="{loc:Tr Card_Device}" Style="{StaticResource CardTitle}" />
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <!-- Long labels (Russian, Ukrainian, Vietnamese) wrap, so that the values keep room. -->
-                                <ColumnDefinition Width="Auto" MaxWidth="130" />
+                                <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <Grid.Resources>
@@ -210,28 +216,36 @@
                                     <Setter Property="Margin" Value="0,2" />
                                     <Setter Property="TextTrimming" Value="CharacterEllipsis" />
                                 </Style>
+                                <!-- Long labels (Russian, Ukrainian, Vietnamese) wrap, so that the values keep room. The limit is on the
+                                     label: an Auto column measures its content at any width, so a MaxWidth there would only cut it off. -->
+                                <Style x:Key="DeviceLabel" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <Setter Property="Margin" Value="0,2,12,2" />
+                                    <Setter Property="MaxWidth" Value="118" />
+                                    <Setter Property="TextWrapping" Value="Wrap" />
+                                </Style>
                             </Grid.Resources>
                             <Grid.RowDefinitions>
                                 <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
                                 <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
                             </Grid.RowDefinitions>
-                            <TextBlock Grid.Row="0" Text="{loc:Tr Device_Manufacturer}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="0" Text="{loc:Tr Device_Manufacturer}" Style="{StaticResource DeviceLabel}" />
                             <TextBlock Grid.Row="0" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Left" Text="{Binding Manufacturer}" ToolTip="{Binding Manufacturer}" />
-                            <TextBlock Grid.Row="1" Text="{loc:Tr Device_Model}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="1" Text="{loc:Tr Device_Model}" Style="{StaticResource DeviceLabel}" />
                             <TextBlock Grid.Row="1" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Left" Text="{Binding Model}" ToolTip="{Binding Model}" />
-                            <TextBlock Grid.Row="2" Text="{loc:Tr Device_Serial}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="2" Text="{loc:Tr Device_Serial}" Style="{StaticResource DeviceLabel}" />
                             <TextBlock Grid.Row="2" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Left" Text="{Binding Serial}" />
-                            <TextBlock Grid.Row="3" Text="{loc:Tr Device_Firmware}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="3" Text="{loc:Tr Device_Firmware}" Style="{StaticResource DeviceLabel}" />
                             <TextBlock Grid.Row="3" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Left" Text="{Binding Firmware}" />
-                            <TextBlock Grid.Row="4" Text="{loc:Tr Device_Server}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="4" Text="{loc:Tr Device_Server}" Style="{StaticResource DeviceLabel}" />
                             <TextBlock Grid.Row="4" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Left" Text="{Binding Endpoint}" ToolTip="{Binding ServerText}" />
-                            <TextBlock Grid.Row="5" Text="{loc:Tr Device_Version}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="5" Text="{loc:Tr Device_Version}" Style="{StaticResource DeviceLabel}" />
                             <TextBlock Grid.Row="5" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Left" Text="{Binding ServerText}" ToolTip="{Binding ServerText}" />
-                            <TextBlock Grid.Row="6" Text="{loc:Tr Device_Security}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="6" Text="{loc:Tr Device_Security}" Style="{StaticResource DeviceLabel}" />
                             <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SecurityText}" />
-                            <TextBlock Grid.Row="7" Text="{loc:Tr Device_Registered}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="7" Text="{loc:Tr Device_Registered}" Style="{StaticResource DeviceLabel}" />
                             <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding RegistrationText}" />
-                            <TextBlock Grid.Row="8" Text="{loc:Tr Device_PowerSource}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="8" Text="{loc:Tr Device_PowerSource}" Style="{StaticResource DeviceLabel}" />
                             <TextBlock Grid.Row="8" Grid.Column="1" Text="{Binding PowerMethodText}" ToolTip="{Binding PowerMethodText}" />
                         </Grid>
                     </StackPanel>

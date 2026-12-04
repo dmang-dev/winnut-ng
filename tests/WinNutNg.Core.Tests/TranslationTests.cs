@@ -108,7 +108,9 @@ public sealed partial class TranslationTests
         return dir?.FullName ?? throw new InvalidOperationException("WinNutNg.slnx not found above the test's folder.");
     }
 
-    [GeneratedRegex(@"\{\d+(?::[^}]*)?\}")]
+    // Numbered placeholders for string.Format, and the named ones that Action_Placeholders_Help lists for users to type.
+    // Weblate checks the same with the component flag placeholders:r"\{[a-z_0-9]+(:[^}]*)?\}".
+    [GeneratedRegex(@"\{[a-z_0-9]+(?::[^}]*)?\}")]
     private static partial Regex Placeholder();
 
     [GeneratedRegex("<SatelliteResourceLanguages>([^<]*)</SatelliteResourceLanguages>")]
