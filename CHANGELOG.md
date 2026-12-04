@@ -4,6 +4,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+- At the outage history's smallest width, the start, end and UPS columns were squeezed to a few letters and the outcome to almost nothing. The columns now keep a readable width, and the table scrolls sideways.
+
 ## [3.1.0-rc.1] - 2026-12-04
 
 ### Added
