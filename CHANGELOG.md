@@ -4,6 +4,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.1.0-rc.3] - 2026-12-04
+
 ### Fixed
 - French: in rc.1 and rc.2, 46 messages had lost a punctuation mark (a colon, semicolon, question mark, exclamation mark or closing quote) after a non-breaking space, and showed an invisible character in its place. They are complete again.
 
@@ -198,7 +200,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.1.0-rc.2...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.1.0-rc.3...HEAD
+[3.1.0-rc.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.1.0-rc.2...v3.1.0-rc.3
 [3.1.0-rc.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.1.0-rc.1...v3.1.0-rc.2
 [3.1.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0...v3.1.0-rc.1
 [3.0.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.4...v3.0.0

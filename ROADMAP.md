@@ -13,7 +13,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0-rc.3 | Sleep and wake | Released |
 | 3.0.0-rc.4 | Shut down when sleep or hibernate isn't possible | Released |
 | 3.0.0 | Stable release, the same as rc.4 | Released |
-| 3.1.0 | 25 languages, with right-to-left layout | rc.2 in testing |
+| 3.1.0 | 25 languages, with right-to-left layout | rc.3 in testing |
 | 3.2.0 | Updates from inside the app | Planned |
 | 3.3.0 | Easier setup and deployment | Planned |
 | 3.4.0 | UPS control | Planned |
