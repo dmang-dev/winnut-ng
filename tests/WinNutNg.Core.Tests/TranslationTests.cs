@@ -25,6 +25,17 @@ public sealed partial class TranslationTests
         return data;
     }
 
+    public static TheoryData<string> AllLanguages()
+    {
+        var data = new TheoryData<string>();
+        foreach (var culture in AllCultures())
+        {
+            data.Add(culture);
+        }
+
+        return data;
+    }
+
     [Fact]
     public void English_has_every_string()
     {
@@ -49,6 +60,18 @@ public sealed partial class TranslationTests
             }
         }
 
+        Assert.Empty(problems);
+    }
+
+    [Theory]
+    [MemberData(nameof(AllLanguages))]
+    public void No_string_has_control_characters(string culture)
+    {
+        // Line breaks are fine; anything else (a stray \x01 from a bad replacement, say) shows as a box or nothing, and
+        // Weblate refuses to read the file.
+        var problems = ReadStrings(culture)
+            .Where(p => p.Value.Any(c => char.IsControl(c) && c != (char)10))
+            .Select(p => p.Key);
         Assert.Empty(problems);
     }
 

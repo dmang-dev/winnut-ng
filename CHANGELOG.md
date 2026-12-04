@@ -4,6 +4,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+- French: in rc.1 and rc.2, 46 messages had lost a punctuation mark (a colon, semicolon, question mark, exclamation mark or closing quote) after a non-breaking space, and showed an invisible character in its place. They are complete again.
+
 ## [3.1.0-rc.2] - 2026-12-04
 
 ### Fixed
