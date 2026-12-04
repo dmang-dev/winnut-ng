@@ -12,7 +12,7 @@ Issue numbers like #46 refer to nutdotnet/WinNUT-Client unless stated otherwise.
 
 ## Where things stand
 
-- **Released:** [3.2.0](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.2.0), with x64 and ARM64 MSIs and portable builds: 25 languages with right-to-left layout, and updates from inside the app. 3.1.0 went no further than its release candidates. CI builds, tests and drafts releases from tags.
+- **Released:** [3.2.0](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.2.0), with x64 and ARM64 MSIs and portable builds: 25 languages with right-to-left layout, and updates from inside the app. 3.1.0 went no further than its release candidates. In testing: [3.3.0-rc.1](https://github.com/dmang-dev/winnut-ng/releases/tag/v3.3.0-rc.1), with a first-run setup, LAN discovery, demo mode and settings import for deployment. CI builds, tests and drafts releases from tags.
 - **Has:**
   - several UPSes
   - an async NUT client with reconnect

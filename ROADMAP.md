@@ -15,7 +15,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0 | Stable release, the same as rc.4 | Released |
 | 3.1.0 | 25 languages, with right-to-left layout | Released in 3.2.0 |
 | 3.2.0 | Updates from inside the app | Released |
-| 3.3.0 | Easier setup and deployment | In progress |
+| 3.3.0 | Easier setup and deployment | rc.1 in testing |
 | 3.4.0 | UPS control | Planned |
 | 3.5.0 | History chart and event log | Planned |
 | 3.6.0 | MQTT, Prometheus and the protocol library | Planned |
@@ -175,7 +175,7 @@ Done:
 - **Translations** of the new strings into all 24 languages. The Synology menu names in the other languages are best guesses, since DSM's own translations weren't at hand.
 
 To do:
-- A release candidate.
+- Try `--machine` and the MSI import on an elevated install, then 3.3.0.
 
 ## 3.4.0: UPS control
 

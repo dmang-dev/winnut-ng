@@ -4,6 +4,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.3.0-rc.1] - 2026-12-04
+
 ### Added
 - **Setup:** the first time WinNUT-ng starts without a UPS (in tray mode), it walks you through setting one up in three steps. It looks for NUT servers on your network and lists them with their UPSes as they answer, or you type the address; then the optional login and the UPS; then when to shut down and whether to start with Windows. Synology's allow list and user, Synology's and Asustor's UPS names, and UniFi's login are explained where they matter.
 - **Demo mode:** `WinNUT-ng.exe --demo`, or the link in the setup, shows WinNUT-ng with a simulated UPS that loses power every few minutes, so you can see the countdown without a NUT server. It never shuts the computer down, and keeps nothing.
@@ -233,7 +235,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.3.0-rc.1...HEAD
+[3.3.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0...v3.3.0-rc.1
 [3.2.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0...v3.2.0
 [3.2.0-rc.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0-rc.2...v3.2.0-rc.3
 [3.2.0-rc.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0-rc.1...v3.2.0-rc.2
