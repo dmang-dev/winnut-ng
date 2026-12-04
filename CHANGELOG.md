@@ -4,6 +4,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.2.0-rc.2] - 2026-12-04
+
 ### Added
 - **About** shows a newer version with **Update now**, even after the banner was dismissed, and otherwise has **Check for updates**. It shows the download's progress like the banner.
 
@@ -212,7 +214,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0-rc.1...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0-rc.2...HEAD
+[3.2.0-rc.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0-rc.1...v3.2.0-rc.2
 [3.2.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.1.0-rc.3...v3.2.0-rc.1
 [3.1.0-rc.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.1.0-rc.2...v3.1.0-rc.3
 [3.1.0-rc.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.1.0-rc.1...v3.1.0-rc.2
