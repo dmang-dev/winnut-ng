@@ -4,6 +4,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.1.0-rc.1] - 2026-12-04
+
 ### Added
 - 18 more languages: Arabic, Czech, Danish, Dutch, Hebrew, Hungarian, Indonesian, Italian, Japanese, Korean, Norwegian (Bokmål), Polish, Portuguese (Brazil), Spanish, Swedish, Thai, Turkish and Vietnamese, for 25 in all. Like the first six, they are machine translations; **Settings → General** marks a language as not reviewed yet until a native speaker has gone through it.
 - Arabic and Hebrew read right to left: windows, menus, tooltips and message boxes are mirrored. The gauges stay left to right, and so does text that isn't translated: host names, addresses, paths and certificate hashes, in fields and inside sentences, and the UPS's details, variables and dates.
@@ -188,7 +190,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.1.0-rc.1...HEAD
+[3.1.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0...v3.1.0-rc.1
 [3.0.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.4...v3.0.0
 [3.0.0-rc.4]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.3...v3.0.0-rc.4
 [3.0.0-rc.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0-rc.2...v3.0.0-rc.3
