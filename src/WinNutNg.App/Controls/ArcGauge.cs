@@ -70,10 +70,21 @@ public sealed class ArcGauge : FrameworkElement
             return;
         }
 
-        // The arc spans 240°, so its height is r + r·sin(30°) = 1.5r; leave room for the label below.
-        var labelSpace = 22.0;
+        var dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
+        var family = TextElement.GetFontFamily(this);
+        var foreground = TextElement.GetForeground(this) ?? Brushes.Black;
+        var culture = CultureInfo.CurrentCulture;
+
+        // The arc spans 240°, so its height is r + r·sin(30°) = 1.5r. Below it go the end values, then the label on a
+        // line of its own, so that a long label (German, Hungarian) never runs into the end values. Their sizes follow
+        // the radius, so measure them at a first guess and fit the radius to that.
         var thickness = Math.Max(6, Math.Min(w, h) * 0.07);
-        var radius = Math.Min((w - thickness) / 2, (h - labelSpace - thickness) / 1.5);
+        double RadiusFor(double labelSpace) => Math.Max(1, Math.Min((w - thickness) / 2, (h - labelSpace - thickness - 2) / 1.5));
+        double SmallSize(double r) => Math.Max(9, r * 0.13);
+        double LabelSize(double r) => Math.Clamp(r * 0.17, 11, 14);
+        var guess = RadiusFor(22);
+        var radius = RadiusFor(Text("0", family, FontWeights.Normal, SmallSize(guess), SecondaryBrush, dpi).Height
+            + Text(Label, family, FontWeights.Normal, LabelSize(guess), foreground, dpi).Height);
         var center = new Point(w / 2, (thickness / 2) + radius);
 
         var track = new Pen(TrackBrush, thickness) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round };
@@ -96,11 +107,6 @@ public sealed class ArcGauge : FrameworkElement
             }
         }
 
-        var dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
-        var family = TextElement.GetFontFamily(this);
-        var foreground = TextElement.GetForeground(this) ?? Brushes.Black;
-        var culture = CultureInfo.CurrentCulture;
-
         var valueText = Value is { } v ? v.ToString(Format, culture) : "—";
         var big = Text(valueText, family, FontWeights.SemiBold, radius * 0.42, foreground, dpi);
         var unit = Text(Unit, family, FontWeights.Normal, radius * 0.2, SecondaryBrush, dpi);
@@ -118,17 +124,18 @@ public sealed class ArcGauge : FrameworkElement
             dc.DrawText(detail, new Point(center.X - (detail.Width / 2), baseY + big.Height));
         }
 
-        var small = Math.Max(9, radius * 0.13);
+        var small = SmallSize(radius);
         var min = Text(Minimum.ToString("0.##", culture), family, FontWeights.Normal, small, SecondaryBrush, dpi);
         var max = Text(Maximum.ToString("0.##", culture), family, FontWeights.Normal, small, SecondaryBrush, dpi);
         var endY = center.Y + (radius * 0.5) + (thickness / 2) + 2;
         dc.DrawText(min, new Point(PointOn(center, radius, StartAngle).X - (min.Width / 2), endY));
         dc.DrawText(max, new Point(PointOn(center, radius, StartAngle + Sweep).X - (max.Width / 2), endY));
 
-        var label = Text(Label, family, FontWeights.Normal, Math.Clamp(radius * 0.17, 11, 14), foreground, dpi);
+        var label = Text(Label, family, FontWeights.Normal, LabelSize(radius), foreground, dpi);
         label.MaxTextWidth = w;
+        label.MaxLineCount = 1;
         label.Trimming = TextTrimming.CharacterEllipsis;
-        dc.DrawText(label, new Point((w - label.Width) / 2, Math.Min(h - label.Height, endY + min.Height - 2)));
+        dc.DrawText(label, new Point((w - label.Width) / 2, Math.Min(h - label.Height, endY + min.Height)));
     }
 
     private static FormattedText Text(string text, FontFamily family, FontWeight weight, double size, Brush brush, double dpi) =>

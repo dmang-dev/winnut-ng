@@ -456,13 +456,13 @@ public sealed partial class AppController : IAsyncDisposable
                 break;
             case PowerActionOutcome.Simulated:
                 _shutdownWindow?.ViewModel.MarkExecuted();
-                var simulated = Loc.Format("Event_TestModeExecuted", Loc.Get("PowerVerb_" + notice.Action));
+                var simulated = Loc.Get("Event_TestModeExecuted_" + notice.Action);
                 Activity.Add(pending.UpsTitle, simulated, Severity.Caution);
                 Notify(pending.UpsTitle, simulated, important: true);
                 break;
             case PowerActionOutcome.Executing:
                 _shutdownWindow?.ViewModel.MarkExecuted();
-                Activity.Add(pending.UpsTitle, Loc.Format("Event_Executing", Loc.Get("PowerAction_" + notice.Action)), Severity.Critical);
+                Activity.Add(pending.UpsTitle, Loc.Get("Event_Executing_" + notice.Action), Severity.Critical);
                 break;
             case PowerActionOutcome.ShuttingDownInstead:
                 _shutdownWindow?.ViewModel.MarkExecuted();

@@ -59,6 +59,7 @@ public sealed class AppSettings
         Power.Defaults = Power.Defaults.Normalize();
         Power.CountdownSeconds = Math.Clamp(Power.CountdownSeconds, 0, 3_600);
         Power.ExtensionSeconds = Math.Clamp(Power.ExtensionSeconds, 0, 3_600);
+        General.Language = GeneralSettings.CurrentLanguageName(General.Language);
         return this;
     }
 }
@@ -362,8 +363,24 @@ public sealed class GeneralSettings
 
     public AppTheme Theme { get; set; } = AppTheme.System;
 
-    /// <summary>UI culture such as "fr-FR"; empty follows Windows.</summary>
+    /// <summary>UI language as a neutral culture such as "fr" or "zh-Hans"; empty follows Windows.</summary>
     public string Language { get; set; } = string.Empty;
+
+    /// <summary>
+    /// The language names before 3.1, which named a country too ("de-DE"), mapped to the neutral ones the translations
+    /// now use, so that the language picker finds them.
+    /// </summary>
+    public static string CurrentLanguageName(string? language) => (language ?? string.Empty).Trim() switch
+    {
+        var l when l.Equals("en-US", StringComparison.OrdinalIgnoreCase) => "en",
+        var l when l.Equals("de-DE", StringComparison.OrdinalIgnoreCase) => "de",
+        var l when l.Equals("fr-FR", StringComparison.OrdinalIgnoreCase) => "fr",
+        var l when l.Equals("ru-RU", StringComparison.OrdinalIgnoreCase) => "ru",
+        var l when l.Equals("uk-UA", StringComparison.OrdinalIgnoreCase) => "uk",
+        var l when l.Equals("zh-CN", StringComparison.OrdinalIgnoreCase) => "zh-Hans",
+        var l when l.Equals("zh-TW", StringComparison.OrdinalIgnoreCase) => "zh-Hant",
+        var l => l,
+    };
 
     /// <summary>The UPS shown when the app opens.</summary>
     public Guid? SelectedUps { get; set; }

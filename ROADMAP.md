@@ -108,12 +108,12 @@ WinNUT-ng ships 7 languages, as do upstream and Coco.Nut. The most among the oth
 
 **Groundwork** (from [PLAN.md, Translations](PLAN.md#translations)):
 
-- **Neutral culture names:** rename `de-DE` to `de`, `fr-FR` to `fr`, and so on (`zh-Hans` and `zh-Hant` for Chinese), so Windows set to de-AT, fr-CA or zh-HK no longer falls back to English. Map the old names in existing settings.
-- **WPF `Language` follows the UI culture**, so Japanese, Korean and Chinese get the right glyphs.
-- **Whole sentences only:** one string per action instead of inserting a translated action name (`Event_Executing`, `Event_TestModeExecuted`), and count strings without plurals (`Variables_Count`). Polish, Czech and Arabic have up to six plural forms.
-- **Pseudo-localization** (+40 % length, accented characters) and fixes for what it finds: the Settings list (240 px), the dashboard's left column (300 px), the Variables columns, the countdown window (520 px). Hungarian and German run longest.
-- **Translator context:** a comment for each string.
-- **Hosted Weblate** (Libre plan), with `strings.en.json` as the source. Generate `Loc.AvailableLanguages` from the files.
+- Done: **neutral culture names:** rename `de-DE` to `de`, `fr-FR` to `fr`, and so on (`zh-Hans` and `zh-Hant` for Chinese), so Windows set to de-AT, fr-CA or zh-HK no longer falls back to English. Map the old names in existing settings.
+- Done: **WPF `Language` follows the UI culture**, so Japanese, Korean and Chinese get the right glyphs.
+- Done: **whole sentences only:** one string per action instead of inserting a translated action name (`Event_Executing`, `Event_TestModeExecuted`), and count strings without plurals (`Variables_Count`). Polish, Czech and Arabic have up to six plural forms.
+- Done: **pseudo-localization** (+40 % length, accented characters; `tools/make_resx.py --pseudo`) and fixes for what it found: gauge names ran into the scale values, and two History headers were cut off. The Settings list (240 px), the dashboard's left column (300 px), the Variables columns and the countdown window (520 px) held. Hungarian and German run longest, so check them again once they exist.
+- Done: **translator context:** a comment for each string that has placeholders or could be read two ways, in `strings.context.json`.
+- **Hosted Weblate** (Libre plan), with `strings.en.json` as the source. Done: `Loc.AvailableLanguages` is generated from the files.
 
 **Right-to-left layout**, for Arabic and Hebrew:
 

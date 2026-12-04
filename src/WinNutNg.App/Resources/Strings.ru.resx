@@ -329,8 +329,14 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Event_ExecuteFailed" xml:space="preserve">
     <value>Не удалось выполнить действие с питанием: {0}</value>
   </data>
-  <data name="Event_Executing" xml:space="preserve">
-    <value>Выполняется: {0}.</value>
+  <data name="Event_Executing_Hibernate" xml:space="preserve">
+    <value>Компьютер переходит в режим гибернации.</value>
+  </data>
+  <data name="Event_Executing_Shutdown" xml:space="preserve">
+    <value>Компьютер выключается.</value>
+  </data>
+  <data name="Event_Executing_Sleep" xml:space="preserve">
+    <value>Компьютер переходит в спящий режим.</value>
   </data>
   <data name="Event_ForcedShutdown" xml:space="preserve">
     <value>Сервер NUT приказал принудительно выключить питание (FSD).</value>
@@ -386,8 +392,14 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Event_Test" xml:space="preserve">
     <value>Это тест от WinNUT-ng.</value>
   </data>
-  <data name="Event_TestModeExecuted" xml:space="preserve">
-    <value>Тестовый режим: сейчас компьютер должен был бы {0}. Ничего не выполнено.</value>
+  <data name="Event_TestModeExecuted_Hibernate" xml:space="preserve">
+    <value>Тестовый режим: сейчас компьютер должен был бы перейти в режим гибернации. Ничего не выполнено.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Shutdown" xml:space="preserve">
+    <value>Тестовый режим: сейчас компьютер должен был бы завершить работу. Ничего не выполнено.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Sleep" xml:space="preserve">
+    <value>Тестовый режим: сейчас компьютер должен был бы перейти в спящий режим. Ничего не выполнено.</value>
   </data>
   <data name="Export_Failed" xml:space="preserve">
     <value>Не удалось экспортировать настройки: {0}</value>
@@ -744,6 +756,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Import_WithoutSecrets" xml:space="preserve">
     <value>Без паролей</value>
   </data>
+  <data name="Language_Name" xml:space="preserve">
+    <value>Русский</value>
+  </data>
   <data name="Language_System" xml:space="preserve">
     <value>Как в Windows</value>
   </data>
@@ -830,15 +845,6 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
     <value>Оценка: ваши номинальные Вт × нагрузка</value>
-  </data>
-  <data name="PowerVerb_Hibernate" xml:space="preserve">
-    <value>перейти в режим гибернации</value>
-  </data>
-  <data name="PowerVerb_Shutdown" xml:space="preserve">
-    <value>завершить работу</value>
-  </data>
-  <data name="PowerVerb_Sleep" xml:space="preserve">
-    <value>перейти в спящий режим</value>
   </data>
   <data name="Power_Action" xml:space="preserve">
     <value>Действие</value>

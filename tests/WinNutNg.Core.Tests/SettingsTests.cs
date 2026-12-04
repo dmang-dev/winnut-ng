@@ -15,6 +15,21 @@ public sealed class SettingsTests : IDisposable
 
     public void Dispose() => Directory.Delete(_dir, recursive: true);
 
+    [Theory]
+    [InlineData("de-DE", "de")]
+    [InlineData("zh-CN", "zh-Hans")]
+    [InlineData("zh-tw", "zh-Hant")]
+    [InlineData("en-US", "en")]
+    [InlineData("fr", "fr")]
+    [InlineData("", "")]
+    public void Language_names_from_before_31_load_as_neutral_names(string saved, string loaded)
+    {
+        var path = Path.Combine(_dir, "settings.json");
+        File.WriteAllText(path, $$$"""{"schemaVersion":1,"general":{"language":"{{{saved}}}"}}""");
+
+        Assert.Equal(loaded, new SettingsStore(path).Load().General.Language);
+    }
+
     [Fact]
     public void Round_trips_and_never_writes_the_password_in_plain_text()
     {

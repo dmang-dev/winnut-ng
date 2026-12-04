@@ -5,284 +5,284 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="About_Credits" xml:space="preserve">
-    <value>Basé sur WinNUT de Gawindx et WinNUT-Client des contributeurs de NUTDotNet. Logiciel libre sous licence GNU GPL v3 ou ultérieure.</value>
+    <value>Basiert auf WinNUT von Gawindx und WinNUT-Client von den NUTDotNet-Mitwirkenden. Freie Software unter der GNU GPL v3 oder höher.</value>
   </data>
   <data name="About_Description" xml:space="preserve">
-    <value>Surveille les onduleurs d'un serveur Network UPS Tools (NUT) et arrête cet ordinateur en toute sécurité avant que la batterie ne soit épuisée.</value>
+    <value>Überwacht USVs auf einem Network-UPS-Tools-(NUT-)Server und fährt diesen Computer sicher herunter, bevor der Akku leer ist.</value>
   </data>
   <data name="About_Title" xml:space="preserve">
-    <value>À propos de WinNUT-ng</value>
+    <value>Info zu WinNUT-ng</value>
   </data>
   <data name="About_Version" xml:space="preserve">
     <value>Version {0} · .NET {1}</value>
   </data>
   <data name="ActionEvent_BeforeShutdown" xml:space="preserve">
-    <value>Juste avant l’arrêt</value>
+    <value>Unmittelbar vor dem Herunterfahren</value>
   </data>
   <data name="ActionEvent_ConnectionLost" xml:space="preserve">
-    <value>Connexion perdue</value>
+    <value>Verbindung verloren</value>
   </data>
   <data name="ActionEvent_ConnectionRestored" xml:space="preserve">
-    <value>Connexion rétablie</value>
+    <value>Verbindung wiederhergestellt</value>
   </data>
   <data name="ActionEvent_ForcedShutdown" xml:space="preserve">
-    <value>Arrêt forcé (FSD)</value>
+    <value>Erzwungenes Herunterfahren (FSD)</value>
   </data>
   <data name="ActionEvent_LowBattery" xml:space="preserve">
-    <value>Batterie faible</value>
+    <value>Batterie schwach</value>
   </data>
   <data name="ActionEvent_OnBattery" xml:space="preserve">
-    <value>Coupure de courant (sur batterie)</value>
+    <value>Stromausfall (Batteriebetrieb)</value>
   </data>
   <data name="ActionEvent_OnLine" xml:space="preserve">
-    <value>Courant rétabli</value>
+    <value>Strom wieder da</value>
   </data>
   <data name="ActionEvent_Overload" xml:space="preserve">
-    <value>Surcharge</value>
+    <value>Überlast</value>
   </data>
   <data name="ActionEvent_ReplaceBattery" xml:space="preserve">
-    <value>Batterie à remplacer</value>
+    <value>Batterie muss ersetzt werden</value>
   </data>
   <data name="ActionEvent_ShutdownCancelled" xml:space="preserve">
-    <value>Arrêt annulé</value>
+    <value>Herunterfahren abgebrochen</value>
   </data>
   <data name="ActionEvent_ShutdownStarting" xml:space="preserve">
-    <value>Compte à rebours d’arrêt lancé</value>
+    <value>Countdown zum Herunterfahren gestartet</value>
   </data>
   <data name="ActionType_Email" xml:space="preserve">
-    <value>E-mail</value>
+    <value>E-Mail</value>
   </data>
   <data name="ActionType_Program" xml:space="preserve">
-    <value>Programme</value>
+    <value>Programm</value>
   </data>
   <data name="ActionType_Webhook" xml:space="preserve">
     <value>Webhook</value>
   </data>
   <data name="Action_About" xml:space="preserve">
-    <value>À propos</value>
+    <value>Info</value>
   </data>
   <data name="Action_AddUps" xml:space="preserve">
-    <value>Ajouter un onduleur</value>
+    <value>USV hinzufügen</value>
   </data>
   <data name="Action_Browse" xml:space="preserve">
-    <value>Parcourir…</value>
+    <value>Durchsuchen…</value>
   </data>
   <data name="Action_Cancel" xml:space="preserve">
-    <value>Annuler</value>
+    <value>Abbrechen</value>
   </data>
   <data name="Action_CheckUpdates" xml:space="preserve">
-    <value>Rechercher des mises à jour</value>
+    <value>Nach Updates suchen</value>
   </data>
   <data name="Action_Close" xml:space="preserve">
-    <value>Fermer</value>
+    <value>Schließen</value>
   </data>
   <data name="Action_Connect" xml:space="preserve">
-    <value>Se connecter</value>
+    <value>Verbinden</value>
   </data>
   <data name="Action_Continue" xml:space="preserve">
-    <value>Continuer</value>
+    <value>Weiter</value>
   </data>
   <data name="Action_Copy" xml:space="preserve">
-    <value>Copier</value>
+    <value>Kopieren</value>
   </data>
   <data name="Action_Disconnect" xml:space="preserve">
-    <value>Se déconnecter</value>
+    <value>Trennen</value>
   </data>
   <data name="Action_Discover" xml:space="preserve">
-    <value>Détecter</value>
+    <value>Suchen</value>
   </data>
   <data name="Action_Discover_Tip" xml:space="preserve">
-    <value>Demander au serveur quels onduleurs il gère</value>
+    <value>Den Server fragen, welche USVs er bereitstellt</value>
   </data>
   <data name="Action_Dismiss" xml:space="preserve">
-    <value>Ignorer</value>
+    <value>Ausblenden</value>
   </data>
   <data name="Action_Email_Help" xml:space="preserve">
-    <value>Laissez le nom d’utilisateur vide pour un relais sans authentification. Le mot de passe est enregistré chiffré. Le port 465 (TLS dès le début) n’est pas pris en charge ; les fournisseurs proposent aussi le port 587 avec STARTTLS. Un serveur avec un certificat auto-signé ne peut pas être utilisé avec STARTTLS.</value>
+    <value>Lassen Sie den Benutzernamen leer für ein Relay ohne Anmeldung. Das Passwort wird verschlüsselt gespeichert. Port 465 (TLS von Anfang an) wird nicht unterstützt; Mailanbieter bieten auch Port 587 mit STARTTLS an. Ein Server mit selbstsigniertem Zertifikat lässt sich mit STARTTLS nicht verwenden.</value>
   </data>
   <data name="Action_Exit" xml:space="preserve">
-    <value>Quitter</value>
+    <value>Beenden</value>
   </data>
   <data name="Action_Export" xml:space="preserve">
-    <value>Exporter…</value>
+    <value>Exportieren…</value>
   </data>
   <data name="Action_Failed" xml:space="preserve">
-    <value>L'action « {0} » a échoué : {1}</value>
+    <value>Aktion „{0}“ ist fehlgeschlagen: {1}</value>
   </data>
   <data name="Action_History" xml:space="preserve">
-    <value>Historique des coupures</value>
+    <value>Stromausfälle</value>
   </data>
   <data name="Action_HttpWarning" xml:space="preserve">
-    <value>http:// envoie la requête, et tout jeton qu’elle contient, sans chiffrement. À utiliser seulement sur votre propre réseau.</value>
+    <value>http:// sendet die Anfrage und ein darin enthaltenes Token unverschlüsselt. Nur im eigenen Netzwerk verwenden.</value>
   </data>
   <data name="Action_Import" xml:space="preserve">
-    <value>Importer</value>
+    <value>Importieren</value>
   </data>
   <data name="Action_More" xml:space="preserve">
-    <value>Plus</value>
+    <value>Mehr</value>
   </data>
   <data name="Action_OpenLogs" xml:space="preserve">
-    <value>Ouvrir le dossier des journaux</value>
+    <value>Protokollordner öffnen</value>
   </data>
   <data name="Action_Placeholders_Help" xml:space="preserve">
-    <value>Variables : {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (secondes), {time} (UTC), {detail}, {message} (la phrase de la liste d’activité) et {test}. Dans un corps JSON, elles sont échappées pour vous.</value>
+    <value>Platzhalter: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (Sekunden), {time} (UTC), {detail}, {message} (der Satz aus der Aktivitätsliste) und {test}. In einem JSON-Inhalt werden sie automatisch maskiert.</value>
   </data>
   <data name="Action_ProgramFilter" xml:space="preserve">
-    <value>Programmes et scripts</value>
+    <value>Programme und Skripte</value>
   </data>
   <data name="Action_ProgramUntrusted" xml:space="preserve">
-    <value>Le service refusera de l’exécuter : {0}</value>
+    <value>Der Dienst wird dies nicht ausführen: {0}</value>
   </data>
   <data name="Action_Program_Help" xml:space="preserve">
-    <value>Indiquez le chemin complet ; les fichiers .bat, .cmd et .ps1 fonctionnent aussi. Le programme s’exécute sans fenêtre et trouve l’événement dans des variables d’environnement : WINNUTNG_EVENT, WINNUTNG_UPS, WINNUTNG_UPS_ID, WINNUTNG_STATUS, WINNUTNG_CHARGE, WINNUTNG_RUNTIME, WINNUTNG_TIME, WINNUTNG_MESSAGE et WINNUTNG_TEST.</value>
+    <value>Geben Sie den vollständigen Pfad an; .bat-, .cmd- und .ps1-Dateien gehen auch. Das Programm läuft ohne Fenster und findet das Ereignis in Umgebungsvariablen: WINNUTNG_EVENT, WINNUTNG_UPS, WINNUTNG_UPS_ID, WINNUTNG_STATUS, WINNUTNG_CHARGE, WINNUTNG_RUNTIME, WINNUTNG_TIME, WINNUTNG_MESSAGE und WINNUTNG_TEST.</value>
   </data>
   <data name="Action_Program_ServiceHelp" xml:space="preserve">
-    <value>Le service WinNUT-ng exécute ce programme en tant que SYSTEM, en arrière-plan, où il ne peut rien afficher à l’écran. Il refuse un programme que d’autres que les administrateurs peuvent modifier, ou qui se trouve dans un dossier qu’ils peuvent modifier.</value>
+    <value>Der WinNUT-ng-Dienst führt dieses Programm als SYSTEM im Hintergrund aus, wo es nichts auf dem Bildschirm anzeigen kann. Er verweigert ein Programm, das außer Administratoren noch jemand ändern kann oder das in einem Ordner liegt, den andere ändern können.</value>
   </data>
   <data name="Action_Reconnect" xml:space="preserve">
-    <value>Se reconnecter</value>
+    <value>Erneut verbinden</value>
   </data>
   <data name="Action_ReconnectAll" xml:space="preserve">
-    <value>Tout reconnecter</value>
+    <value>Alle erneut verbinden</value>
   </data>
   <data name="Action_Refused" xml:space="preserve">
-    <value>L'action « {0} » n'a pas été exécutée : {1}</value>
+    <value>Aktion „{0}“ wurde nicht ausgeführt: {1}</value>
   </data>
   <data name="Action_Save" xml:space="preserve">
-    <value>Enregistrer</value>
+    <value>Speichern</value>
   </data>
   <data name="Action_Settings" xml:space="preserve">
-    <value>Paramètres</value>
+    <value>Einstellungen</value>
   </data>
   <data name="Action_Simulated" xml:space="preserve">
-    <value>Mode test : l'action « {0} » serait exécutée maintenant. Rien n'a été fait.</value>
+    <value>Testmodus: Aktion „{0}“ würde jetzt ausgeführt. Es wurde nichts getan.</value>
   </data>
   <data name="Action_Skipped" xml:space="preserve">
-    <value>L'action « {0} » a été ignorée : son exécution précédente n'est pas terminée.</value>
+    <value>Aktion „{0}“ wurde übersprungen: Der vorige Lauf ist noch nicht fertig.</value>
   </data>
   <data name="Action_StoredHint" xml:space="preserve">
-    <value>Enregistré. Saisissez une nouvelle valeur pour le remplacer.</value>
+    <value>Gespeichert. Geben Sie einen neuen Wert ein, um ihn zu ersetzen.</value>
   </data>
   <data name="Action_Succeeded" xml:space="preserve">
-    <value>L'action « {0} » a été exécutée.</value>
+    <value>Aktion „{0}“ wurde ausgeführt.</value>
   </data>
   <data name="Action_Test" xml:space="preserve">
-    <value>Tester</value>
+    <value>Testen</value>
   </data>
   <data name="Action_TestConnection" xml:space="preserve">
-    <value>Tester la connexion</value>
+    <value>Verbindung testen</value>
   </data>
   <data name="Action_Test_Help" xml:space="preserve">
-    <value>Exécuter cette action maintenant avec un événement de test, telle qu’elle est sur cette page, même avant d’enregistrer.</value>
+    <value>Diese Aktion jetzt mit einem Testereignis ausführen, so wie sie auf dieser Seite steht, auch vor dem Speichern.</value>
   </data>
   <data name="Action_Testing" xml:space="preserve">
-    <value>Exécution…</value>
+    <value>Wird ausgeführt…</value>
   </data>
   <data name="Action_TrustCertificate" xml:space="preserve">
-    <value>Approuver ce certificat</value>
+    <value>Diesem Zertifikat vertrauen</value>
   </data>
   <data name="Action_Variables" xml:space="preserve">
-    <value>Variables</value>
+    <value>Variablen</value>
   </data>
   <data name="Action_Variables_Tip" xml:space="preserve">
-    <value>Toutes les valeurs signalées par l'onduleur</value>
+    <value>Alle von der USV gemeldeten Werte</value>
   </data>
   <data name="Action_ViewRelease" xml:space="preserve">
-    <value>Afficher la version</value>
+    <value>Release anzeigen</value>
   </data>
   <data name="Actions_None" xml:space="preserve">
-    <value>Aucune action pour l’instant. Une action lance un programme, appelle un webhook ou envoie un e-mail quand il arrive quelque chose à un onduleur, comme une coupure de courant. Utilisez Ajouter pour en créer une.</value>
+    <value>Noch keine Aktionen. Eine Aktion startet ein Programm, ruft einen Webhook auf oder sendet eine E-Mail, wenn bei einer USV etwas passiert, etwa ein Stromausfall. Mit „Hinzufügen“ legen Sie eine an.</value>
   </data>
   <data name="Activity_Empty" xml:space="preserve">
-    <value>Aucun événement pour le moment.</value>
+    <value>Es ist noch nichts passiert.</value>
   </data>
   <data name="Card_Activity" xml:space="preserve">
-    <value>Événements récents</value>
+    <value>Letzte Ereignisse</value>
   </data>
   <data name="Card_Battery" xml:space="preserve">
-    <value>Batterie</value>
+    <value>Akku</value>
   </data>
   <data name="Card_Device" xml:space="preserve">
-    <value>Appareil</value>
+    <value>Gerät</value>
   </data>
   <data name="Chip_Alarm" xml:space="preserve">
-    <value>Alarme</value>
+    <value>Alarm</value>
   </data>
   <data name="Chip_Boosting" xml:space="preserve">
-    <value>Survoltage</value>
+    <value>Spannungsanhebung</value>
   </data>
   <data name="Chip_Calibrating" xml:space="preserve">
-    <value>Étalonnage</value>
+    <value>Kalibrierung</value>
   </data>
   <data name="Chip_Charging" xml:space="preserve">
-    <value>En charge</value>
+    <value>Wird geladen</value>
   </data>
   <data name="Chip_Discharging" xml:space="preserve">
-    <value>En décharge</value>
+    <value>Wird entladen</value>
   </data>
   <data name="Chip_Eco" xml:space="preserve">
-    <value>Mode éco</value>
+    <value>Eco-Modus</value>
   </data>
   <data name="Chip_Overloaded" xml:space="preserve">
-    <value>Surcharge</value>
+    <value>Überlastet</value>
   </data>
   <data name="Chip_ReplaceBattery" xml:space="preserve">
-    <value>Remplacer la batterie</value>
+    <value>Akku ersetzen</value>
   </data>
   <data name="Chip_Testing" xml:space="preserve">
-    <value>Autotest</value>
+    <value>Selbsttest</value>
   </data>
   <data name="Chip_Trimming" xml:space="preserve">
-    <value>Sous-voltage</value>
+    <value>Spannungsabsenkung</value>
   </data>
   <data name="Crash_Message" xml:space="preserve">
-    <value>Une erreur s'est produite : {0}
+    <value>Ein Fehler ist aufgetreten: {0}
 
-WinNUT-ng continue de fonctionner et de surveiller. Les détails se trouvent dans le dossier des journaux :
+WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokollordner:
 {1}</value>
   </data>
   <data name="Device_Firmware" xml:space="preserve">
-    <value>Micrologiciel</value>
+    <value>Firmware</value>
   </data>
   <data name="Device_Manufacturer" xml:space="preserve">
-    <value>Fabricant</value>
+    <value>Hersteller</value>
   </data>
   <data name="Device_Model" xml:space="preserve">
-    <value>Modèle</value>
+    <value>Modell</value>
   </data>
   <data name="Device_PowerSource" xml:space="preserve">
-    <value>Mesure de puissance</value>
+    <value>Leistungsmessung</value>
   </data>
   <data name="Device_Registered" xml:space="preserve">
-    <value>Client enregistré</value>
+    <value>Registrierter Client</value>
   </data>
   <data name="Device_Security" xml:space="preserve">
-    <value>Connexion</value>
+    <value>Verbindung</value>
   </data>
   <data name="Device_Serial" xml:space="preserve">
-    <value>Numéro de série</value>
+    <value>Seriennummer</value>
   </data>
   <data name="Device_Server" xml:space="preserve">
-    <value>Onduleur</value>
+    <value>USV</value>
   </data>
   <data name="Device_Version" xml:space="preserve">
-    <value>Serveur NUT</value>
+    <value>NUT-Server</value>
   </data>
   <data name="Discover_Found" xml:space="preserve">
-    <value>Le serveur gère :
+    <value>Der Server stellt bereit:
 {0}</value>
   </data>
   <data name="Discover_NeedsLogin" xml:space="preserve">
-    <value>Le serveur a commencé la liste des onduleurs sans jamais la terminer. Certains serveurs, comme l'UniFi UPS Tower, ne la donnent qu'après connexion : saisissez le nom d'utilisateur et le mot de passe, puis réessayez.</value>
+    <value>Der Server hat die Liste der USVs begonnen, aber nie beendet. Manche Server, etwa der UniFi UPS Tower, zeigen sie erst nach der Anmeldung: Geben Sie Benutzername und Passwort ein und versuchen Sie es erneut.</value>
   </data>
   <data name="Discover_None" xml:space="preserve">
-    <value>Le serveur a répondu mais n'indique aucun onduleur.</value>
+    <value>Der Server hat geantwortet, listet aber keine USV auf.</value>
   </data>
   <data name="Display_AutoScale" xml:space="preserve">
-    <value>Mettre à l'échelle les jauges automatiquement</value>
+    <value>Anzeigen automatisch skalieren</value>
   </data>
   <data name="Display_AutoScale_Help" xml:space="preserve">
-    <value>Utilise la tension et la fréquence nominales signalées par l'onduleur, pour que les installations en 120 V comme en 230 V soient bien lisibles. Désactivez pour définir les plages manuellement.</value>
+    <value>Verwendet die von der USV gemeldete Nennspannung und -frequenz, sodass Anlagen mit 120 V und 230 V gleichermaßen gut lesbar sind. Deaktivieren, um die Bereiche manuell festzulegen.</value>
   </data>
   <data name="Display_Max" xml:space="preserve">
     <value>Maximum</value>
@@ -291,1014 +291,1020 @@ WinNUT-ng continue de fonctionner et de surveiller. Les détails se trouvent dan
     <value>Minimum</value>
   </data>
   <data name="Duration_HoursMinutes" xml:space="preserve">
-    <value>{0} h {1:00} min</value>
+    <value>{0} h {1:00} min</value>
   </data>
   <data name="Duration_MinutesSeconds" xml:space="preserve">
-    <value>{0} min {1:00} s</value>
+    <value>{0} min {1:00} s</value>
   </data>
   <data name="Duration_Seconds" xml:space="preserve">
-    <value>{0} s</value>
+    <value>{0} s</value>
   </data>
   <data name="Email_Security_None" xml:space="preserve">
-    <value>Aucune (relais sur votre réseau, en général port 25)</value>
+    <value>Keine (Relay im eigenen Netzwerk, meist Port 25)</value>
   </data>
   <data name="Email_Security_StartTls" xml:space="preserve">
-    <value>STARTTLS (en général port 587)</value>
+    <value>STARTTLS (meist Port 587)</value>
   </data>
   <data name="Empty_Body" xml:space="preserve">
-    <value>Ajoutez le serveur NUT et l'onduleur auxquels cet ordinateur est branché. WinNUT-ng le surveillera et arrêtera l'ordinateur en toute sécurité avant que la batterie ne soit épuisée.</value>
+    <value>Fügen Sie den NUT-Server und die USV hinzu, an der dieser Computer angeschlossen ist. WinNUT-ng überwacht sie und fährt den Computer sicher herunter, bevor der Akku leer ist.</value>
   </data>
   <data name="Empty_Title" xml:space="preserve">
-    <value>Aucun onduleur configuré</value>
+    <value>Noch keine USV eingerichtet</value>
   </data>
   <data name="Event_BeforeShutdown" xml:space="preserve">
-    <value>Le compte à rebours est terminé ; cet ordinateur s’arrête.</value>
+    <value>Der Countdown ist abgelaufen; dieser Computer wird heruntergefahren.</value>
   </data>
   <data name="Event_ConnectFailed" xml:space="preserve">
-    <value>Connexion impossible : {0}</value>
+    <value>Verbindung nicht möglich: {0}</value>
   </data>
   <data name="Event_Connected" xml:space="preserve">
-    <value>Connecté ({0}).</value>
+    <value>Verbunden ({0}).</value>
   </data>
   <data name="Event_ConnectionLost" xml:space="preserve">
-    <value>Connexion perdue : {0}</value>
+    <value>Verbindung verloren: {0}</value>
   </data>
   <data name="Event_Disconnected" xml:space="preserve">
-    <value>Déconnecté.</value>
+    <value>Getrennt.</value>
   </data>
   <data name="Event_ExecuteFailed" xml:space="preserve">
-    <value>L'action d'alimentation a échoué : {0}</value>
+    <value>Die Energieaktion ist fehlgeschlagen: {0}</value>
   </data>
-  <data name="Event_Executing" xml:space="preserve">
-    <value>Action en cours : {0}.</value>
+  <data name="Event_Executing_Hibernate" xml:space="preserve">
+    <value>Der Computer wechselt jetzt in den Ruhezustand.</value>
+  </data>
+  <data name="Event_Executing_Shutdown" xml:space="preserve">
+    <value>Der Computer wird jetzt heruntergefahren.</value>
+  </data>
+  <data name="Event_Executing_Sleep" xml:space="preserve">
+    <value>Der Computer wechselt jetzt in den Energiesparmodus.</value>
   </data>
   <data name="Event_ForcedShutdown" xml:space="preserve">
-    <value>Le serveur NUT a ordonné un arrêt forcé (FSD).</value>
+    <value>Der NUT-Server hat ein erzwungenes Herunterfahren (FSD) angeordnet.</value>
   </data>
   <data name="Event_HibernateUnavailable" xml:space="preserve">
-    <value>Cet ordinateur n'a pas pu passer en hibernation ; il s'arrête à la place.</value>
+    <value>Dieser Computer konnte nicht in den Ruhezustand wechseln und wird stattdessen heruntergefahren.</value>
   </data>
   <data name="Event_LowBattery" xml:space="preserve">
-    <value>Batterie faible : {0} % restant ({1}).</value>
+    <value>Akku schwach: noch {0} % ({1}).</value>
   </data>
   <data name="Event_OnBattery" xml:space="preserve">
-    <value>Coupure de courant : fonctionnement sur batterie ({0} %, {1}).</value>
+    <value>Stromausfall: Akkubetrieb ({0} %, {1}).</value>
   </data>
   <data name="Event_OnLine" xml:space="preserve">
-    <value>Alimentation rétablie. Retour sur le secteur.</value>
+    <value>Stromversorgung wiederhergestellt. Netzbetrieb.</value>
   </data>
   <data name="Event_Overload" xml:space="preserve">
-    <value>L'onduleur est en surcharge.</value>
+    <value>Die USV ist überlastet.</value>
   </data>
   <data name="Event_Reconnected" xml:space="preserve">
-    <value>Connexion rétablie.</value>
+    <value>Verbindung wiederhergestellt.</value>
   </data>
   <data name="Event_ReplaceBattery" xml:space="preserve">
-    <value>L'onduleur signale que sa batterie doit être remplacée.</value>
+    <value>Die USV meldet, dass der Akku ersetzt werden muss.</value>
   </data>
   <data name="Event_SettingsSaved" xml:space="preserve">
-    <value>Paramètres enregistrés.</value>
+    <value>Einstellungen gespeichert.</value>
   </data>
   <data name="Event_ShutdownCancelled" xml:space="preserve">
-    <value>Alimentation rétablie ; l'arrêt a été annulé.</value>
+    <value>Stromversorgung wiederhergestellt; das Herunterfahren wurde abgebrochen.</value>
   </data>
   <data name="Event_ShutdownCancelledAny" xml:space="preserve">
-    <value>L’arrêt a été annulé.</value>
+    <value>Das Herunterfahren wurde abgebrochen.</value>
   </data>
   <data name="Event_ShutdownCancelledByUser" xml:space="preserve">
-    <value>Arrêt annulé. Vos propres limites restent désactivées pour cet onduleur jusqu'au retour du courant secteur ; la batterie faible et le FSD s'appliquent toujours.</value>
+    <value>Herunterfahren abgebrochen. Ihre eigenen Grenzwerte bleiben für diese USV aus, bis die Netzspannung zurückkehrt; schwacher Akku und FSD gelten weiterhin.</value>
   </data>
   <data name="Event_ShutdownCancelledServerBack" xml:space="preserve">
-    <value>Le serveur NUT répond de nouveau ; l'arrêt a été annulé.</value>
+    <value>Der NUT-Server antwortet wieder; das Herunterfahren wurde abgebrochen.</value>
   </data>
   <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
-    <value>Connexion perdue avec le service WinNUT-ng, qui gère le compte à rebours. Vérifiez que le service fonctionne.</value>
+    <value>Die Verbindung zum WinNUT-ng-Dienst, der den Countdown ausführt, ist verloren. Prüfen Sie, ob der Dienst läuft.</value>
   </data>
   <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
-    <value>L'ordinateur s'est réveillé. Le compte à rebours déjà écoulé est terminé ; si un onduleur exige encore un arrêt, un nouveau commence.</value>
+    <value>Der Computer ist aufgewacht. Der bereits abgelaufene Countdown ist beendet; verlangt eine USV weiterhin ein Herunterfahren, beginnt ein neuer.</value>
   </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
-    <value>Condition d'arrêt atteinte ; compte à rebours lancé.</value>
+    <value>Bedingung zum Herunterfahren erreicht; Countdown gestartet.</value>
   </data>
   <data name="Event_SleepUnavailable" xml:space="preserve">
-    <value>Cet ordinateur n'a pas pu se mettre en veille ; il s'arrête à la place.</value>
+    <value>Dieser Computer konnte nicht in den Energiesparmodus wechseln und wird stattdessen heruntergefahren.</value>
   </data>
   <data name="Event_Test" xml:space="preserve">
-    <value>Ceci est un test de WinNUT-ng.</value>
+    <value>Dies ist ein Test von WinNUT-ng.</value>
   </data>
-  <data name="Event_TestModeExecuted" xml:space="preserve">
-    <value>Mode test : l'ordinateur {0} maintenant. Aucune action n'a été effectuée.</value>
+  <data name="Event_TestModeExecuted_Hibernate" xml:space="preserve">
+    <value>Testmodus: Der Computer würde jetzt in den Ruhezustand wechseln. Es wurde nichts ausgeführt.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Shutdown" xml:space="preserve">
+    <value>Testmodus: Der Computer würde jetzt herunterfahren. Es wurde nichts ausgeführt.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Sleep" xml:space="preserve">
+    <value>Testmodus: Der Computer würde jetzt in den Energiesparmodus wechseln. Es wurde nichts ausgeführt.</value>
   </data>
   <data name="Export_Failed" xml:space="preserve">
-    <value>Impossible d’exporter les paramètres : {0}</value>
+    <value>Die Einstellungen konnten nicht exportiert werden: {0}</value>
   </data>
   <data name="Export_HasSecrets" xml:space="preserve">
-    <value>Ces paramètres contiennent des mots de passe ou d’autres secrets, comme des URL de webhook.</value>
+    <value>Diese Einstellungen enthalten Passwörter oder andere Geheimnisse, etwa Webhook-URLs.</value>
   </data>
   <data name="Export_Include" xml:space="preserve">
-    <value>Les inclure, chiffrés avec une phrase secrète</value>
+    <value>Aufnehmen, verschlüsselt mit einer Passphrase</value>
   </data>
   <data name="Export_LeaveOut" xml:space="preserve">
-    <value>Ne pas les mettre dans le fichier</value>
+    <value>Nicht in die Datei aufnehmen</value>
   </data>
   <data name="Export_Title" xml:space="preserve">
-    <value>Exporter les paramètres</value>
+    <value>Einstellungen exportieren</value>
   </data>
   <data name="Field_ActionCancelIfCleared" xml:space="preserve">
-    <value>Annuler si la situation se rétablit pendant l’attente</value>
+    <value>Abbrechen, wenn sich die Lage während des Wartens erledigt</value>
   </data>
   <data name="Field_ActionCancelIfCleared_Help" xml:space="preserve">
-    <value>Par exemple, si le courant revient avant la fin de l’attente. Une exécution déjà lancée n’est pas arrêtée.</value>
+    <value>Zum Beispiel, wenn der Strom vor Ablauf der Wartezeit zurückkommt. Ein bereits gestarteter Lauf wird nicht beendet.</value>
   </data>
   <data name="Field_ActionDelay" xml:space="preserve">
-    <value>Attendre d’abord</value>
+    <value>Zuerst warten</value>
   </data>
   <data name="Field_ActionEnabled" xml:space="preserve">
-    <value>Activée</value>
+    <value>Aktiviert</value>
   </data>
   <data name="Field_ActionName" xml:space="preserve">
-    <value>Nom</value>
+    <value>Name</value>
   </data>
   <data name="Field_ActionRunInTestMode" xml:space="preserve">
-    <value>L’exécuter aussi en mode test</value>
+    <value>Auch im Testmodus ausführen</value>
   </data>
   <data name="Field_ActionUps" xml:space="preserve">
-    <value>Seulement pour ces onduleurs :</value>
+    <value>Nur für diese USVs:</value>
   </data>
   <data name="Field_ActionUps_Help" xml:space="preserve">
-    <value>Si aucun n’est coché, les événements de tous les onduleurs comptent.</value>
+    <value>Ist keine angehakt, zählen Ereignisse jeder USV.</value>
   </data>
   <data name="Field_AllowUntrusted" xml:space="preserve">
-    <value>Accepter n'importe quel certificat (chiffre, mais ne vérifie pas le serveur)</value>
+    <value>Jedes Zertifikat akzeptieren (verschlüsselt, prüft den Server aber nicht)</value>
   </data>
   <data name="Field_AutoReconnect" xml:space="preserve">
-    <value>Se reconnecter automatiquement en cas de perte de connexion</value>
+    <value>Bei Verbindungsabbruch automatisch erneut verbinden</value>
   </data>
   <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
-    <value>Tension de la batterie vide (V)</value>
+    <value>Akkuspannung, wenn leer (V)</value>
   </data>
   <data name="Field_BatteryVoltageFull" xml:space="preserve">
-    <value>Tension de la batterie pleine (V)</value>
+    <value>Akkuspannung, wenn voll (V)</value>
   </data>
   <data name="Field_CredentialsHelp" xml:space="preserve">
-    <value>Le nom d'utilisateur et le mot de passe sont facultatifs pour surveiller un onduleur. Ils sont requis pour s'enregistrer comme client (voir ci-dessous). Le mot de passe est stocké chiffré, pour votre compte Windows uniquement.</value>
+    <value>Benutzername und Kennwort sind für die Überwachung einer USV optional. Sie werden zum Registrieren als Client benötigt (siehe unten). Das Kennwort wird verschlüsselt und nur für Ihr Windows-Konto gespeichert.</value>
   </data>
   <data name="Field_DisplayName" xml:space="preserve">
-    <value>Nom d'affichage</value>
+    <value>Anzeigename</value>
   </data>
   <data name="Field_EmailBody" xml:space="preserve">
-    <value>Message</value>
+    <value>Nachricht</value>
   </data>
   <data name="Field_EmailFrom" xml:space="preserve">
-    <value>De</value>
+    <value>Von</value>
   </data>
   <data name="Field_EmailSecurity" xml:space="preserve">
-    <value>Sécurité</value>
+    <value>Sicherheit</value>
   </data>
   <data name="Field_EmailServer" xml:space="preserve">
-    <value>Serveur de messagerie</value>
+    <value>Mailserver</value>
   </data>
   <data name="Field_EmailSubject" xml:space="preserve">
-    <value>Objet</value>
+    <value>Betreff</value>
   </data>
   <data name="Field_EmailTo" xml:space="preserve">
-    <value>À</value>
+    <value>An</value>
   </data>
   <data name="Field_EmailTo_Help" xml:space="preserve">
-    <value>Séparez plusieurs adresses par des virgules ou des points-virgules.</value>
+    <value>Mehrere Adressen mit Komma oder Semikolon trennen.</value>
   </data>
   <data name="Field_Host" xml:space="preserve">
-    <value>Serveur</value>
+    <value>Server</value>
   </data>
   <data name="Field_NominalVa" xml:space="preserve">
-    <value>Puissance apparente nominale (VA)</value>
+    <value>Nenn-Scheinleistung (VA)</value>
   </data>
   <data name="Field_NominalWatts" xml:space="preserve">
-    <value>Puissance nominale (W)</value>
+    <value>Nennleistung (W)</value>
   </data>
   <data name="Field_Password" xml:space="preserve">
-    <value>Mot de passe</value>
+    <value>Kennwort</value>
   </data>
   <data name="Field_PinnedCertificate" xml:space="preserve">
-    <value>Certificat approuvé (empreinte SHA-256)</value>
+    <value>Vertrauenswürdiges Zertifikat (SHA-256-Fingerabdruck)</value>
   </data>
   <data name="Field_PinnedCertificate_Help" xml:space="preserve">
-    <value>Pour un certificat upsd auto-signé. Utilisez « Tester la connexion » pour le lire depuis le serveur, puis « Approuver ce certificat ».</value>
+    <value>Für ein selbstsigniertes upsd-Zertifikat. Mit „Verbindung testen“ vom Server abrufen und anschließend „Diesem Zertifikat vertrauen“ wählen.</value>
   </data>
   <data name="Field_PollInterval" xml:space="preserve">
-    <value>Actualiser toutes les</value>
+    <value>Aktualisieren alle</value>
   </data>
   <data name="Field_Port" xml:space="preserve">
     <value>Port</value>
   </data>
   <data name="Field_PowerFactor" xml:space="preserve">
-    <value>Facteur de puissance (W ÷ VA, 0,8 si vide)</value>
+    <value>Leistungsfaktor (W ÷ VA, 0,8 wenn leer)</value>
   </data>
   <data name="Field_PowersThisComputer" xml:space="preserve">
-    <value>Cet ordinateur est alimenté par cet onduleur</value>
+    <value>Dieser Computer wird von dieser USV versorgt</value>
   </data>
   <data name="Field_PowersThisComputer_Help" xml:space="preserve">
-    <value>Seuls ces onduleurs peuvent déclencher l'arrêt de cet ordinateur. Désactivez pour les onduleurs que vous souhaitez seulement surveiller.</value>
+    <value>Nur diese USVs können ein Herunterfahren dieses Computers auslösen. Deaktivieren Sie die Option für USVs, die Sie nur überwachen möchten.</value>
   </data>
   <data name="Field_ProgramArguments" xml:space="preserve">
-    <value>Arguments</value>
+    <value>Argumente</value>
   </data>
   <data name="Field_ProgramFolder" xml:space="preserve">
-    <value>Démarrer dans</value>
+    <value>Ausführen in</value>
   </data>
   <data name="Field_ProgramPath" xml:space="preserve">
-    <value>Programme</value>
+    <value>Programm</value>
   </data>
   <data name="Field_ProgramTimeLimit" xml:space="preserve">
-    <value>Durée maximale</value>
+    <value>Zeitlimit</value>
   </data>
   <data name="Field_ProgramWaitForIt" xml:space="preserve">
-    <value>Attendre qu’il se termine avant l’arrêt</value>
+    <value>Vor dem Herunterfahren auf das Ende warten</value>
   </data>
   <data name="Field_ProgramWaitForIt_Help" xml:space="preserve">
-    <value>Seulement pour « Juste avant l’arrêt » : l’arrêt attend que le programme se termine ou que sa durée maximale (10 minutes au plus) soit écoulée.</value>
+    <value>Nur für „Unmittelbar vor dem Herunterfahren“: Das Herunterfahren wartet, bis das Programm endet oder sein Zeitlimit (höchstens 10 Minuten) abläuft.</value>
   </data>
   <data name="Field_RegisterAsClient" xml:space="preserve">
-    <value>S'enregistrer auprès du serveur comme client alimenté (LOGIN)</value>
+    <value>Beim Server als versorgten Client registrieren (LOGIN)</value>
   </data>
   <data name="Field_RegisterAsClient_Help" xml:space="preserve">
-    <value>Nécessite un nom d'utilisateur et un mot de passe définis dans upsd.users. Le serveur NUT principal attend alors cet ordinateur lors d'un arrêt forcé.</value>
+    <value>Erfordert Benutzername und Kennwort aus upsd.users. Der NUT-Primary wartet dann bei einem erzwungenen Herunterfahren auf diesen Computer.</value>
   </data>
   <data name="Field_UpsName" xml:space="preserve">
-    <value>Nom de l'onduleur</value>
+    <value>USV-Name</value>
   </data>
   <data name="Field_UseTls" xml:space="preserve">
-    <value>Chiffrer la connexion (STARTTLS)</value>
+    <value>Verbindung verschlüsseln (STARTTLS)</value>
   </data>
   <data name="Field_Username" xml:space="preserve">
-    <value>Nom d'utilisateur</value>
+    <value>Benutzername</value>
   </data>
   <data name="Field_WebhookBody" xml:space="preserve">
-    <value>Corps</value>
+    <value>Inhalt</value>
   </data>
   <data name="Field_WebhookContentType" xml:space="preserve">
-    <value>Type de contenu</value>
+    <value>Inhaltstyp</value>
   </data>
   <data name="Field_WebhookHeaders" xml:space="preserve">
-    <value>En-têtes</value>
+    <value>Header</value>
   </data>
   <data name="Field_WebhookHeaders_Help" xml:space="preserve">
-    <value>Un par ligne, sous la forme Nom: valeur. L’URL et les en-têtes sont enregistrés chiffrés.</value>
+    <value>Einer pro Zeile, als Name: Wert. URL und Header werden verschlüsselt gespeichert.</value>
   </data>
   <data name="Field_WebhookMethod" xml:space="preserve">
-    <value>Méthode</value>
+    <value>Methode</value>
   </data>
   <data name="Field_WebhookPreset" xml:space="preserve">
-    <value>Partir de</value>
+    <value>Vorlage</value>
   </data>
   <data name="Field_WebhookPreset_Help" xml:space="preserve">
-    <value>Remplit le modèle d’URL, le corps et les en-têtes pour un service. Remplacez ensuite les parties de l’URL entre chevrons.</value>
+    <value>Füllt URL-Muster, Inhalt und Header für einen Dienst aus. Ersetzen Sie danach die Teile der URL in spitzen Klammern.</value>
   </data>
   <data name="Field_WebhookUrl" xml:space="preserve">
     <value>URL</value>
   </data>
   <data name="Gauge_BatteryCharge" xml:space="preserve">
-    <value>Charge de la batterie</value>
+    <value>Akkuladung</value>
   </data>
   <data name="Gauge_BatteryVoltage" xml:space="preserve">
-    <value>Tension de la batterie</value>
+    <value>Akkuspannung</value>
   </data>
   <data name="Gauge_InputFrequency" xml:space="preserve">
-    <value>Fréquence d'entrée</value>
+    <value>Eingangsfrequenz</value>
   </data>
   <data name="Gauge_InputVoltage" xml:space="preserve">
-    <value>Tension d'entrée</value>
+    <value>Eingangsspannung</value>
   </data>
   <data name="Gauge_Load" xml:space="preserve">
-    <value>Charge</value>
+    <value>Last</value>
   </data>
   <data name="Gauge_OutputVoltage" xml:space="preserve">
-    <value>Tension de sortie</value>
+    <value>Ausgangsspannung</value>
   </data>
   <data name="General_CloseToTray" xml:space="preserve">
-    <value>Fermer la fenêtre laisse WinNUT-ng actif dans la zone de notification</value>
+    <value>Beim Schließen des Fensters läuft WinNUT-ng im Infobereich weiter</value>
   </data>
   <data name="General_Language" xml:space="preserve">
-    <value>Langue</value>
+    <value>Sprache</value>
   </data>
   <data name="General_MinimizeToTray" xml:space="preserve">
-    <value>Réduire masque la fenêtre dans la zone de notification</value>
+    <value>Beim Minimieren wird das Fenster im Infobereich ausgeblendet</value>
   </data>
   <data name="General_Notifications" xml:space="preserve">
-    <value>Afficher des notifications pour les événements d'alimentation</value>
+    <value>Benachrichtigungen bei Stromereignissen anzeigen</value>
   </data>
   <data name="General_StartMinimized" xml:space="preserve">
-    <value>Démarrer masqué dans la zone de notification</value>
+    <value>Ausgeblendet im Infobereich starten</value>
   </data>
   <data name="General_StartWithWindows" xml:space="preserve">
-    <value>Démarrer à l'ouverture de ma session Windows</value>
+    <value>Beim Anmelden bei Windows starten</value>
   </data>
   <data name="General_Theme" xml:space="preserve">
-    <value>Thème</value>
+    <value>Design</value>
   </data>
   <data name="History_AllUps" xml:space="preserve">
-    <value>Tous les onduleurs</value>
+    <value>Alle USVs</value>
   </data>
   <data name="History_Count" xml:space="preserve">
-    <value>Coupures affichées : {0}</value>
+    <value>Angezeigte Ausfälle: {0}</value>
   </data>
   <data name="History_Countdown" xml:space="preserve">
-    <value>Compte à rebours d'arrêt ({0})</value>
+    <value>Herunterfahr-Countdown ({0})</value>
   </data>
   <data name="History_Duration" xml:space="preserve">
-    <value>Durée</value>
+    <value>Dauer</value>
   </data>
   <data name="History_Empty" xml:space="preserve">
-    <value>Aucune coupure enregistrée pour l'instant. WinNUT-ng enregistre chaque passage d'un onduleur sur batterie.</value>
+    <value>Noch keine Ausfälle aufgezeichnet. WinNUT-ng zeichnet jedes Mal auf, wenn eine USV auf Batterie läuft.</value>
   </data>
   <data name="History_End" xml:space="preserve">
-    <value>Fin</value>
+    <value>Ende</value>
   </data>
   <data name="History_EndApproximate" xml:space="preserve">
-    <value>heure de fin approximative (la connexion a été perdue)</value>
+    <value>Endzeit ungefähr (die Verbindung war unterbrochen)</value>
   </data>
   <data name="History_End_MonitoringStopped" xml:space="preserve">
-    <value>surveillance arrêtée</value>
+    <value>Überwachung beendet</value>
   </data>
   <data name="History_End_Ongoing" xml:space="preserve">
-    <value>toujours sur batterie</value>
+    <value>noch auf Batterie</value>
   </data>
   <data name="History_End_PowerRestored" xml:space="preserve">
-    <value>courant rétabli</value>
+    <value>Strom wieder da</value>
   </data>
   <data name="History_End_Shutdown" xml:space="preserve">
-    <value>terminée par l'arrêt</value>
+    <value>durch das Herunterfahren beendet</value>
   </data>
   <data name="History_End_Unknown" xml:space="preserve">
-    <value>WinNUT-ng s'est arrêté avant la fin</value>
+    <value>WinNUT-ng wurde vor dem Ende beendet</value>
   </data>
   <data name="History_Export_Tip" xml:space="preserve">
-    <value>Enregistrer les coupures affichées dans un fichier CSV</value>
+    <value>Die angezeigten Ausfälle als CSV-Datei speichern</value>
   </data>
   <data name="History_HideShorter" xml:space="preserve">
-    <value>Masquer les coupures de moins de {0}</value>
+    <value>Ausfälle unter {0} ausblenden</value>
   </data>
   <data name="History_Last12Months_Title" xml:space="preserve">
-    <value>12 derniers mois</value>
+    <value>Letzte 12 Monate</value>
   </data>
   <data name="History_Last30Days_Title" xml:space="preserve">
-    <value>30 derniers jours</value>
+    <value>Letzte 30 Tage</value>
   </data>
   <data name="History_LengthFilter" xml:space="preserve">
-    <value>Masquer les coupures courtes</value>
+    <value>Kurze Ausfälle ausblenden</value>
   </data>
   <data name="History_LoadFailed" xml:space="preserve">
-    <value>Impossible de charger l'historique : {0}</value>
+    <value>Der Verlauf konnte nicht geladen werden: {0}</value>
   </data>
   <data name="History_LowestCharge" xml:space="preserve">
-    <value>Charge minimale</value>
+    <value>Niedrigste Ladung</value>
   </data>
   <data name="History_LowestRuntime" xml:space="preserve">
-    <value>Autonomie minimale</value>
+    <value>Niedrigste Laufzeit</value>
   </data>
   <data name="History_NoOutages" xml:space="preserve">
-    <value>Aucune coupure.</value>
+    <value>Keine Ausfälle.</value>
   </data>
   <data name="History_Ongoing" xml:space="preserve">
-    <value>En cours</value>
+    <value>Dauert an</value>
   </data>
   <data name="History_Outcome" xml:space="preserve">
-    <value>Ce qui s'est passé</value>
+    <value>Was geschah</value>
   </data>
   <data name="History_Refresh_Tip" xml:space="preserve">
-    <value>Recharger l'historique</value>
+    <value>Verlauf neu laden</value>
   </data>
   <data name="History_ShowAll" xml:space="preserve">
-    <value>Toutes les coupures</value>
+    <value>Alle Ausfälle</value>
   </data>
   <data name="History_Shutdown_Executed" xml:space="preserve">
-    <value>action d'alimentation exécutée</value>
+    <value>Energieaktion ausgeführt</value>
   </data>
   <data name="History_Shutdown_Failed" xml:space="preserve">
-    <value>échec de l'action d'alimentation</value>
+    <value>Energieaktion fehlgeschlagen</value>
   </data>
   <data name="History_Shutdown_Simulated" xml:space="preserve">
-    <value>mode test : arrêt seulement journalisé</value>
+    <value>Testmodus: Herunterfahren nur protokolliert</value>
   </data>
   <data name="History_Start" xml:space="preserve">
-    <value>Début</value>
+    <value>Beginn</value>
   </data>
   <data name="History_StartedBefore_Tip" xml:space="preserve">
-    <value>L'onduleur était déjà sur batterie au début de la surveillance : la coupure a donc duré au moins aussi longtemps.</value>
+    <value>Die USV lief schon auf Batterie, als die Überwachung begann; der Ausfall dauerte also mindestens so lange.</value>
   </data>
   <data name="History_Summary" xml:space="preserve">
-    <value>Coupures : {0}. Sur batterie {1} au total ; la plus longue a duré {2}.</value>
+    <value>Ausfälle: {0}. Insgesamt {1} auf Batterie; der längste dauerte {2}.</value>
   </data>
   <data name="History_Title" xml:space="preserve">
-    <value>Historique des coupures</value>
+    <value>Stromausfälle</value>
   </data>
   <data name="History_Trigger_ChargeBelowThreshold" xml:space="preserve">
-    <value>limite de charge</value>
+    <value>Ladegrenze</value>
   </data>
   <data name="History_Trigger_ForcedShutdown" xml:space="preserve">
     <value>FSD</value>
   </data>
   <data name="History_Trigger_LowBatteryFlag" xml:space="preserve">
-    <value>batterie faible</value>
+    <value>Batterie schwach</value>
   </data>
   <data name="History_Trigger_RuntimeBelowThreshold" xml:space="preserve">
-    <value>limite d'autonomie</value>
+    <value>Laufzeitgrenze</value>
   </data>
   <data name="History_Trigger_ServerLost" xml:space="preserve">
-    <value>serveur perdu</value>
+    <value>Server verloren</value>
   </data>
   <data name="History_Trigger_TimeOnBattery" xml:space="preserve">
-    <value>temps sur batterie</value>
+    <value>Zeit auf Batterie</value>
   </data>
   <data name="History_Ups" xml:space="preserve">
-    <value>Onduleur</value>
+    <value>USV</value>
   </data>
   <data name="History_UpsFilter" xml:space="preserve">
-    <value>Onduleur</value>
+    <value>USV</value>
   </data>
   <data name="Import_Confirm" xml:space="preserve">
-    <value>Remplacer tout le contenu de cette fenêtre par les paramètres de « {0} » ?
+    <value>Alles in diesem Fenster durch die Einstellungen aus „{0}“ ersetzen?
 
-Rien ne change avant l’enregistrement.</value>
+Geändert wird erst beim Speichern.</value>
   </data>
   <data name="Import_Failed" xml:space="preserve">
-    <value>Impossible de lire le fichier : {0}</value>
+    <value>Die Datei konnte nicht gelesen werden: {0}</value>
   </data>
   <data name="Import_HasSecrets" xml:space="preserve">
-    <value>Ce fichier contient des mots de passe, chiffrés avec une phrase secrète. Saisissez-la pour les importer aussi.</value>
+    <value>Diese Datei enthält Passwörter, verschlüsselt mit einer Passphrase. Geben Sie sie ein, um auch diese zu importieren.</value>
   </data>
   <data name="Import_Newer" xml:space="preserve">
-    <value>Ce fichier a été exporté par WinNUT-ng {0}, une version plus récente. Mettez WinNUT-ng à jour pour l’importer.</value>
+    <value>Diese Datei wurde von WinNUT-ng {0} exportiert, einer neueren Version. Aktualisieren Sie WinNUT-ng, um sie zu importieren.</value>
   </data>
   <data name="Import_NotSettings" xml:space="preserve">
-    <value>Ce n’est pas un fichier de paramètres WinNUT-ng, ou il est endommagé.</value>
+    <value>Dies ist keine WinNUT-ng-Einstellungsdatei, oder sie ist beschädigt.</value>
   </data>
   <data name="Import_Prompt" xml:space="preserve">
-    <value>Des paramètres de WinNUT-Client 2.x ont été trouvés ({0}).
+    <value>Einstellungen von WinNUT-Client 2.x wurden gefunden ({0}).
 
-Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
+Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.</value>
   </data>
   <data name="Import_Title" xml:space="preserve">
-    <value>Importer des paramètres</value>
+    <value>Einstellungen importieren</value>
   </data>
   <data name="Import_WithoutSecrets" xml:space="preserve">
-    <value>Sans les mots de passe</value>
+    <value>Ohne Passwörter</value>
+  </data>
+  <data name="Language_Name" xml:space="preserve">
+    <value>Deutsch</value>
   </data>
   <data name="Language_System" xml:space="preserve">
-    <value>Par défaut de Windows</value>
+    <value>Windows-Standard</value>
   </data>
   <data name="LastUpdated" xml:space="preserve">
-    <value>Mis à jour {0}</value>
+    <value>Aktualisiert {0}</value>
   </data>
   <data name="Limits_Own" xml:space="preserve">
-    <value>Utiliser ses propres limites au lieu de celles par défaut de la page Arrêt</value>
+    <value>Eigene Grenzwerte statt der Standardwerte von der Seite „Herunterfahren“ verwenden</value>
   </data>
   <data name="LogLevel_Debug" xml:space="preserve">
-    <value>Débogage (tout)</value>
+    <value>Debug (alles)</value>
   </data>
   <data name="LogLevel_Error" xml:space="preserve">
-    <value>Erreurs uniquement</value>
+    <value>Nur Fehler</value>
   </data>
   <data name="LogLevel_Information" xml:space="preserve">
     <value>Normal</value>
   </data>
   <data name="LogLevel_Warning" xml:space="preserve">
-    <value>Avertissements et erreurs</value>
+    <value>Warnungen und Fehler</value>
   </data>
   <data name="Logging_Help" xml:space="preserve">
-    <value>Les fichiers journaux sont conservés 14 jours. Les modifications de la journalisation dans un fichier prennent effet après un redémarrage.</value>
+    <value>Protokolldateien werden 14 Tage aufbewahrt. Änderungen an der Dateiprotokollierung werden nach einem Neustart wirksam.</value>
   </data>
   <data name="Logging_Level" xml:space="preserve">
-    <value>Niveau de détail</value>
+    <value>Detailgrad</value>
   </data>
   <data name="Logging_ToFile" xml:space="preserve">
-    <value>Écrire un fichier journal</value>
+    <value>Protokolldatei schreiben</value>
   </data>
   <data name="Note_EstimatedFromVoltage" xml:space="preserve">
-    <value>Estimé d'après la tension de la batterie</value>
+    <value>Aus der Akkuspannung geschätzt</value>
   </data>
   <data name="Passphrase_Help" xml:space="preserve">
-    <value>Au moins {0} caractères. Elle sera nécessaire pour importer les mots de passe et ne peut pas être récupérée.</value>
+    <value>Mindestens {0} Zeichen. Sie wird zum Importieren der Passwörter benötigt und lässt sich nicht wiederherstellen.</value>
   </data>
   <data name="Passphrase_Label" xml:space="preserve">
-    <value>Phrase secrète</value>
+    <value>Passphrase</value>
   </data>
   <data name="Passphrase_Mismatch" xml:space="preserve">
-    <value>Les deux phrases secrètes ne correspondent pas.</value>
+    <value>Die beiden Passphrasen stimmen nicht überein.</value>
   </data>
   <data name="Passphrase_Repeat" xml:space="preserve">
-    <value>Confirmation</value>
+    <value>Wiederholen</value>
   </data>
   <data name="Passphrase_TooShort" xml:space="preserve">
-    <value>La phrase secrète doit comporter au moins {0} caractères.</value>
+    <value>Die Passphrase muss mindestens {0} Zeichen haben.</value>
   </data>
   <data name="Passphrase_Wrong" xml:space="preserve">
-    <value>Cette phrase secrète est incorrecte.</value>
+    <value>Diese Passphrase ist falsch.</value>
   </data>
   <data name="PowerAction_Hibernate" xml:space="preserve">
-    <value>Mettre en hibernation</value>
+    <value>Ruhezustand</value>
   </data>
   <data name="PowerAction_Shutdown" xml:space="preserve">
-    <value>Arrêter</value>
+    <value>Herunterfahren</value>
   </data>
   <data name="PowerAction_Sleep" xml:space="preserve">
-    <value>Mettre en veille</value>
+    <value>Energiesparmodus</value>
   </data>
   <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
-    <value>Estimé d'après les VA nominaux × charge</value>
+    <value>Geschätzt aus Nenn-VA × Last</value>
   </data>
   <data name="PowerMethod_NominalInputTimesLoad" xml:space="preserve">
-    <value>Estimé d'après l'entrée nominale × charge</value>
+    <value>Geschätzt aus Nenneingang × Last</value>
   </data>
   <data name="PowerMethod_NominalRealPowerTimesLoad" xml:space="preserve">
-    <value>Estimé d'après les watts nominaux × charge</value>
+    <value>Geschätzt aus Nenn-Watt × Last</value>
   </data>
   <data name="PowerMethod_OutputCurrentTimesVoltage" xml:space="preserve">
-    <value>Estimé d'après le courant de sortie × tension</value>
+    <value>Geschätzt aus Ausgangsstrom × Spannung</value>
   </data>
   <data name="PowerMethod_OutputRealPower" xml:space="preserve">
-    <value>Mesuré (output.realpower)</value>
+    <value>Gemessen (output.realpower)</value>
   </data>
   <data name="PowerMethod_Unavailable" xml:space="preserve">
-    <value>Non signalé</value>
+    <value>Nicht gemeldet</value>
   </data>
   <data name="PowerMethod_UpsRealPower" xml:space="preserve">
-    <value>Mesuré (ups.realpower)</value>
+    <value>Gemessen (ups.realpower)</value>
   </data>
   <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
-    <value>Estimé d’après vos VA nominaux × charge</value>
+    <value>Geschätzt aus Ihren Nenn-VA × Last</value>
   </data>
   <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
-    <value>Estimé d’après vos watts nominaux × charge</value>
-  </data>
-  <data name="PowerVerb_Hibernate" xml:space="preserve">
-    <value>passerait en hibernation</value>
-  </data>
-  <data name="PowerVerb_Shutdown" xml:space="preserve">
-    <value>s'arrêterait</value>
-  </data>
-  <data name="PowerVerb_Sleep" xml:space="preserve">
-    <value>se mettrait en veille</value>
+    <value>Geschätzt aus Ihren Nenn-Watt × Last</value>
   </data>
   <data name="Power_Action" xml:space="preserve">
-    <value>Action</value>
+    <value>Aktion</value>
   </data>
   <data name="Power_AllowExtension" xml:space="preserve">
-    <value>Autoriser un report unique de</value>
+    <value>Einmaliges Verschieben erlauben um</value>
   </data>
   <data name="Power_ChargeFloor" xml:space="preserve">
-    <value>La charge de la batterie est inférieure ou égale à</value>
+    <value>Akkuladung liegt bei oder unter</value>
   </data>
   <data name="Power_Countdown" xml:space="preserve">
-    <value>Compte à rebours de</value>
+    <value>Countdown von</value>
   </data>
   <data name="Power_Defaults_Help" xml:space="preserve">
-    <value>Voici les limites par défaut pour chaque onduleur qui alimente cet ordinateur. Un onduleur peut avoir les siennes dans la page Onduleurs.</value>
+    <value>Dies sind die Standardgrenzwerte für jede USV, die diesen Computer versorgt. Eine USV kann auf der Seite „USVs“ eigene haben.</value>
   </data>
   <data name="Power_ForceClose" xml:space="preserve">
-    <value>Fermer les applications sans les attendre</value>
+    <value>Anwendungen schließen, ohne auf sie zu warten</value>
   </data>
   <data name="Power_HibernateUnavailable" xml:space="preserve">
-    <value>L'hibernation est désactivée ou non prise en charge sur cet ordinateur. Le moment venu, WinNUT-ng l'arrêtera à la place. Un administrateur peut activer l'hibernation avec powercfg /hibernate on.</value>
+    <value>Der Ruhezustand ist auf diesem Computer ausgeschaltet oder wird nicht unterstützt. Wenn es so weit ist, fährt WinNUT-ng ihn stattdessen herunter. Ein Administrator kann den Ruhezustand mit powercfg /hibernate on einschalten.</value>
   </data>
   <data name="Power_Immediate" xml:space="preserve">
-    <value>Agir immédiatement, sans compte à rebours</value>
+    <value>Sofort ausführen, ohne Countdown</value>
   </data>
   <data name="Power_LimitOff_Help" xml:space="preserve">
-    <value>Une limite à 0 la désactive.</value>
+    <value>Ein Grenzwert von 0 schaltet ihn aus.</value>
   </data>
   <data name="Power_LowBatteryFlag" xml:space="preserve">
-    <value>L'onduleur signale lui-même une batterie faible</value>
+    <value>Die USV selbst meldet einen schwachen Akku</value>
   </data>
   <data name="Power_OnBatteryLimit" xml:space="preserve">
-    <value>L'onduleur est sur batterie depuis</value>
+    <value>Die USV ist im Akkubetrieb seit</value>
   </data>
   <data name="Power_Redundancy" xml:space="preserve">
-    <value>Arrêter quand</value>
+    <value>Herunterfahren, wenn</value>
   </data>
   <data name="Power_Redundancy_Help" xml:space="preserve">
-    <value>Ne compte que si plusieurs onduleurs alimentent cet ordinateur. Pour un ordinateur à alimentations redondantes sur des onduleurs distincts, choisissez la seconde option : il ne s’arrête alors qu’une fois qu’un onduleur a atteint ses limites et qu’aucun des autres ne peut plus l’alimenter. Un onduleur injoignable ne retient plus l’arrêt après 30 secondes, et un FSD ne compte que pour son propre onduleur.</value>
+    <value>Nur wichtig, wenn mehr als eine USV diesen Computer versorgt. Für einen Computer mit redundanten Netzteilen an getrennten USVs wählen Sie die zweite Option: Er wird dann erst heruntergefahren, wenn eine USV ihre Grenzwerte erreicht hat und keine der anderen ihn noch versorgen kann. Eine nicht erreichbare USV hält das Herunterfahren nach 30 Sekunden nicht mehr auf, und ein FSD gilt nur für die eigene USV.</value>
   </data>
   <data name="Power_RespectFsd" xml:space="preserve">
-    <value>Le serveur NUT ordonne un arrêt forcé (FSD)</value>
+    <value>Der NUT-Server ordnet ein erzwungenes Herunterfahren an (FSD)</value>
   </data>
   <data name="Power_RespectFsd_Help" xml:space="preserve">
-    <value>Envoyé par le serveur NUT principal lorsqu'il s'apprête à couper l'alimentation. Laissez activé sauf si vous savez qu'il faut le désactiver. Un indicateur FSD déjà présent sur secteur au démarrage de WinNUT-ng est considéré comme un reste et ignoré.</value>
+    <value>Wird vom NUT-Primary gesendet, kurz bevor er die Stromversorgung trennt. Aktiviert lassen, sofern Sie es nicht ausdrücklich deaktivieren müssen. Ein FSD-Flag, das beim Start von WinNUT-ng bei Netzbetrieb schon gesetzt ist, gilt als Überbleibsel und wird ignoriert.</value>
   </data>
   <data name="Power_RuntimeFloor" xml:space="preserve">
-    <value>L'autonomie restante est inférieure ou égale à</value>
+    <value>Verbleibende Laufzeit liegt bei oder unter</value>
   </data>
   <data name="Power_ServerLost" xml:space="preserve">
-    <value>Arrêter quand le serveur ne répond plus depuis</value>
+    <value>Herunterfahren, wenn der Server nicht antwortet seit</value>
   </data>
   <data name="Power_ServerLost_Help" xml:space="preserve">
-    <value>Seulement si l'onduleur était sur batterie quand son serveur NUT a cessé de répondre ou que ses données sont devenues périmées. Comme DEADTIME dans upsmon. 0 désactive cette option.</value>
+    <value>Nur wenn die USV im Akkubetrieb war, als ihr NUT-Server nicht mehr antwortete oder seine Daten veralteten. Wie DEADTIME bei upsmon. 0 schaltet dies aus.</value>
   </data>
   <data name="Power_SleepUnavailable" xml:space="preserve">
-    <value>Cet ordinateur ne peut pas se mettre en veille. Le moment venu, WinNUT-ng l'arrêtera à la place.</value>
+    <value>Dieser Computer kann nicht in den Energiesparmodus wechseln. Wenn es so weit ist, fährt WinNUT-ng ihn stattdessen herunter.</value>
   </data>
   <data name="Power_TestMode" xml:space="preserve">
-    <value>Mode test : effectuer le compte à rebours sans jamais arrêter réellement</value>
+    <value>Testmodus: Countdown durchlaufen, aber nie wirklich herunterfahren</value>
   </data>
   <data name="Power_TestMode_Help" xml:space="preserve">
-    <value>Permet de vérifier vos seuils sans risque, par exemple en débranchant l'onduleur.</value>
+    <value>Damit können Sie Ihre Schwellenwerte gefahrlos prüfen, z. B. indem Sie den Stecker der USV ziehen.</value>
   </data>
   <data name="Power_TrustEstimates" xml:space="preserve">
-    <value>Tenir compte aussi de la charge et de l'autonomie estimées par WinNUT-ng</value>
+    <value>Auch auf Ladestand und Laufzeit reagieren, die WinNUT-ng geschätzt hat</value>
   </data>
   <data name="Power_TrustEstimates_Help" xml:space="preserve">
-    <value>Utilisées quand l'onduleur ne les fournit pas. Une estimation tirée de la tension de la batterie peut être très fausse : elle ne déclenche donc un arrêt que si cette option est activée.</value>
+    <value>Wird verwendet, wenn die USV diese Werte nicht meldet. Eine Schätzung aus der Akkuspannung kann stark abweichen und löst deshalb nur bei aktivierter Option ein Herunterfahren aus.</value>
   </data>
   <data name="Power_When_Help" xml:space="preserve">
-    <value>Tant qu'un onduleur alimentant cet ordinateur est sur batterie, agir dès que l'une de ces conditions est remplie :</value>
+    <value>Solange eine USV, die diesen Computer versorgt, im Akkubetrieb ist, wird gehandelt, wenn eine dieser Bedingungen zutrifft:</value>
   </data>
   <data name="RatedBattery_Help" xml:space="preserve">
-    <value>Sert à estimer la charge quand l’onduleur ne l’indique pas, et d’échelle pour la jauge de tension de la batterie.</value>
+    <value>Dient zum Schätzen der Ladung, wenn die USV sie nicht meldet, und als Bereich der Anzeige für die Akkuspannung.</value>
   </data>
   <data name="RatedPower_Help" xml:space="preserve">
-    <value>Utile seulement si l’onduleur indique ces valeurs de façon erronée ou pas du tout. Laissez un champ vide pour utiliser la valeur de l’onduleur. Les watts mesurés par l’onduleur lui-même passent toujours en premier.</value>
+    <value>Nur nötig, wenn die USV diese Werte falsch oder gar nicht meldet. Lassen Sie ein Feld leer, um den Wert der USV zu verwenden. Von der USV selbst gemessene Watt haben immer Vorrang.</value>
   </data>
   <data name="Reason_AllDown" xml:space="preserve">
-    <value>Aucun des onduleurs qui alimentent cet ordinateur ne peut plus l’alimenter : {0}.</value>
+    <value>Keine der USVs, die diesen Computer versorgen, kann ihn noch länger versorgen: {0}.</value>
   </data>
   <data name="Reason_Charge" xml:space="preserve">
-    <value>{0} est sur batterie et la charge est de {1} %, inférieure ou égale à votre limite de {2} %.</value>
+    <value>{0} ist im Akkubetrieb und die Ladung beträgt {1} % und liegt damit bei oder unter Ihrem Grenzwert von {2} %.</value>
   </data>
   <data name="Reason_Fsd" xml:space="preserve">
-    <value>Le serveur NUT a ordonné un arrêt forcé pour {0}.</value>
+    <value>Der NUT-Server hat ein erzwungenes Herunterfahren für {0} angeordnet.</value>
   </data>
   <data name="Reason_LowBattery" xml:space="preserve">
-    <value>{0} signale une batterie faible ({1} %, {2} restantes).</value>
+    <value>{0} meldet einen schwachen Akku ({1} %, noch {2}).</value>
   </data>
   <data name="Reason_Runtime" xml:space="preserve">
-    <value>{0} est sur batterie avec {1} d'autonomie restante, inférieure ou égale à votre limite de {2}.</value>
+    <value>{0} ist im Akkubetrieb mit noch {1} Laufzeit, bei oder unter Ihrem Grenzwert von {2}.</value>
   </data>
   <data name="Reason_ServerLost" xml:space="preserve">
-    <value>{0} était sur batterie quand son serveur NUT a cessé de répondre, et il est muet depuis {1}.</value>
+    <value>{0} war im Akkubetrieb, als sein NUT-Server nicht mehr antwortete, und ist seit {1} nicht erreichbar.</value>
   </data>
   <data name="Reason_TimeOnBattery" xml:space="preserve">
-    <value>{0} est sur batterie depuis {1}, la limite que vous avez fixée. La charge est de {2} %.</value>
+    <value>{0} ist seit {1} im Akkubetrieb, Ihrem eingestellten Grenzwert. Der Ladestand beträgt {2} %.</value>
   </data>
   <data name="Redundancy_All" xml:space="preserve">
-    <value>plus aucun onduleur ne peut alimenter cet ordinateur</value>
+    <value>keine USV diesen Computer mehr versorgen kann</value>
   </data>
   <data name="Redundancy_Any" xml:space="preserve">
-    <value>un onduleur atteint ses limites</value>
+    <value>eine USV ihre Grenzwerte erreicht</value>
   </data>
   <data name="Registration_No" xml:space="preserve">
-    <value>Non</value>
+    <value>Nein</value>
   </data>
   <data name="Registration_Yes" xml:space="preserve">
-    <value>Oui (connecté)</value>
+    <value>Ja (angemeldet)</value>
   </data>
   <data name="Runtime_Remaining" xml:space="preserve">
-    <value>{0} restantes</value>
+    <value>Noch {0}</value>
   </data>
   <data name="Runtime_RemainingEstimated" xml:space="preserve">
-    <value>Environ {0} restantes (estimation)</value>
+    <value>Noch ca. {0} (geschätzt)</value>
   </data>
   <data name="Runtime_Unknown" xml:space="preserve">
-    <value>Autonomie non signalée</value>
+    <value>Laufzeit nicht gemeldet</value>
   </data>
   <data name="Secret_Unreadable" xml:space="preserve">
-    <value>Enregistré par un autre utilisateur Windows ou sur un autre ordinateur, donc illisible ici. Saisissez la valeur à nouveau.</value>
+    <value>Von einem anderen Windows-Benutzer oder auf einem anderen Computer gespeichert und hier nicht lesbar. Bitte erneut eingeben.</value>
   </data>
   <data name="Section_ActionWhen" xml:space="preserve">
-    <value>Quand</value>
+    <value>Wann</value>
   </data>
   <data name="Section_Appearance" xml:space="preserve">
-    <value>Apparence</value>
+    <value>Darstellung</value>
   </data>
   <data name="Section_Countdown" xml:space="preserve">
-    <value>Compte à rebours</value>
+    <value>Countdown</value>
   </data>
   <data name="Section_Email" xml:space="preserve">
-    <value>E-mail</value>
+    <value>E-Mail</value>
   </data>
   <data name="Section_Gauges" xml:space="preserve">
-    <value>Jauges</value>
+    <value>Anzeigen</value>
   </data>
   <data name="Section_Logging" xml:space="preserve">
-    <value>Journalisation</value>
+    <value>Protokollierung</value>
   </data>
   <data name="Section_Program" xml:space="preserve">
-    <value>Programme</value>
+    <value>Programm</value>
   </data>
   <data name="Section_RatedPower" xml:space="preserve">
-    <value>Puissance nominale et batterie</value>
+    <value>Nennleistung und Akku</value>
   </data>
   <data name="Section_Redundancy" xml:space="preserve">
-    <value>Plusieurs onduleurs</value>
+    <value>Mehrere USVs</value>
   </data>
   <data name="Section_ServerLost" xml:space="preserve">
-    <value>Si le serveur est perdu</value>
+    <value>Wenn der Server nicht erreichbar ist</value>
   </data>
   <data name="Section_Startup" xml:space="preserve">
-    <value>Démarrage et fenêtre</value>
+    <value>Start und Fenster</value>
   </data>
   <data name="Section_Testing" xml:space="preserve">
     <value>Test</value>
   </data>
   <data name="Section_Tls" xml:space="preserve">
-    <value>Sécurité</value>
+    <value>Sicherheit</value>
   </data>
   <data name="Section_Transfer" xml:space="preserve">
-    <value>Exportation et importation</value>
+    <value>Export und Import</value>
   </data>
   <data name="Section_Updates" xml:space="preserve">
-    <value>Mises à jour</value>
+    <value>Updates</value>
   </data>
   <data name="Section_Webhook" xml:space="preserve">
     <value>Webhook</value>
   </data>
   <data name="Section_What" xml:space="preserve">
-    <value>Action à effectuer</value>
+    <value>Auszuführende Aktion</value>
   </data>
   <data name="Section_When" xml:space="preserve">
-    <value>Quand agir</value>
+    <value>Zeitpunkt</value>
   </data>
   <data name="Security_Plain" xml:space="preserve">
-    <value>Non chiffrée</value>
+    <value>Unverschlüsselt</value>
   </data>
   <data name="Security_Tls" xml:space="preserve">
-    <value>Chiffrée (TLS)</value>
+    <value>Verschlüsselt (TLS)</value>
   </data>
   <data name="Service_Connected" xml:space="preserve">
-    <value>Connecté au service WinNUT-ng ({0}).</value>
+    <value>Mit dem WinNUT-ng-Dienst verbunden ({0}).</value>
   </data>
   <data name="Service_Mode" xml:space="preserve">
-    <value>Mode service : le service WinNUT-ng surveille l'onduleur et arrête cet ordinateur. Cette fenêtre montre ce qu'il voit.</value>
+    <value>Dienstmodus: Der WinNUT-ng-Dienst überwacht die USV und fährt diesen Computer herunter. Dieses Fenster zeigt, was er sieht.</value>
   </data>
   <data name="Service_NeedsAdmin" xml:space="preserve">
-    <value>Modifier les paramètres du service nécessite les droits d'administrateur.</value>
+    <value>Zum Ändern der Diensteinstellungen sind Administratorrechte nötig.</value>
   </data>
   <data name="Service_RequestFailed" xml:space="preserve">
-    <value>Le service WinNUT-ng n'a pas pu le faire : {0}</value>
+    <value>Der WinNUT-ng-Dienst konnte das nicht ausführen: {0}</value>
   </data>
   <data name="Service_Unreachable" xml:space="preserve">
-    <value>Impossible de joindre le service WinNUT-ng. Démarrez-le dans Services (services.msc). Tant qu'il ne tourne pas, rien ne surveille l'onduleur.</value>
+    <value>Der WinNUT-ng-Dienst ist nicht erreichbar. Starten Sie ihn unter Dienste (services.msc). Bis dahin überwacht nichts die USV.</value>
   </data>
   <data name="Settings_Add" xml:space="preserve">
-    <value>Ajouter</value>
+    <value>Hinzufügen</value>
   </data>
   <data name="Settings_AddAction" xml:space="preserve">
-    <value>Ajouter une action</value>
+    <value>Aktion hinzufügen</value>
   </data>
   <data name="Settings_AddUps" xml:space="preserve">
-    <value>Ajouter un onduleur</value>
+    <value>USV hinzufügen</value>
   </data>
   <data name="Settings_Export" xml:space="preserve">
-    <value>Exporter les paramètres…</value>
+    <value>Einstellungen exportieren…</value>
   </data>
   <data name="Settings_Import" xml:space="preserve">
-    <value>Importer des paramètres…</value>
+    <value>Einstellungen importieren…</value>
   </data>
   <data name="Settings_LanguageRestart" xml:space="preserve">
-    <value>Redémarrez WinNUT-ng pour changer de langue.</value>
+    <value>Starten Sie WinNUT-ng neu, um die Sprache zu wechseln.</value>
   </data>
   <data name="Settings_NoUps" xml:space="preserve">
-    <value>Aucun onduleur configuré. Utilisez Ajouter pour en configurer un.</value>
+    <value>Keine USV eingerichtet. Mit „Hinzufügen“ richten Sie eine ein.</value>
   </data>
   <data name="Settings_Remove" xml:space="preserve">
-    <value>Supprimer</value>
+    <value>Entfernen</value>
   </data>
   <data name="Settings_RemoveAction" xml:space="preserve">
-    <value>Supprimer l’action sélectionnée</value>
+    <value>Ausgewählte Aktion entfernen</value>
   </data>
   <data name="Settings_RemoveUps" xml:space="preserve">
-    <value>Supprimer l'onduleur sélectionné</value>
+    <value>Ausgewählte USV entfernen</value>
   </data>
   <data name="Settings_Tab_Actions" xml:space="preserve">
-    <value>Actions</value>
+    <value>Aktionen</value>
   </data>
   <data name="Settings_Tab_Connections" xml:space="preserve">
-    <value>Onduleurs</value>
+    <value>USVs</value>
   </data>
   <data name="Settings_Tab_Display" xml:space="preserve">
-    <value>Affichage</value>
+    <value>Anzeige</value>
   </data>
   <data name="Settings_Tab_General" xml:space="preserve">
-    <value>Général</value>
+    <value>Allgemein</value>
   </data>
   <data name="Settings_Tab_Power" xml:space="preserve">
-    <value>Arrêt</value>
+    <value>Herunterfahren</value>
   </data>
   <data name="Settings_Title" xml:space="preserve">
-    <value>Paramètres de WinNUT-ng</value>
+    <value>WinNUT-ng-Einstellungen</value>
   </data>
   <data name="Shutdown_Extend" xml:space="preserve">
-    <value>Reporter de {0}</value>
+    <value>{0} verschieben</value>
   </data>
   <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
-    <value>Cet ordinateur va se mettre en hibernation</value>
+    <value>Dieser Computer wechselt in den Ruhezustand</value>
   </data>
   <data name="Shutdown_Heading_Shutdown" xml:space="preserve">
-    <value>Cet ordinateur va s'arrêter</value>
+    <value>Dieser Computer wird heruntergefahren</value>
   </data>
   <data name="Shutdown_Heading_Sleep" xml:space="preserve">
-    <value>Cet ordinateur va se mettre en veille</value>
+    <value>Dieser Computer wechselt in den Energiesparmodus</value>
   </data>
   <data name="Shutdown_Now_Hibernate" xml:space="preserve">
-    <value>Hiberner maintenant</value>
+    <value>Jetzt in den Ruhezustand</value>
   </data>
   <data name="Shutdown_Now_Shutdown" xml:space="preserve">
-    <value>Arrêter maintenant</value>
+    <value>Jetzt herunterfahren</value>
   </data>
   <data name="Shutdown_Now_Sleep" xml:space="preserve">
-    <value>Mettre en veille maintenant</value>
+    <value>Jetzt Energie sparen</value>
   </data>
   <data name="Shutdown_Preparing" xml:space="preserve">
-    <value>Exécution des commandes avant l'arrêt… L'action d'alimentation suivra quand elles seront terminées.</value>
+    <value>Befehle vor dem Herunterfahren laufen … Die Energieaktion folgt, sobald sie fertig sind.</value>
   </data>
   <data name="Shutdown_SaveWork" xml:space="preserve">
-    <value>Enregistrez votre travail. Le compte à rebours s'arrête de lui-même si le courant secteur revient.</value>
+    <value>Speichern Sie Ihre Arbeit. Der Countdown endet automatisch, sobald die Netzspannung zurückkehrt.</value>
   </data>
   <data name="Shutdown_SaveWork_Fsd" xml:space="preserve">
-    <value>Enregistrez votre travail. Un arrêt forcé a lieu même si le courant secteur revient.</value>
+    <value>Speichern Sie Ihre Arbeit. Ein erzwungenes Herunterfahren wird auch dann ausgeführt, wenn die Netzspannung zurückkehrt.</value>
   </data>
   <data name="Shutdown_SaveWork_ServerLost" xml:space="preserve">
-    <value>Enregistrez votre travail. Le compte à rebours s'arrête de lui-même si le serveur répond de nouveau.</value>
+    <value>Speichern Sie Ihre Arbeit. Der Countdown endet automatisch, sobald der Server wieder antwortet.</value>
   </data>
   <data name="Shutdown_TestModeBanner" xml:space="preserve">
-    <value>Le mode test est activé : rien ne se passera à la fin du compte à rebours.</value>
+    <value>Der Testmodus ist aktiv: Am Ende des Countdowns passiert nichts.</value>
   </data>
   <data name="Shutdown_TestModeDone" xml:space="preserve">
-    <value>Mode test : le compte à rebours est terminé. En conditions réelles, l'action aurait été exécutée maintenant.</value>
+    <value>Testmodus: Der Countdown ist abgelaufen. Im Normalbetrieb wäre jetzt gehandelt worden.</value>
   </data>
   <data name="State_Connecting" xml:space="preserve">
-    <value>Connexion…</value>
+    <value>Verbindung wird hergestellt…</value>
   </data>
   <data name="State_Disconnected" xml:space="preserve">
-    <value>Déconnecté</value>
+    <value>Getrennt</value>
   </data>
   <data name="State_Faulted" xml:space="preserve">
-    <value>Échec de la connexion</value>
+    <value>Verbindung fehlgeschlagen</value>
   </data>
   <data name="State_Reconnecting" xml:space="preserve">
-    <value>Reconnexion…</value>
+    <value>Verbindung wird erneut hergestellt…</value>
   </data>
   <data name="Status_Bypass" xml:space="preserve">
-    <value>Sur bypass</value>
+    <value>Im Bypass</value>
   </data>
   <data name="Status_ForcedShutdown" xml:space="preserve">
-    <value>Arrêt forcé</value>
+    <value>Erzwungenes Herunterfahren</value>
   </data>
   <data name="Status_LowBattery" xml:space="preserve">
-    <value>Batterie faible</value>
+    <value>Akku schwach</value>
   </data>
   <data name="Status_Off" xml:space="preserve">
-    <value>Sortie coupée</value>
+    <value>Ausgang aus</value>
   </data>
   <data name="Status_OnBattery" xml:space="preserve">
-    <value>Sur batterie</value>
+    <value>Akkubetrieb</value>
   </data>
   <data name="Status_Online" xml:space="preserve">
-    <value>En ligne</value>
+    <value>Netzbetrieb</value>
   </data>
   <data name="Status_Stale" xml:space="preserve">
-    <value>Données obsolètes</value>
+    <value>Daten veraltet</value>
   </data>
   <data name="Status_Unknown" xml:space="preserve">
-    <value>Inconnu</value>
+    <value>Unbekannt</value>
   </data>
   <data name="Test_CertificatePinned" xml:space="preserve">
-    <value>Certificat approuvé. Enregistrez pour le conserver.</value>
+    <value>Zertifikat festgelegt. Speichern, um es beizubehalten.</value>
   </data>
   <data name="Test_CertificateSeen" xml:space="preserve">
-    <value>Le serveur a présenté le certificat SHA-256 {0}.</value>
+    <value>Der Server hat das Zertifikat SHA-256 {0} vorgelegt.</value>
   </data>
   <data name="Test_Connected" xml:space="preserve">
-    <value>Connecté : {0}</value>
+    <value>Verbunden: {0}</value>
   </data>
   <data name="Test_LoginOk" xml:space="preserve">
-    <value>Connecté en tant que {0}.</value>
+    <value>Als {0} angemeldet.</value>
   </data>
   <data name="Test_Plain" xml:space="preserve">
-    <value>La connexion n'est pas chiffrée.</value>
+    <value>Die Verbindung ist nicht verschlüsselt.</value>
   </data>
   <data name="Test_Running" xml:space="preserve">
-    <value>Test en cours…</value>
+    <value>Test läuft…</value>
   </data>
   <data name="Test_Tls" xml:space="preserve">
-    <value>Chiffrée avec TLS (certificat SHA-256 {0}).</value>
+    <value>Mit TLS verschlüsselt (Zertifikat SHA-256 {0}).</value>
   </data>
   <data name="Test_UpsFound" xml:space="preserve">
-    <value>Onduleur « {0} » trouvé.</value>
+    <value>USV „{0}“ gefunden.</value>
   </data>
   <data name="Test_UpsMissing" xml:space="preserve">
-    <value>Aucun onduleur nommé « {0} ». Le serveur gère : {1}</value>
+    <value>Keine USV mit dem Namen „{0}“. Der Server hat: {1}</value>
   </data>
   <data name="Theme_Dark" xml:space="preserve">
-    <value>Sombre</value>
+    <value>Dunkel</value>
   </data>
   <data name="Theme_Light" xml:space="preserve">
-    <value>Clair</value>
+    <value>Hell</value>
   </data>
   <data name="Theme_System" xml:space="preserve">
-    <value>Suivre Windows</value>
+    <value>Windows folgen</value>
   </data>
   <data name="Transfer_FileFilter" xml:space="preserve">
-    <value>Paramètres WinNUT-ng</value>
+    <value>WinNUT-ng-Einstellungen</value>
   </data>
   <data name="Transfer_Help" xml:space="preserve">
-    <value>Copiez ces paramètres sur un autre ordinateur ou gardez-en une sauvegarde. Les mots de passe ne vont dans le fichier que si vous le choisissez, chiffrés avec une phrase secrète.</value>
+    <value>Übertragen Sie diese Einstellungen auf einen anderen Computer oder bewahren Sie eine Sicherung auf. Passwörter kommen nur auf Wunsch in die Datei, verschlüsselt mit einer Passphrase.</value>
   </data>
   <data name="Tray_Open" xml:space="preserve">
-    <value>Ouvrir WinNUT-ng</value>
+    <value>WinNUT-ng öffnen</value>
   </data>
   <data name="Unit_Minutes" xml:space="preserve">
-    <value>minutes</value>
+    <value>Minuten</value>
   </data>
   <data name="Unit_Seconds" xml:space="preserve">
-    <value>secondes</value>
+    <value>Sekunden</value>
   </data>
   <data name="Update_Available" xml:space="preserve">
-    <value>WinNUT-ng {0} est disponible.</value>
+    <value>WinNUT-ng {0} ist verfügbar.</value>
   </data>
   <data name="Update_Failed" xml:space="preserve">
-    <value>Impossible de rechercher des mises à jour : {0}</value>
+    <value>Die Suche nach Updates war nicht möglich: {0}</value>
   </data>
   <data name="Update_None" xml:space="preserve">
-    <value>Vous avez la dernière version ({0}).</value>
+    <value>Sie haben die neueste Version ({0}).</value>
   </data>
   <data name="Updates_CheckOnStartup" xml:space="preserve">
-    <value>Rechercher les nouvelles versions au démarrage de WinNUT-ng</value>
+    <value>Beim Start von WinNUT-ng nach neuen Versionen suchen</value>
   </data>
   <data name="Updates_Prereleases" xml:space="preserve">
-    <value>Inclure les préversions</value>
+    <value>Vorabversionen einbeziehen</value>
   </data>
   <data name="Validate_ActionNoEvents" xml:space="preserve">
-    <value>Choisissez au moins un événement pour l’action « {0} ».</value>
+    <value>Wählen Sie mindestens ein Ereignis für die Aktion „{0}“.</value>
   </data>
   <data name="Validate_BatteryVoltages" xml:space="preserve">
-    <value>Les tensions de batterie de « {0} » doivent être supérieures à 0, la tension à vide étant inférieure à la tension pleine.</value>
+    <value>Die Akkuspannungen von „{0}“ müssen größer als 0 sein, und die Spannung für leer muss unter der für voll liegen.</value>
   </data>
   <data name="Validate_EmailFrom" xml:space="preserve">
-    <value>Indiquez une adresse d’expéditeur valide pour l’action « {0} ».</value>
+    <value>Geben Sie eine gültige Absenderadresse für die Aktion „{0}“ ein.</value>
   </data>
   <data name="Validate_EmailPassword" xml:space="preserve">
-    <value>Indiquez le mot de passe de l’action « {0} », ou laissez le nom d’utilisateur vide.</value>
+    <value>Geben Sie das Passwort für die Aktion „{0}“ ein oder lassen Sie den Benutzernamen leer.</value>
   </data>
   <data name="Validate_EmailPort465" xml:space="preserve">
-    <value>Le port 465 n’est pas pris en charge (action « {0} »). Utilisez le port 587 avec STARTTLS.</value>
+    <value>Port 465 wird nicht unterstützt (Aktion „{0}“). Verwenden Sie Port 587 mit STARTTLS.</value>
   </data>
   <data name="Validate_EmailServer" xml:space="preserve">
-    <value>Indiquez le serveur de messagerie de l’action « {0} ».</value>
+    <value>Geben Sie den Mailserver für die Aktion „{0}“ ein.</value>
   </data>
   <data name="Validate_EmailTo" xml:space="preserve">
-    <value>Indiquez des adresses de destinataires valides pour l’action « {0} ».</value>
+    <value>Geben Sie gültige Empfängeradressen für die Aktion „{0}“ ein.</value>
   </data>
   <data name="Validate_HostRequired" xml:space="preserve">
-    <value>Chaque onduleur nécessite une adresse de serveur.</value>
+    <value>Jede USV benötigt eine Serveradresse.</value>
   </data>
   <data name="Validate_Number" xml:space="preserve">
-    <value>Une valeur de puissance nominale ou de batterie de « {0} » n’est pas un nombre. Corrigez-la ou laissez le champ vide.</value>
+    <value>Ein Wert für Nennleistung oder Akku von „{0}“ ist keine Zahl. Korrigieren Sie ihn oder lassen Sie das Feld leer.</value>
   </data>
   <data name="Validate_PowerFactor" xml:space="preserve">
-    <value>Le facteur de puissance de « {0} » doit être compris entre 0,1 et 1.</value>
+    <value>Der Leistungsfaktor von „{0}“ muss zwischen 0,1 und 1 liegen.</value>
   </data>
   <data name="Validate_ProgramPath" xml:space="preserve">
-    <value>Indiquez le chemin complet du programme pour l’action « {0} ».</value>
+    <value>Geben Sie den vollständigen Pfad des Programms für die Aktion „{0}“ ein.</value>
   </data>
   <data name="Validate_RatedPower" xml:space="preserve">
-    <value>La puissance nominale de « {0} » doit être supérieure à 0.</value>
+    <value>Die Nennleistung von „{0}“ muss größer als 0 sein.</value>
   </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
-    <value>Chaque onduleur nécessite un nom d'onduleur (utilisez Détecter pour les lister).</value>
+    <value>Jede USV benötigt einen USV-Namen (mit „Suchen“ können Sie sie auflisten).</value>
   </data>
   <data name="Validate_WebhookHeaders" xml:space="preserve">
-    <value>Chaque en-tête de l’action « {0} » doit être sur sa propre ligne, sous la forme Nom: valeur.</value>
+    <value>Jeder Header der Aktion „{0}“ muss in einer eigenen Zeile als Name: Wert stehen.</value>
   </data>
   <data name="Validate_WebhookUrl" xml:space="preserve">
-    <value>Indiquez l’URL de l’action « {0} ».</value>
+    <value>Geben Sie die URL für die Aktion „{0}“ ein.</value>
   </data>
   <data name="Validate_WebhookUrlInvalid" xml:space="preserve">
-    <value>L’URL de l’action « {0} » doit être une adresse complète commençant par http:// ou https://.</value>
+    <value>Die URL der Aktion „{0}“ muss eine vollständige Adresse mit http:// oder https:// sein.</value>
   </data>
   <data name="Variables_ClipboardBusy" xml:space="preserve">
-    <value>Copie impossible : un autre programme utilise le presse-papiers. Réessayez dans un instant.
+    <value>Kopieren nicht möglich: Ein anderes Programm verwendet die Zwischenablage. Versuchen Sie es gleich noch einmal.
 
 {0}</value>
   </data>
   <data name="Variables_Copy_Tip" xml:space="preserve">
-    <value>Copier les lignes sélectionnées (ou toutes) en texte séparé par des tabulations</value>
+    <value>Ausgewählte Zeilen (oder alle) als durch Tabulatoren getrennten Text kopieren</value>
   </data>
   <data name="Variables_Count" xml:space="preserve">
-    <value>{0} variables</value>
+    <value>Variablen: {0}</value>
   </data>
   <data name="Variables_Description" xml:space="preserve">
-    <value>Description</value>
+    <value>Beschreibung</value>
   </data>
   <data name="Variables_Descriptions_Tip" xml:space="preserve">
-    <value>Recharger les descriptions depuis le serveur</value>
+    <value>Beschreibungen vom Server neu laden</value>
   </data>
   <data name="Variables_Name" xml:space="preserve">
-    <value>Nom</value>
+    <value>Name</value>
   </data>
   <data name="Variables_Title" xml:space="preserve">
-    <value>Variables — {0}</value>
+    <value>Variablen — {0}</value>
   </data>
   <data name="Variables_Value" xml:space="preserve">
-    <value>Valeur</value>
+    <value>Wert</value>
   </data>
 </root>

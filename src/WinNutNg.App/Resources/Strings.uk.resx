@@ -329,8 +329,14 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Event_ExecuteFailed" xml:space="preserve">
     <value>Не вдалося виконати дію з живленням: {0}</value>
   </data>
-  <data name="Event_Executing" xml:space="preserve">
-    <value>Виконується: {0}.</value>
+  <data name="Event_Executing_Hibernate" xml:space="preserve">
+    <value>Комп’ютер переходить у режим гібернації.</value>
+  </data>
+  <data name="Event_Executing_Shutdown" xml:space="preserve">
+    <value>Комп’ютер вимикається.</value>
+  </data>
+  <data name="Event_Executing_Sleep" xml:space="preserve">
+    <value>Комп’ютер переходить у режим сну.</value>
   </data>
   <data name="Event_ForcedShutdown" xml:space="preserve">
     <value>Сервер NUT наказав примусове вимкнення (FSD).</value>
@@ -386,8 +392,14 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Event_Test" xml:space="preserve">
     <value>Це тест від WinNUT-ng.</value>
   </data>
-  <data name="Event_TestModeExecuted" xml:space="preserve">
-    <value>Тестовий режим: зараз комп’ютер було б {0}. Нічого не виконано.</value>
+  <data name="Event_TestModeExecuted_Hibernate" xml:space="preserve">
+    <value>Тестовий режим: зараз комп’ютер було б переведено в режим гібернації. Нічого не виконано.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Shutdown" xml:space="preserve">
+    <value>Тестовий режим: зараз комп’ютер було б вимкнено. Нічого не виконано.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Sleep" xml:space="preserve">
+    <value>Тестовий режим: зараз комп’ютер було б переведено в режим сну. Нічого не виконано.</value>
   </data>
   <data name="Export_Failed" xml:space="preserve">
     <value>Не вдалося експортувати налаштування: {0}</value>
@@ -744,6 +756,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Import_WithoutSecrets" xml:space="preserve">
     <value>Без паролів</value>
   </data>
+  <data name="Language_Name" xml:space="preserve">
+    <value>Українська</value>
+  </data>
   <data name="Language_System" xml:space="preserve">
     <value>Як у Windows</value>
   </data>
@@ -830,15 +845,6 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   </data>
   <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
     <value>Оцінено: ваші номінальні Вт × навантаження</value>
-  </data>
-  <data name="PowerVerb_Hibernate" xml:space="preserve">
-    <value>переведено в режим гібернації</value>
-  </data>
-  <data name="PowerVerb_Shutdown" xml:space="preserve">
-    <value>вимкнено</value>
-  </data>
-  <data name="PowerVerb_Sleep" xml:space="preserve">
-    <value>переведено в режим сну</value>
   </data>
   <data name="Power_Action" xml:space="preserve">
     <value>Дія</value>

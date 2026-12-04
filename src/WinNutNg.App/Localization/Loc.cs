@@ -5,21 +5,9 @@ using System.Windows.Markup;
 namespace WinNutNg.App.Localization;
 
 /// <summary>Looks up UI text in Resources/Strings*.resx. The language is fixed at startup.</summary>
-public static class Loc
+public static partial class Loc
 {
     private static readonly ResourceManager Resources = new("WinNutNg.App.Resources.Strings", typeof(Loc).Assembly);
-
-    /// <summary>Languages with a translation, as culture name and native display name.</summary>
-    public static IReadOnlyList<(string Culture, string Name)> AvailableLanguages { get; } =
-    [
-        ("en-US", "English"),
-        ("de-DE", "Deutsch"),
-        ("fr-FR", "Français"),
-        ("ru-RU", "Русский"),
-        ("uk-UA", "Українська"),
-        ("zh-CN", "简体中文"),
-        ("zh-TW", "繁體中文"),
-    ];
 
     public static string Get(string key) =>
         Resources.GetString(key, CultureInfo.CurrentUICulture) ?? $"[{key}]";

@@ -4,6 +4,16 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+- Windows set to a country's variant of a language that WinNUT-ng has, such as Austrian or Swiss German, Canadian French or Hong Kong Chinese, showed WinNUT-ng in English. The translations now cover every variant of their language. A language chosen in **Settings → General** is kept.
+- Text was laid out as if it were American English whatever the language, so Chinese could be shown with Japanese glyph shapes, and numbers in some fields used English formats. WinNUT-ng now tells Windows which language its text is in.
+- In dark mode, the rows of the outage history were white with white text, so they couldn't be read.
+- On the dashboard, a gauge's name could run into the values at the ends of its scale in languages with longer words. The name now has a line of its own.
+- In the outage history, the headers of the lowest charge and runtime columns were cut off in languages with longer words. The columns now widen to fit.
+
+### Changed
+- The test mode and "shutting down now" messages in the list of recent events are now whole sentences in every language, instead of a sentence with the action's name put in. The variable count reads "Variables: 26".
+
 ## [3.0.0] - 2026-12-04
 
 First stable release of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutdotnet/WinNUT-Client) 2.x in C# on .NET 10. It is the same as 3.0.0-rc.4; what changed since WinNUT-Client 2.x is in the prerelease entries below.

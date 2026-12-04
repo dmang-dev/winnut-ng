@@ -329,8 +329,14 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Event_ExecuteFailed" xml:space="preserve">
     <value>电源操作失败：{0}</value>
   </data>
-  <data name="Event_Executing" xml:space="preserve">
-    <value>正在{0}。</value>
+  <data name="Event_Executing_Hibernate" xml:space="preserve">
+    <value>正在进入休眠。</value>
+  </data>
+  <data name="Event_Executing_Shutdown" xml:space="preserve">
+    <value>正在关机。</value>
+  </data>
+  <data name="Event_Executing_Sleep" xml:space="preserve">
+    <value>正在进入睡眠。</value>
   </data>
   <data name="Event_ForcedShutdown" xml:space="preserve">
     <value>NUT 服务器下达了强制关机 (FSD) 命令。</value>
@@ -386,8 +392,14 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Event_Test" xml:space="preserve">
     <value>这是来自 WinNUT-ng 的测试。</value>
   </data>
-  <data name="Event_TestModeExecuted" xml:space="preserve">
-    <value>测试模式：计算机此时将{0}。未执行任何操作。</value>
+  <data name="Event_TestModeExecuted_Hibernate" xml:space="preserve">
+    <value>测试模式：计算机此时将进入休眠。未执行任何操作。</value>
+  </data>
+  <data name="Event_TestModeExecuted_Shutdown" xml:space="preserve">
+    <value>测试模式：计算机此时将关机。未执行任何操作。</value>
+  </data>
+  <data name="Event_TestModeExecuted_Sleep" xml:space="preserve">
+    <value>测试模式：计算机此时将进入睡眠。未执行任何操作。</value>
   </data>
   <data name="Export_Failed" xml:space="preserve">
     <value>无法导出设置：{0}</value>
@@ -744,6 +756,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Import_WithoutSecrets" xml:space="preserve">
     <value>跳过密码</value>
   </data>
+  <data name="Language_Name" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
   <data name="Language_System" xml:space="preserve">
     <value>Windows 默认</value>
   </data>
@@ -830,15 +845,6 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
     <value>根据您填写的额定瓦数 × 负载估算</value>
-  </data>
-  <data name="PowerVerb_Hibernate" xml:space="preserve">
-    <value>进入休眠</value>
-  </data>
-  <data name="PowerVerb_Shutdown" xml:space="preserve">
-    <value>关机</value>
-  </data>
-  <data name="PowerVerb_Sleep" xml:space="preserve">
-    <value>进入睡眠</value>
   </data>
   <data name="Power_Action" xml:space="preserve">
     <value>操作</value>

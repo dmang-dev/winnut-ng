@@ -60,20 +60,15 @@
 
         <DataGrid Grid.Row="2" x:Name="Grid" ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True"
                   HeadersVisibility="Column" GridLinesVisibility="Horizontal" SelectionMode="Extended"
-                  CanUserResizeRows="False" EnableRowVirtualization="True"
+                  CanUserResizeRows="False" EnableRowVirtualization="True" LoadingRow="OnLoadingRow"
                   AutomationProperties.Name="{loc:Tr History_Title}">
-            <DataGrid.RowStyle>
-                <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
-                    <Setter Property="ToolTip" Value="{Binding NotesTip}" />
-                </Style>
-            </DataGrid.RowStyle>
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{loc:Tr History_Start}" Binding="{Binding StartText}" SortMemberPath="Start" Width="150" />
                 <DataGridTextColumn Header="{loc:Tr History_End}" Binding="{Binding EndText}" SortMemberPath="Record.End" Width="150" />
-                <DataGridTextColumn Header="{loc:Tr History_Duration}" Binding="{Binding DurationText}" SortMemberPath="Duration" Width="110" />
+                <DataGridTextColumn Header="{loc:Tr History_Duration}" Binding="{Binding DurationText}" SortMemberPath="Duration" Width="Auto" MinWidth="110" />
                 <DataGridTextColumn Header="{loc:Tr History_Ups}" Binding="{Binding Ups}" Width="150" />
-                <DataGridTextColumn Header="{loc:Tr History_LowestCharge}" Binding="{Binding LowestChargeText}" SortMemberPath="Record.LowestCharge" Width="110" />
-                <DataGridTextColumn Header="{loc:Tr History_LowestRuntime}" Binding="{Binding LowestRuntimeText}" SortMemberPath="Record.LowestRuntimeSeconds" Width="120" />
+                <DataGridTextColumn Header="{loc:Tr History_LowestCharge}" Binding="{Binding LowestChargeText}" SortMemberPath="Record.LowestCharge" Width="Auto" MinWidth="110" />
+                <DataGridTextColumn Header="{loc:Tr History_LowestRuntime}" Binding="{Binding LowestRuntimeText}" SortMemberPath="Record.LowestRuntimeSeconds" Width="Auto" MinWidth="120" />
                 <DataGridTextColumn Header="{loc:Tr History_Outcome}" Binding="{Binding OutcomeText}" Width="*" />
             </DataGrid.Columns>
         </DataGrid>

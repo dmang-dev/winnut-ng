@@ -15,6 +15,7 @@
   </data>
   <data name="About_Version" xml:space="preserve">
     <value>Version {0} · .NET {1}</value>
+    <comment>{0}: WinNUT-ng's version, such as 3.1.0. {1}: the .NET version, such as 10.0.1.</comment>
   </data>
   <data name="ActionEvent_BeforeShutdown" xml:space="preserve">
     <value>Just before shutting down</value>
@@ -108,6 +109,7 @@
   </data>
   <data name="Action_Failed" xml:space="preserve">
     <value>Action "{0}" failed: {1}</value>
+    <comment>{0}: the name the user gave the event action. {1}: why, as an error message, often in English.</comment>
   </data>
   <data name="Action_History" xml:space="preserve">
     <value>Outage history</value>
@@ -132,6 +134,7 @@
   </data>
   <data name="Action_ProgramUntrusted" xml:space="preserve">
     <value>The service will refuse to run this: {0}</value>
+    <comment>{0}: why the service won't trust the program file.</comment>
   </data>
   <data name="Action_Program_Help" xml:space="preserve">
     <value>Use the full path; .bat, .cmd and .ps1 files work too. The program runs without a window and finds the event in environment variables: WINNUTNG_EVENT, WINNUTNG_UPS, WINNUTNG_UPS_ID, WINNUTNG_STATUS, WINNUTNG_CHARGE, WINNUTNG_RUNTIME, WINNUTNG_TIME, WINNUTNG_MESSAGE and WINNUTNG_TEST.</value>
@@ -147,6 +150,7 @@
   </data>
   <data name="Action_Refused" xml:space="preserve">
     <value>Action "{0}" was not run: {1}</value>
+    <comment>{0}: the name the user gave the event action. {1}: why, as an error message.</comment>
   </data>
   <data name="Action_Save" xml:space="preserve">
     <value>Save</value>
@@ -156,15 +160,18 @@
   </data>
   <data name="Action_Simulated" xml:space="preserve">
     <value>Test mode: action "{0}" would run now. Nothing was done.</value>
+    <comment>{0}: the name the user gave the event action.</comment>
   </data>
   <data name="Action_Skipped" xml:space="preserve">
     <value>Action "{0}" was skipped: its previous run hasn't finished.</value>
+    <comment>{0}: the name the user gave the event action.</comment>
   </data>
   <data name="Action_StoredHint" xml:space="preserve">
     <value>Stored. Type a new value to replace it.</value>
   </data>
   <data name="Action_Succeeded" xml:space="preserve">
     <value>Action "{0}" ran.</value>
+    <comment>{0}: the name the user gave the event action.</comment>
   </data>
   <data name="Action_Test" xml:space="preserve">
     <value>Test</value>
@@ -240,6 +247,7 @@
 
 WinNUT-ng keeps running and monitoring. Details are in the log folder:
 {1}</value>
+    <comment>{0}: the error message, in English. {1}: the path of the log folder.</comment>
   </data>
   <data name="Device_Firmware" xml:space="preserve">
     <value>Firmware</value>
@@ -271,6 +279,7 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   <data name="Discover_Found" xml:space="preserve">
     <value>The server serves:
 {0}</value>
+    <comment>{0}: the UPS names the server has, one per line.</comment>
   </data>
   <data name="Discover_NeedsLogin" xml:space="preserve">
     <value>The server started the list of UPSes but never finished it. Some servers, such as the UniFi UPS Tower, only list them after you log in: enter the username and password, then try again.</value>
@@ -292,12 +301,15 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="Duration_HoursMinutes" xml:space="preserve">
     <value>{0} h {1:00} min</value>
+    <comment>A duration. {0}: hours. {1}: minutes, always two digits. Keep it short: it appears in narrow places. Use your language's usual abbreviations.</comment>
   </data>
   <data name="Duration_MinutesSeconds" xml:space="preserve">
     <value>{0} min {1:00} s</value>
+    <comment>A duration. {0}: minutes. {1}: seconds, always two digits. Keep it short. Use your language's usual abbreviations.</comment>
   </data>
   <data name="Duration_Seconds" xml:space="preserve">
     <value>{0} s</value>
+    <comment>A duration. {0}: seconds. Keep it short. Use your language's usual abbreviation.</comment>
   </data>
   <data name="Email_Security_None" xml:space="preserve">
     <value>None (a relay on your network, usually port 25)</value>
@@ -316,21 +328,34 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="Event_ConnectFailed" xml:space="preserve">
     <value>Could not connect: {0}</value>
+    <comment>{0}: why, as an error message, often in English.</comment>
   </data>
   <data name="Event_Connected" xml:space="preserve">
     <value>Connected ({0}).</value>
+    <comment>In the list of recent events. {0}: the NUT server's version, such as "upsd 2.8.2", or its host name if it reports none.</comment>
   </data>
   <data name="Event_ConnectionLost" xml:space="preserve">
     <value>Connection lost: {0}</value>
+    <comment>{0}: why, as an error message, often in English.</comment>
   </data>
   <data name="Event_Disconnected" xml:space="preserve">
     <value>Disconnected.</value>
   </data>
   <data name="Event_ExecuteFailed" xml:space="preserve">
     <value>The power action failed: {0}</value>
+    <comment>{0}: Windows' error message.</comment>
   </data>
-  <data name="Event_Executing" xml:space="preserve">
-    <value>{0} now.</value>
+  <data name="Event_Executing_Hibernate" xml:space="preserve">
+    <value>The computer is hibernating now.</value>
+    <comment>In the list of recent events, after the UPS's name, when the computer starts hibernating.</comment>
+  </data>
+  <data name="Event_Executing_Shutdown" xml:space="preserve">
+    <value>The computer is shutting down now.</value>
+    <comment>In the list of recent events, after the UPS's name, when the computer starts shutting down.</comment>
+  </data>
+  <data name="Event_Executing_Sleep" xml:space="preserve">
+    <value>The computer is going to sleep now.</value>
+    <comment>In the list of recent events, after the UPS's name, when the computer starts going to sleep.</comment>
   </data>
   <data name="Event_ForcedShutdown" xml:space="preserve">
     <value>The NUT server ordered a forced shutdown (FSD).</value>
@@ -340,9 +365,11 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="Event_LowBattery" xml:space="preserve">
     <value>Battery low: {0} % left ({1}).</value>
+    <comment>{0}: the battery charge as a number. {1}: the remaining runtime, from Runtime_Remaining, Runtime_RemainingEstimated or Runtime_Unknown.</comment>
   </data>
   <data name="Event_OnBattery" xml:space="preserve">
     <value>Power failure: running on battery ({0} %, {1}).</value>
+    <comment>{0}: the battery charge as a number. {1}: the remaining runtime, from Runtime_Remaining, Runtime_RemainingEstimated or Runtime_Unknown.</comment>
   </data>
   <data name="Event_OnLine" xml:space="preserve">
     <value>Power restored. Running on mains again.</value>
@@ -386,11 +413,18 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   <data name="Event_Test" xml:space="preserve">
     <value>This is a test from WinNUT-ng.</value>
   </data>
-  <data name="Event_TestModeExecuted" xml:space="preserve">
-    <value>Test mode: the computer would {0} now. Nothing was done.</value>
+  <data name="Event_TestModeExecuted_Hibernate" xml:space="preserve">
+    <value>Test mode: the computer would hibernate now. Nothing was done.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Shutdown" xml:space="preserve">
+    <value>Test mode: the computer would shut down now. Nothing was done.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Sleep" xml:space="preserve">
+    <value>Test mode: the computer would go to sleep now. Nothing was done.</value>
   </data>
   <data name="Export_Failed" xml:space="preserve">
     <value>The settings couldn't be exported: {0}</value>
+    <comment>{0}: why, as an error message.</comment>
   </data>
   <data name="Export_HasSecrets" xml:space="preserve">
     <value>These settings include passwords or other secrets, such as webhook URLs.</value>
@@ -601,9 +635,11 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="History_Count" xml:space="preserve">
     <value>Outages shown: {0}</value>
+    <comment>Under the outage history. {0}: how many outages are shown. Written as "label: number" so that it needs no plural.</comment>
   </data>
   <data name="History_Countdown" xml:space="preserve">
     <value>Shutdown countdown ({0})</value>
+    <comment>In the outage history, what happened. {0}: what started the countdown, one of the History_Trigger_ strings.</comment>
   </data>
   <data name="History_Duration" xml:space="preserve">
     <value>Duration</value>
@@ -637,6 +673,7 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="History_HideShorter" xml:space="preserve">
     <value>Hide outages under {0}</value>
+    <comment>A choice in a list that filters the outage history. {0}: a duration such as "10 s".</comment>
   </data>
   <data name="History_Last12Months_Title" xml:space="preserve">
     <value>Last 12 months</value>
@@ -649,6 +686,7 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="History_LoadFailed" xml:space="preserve">
     <value>Couldn't load the history: {0}</value>
+    <comment>{0}: why, as an error message.</comment>
   </data>
   <data name="History_LowestCharge" xml:space="preserve">
     <value>Lowest charge</value>
@@ -688,6 +726,7 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="History_Summary" xml:space="preserve">
     <value>Outages: {0}. On battery {1} in total; the longest lasted {2}.</value>
+    <comment>{0}: the number of outages. {1}: their total length, a duration. {2}: the longest one's length, a duration. Written as "label: number" so that it needs no plural.</comment>
   </data>
   <data name="History_Title" xml:space="preserve">
     <value>Outage history</value>
@@ -720,15 +759,18 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
     <value>Replace everything in this window with the settings from “{0}”?
 
 Nothing changes until you save.</value>
+    <comment>{0}: the file's name.</comment>
   </data>
   <data name="Import_Failed" xml:space="preserve">
     <value>The file couldn't be read: {0}</value>
+    <comment>{0}: why, as an error message.</comment>
   </data>
   <data name="Import_HasSecrets" xml:space="preserve">
     <value>This file includes passwords, encrypted with a passphrase. Enter it to import them too.</value>
   </data>
   <data name="Import_Newer" xml:space="preserve">
     <value>This file was exported by WinNUT-ng {0}, which is newer than this version. Update WinNUT-ng to import it.</value>
+    <comment>{0}: the version of WinNUT-ng that exported the file, such as 3.2.0.</comment>
   </data>
   <data name="Import_NotSettings" xml:space="preserve">
     <value>This isn't a WinNUT-ng settings file, or it's damaged.</value>
@@ -737,6 +779,7 @@ Nothing changes until you save.</value>
     <value>Settings from WinNUT-Client 2.x were found ({0}).
 
 Import them into WinNUT-ng? Your credentials are carried over.</value>
+    <comment>{0}: the name of the UPS found in the 2.x settings, such as "ups@192.168.1.10".</comment>
   </data>
   <data name="Import_Title" xml:space="preserve">
     <value>Import settings</value>
@@ -744,11 +787,16 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Import_WithoutSecrets" xml:space="preserve">
     <value>Skip passwords</value>
   </data>
+  <data name="Language_Name" xml:space="preserve">
+    <value>English</value>
+    <comment>The name of this language in this language, as the language picker in Settings shows it: Deutsch, Français, 日本語. Not a translation of the word "English".</comment>
+  </data>
   <data name="Language_System" xml:space="preserve">
     <value>Windows default</value>
   </data>
   <data name="LastUpdated" xml:space="preserve">
     <value>Updated {0}</value>
+    <comment>{0}: the time of the last reading, in the user's time format.</comment>
   </data>
   <data name="Limits_Own" xml:space="preserve">
     <value>Use its own shutdown limits instead of the defaults on the Shutdown page</value>
@@ -779,6 +827,7 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Passphrase_Help" xml:space="preserve">
     <value>At least {0} characters. You'll need it to import the passwords, and it can't be recovered.</value>
+    <comment>{0}: the shortest passphrase allowed, 8 today. A fixed number, so use the plural form that fits it.</comment>
   </data>
   <data name="Passphrase_Label" xml:space="preserve">
     <value>Passphrase</value>
@@ -791,18 +840,22 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Passphrase_TooShort" xml:space="preserve">
     <value>The passphrase needs at least {0} characters.</value>
+    <comment>{0}: the shortest passphrase allowed, 8 today. A fixed number, so use the plural form that fits it.</comment>
   </data>
   <data name="Passphrase_Wrong" xml:space="preserve">
     <value>That passphrase is wrong.</value>
   </data>
   <data name="PowerAction_Hibernate" xml:space="preserve">
     <value>Hibernate</value>
+    <comment>A choice in Settings for what to do when the battery runs low. A verb: hibernate the computer.</comment>
   </data>
   <data name="PowerAction_Shutdown" xml:space="preserve">
     <value>Shut down</value>
+    <comment>A choice in Settings for what to do when the battery runs low. A verb, like the other two: shut the computer down.</comment>
   </data>
   <data name="PowerAction_Sleep" xml:space="preserve">
     <value>Sleep</value>
+    <comment>A choice in Settings for what to do when the battery runs low. A verb: put the computer to sleep.</comment>
   </data>
   <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
     <value>Estimated from rated VA × load</value>
@@ -830,15 +883,6 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
     <value>Estimated from your rated watts × load</value>
-  </data>
-  <data name="PowerVerb_Hibernate" xml:space="preserve">
-    <value>hibernate</value>
-  </data>
-  <data name="PowerVerb_Shutdown" xml:space="preserve">
-    <value>shut down</value>
-  </data>
-  <data name="PowerVerb_Sleep" xml:space="preserve">
-    <value>go to sleep</value>
   </data>
   <data name="Power_Action" xml:space="preserve">
     <value>Action</value>
@@ -920,24 +964,31 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Reason_AllDown" xml:space="preserve">
     <value>None of the UPSes that power this computer can carry it any longer: {0}.</value>
+    <comment>Why the shutdown countdown started. {0}: the names of the UPSes, separated by commas.</comment>
   </data>
   <data name="Reason_Charge" xml:space="preserve">
     <value>{0} is on battery and the charge is {1} %, at or below your limit of {2} %.</value>
+    <comment>Why the shutdown countdown started. {0}: the UPS's name. {1}: its charge. {2}: the user's limit. Both are plain numbers before %.</comment>
   </data>
   <data name="Reason_Fsd" xml:space="preserve">
     <value>The NUT server ordered a forced shutdown for {0}.</value>
+    <comment>Why the shutdown countdown started. {0}: the UPS's name. A forced shutdown (FSD) is the NUT term; keep FSD.</comment>
   </data>
   <data name="Reason_LowBattery" xml:space="preserve">
     <value>{0} reports low battery ({1} %, {2} left).</value>
+    <comment>Why the shutdown countdown started. {0}: the UPS's name. {1}: its charge as a number. {2}: the remaining runtime, a duration such as "3 min 20 s".</comment>
   </data>
   <data name="Reason_Runtime" xml:space="preserve">
     <value>{0} is on battery with {1} left, at or below your limit of {2}.</value>
+    <comment>Why the shutdown countdown started. {0}: the UPS's name. {1}: the remaining runtime. {2}: the user's limit. Both are durations such as "2 min 00 s".</comment>
   </data>
   <data name="Reason_ServerLost" xml:space="preserve">
     <value>{0} was on battery when its NUT server stopped answering, and it has been silent for {1}.</value>
+    <comment>Why the shutdown countdown started. {0}: the UPS's name. {1}: how long the server has been silent, a duration.</comment>
   </data>
   <data name="Reason_TimeOnBattery" xml:space="preserve">
     <value>{0} has been on battery for {1}, the limit you set. The charge is {2} %.</value>
+    <comment>Why the shutdown countdown started. {0}: the UPS's name. {1}: how long it has been on battery, a duration. {2}: its charge as a number.</comment>
   </data>
   <data name="Redundancy_All" xml:space="preserve">
     <value>no UPS can carry this computer any longer</value>
@@ -953,9 +1004,11 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Runtime_Remaining" xml:space="preserve">
     <value>{0} remaining</value>
+    <comment>{0}: a duration such as "32 min 21 s". Shown under the battery charge, and inside Event_OnBattery and Event_LowBattery.</comment>
   </data>
   <data name="Runtime_RemainingEstimated" xml:space="preserve">
     <value>About {0} remaining (estimated)</value>
+    <comment>{0}: a duration such as "32 min 21 s", which WinNUT-ng estimated because the UPS doesn't report it.</comment>
   </data>
   <data name="Runtime_Unknown" xml:space="preserve">
     <value>Runtime not reported</value>
@@ -1025,6 +1078,7 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Service_Connected" xml:space="preserve">
     <value>Connected to the WinNUT-ng service ({0}).</value>
+    <comment>{0}: the service's version, such as 3.1.0.</comment>
   </data>
   <data name="Service_Mode" xml:space="preserve">
     <value>Service mode: the WinNUT-ng service monitors the UPS and shuts this computer down. This window shows what it sees.</value>
@@ -1034,6 +1088,7 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Service_RequestFailed" xml:space="preserve">
     <value>The WinNUT-ng service couldn't do that: {0}</value>
+    <comment>{0}: why, as an error message.</comment>
   </data>
   <data name="Service_Unreachable" xml:space="preserve">
     <value>Can't reach the WinNUT-ng service. Start it in Services (services.msc). Until it runs, nothing watches the UPS.</value>
@@ -1088,6 +1143,7 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Shutdown_Extend" xml:space="preserve">
     <value>Postpone {0}</value>
+    <comment>A button in the countdown window. {0}: how much time it adds, a duration such as "1 min 00 s". Postpones the shutdown once.</comment>
   </data>
   <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
     <value>This computer will hibernate</value>
@@ -1166,12 +1222,15 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Test_CertificateSeen" xml:space="preserve">
     <value>The server presented certificate SHA-256 {0}.</value>
+    <comment>{0}: the certificate's SHA-256 fingerprint, 64 hexadecimal digits.</comment>
   </data>
   <data name="Test_Connected" xml:space="preserve">
     <value>Connected: {0}</value>
+    <comment>{0}: the NUT server's version, such as "upsd 2.8.2".</comment>
   </data>
   <data name="Test_LoginOk" xml:space="preserve">
     <value>Logged in as {0}.</value>
+    <comment>{0}: the user name.</comment>
   </data>
   <data name="Test_Plain" xml:space="preserve">
     <value>Connection is not encrypted.</value>
@@ -1181,12 +1240,15 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Test_Tls" xml:space="preserve">
     <value>Encrypted with TLS (certificate SHA-256 {0}).</value>
+    <comment>{0}: the certificate's SHA-256 fingerprint, 64 hexadecimal digits.</comment>
   </data>
   <data name="Test_UpsFound" xml:space="preserve">
     <value>UPS '{0}' found.</value>
+    <comment>{0}: the UPS name as NUT knows it, such as "ups". Not translated.</comment>
   </data>
   <data name="Test_UpsMissing" xml:space="preserve">
     <value>No UPS named '{0}'. The server has: {1}</value>
+    <comment>{0}: the UPS name that was entered. {1}: the UPS names the server has, separated by commas.</comment>
   </data>
   <data name="Theme_Dark" xml:space="preserve">
     <value>Dark</value>
@@ -1214,12 +1276,15 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Update_Available" xml:space="preserve">
     <value>WinNUT-ng {0} is available.</value>
+    <comment>{0}: the new version, such as 3.1.0.</comment>
   </data>
   <data name="Update_Failed" xml:space="preserve">
     <value>Could not check for updates: {0}</value>
+    <comment>{0}: why, as an error message, often in English.</comment>
   </data>
   <data name="Update_None" xml:space="preserve">
     <value>You have the latest version ({0}).</value>
+    <comment>{0}: the installed version, such as 3.1.0.</comment>
   </data>
   <data name="Updates_CheckOnStartup" xml:space="preserve">
     <value>Check for new versions when WinNUT-ng starts</value>
@@ -1229,62 +1294,78 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Validate_ActionNoEvents" xml:space="preserve">
     <value>Choose at least one event for the action “{0}”.</value>
+    <comment>{0}: the name the user gave the event action.</comment>
   </data>
   <data name="Validate_BatteryVoltages" xml:space="preserve">
     <value>The battery voltages for “{0}” must be more than 0, with the empty voltage lower than the full one.</value>
+    <comment>{0}: the UPS's name.</comment>
   </data>
   <data name="Validate_EmailFrom" xml:space="preserve">
     <value>Enter a valid From address for the action “{0}”.</value>
+    <comment>{0}: the name the user gave the event action.</comment>
   </data>
   <data name="Validate_EmailPassword" xml:space="preserve">
     <value>Enter the password for the action “{0}”, or leave the username empty.</value>
+    <comment>{0}: the name the user gave the event action.</comment>
   </data>
   <data name="Validate_EmailPort465" xml:space="preserve">
     <value>Port 465 isn't supported (action “{0}”). Use port 587 with STARTTLS.</value>
+    <comment>{0}: the name the user gave the event action. Keep the port numbers and STARTTLS.</comment>
   </data>
   <data name="Validate_EmailServer" xml:space="preserve">
     <value>Enter the mail server for the action “{0}”.</value>
+    <comment>{0}: the name the user gave the event action.</comment>
   </data>
   <data name="Validate_EmailTo" xml:space="preserve">
     <value>Enter valid recipient addresses for the action “{0}”.</value>
+    <comment>{0}: the name the user gave the event action.</comment>
   </data>
   <data name="Validate_HostRequired" xml:space="preserve">
     <value>Every UPS needs a server address.</value>
   </data>
   <data name="Validate_Number" xml:space="preserve">
     <value>A rated power or battery value for “{0}” isn't a number. Correct it, or leave the field empty.</value>
+    <comment>{0}: the UPS's name.</comment>
   </data>
   <data name="Validate_PowerFactor" xml:space="preserve">
     <value>The power factor for “{0}” must be between 0.1 and 1.</value>
+    <comment>{0}: the UPS's name. Keep the numbers; use your language's decimal separator.</comment>
   </data>
   <data name="Validate_ProgramPath" xml:space="preserve">
     <value>Enter the full path of the program for the action “{0}”.</value>
+    <comment>{0}: the name the user gave the event action.</comment>
   </data>
   <data name="Validate_RatedPower" xml:space="preserve">
     <value>The rated power for “{0}” must be more than 0.</value>
+    <comment>{0}: the UPS's name.</comment>
   </data>
   <data name="Validate_UpsRequired" xml:space="preserve">
     <value>Every UPS needs a UPS name (use Discover to list them).</value>
   </data>
   <data name="Validate_WebhookHeaders" xml:space="preserve">
     <value>Each header of the action “{0}” must be on its own line as Name: value.</value>
+    <comment>{0}: the name the user gave the event action. "Name: value" shows the format of an HTTP header; translate the words but keep the colon.</comment>
   </data>
   <data name="Validate_WebhookUrl" xml:space="preserve">
     <value>Enter the URL for the action “{0}”.</value>
+    <comment>{0}: the name the user gave the event action.</comment>
   </data>
   <data name="Validate_WebhookUrlInvalid" xml:space="preserve">
     <value>The URL for the action “{0}” must be a full address starting with http:// or https://.</value>
+    <comment>{0}: the name the user gave the event action. Keep http:// and https:// as they are.</comment>
   </data>
   <data name="Variables_ClipboardBusy" xml:space="preserve">
     <value>Couldn't copy: another program is using the clipboard. Try again in a moment.
 
 {0}</value>
+    <comment>{0}: Windows' error message.</comment>
   </data>
   <data name="Variables_Copy_Tip" xml:space="preserve">
     <value>Copy the selected rows (or all) as tab-separated text</value>
   </data>
   <data name="Variables_Count" xml:space="preserve">
-    <value>{0} variables</value>
+    <value>Variables: {0}</value>
+    <comment>Under the list of NUT variables. {0}: how many there are. Written as "label: number" so that it needs no plural.</comment>
   </data>
   <data name="Variables_Description" xml:space="preserve">
     <value>Description</value>
@@ -1297,6 +1378,7 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Variables_Title" xml:space="preserve">
     <value>Variables — {0}</value>
+    <comment>Window title. {0}: the UPS's name.</comment>
   </data>
   <data name="Variables_Value" xml:space="preserve">
     <value>Value</value>

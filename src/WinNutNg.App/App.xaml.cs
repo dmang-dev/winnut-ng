@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Globalization;
 using System.Windows;
+using System.Windows.Markup;
 using System.Windows.Threading;
 using Microsoft.Extensions.Logging;
 using WinNutNg.App.Localization;
@@ -143,21 +144,42 @@ public partial class App : Application
 
     private static void ApplyLanguage(string culture)
     {
-        if (string.IsNullOrWhiteSpace(culture))
+        if (!string.IsNullOrWhiteSpace(culture))
         {
-            return;
+            try
+            {
+                var info = CultureInfo.GetCultureInfo(culture);
+                CultureInfo.DefaultThreadCurrentUICulture = info;
+                Thread.CurrentThread.CurrentUICulture = info;
+            }
+            catch (CultureNotFoundException)
+            {
+                // Unknown language in settings: stay with the Windows language.
+            }
         }
 
-        try
+        // WPF picks fonts (the right glyphs for Japanese, Korean and Chinese) and formats numbers in bindings by
+        // Language, which is en-US unless set. Text elements such as Run inherit it from the element they are in. Once
+        // only: the language changes with a restart.
+        var language = XmlLanguage.GetLanguage(DisplayCulture(CultureInfo.CurrentUICulture, CultureInfo.CurrentCulture).IetfLanguageTag);
+        FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(language));
+    }
+
+    /// <summary>
+    /// The regional format when it is a variant of the UI language (German text with Austrian formats), else the UI
+    /// language itself, so that text is never shown with another language's fonts.
+    /// </summary>
+    private static CultureInfo DisplayCulture(CultureInfo ui, CultureInfo format)
+    {
+        for (var c = format; !c.Equals(CultureInfo.InvariantCulture); c = c.Parent)
         {
-            var info = CultureInfo.GetCultureInfo(culture);
-            CultureInfo.DefaultThreadCurrentUICulture = info;
-            Thread.CurrentThread.CurrentUICulture = info;
+            if (c.Equals(ui))
+            {
+                return format;
+            }
         }
-        catch (CultureNotFoundException)
-        {
-            // Unknown language in settings: stay with the Windows language.
-        }
+
+        return ui;
     }
 
     private AppSettings? TryImportLegacySettings()
