@@ -91,7 +91,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
 
     /// <summary>
     /// The least time a countdown that was paused by sleep still runs after waking, so the monitors can reconnect and a
-    /// UPS that is back on mains can call it off before anything happens.
+    /// UPS that is back on mains can call it off before anything happens. An FSD countdown doesn't get it.
     /// </summary>
     public static readonly TimeSpan ResumeGrace = TimeSpan.FromSeconds(30);
 
@@ -372,18 +372,6 @@ public sealed partial class ShutdownCoordinator : IDisposable
     public void ExecuteNow() => OnDeadline();
 
     /// <summary>
-    /// Whether the power action for <paramref name="pending"/> is still wanted: its countdown ran out and nothing has
-    /// ended it since, as waking from sleep does. The engine checks this after each wait before the action.
-    /// </summary>
-    public bool IsDue(PendingShutdown pending)
-    {
-        lock (_sync)
-        {
-            return _executed && ReferenceEquals(_pending, pending);
-        }
-    }
-
-    /// <summary>
     /// The computer is going to sleep. A countdown that hasn't run out pauses, as Windows timers do, so that its deadline
     /// (what the countdown window shows, and what Postpone adds to) stays true.
     /// </summary>
@@ -403,7 +391,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
     }
 
     /// <summary>
-    /// The computer woke up. A paused countdown goes on with the time it had left, but at least
+    /// The computer woke up. A paused countdown goes on with the time it had left, but (unless it is for an FSD) at least
     /// <see cref="ResumeGrace"/>, so fresh readings decide whether it still runs out. One whose power action already ran
     /// (sleep or hibernate, a shutdown that failed, or test mode) is over, with <see cref="ShutdownCancelReason.Resumed"/>:
     /// the next readings decide afresh, so a computer woken while the UPS is still low is protected again.
@@ -434,11 +422,16 @@ public sealed partial class ShutdownCoordinator : IDisposable
             {
                 // The time that was left when sleep began, from times taken before it, so a clock set while asleep
                 // can't change it. (A countdown that started on the way to sleep has lost none.) It runs at least
-                // ResumeGrace after waking: the first fresh reading must be able to call it off, as mains power may have
-                // come back during sleep.
+                // ResumeGrace after waking, so the first fresh reading can call it off, as mains power may have come
+                // back during sleep. Not for an FSD: mains power doesn't call that off, and the primary won't wait.
                 var total = pending.Deadline - pending.StartedAt;
                 var left = pending.Deadline - (pending.StartedAt > since ? pending.StartedAt : since);
-                if (left < ResumeGrace)
+                if (left < TimeSpan.Zero)
+                {
+                    left = TimeSpan.Zero;
+                }
+
+                if (left < ResumeGrace && pending.Trigger != ShutdownTrigger.ForcedShutdown)
                 {
                     left = ResumeGrace;
                 }

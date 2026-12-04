@@ -198,7 +198,9 @@ public sealed class ServiceTests : IAsyncLifetime
         }, actions: [action]);
         _cleanup.Add(engine);
         var cancelled = new ConcurrentQueue<ShutdownCancellation>();
+        var outcomes = new ConcurrentQueue<PowerActionOutcome>();
         engine.CountdownCancelled += (_, c) => cancelled.Enqueue(c);
+        engine.PowerActionReported += (_, n) => outcomes.Enqueue(n.Outcome);
         engine.Start();
         await Until(() => engine.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "connected");
         _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
@@ -213,8 +215,38 @@ public sealed class ServiceTests : IAsyncLifetime
         await Task.Delay(500);
 
         Assert.Empty(_executed);
+        Assert.Equal([PowerActionOutcome.Preparing], outcomes); // history and the app never heard "executing"
         Assert.Equal(ShutdownCancelReason.Resumed, Assert.Single(cancelled).Reason);
         Assert.Equal(MonitorState.Connected, engine.Upses.Single().State);
+    }
+
+    [Fact]
+    public async Task A_countdown_that_ran_out_goes_ahead_when_power_returns_during_the_programs()
+    {
+        var release = new TaskCompletionSource();
+        var started = new TaskCompletionSource();
+        var action = new EventAction { Name = "Save the VMs", Events = [UpsEventKind.BeforeShutdown], Program = { Path = @"C:\tools\save.cmd" } };
+        var engine = new MonitoringEngine([Profile()], new PowerSettings { CountdownSeconds = 1 }, options: EngineOptions() with
+        {
+            ActionRunner = async (_, _, _) =>
+            {
+                started.TrySetResult();
+                await release.Task;
+                return new ActionResult(ActionOutcome.Succeeded);
+            },
+        }, actions: [action]);
+        _cleanup.Add(engine);
+        engine.Start();
+        await Until(() => engine.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "connected");
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
+        await started.Task.WaitAsync(Wait);
+
+        // Mains flickers back while the programs shut things down: they have done their work, so finish the job.
+        _ups.Set("ups.status", "OL CHRG").Set("battery.charge", "9");
+        await Until(() => engine.Upses is [{ Snapshot.IsOnline: true }], "back on mains");
+        release.SetResult();
+
+        await Until(() => !_executed.IsEmpty, "the power action");
     }
 
     [Fact]

@@ -57,6 +57,8 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private PowerSettings _power;
     private readonly Lock _sleepSync = new();
     private volatile bool _suspended;
+    private Task _stopping = Task.CompletedTask;
+    private int _wakes;
     private bool _disposed;
 
     public MonitoringEngine(IEnumerable<UpsProfile> profiles, PowerSettings power, ILoggerFactory? loggers = null,
@@ -213,7 +215,9 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
         LogSuspend(_log);
         _coordinator.Suspend();
-        await Task.WhenAll(Monitors().Select(m => m.StopAsync())).ConfigureAwait(false);
+        var stopping = Task.WhenAll(Monitors().Select(m => m.StopAsync()));
+        _stopping = stopping;
+        await stopping.ConfigureAwait(false);
     }
 
     public void Resume()
@@ -229,6 +233,19 @@ public sealed partial class MonitoringEngine : IUpsEngine
         }
 
         LogResume(_log);
+        Interlocked.Increment(ref _wakes);
+
+        // Windows may have gone to sleep before the monitors finished stopping: let them, so an old loop can't report
+        // "stopped" over a new one.
+        try
+        {
+            _stopping.Wait(TimeSpan.FromSeconds(5));
+        }
+        catch (AggregateException)
+        {
+            // A monitor that failed to stop is replaced by Start below.
+        }
+
         _coordinator.Resume();
         Start();
     }
@@ -443,6 +460,9 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
     private async Task ExecuteAsync(PendingShutdown pending)
     {
+        // Once the countdown has run out the action goes ahead, even if power comes back meanwhile, unless the computer
+        // sleeps and wakes first: then this countdown is over, and the readings after waking decide.
+        var wakes = Volatile.Read(ref _wakes);
         var power = Power;
         var before = Raise(UpsEventKind.BeforeShutdown, pending.ProfileId, pending.UpsTitle, Find(pending.ProfileId)?.Latest,
             pending.Trigger.ToString());
@@ -458,9 +478,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
             power = Power;
         }
 
-        // The computer may have slept and woken while the programs ran: then this countdown is over, and the readings
-        // since decide whether a new one runs.
-        if (!_coordinator.IsDue(pending))
+        if (Volatile.Read(ref _wakes) != wakes)
         {
             LogCalledOff(_log, power.Action, pending.UpsTitle);
             return;
@@ -473,15 +491,12 @@ public sealed partial class MonitoringEngine : IUpsEngine
             return;
         }
 
-        LogExecuting(_log, power.Action, pending.UpsTitle, pending.Trigger);
-        Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.Executing));
-
         // Close our sessions cleanly first so upsd sees this client leave, but never let that delay the shutdown much.
         // A timeout or a failed stop is ignored: shutting down matters more than a tidy goodbye.
         await Task.WhenAll(Monitors().Select(m => m.StopAsync()))
             .WaitAsync(_options.StopTimeoutBeforeAction)
             .ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
-        if (!_coordinator.IsDue(pending))
+        if (Volatile.Read(ref _wakes) != wakes)
         {
             LogCalledOff(_log, power.Action, pending.UpsTitle);
             if (!_suspended)
@@ -492,6 +507,9 @@ public sealed partial class MonitoringEngine : IUpsEngine
             return;
         }
 
+        // Only now, so history and the app never hear of an action that was then called off.
+        LogExecuting(_log, power.Action, pending.UpsTitle, pending.Trigger);
+        Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.Executing));
         try
         {
             (_options.ExecutePowerAction ?? PowerActions.Execute)(power.Action, power.ForceCloseApplications);

@@ -208,16 +208,17 @@ public class ShutdownCoordinatorTests
     }
 
     [Fact]
-    public void A_countdown_that_waking_ended_is_no_longer_due()
+    public void An_fsd_countdown_gets_no_extra_time_after_waking()
     {
-        Feed("OB", 20);
-        _time.Advance(TimeSpan.FromSeconds(30));
-        var pending = _sut.Pending!;
-        Assert.True(_sut.IsDue(pending));
-
+        Feed("OB FSD", 90);
+        _time.Advance(TimeSpan.FromSeconds(25));
         _sut.Suspend();
+        _time.Advance(TimeSpan.FromHours(1));
         _sut.Resume();
-        Assert.False(_sut.IsDue(pending));
+
+        Assert.Equal(_time.GetUtcNow() + TimeSpan.FromSeconds(5), _sut.Pending!.Deadline);
+        _time.Advance(TimeSpan.FromSeconds(5));
+        Assert.Equal(["started:ForcedShutdown", "changed", "execute"], _events);
     }
 
     [Fact]

@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Microsoft.Extensions.Logging;
 
 namespace WinNutNg.Core.Platform;
 
@@ -12,8 +13,8 @@ namespace WinNutNg.Core.Platform;
 /// <c>OnPowerEvent</c>, which .NET queues on the thread pool, the order is kept and sleep waits for the handler.
 /// </summary>
 /// <remarks>
-/// <c>resumed</c> runs once per wake, on Windows' own thread, like <c>suspending</c>. Neither may throw: an exception
-/// is swallowed so it can't reach Windows, so handlers report their own errors.
+/// <c>resumed</c> runs once per wake, on Windows' own thread, like <c>suspending</c>, and never while the other is still
+/// running. Neither may throw: an exception is swallowed so it can't reach Windows, so handlers report their own errors.
 /// </remarks>
 public sealed unsafe partial class SleepNotifications : IDisposable
 {
@@ -50,39 +51,43 @@ public sealed unsafe partial class SleepNotifications : IDisposable
         }
     }
 
+    /// <summary>
+    /// Follows sleep and wake. If Windows refuses, logs why and returns an object that does nothing: monitoring matters
+    /// more than following sleep.
+    /// </summary>
+    public static IDisposable Follow(Action suspending, Action resumed, ILogger log)
+    {
+        ArgumentNullException.ThrowIfNull(log);
+        try
+        {
+            return new SleepNotifications(suspending, resumed);
+        }
+        catch (Win32Exception ex)
+        {
+            LogNotFollowing(log, ex);
+            return new Nothing();
+        }
+    }
+
     /// <summary>What Windows reports, for tests: <c>4</c> suspend, <c>7</c> resume by the user, <c>0x12</c> resume.</summary>
     internal void Notify(uint type)
     {
-        switch (type)
+        // One at a time, handlers included: a wake must not overtake the sleep it follows.
+        lock (_sync)
         {
-            case PbtApmSuspend:
-                lock (_sync)
-                {
-                    if (_asleep)
-                    {
-                        return;
-                    }
-
+            switch (type)
+            {
+                case PbtApmSuspend when !_asleep:
                     _asleep = true;
-                }
+                    _suspending();
+                    break;
 
-                _suspending();
-                break;
-
-            // Every wake brings "resume automatic", and a wake by the user also "resume suspend": act on the first.
-            case PbtApmResumeAutomatic or PbtApmResumeSuspend:
-                lock (_sync)
-                {
-                    if (!_asleep)
-                    {
-                        return;
-                    }
-
+                // Every wake brings "resume automatic", and a wake by the user also "resume suspend": act on the first.
+                case PbtApmResumeAutomatic or PbtApmResumeSuspend when _asleep:
                     _asleep = false;
-                }
-
-                _resumed();
-                break;
+                    _resumed();
+                    break;
+            }
         }
     }
 
@@ -128,6 +133,16 @@ public sealed unsafe partial class SleepNotifications : IDisposable
 #pragma warning restore CA1031
 
         return 0;
+    }
+
+    [LoggerMessage(LogLevel.Warning, "Can't follow sleep and wake; a countdown won't pause while the computer sleeps")]
+    private static partial void LogNotFollowing(ILogger logger, Exception ex);
+
+    private sealed class Nothing : IDisposable
+    {
+        public void Dispose()
+        {
+        }
     }
 
     [StructLayout(LayoutKind.Sequential)]

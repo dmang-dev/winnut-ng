@@ -82,10 +82,10 @@ The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
 
 - Fixes for anything reported against rc.2. Done so far, from a review of how sleep is handled:
   - With Sleep or Hibernate as the action, a computer woken on battery is protected again: waking ends the countdown that sent it to sleep.
-  - A countdown pauses while the computer sleeps, in the window and for Postpone as well as in the timer, and runs at least 30 seconds after waking.
+  - A countdown pauses while the computer sleeps, in the window and for Postpone as well as in the timer, and runs at least 30 seconds after waking (not for an FSD).
   - Sleep and wake come from `PowerRegisterSuspendResumeNotification` in both modes: in order, with sleep waiting for the monitors to stop, and including wakes with nobody at the computer.
   - A power action that sleep and waking overtook (while pre-shutdown programs ran) is called off.
-- Before the release: sleep and resume on a real computer, with two UPSes in "only when no UPS can carry this computer" mode and with Sleep as the action.
+- Before the release: sleep and resume on a real computer (this development machine supports no sleep state), with two UPSes in "only when no UPS can carry this computer" mode, with Sleep as the action, and with a wake by timer while nobody is at the computer.
 - After the release: commit `bucket/winnut-ng.json` (Scoop) and push the Chocolatey package. Submit to WinGet once the project is old enough (see Distribution).
 
 From 3.1 on, each minor release gets one `-rc.1` on GitHub first. Package managers get the stable releases only.

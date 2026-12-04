@@ -57,7 +57,7 @@ public sealed partial class AppController : IAsyncDisposable
     private volatile bool _suspended;
 
     /// <summary>Tray mode: Windows' sleep and wake, which the service follows by itself.</summary>
-    private SleepNotifications? _sleep;
+    private IDisposable? _sleep;
 
     public AppController(SettingsStore store, AppSettings settings, ILoggerFactory loggers, IUpsEngine engine)
     {
@@ -116,7 +116,7 @@ public sealed partial class AppController : IAsyncDisposable
         if (_engine is MonitoringEngine local)
         {
             local.Start();
-            _sleep = new SleepNotifications(() => OnSuspending(local), () => OnResumed(local));
+            _sleep = SleepNotifications.Follow(() => OnSuspending(local), () => OnResumed(local), _log);
         }
         else if (_engine is EngineClient client)
         {
