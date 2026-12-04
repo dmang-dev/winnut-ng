@@ -114,7 +114,7 @@ Many UPSes don't measure their output power, so WinNUT-ng estimates it from the 
 
 ### Event actions
 
-**Settings → Actions** adds actions that run when something happens to a UPS: a power failure, power restored, low battery, battery needs replacing, overload, forced shutdown (FSD), connection lost or restored, the shutdown countdown starting or being cancelled, and **Just before shutting down**. Each action can be limited to some UPSes, wait first (and be called off if the condition clears in the meantime, for example when power returns), and be turned off. **Test** runs the action now with a test event, as it is on the page, even before you save.
+**Settings → Actions** adds actions that run when something happens to a UPS: a power failure, power restored, low battery, battery needs replacing, overload, forced shutdown (FSD), connection lost or restored, the shutdown countdown starting or being cancelled, a battery test's result or a scheduled test that couldn't start, and **Just before shutting down**. Each action can be limited to some UPSes, wait first (and be called off if the condition clears in the meantime, for example when power returns), and be turned off. **Test** runs the action now with a test event, as it is on the page, even before you save.
 
 Test mode doesn't run programs unless you tick **Run it in test mode too**; webhooks and emails run in test mode by default, since they only inform. In test mode, an action that doesn't run is listed in Activity as what would have run.
 
@@ -124,7 +124,7 @@ An action's success or failure appears in Activity and the log. A failed action 
 
 | Variable | Value |
 |---|---|
-| `WINNUTNG_EVENT` | `OnBattery`, `OnLine`, `LowBattery`, `ReplaceBattery`, `Overload`, `ForcedShutdown`, `ConnectionLost`, `ConnectionRestored`, `ShutdownStarting`, `ShutdownCancelled`, `BeforeShutdown` or `Test` |
+| `WINNUTNG_EVENT` | `OnBattery`, `OnLine`, `LowBattery`, `ReplaceBattery`, `Overload`, `ForcedShutdown`, `ConnectionLost`, `ConnectionRestored`, `ShutdownStarting`, `ShutdownCancelled`, `BeforeShutdown`, `BatteryTestResult`, `BatteryTestNotStarted` or `Test` |
 | `WINNUTNG_UPS`, `WINNUTNG_UPS_ID` | The UPS's display name, and `ups@host:port` |
 | `WINNUTNG_STATUS` | The raw `ups.status`, such as `OB DISCHRG` |
 | `WINNUTNG_CHARGE`, `WINNUTNG_RUNTIME` | Battery charge in %, runtime in seconds (empty if not reported) |
@@ -147,6 +147,28 @@ An action's success or failure appears in Activity and the log. A failed action 
 ### Outage history
 
 **⋯ → Outage history** lists every time a UPS ran on battery: when it started and ended, how long it lasted, the lowest charge and runtime, whether a countdown started, and whether the computer was shut down. Filter by UPS and length, see totals for the last 30 days and 12 months, and **Export…** to CSV. The history is kept for 5 years. In service mode the service records it, so it covers the time nobody was logged on.
+
+### Commands and battery tests
+
+**Commands** in the main window lists the UPS's instant commands, the ones most people want first: battery tests, the beeper, calibration. **Run** sends one. Commands that turn off the power (`load.off`, `shutdown.*` and so on) or run the battery down (a deep test, calibration) are marked, and ask before they run. A command that takes a delay, such as `load.off.delay`, has a box for the seconds.
+
+In **Variables**, the variables the UPS lets clients change have a pencil button (or double-click the row). The dialog offers the values the UPS accepts, or says which range or length it takes, and checks the new value before sending it.
+
+The NUT server runs a command, or changes a value, only for a user in `upsd.users` that is allowed to:
+
+```
+[winnut]
+    password = choose-one
+    upsmon secondary
+    instcmds = test.battery.start.quick test.battery.start beeper.mute
+    actions = SET
+```
+
+`instcmds = ALL` allows every command. WinNUT-ng uses the UPS's login from Settings. When there is none, or the server refuses it, it asks for one, and keeps that login in memory only, until WinNUT-ng closes. The server doesn't say whether a refused login has the wrong password or lacks the permission, so WinNUT-ng names the `upsd.users` line it needs. With NUT 2.8.0 or later, WinNUT-ng waits up to 15 seconds for the driver to say whether the command worked; older servers only confirm that they passed it on.
+
+**Scheduled battery test.** Under **Settings → UPSes**, **Battery test** runs a quick battery test every week, two weeks, month or three months, at the hour you pick. It starts only while the UPS is on mains with at least 90 % charge, isn't already testing or calibrating, and no shutdown is pending. Until then it checks again every few minutes within that hour, and otherwise the next day; a test the server refused is also tried again the next day. It uses the UPS's login from Settings, which needs `instcmds = test.battery.start.quick` (or `test.battery.start`, for UPSes without a quick test). The result appears in Recent events, and an action can send it: **Battery test finished** and **Scheduled battery test couldn't start** are among the events under **Settings → Actions**. In service mode the service runs the test, so it runs when nobody is logged on.
+
+**In service mode** every user can list the commands and the changeable variables. Running a command or changing a value with the service's stored login needs administrator rights; anyone can when they type a login.
 
 ### Credentials and `LOGIN`
 

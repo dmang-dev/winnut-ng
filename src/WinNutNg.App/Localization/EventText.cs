@@ -33,6 +33,9 @@ public static class EventText
             UpsEventKind.ShutdownCancelled => Loc.Get("Event_ShutdownCancelledAny"),
             UpsEventKind.BeforeShutdown => Loc.Get("Event_BeforeShutdown"),
             UpsEventKind.Test => Loc.Get("Event_Test"),
+            UpsEventKind.BatteryTestStarted => Loc.Get("Event_BatteryTestStarted"),
+            UpsEventKind.BatteryTestNotStarted => Loc.Format("Event_BatteryTestNotStarted", e.Detail),
+            UpsEventKind.BatteryTestResult => Loc.Format("Event_BatteryTestResult", e.Detail),
             _ => EventSentencesFallback(e),
         };
     }

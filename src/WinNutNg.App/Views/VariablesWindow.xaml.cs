@@ -20,6 +20,7 @@ public partial class VariablesWindow : Window
         Loaded += async (_, _) =>
         {
             FilterBox.Focus();
+            await vm.LoadWritableAsync();
             await vm.LoadDescriptionsAsync();
         };
         Closed += (_, _) => vm.Ups.PropertyChanged -= OnUpsChanged;
@@ -31,6 +32,30 @@ public partial class VariablesWindow : Window
         if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName == nameof(UpsViewModel.Snapshot))
         {
             _vm.Update(_vm.Ups.Snapshot);
+        }
+    }
+
+    private void OnEdit(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is VariableRow row)
+        {
+            Edit(row);
+        }
+    }
+
+    private void OnRowDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if (Grid.SelectedItem is VariableRow { IsWritable: true } row)
+        {
+            Edit(row);
+        }
+    }
+
+    private void Edit(VariableRow row)
+    {
+        if (row.Writable is { } writable && SetValueWindow.Change(this, _vm.Ups, _vm.Engine, writable with { Value = row.Value, Description = row.Description.Length > 0 ? row.Description : writable.Description }) is { } changed)
+        {
+            row.Value = changed;
         }
     }
 

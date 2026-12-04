@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using WinNutNg.Core.Actions;
+using WinNutNg.Core.Control;
 using WinNutNg.Core.History;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
@@ -57,6 +58,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private readonly Dictionary<Guid, UpsSnapshot> _lastSnapshots = [];
     private readonly Dictionary<Guid, MonitorState> _lastStates = [];
     private List<UpsMonitor> _monitors = [];
+    private readonly BatteryTestScheduler _batteryTests;
     private PowerSettings _power;
     private readonly Lock _sleepSync = new();
     private volatile bool _suspended;
@@ -117,7 +119,32 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
         _monitors = Build(profiles);
         _coordinator.SetUpses(_monitors.Select(m => m.Profile));
+
+        _batteryTests = new BatteryTestScheduler(
+            () => Upses,
+            () => _coordinator.Pending is not null,
+            (profile, ct) => UpsControl.RunBatteryTestAsync(profile, _time, ct),
+            (info, result) =>
+            {
+                LogBatteryTest(_log, info.Profile.Title, result.Outcome, result.Problem, result.Detail);
+                if (result.Outcome == ControlOutcome.Failed)
+                {
+                    Raise(UpsEventKind.BatteryTestNotStarted, info.Profile.Id, info.Profile.Title, info.Snapshot,
+                        UpsControl.Explain(result, UpsControl.BatteryTestPermission));
+                }
+                else
+                {
+                    Raise(UpsEventKind.BatteryTestStarted, info.Profile.Id, info.Profile.Title, info.Snapshot);
+                }
+            },
+            _time,
+            _options.HistoryDirectory is { } directory ? Path.Combine(directory, BatteryTestScheduler.FileName) : null,
+            _loggers.CreateLogger<BatteryTestScheduler>());
+        _batteryTests.Start();
     }
+
+    [LoggerMessage(LogLevel.Information, "{Ups}: scheduled battery test: {Outcome} {Problem} {Detail}")]
+    private static partial void LogBatteryTest(ILogger logger, string ups, ControlOutcome outcome, ControlProblem problem, string? detail);
 
     public IReadOnlyList<UpsInfo> Upses
     {
@@ -287,6 +314,35 @@ public sealed partial class MonitoringEngine : IUpsEngine
         return await monitor.GetDescriptionsAsync(variables, cancellationToken).ConfigureAwait(false);
     }
 
+    public Task<IReadOnlyList<UpsCommandInfo>> ListCommandsAsync(Guid profileId, CancellationToken cancellationToken = default) =>
+        UpsControl.ListCommandsAsync(ProfileOf(profileId), cancellationToken);
+
+    public Task<IReadOnlyList<WritableVariable>> ListWritableAsync(Guid profileId, CancellationToken cancellationToken = default) =>
+        UpsControl.ListWritableAsync(ProfileOf(profileId), cancellationToken);
+
+    public async Task<ControlResult> RunCommandAsync(Guid profileId, string command, string? value, ControlLogin? login,
+        CancellationToken cancellationToken = default)
+    {
+        var profile = ProfileOf(profileId);
+        var result = await UpsControl.RunCommandAsync(profile, command, value, login, _time, cancellationToken).ConfigureAwait(false);
+        LogControl(_log, profile.Title, value is null ? command : $"{command} {value}", result.Outcome, result.Problem, result.Detail);
+        return result;
+    }
+
+    public async Task<ControlResult> SetVariableAsync(Guid profileId, string variable, string value, ControlLogin? login,
+        CancellationToken cancellationToken = default)
+    {
+        var profile = ProfileOf(profileId);
+        var result = await UpsControl.SetVariableAsync(profile, variable, value, login, _time, cancellationToken).ConfigureAwait(false);
+        LogControl(_log, profile.Title, $"SET {variable} {value}", result.Outcome, result.Problem, result.Detail);
+        return result;
+    }
+
+    private UpsProfile ProfileOf(Guid profileId) => Find(profileId)?.Profile ?? throw new InvalidOperationException("No such UPS.");
+
+    [LoggerMessage(LogLevel.Information, "{Ups}: {Command}: {Outcome} {Problem} {Detail}")]
+    private static partial void LogControl(ILogger logger, string ups, string command, ControlOutcome outcome, ControlProblem problem, string? detail);
+
     /// <summary>How long the Test button waits for an action, retries included.</summary>
     public static readonly TimeSpan TestTimeLimit = TimeSpan.FromMinutes(2);
 
@@ -324,6 +380,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
             _monitors = [];
         }
 
+        _batteryTests.Dispose();
         _actions.Dispose();
         await StopAllAsync(monitors).ConfigureAwait(false);
         _coordinator.Dispose();
@@ -405,6 +462,11 @@ public sealed partial class MonitoringEngine : IUpsEngine
             foreach (var kind in UpsEventDetector.DetectCleared(previous, snapshot))
             {
                 Raise(kind, monitor.Profile.Id, monitor.Profile.Title, snapshot, cleared: true);
+            }
+
+            if (UpsEventDetector.DetectTestResult(previous, snapshot) is { } testResult)
+            {
+                Raise(UpsEventKind.BatteryTestResult, monitor.Profile.Id, monitor.Profile.Title, snapshot, testResult);
             }
         });
     }

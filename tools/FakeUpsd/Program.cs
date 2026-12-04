@@ -70,6 +70,35 @@ await using var server = new FakeNutServer(port)
 var office = server.AddUps("ups", "Office UPS").WithTypicalVariables();
 var rack = server.AddUps("rack", "Network rack").WithTypicalVariables("Eaton 5P 1550i");
 rack.Set("ups.mfr", "EATON").Set("device.mfr", "EATON").Set("ups.serial", "G355K31234");
+
+// Commands and settings to try the Commands window and changing values with.
+foreach (var ups in new[] { office, rack })
+{
+    ups.Set("ups.test.result", "No test initiated", "Results of last self test");
+    ups.Commands["test.battery.start.deep"] = "Start a deep battery test";
+    ups.Commands["test.battery.stop"] = "Stop the battery test";
+    ups.Commands["beeper.mute"] = "Temporarily mute the UPS beeper";
+}
+
+rack.Commands["calibrate.start"] = "Start runtime calibration";
+rack.Commands["load.off"] = "Turn off the load immediately";
+rack.Commands["load.off.delay"] = "Turn off the load with a delay (seconds)";
+rack.Commands["shutdown.return"] = "Turn off the load and return when power is back";
+rack.Commands["shutdown.stop"] = "Stop a shutdown in progress";
+rack.Set("input.sensitivity", "medium", "Input power sensitivity");
+rack.Types["input.sensitivity"] = "RW ENUM";
+rack.Enums["input.sensitivity"] = ["low", "medium", "high"];
+rack.Set("ups.delay.shutdown", "20", "Interval to wait after shutdown with delay command (seconds)");
+rack.Types["ups.delay.shutdown"] = "RW RANGE";
+rack.Ranges["ups.delay.shutdown"] = [("0", "600")];
+rack.Set("ups.id", "Rack", "UPS system identifier");
+rack.Types["ups.id"] = "RW STRING:8";
+foreach (var name in new[] { "input.sensitivity", "ups.delay.shutdown", "ups.id" })
+{
+    rack.Writable[name] = 0;
+}
+
+var testsEnd = new Dictionary<FakeUps, DateTime>();
 var upses = new Dictionary<string, SimulatedUps>(StringComparer.OrdinalIgnoreCase)
 {
     ["ups"] = new(office, load: 23, fullRuntime: 2460, watts: null),
@@ -123,6 +152,30 @@ var simulation = Task.Run(async () =>
             foreach (var ups in upses.Values)
             {
                 ups.Step(drainPerSecond, random);
+            }
+
+            // Carry out the commands that matter here: a battery test passes ten seconds later.
+            foreach (var device in new[] { office, rack })
+            {
+                while (device.ExecutedCommands.TryDequeue(out var executed))
+                {
+                    Console.WriteLine($"[{device.Name}] INSTCMD {executed}");
+                    if (executed.StartsWith("test.battery.start", StringComparison.Ordinal))
+                    {
+                        device.Set("ups.test.result", "In progress");
+                        testsEnd[device] = DateTime.UtcNow.AddSeconds(10);
+                    }
+                    else if (executed == "beeper.disable" || executed == "beeper.enable")
+                    {
+                        device.Set("ups.beeper.status", executed == "beeper.enable" ? "enabled" : "disabled");
+                    }
+                }
+
+                if (testsEnd.TryGetValue(device, out var end) && DateTime.UtcNow >= end)
+                {
+                    testsEnd.Remove(device);
+                    device.Set("ups.test.result", "Done and passed");
+                }
             }
         }
 

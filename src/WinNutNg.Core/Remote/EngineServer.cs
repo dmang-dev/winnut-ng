@@ -304,6 +304,25 @@ public sealed partial class EngineServer : IAsyncDisposable
                 // Open to every local user, like the UPS data itself.
                 var h = request.Read<HistoryRequest>();
                 return await _engine.GetHistoryAsync(h?.Since, h?.Until).ConfigureAwait(false);
+            case ServiceProtocol.Ops.Commands:
+                // Open to every local user, like the UPS data: listing needs no login.
+                return await _engine.ListCommandsAsync(Require<ProfileRequest>(request).Id).ConfigureAwait(false);
+            case ServiceProtocol.Ops.Writable:
+                return await _engine.ListWritableAsync(Require<ProfileRequest>(request).Id).ConfigureAwait(false);
+            case ServiceProtocol.Ops.RunCommand or ServiceProtocol.Ops.SetVariable:
+                var c = Require<ControlRequest>(request);
+
+                // Anyone may send a login they typed, as they could from their own NUT client; the service's own stored
+                // login is the administrator's.
+                if (c.Login is null && !client.IsAdministrator)
+                {
+                    throw new UnauthorizedAccessException("Using the service's NUT login needs administrator rights.");
+                }
+
+                return op == ServiceProtocol.Ops.RunCommand
+                    ? await _engine.RunCommandAsync(c.Id, c.Command ?? throw new InvalidDataException("No command."), c.Value, c.Login).ConfigureAwait(false)
+                    : await _engine.SetVariableAsync(c.Id, c.Variable ?? throw new InvalidDataException("No variable."), c.Value ?? string.Empty, c.Login)
+                        .ConfigureAwait(false);
             case ServiceProtocol.Ops.GetSettings:
                 RequireAdministrator(client);
                 return _options.GetSettings();

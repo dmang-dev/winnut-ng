@@ -16,7 +16,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.1.0 | 25 languages, with right-to-left layout | Released in 3.2.0 |
 | 3.2.0 | Updates from inside the app | Released |
 | 3.3.0 | Easier setup and deployment | rc.1 in testing |
-| 3.4.0 | UPS control | Planned |
+| 3.4.0 | UPS control | In progress |
 | 3.5.0 | History chart and event log | Planned |
 | 3.6.0 | MQTT, Prometheus and the protocol library | Planned |
 | 3.7.0 | Power policy for complex setups | Planned |
@@ -186,6 +186,19 @@ The protocol library already supports both; this adds the UI. The Rust client ha
 - **Clear errors for the server's permissions:** `instcmds` and `actions = SET` in `upsd.users` are separate from monitoring, so say which one is missing.
 - **Service mode:** commands go through the service and need elevation, like settings.
 - **A scheduled battery test** (monthly, say), which commercial tools offer.
+
+Done:
+- **Protocol:** `GET TYPE`, `LIST ENUM`, `LIST RANGE`, and `SET TRACKING` with `GET TRACKING` (NUT 2.8.0+), so a command's result comes from the driver, not just upsd. Older servers, or a tracking request upsd refuses, fall back to "sent". The fake server in the tests does all of it.
+- **Commands window:** the common commands first, with chips for the ones that cut the power or run the battery down; those ask first, with No as the default. A delay box for commands that take one. Each run opens its own connection with the UPS's login or one typed in, kept in memory until the app closes.
+- **Permissions:** upsd answers `ACCESS-DENIED` both for a wrong password and for a user without the permission, so the login prompt names the `upsd.users` line the command needs (`instcmds = …` or `actions = SET`) and asks again.
+- **Changing values:** a pencil on the writable rows of Variables. Choices from `LIST ENUM`, ranges from `LIST RANGE`, a maximum length for strings; the value is checked before it's sent.
+- **Service mode:** listing is open to every local user. Running or changing with the service's stored login needs an administrator, while a typed login works for anyone, since the server checks it.
+- **Scheduled battery test:** every 7, 14, 30 or 91 days at a chosen hour, only on mains with 90 % charge, no test or calibration running and no shutdown pending; a refused test is retried the next day. `ups.test.result` changes become an event, which actions can send.
+- **Translations** of the new strings into all 24 languages.
+- Tried in the app against FakeUpsd: the login prompt and a wrong password, a quick test and its result in Recent events, declining `load.off`, a choice and an out-of-range number in the edit dialog, and the setting.
+
+To do:
+- Try the commands and the scheduled test against a real UPS, and in service mode.
 
 ## 3.5.0: history chart and event log
 

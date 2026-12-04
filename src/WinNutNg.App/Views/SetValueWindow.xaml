@@ -1,0 +1,35 @@
+<Window x:Class="WinNutNg.App.Views.SetValueWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:WinNutNg.App.Localization"
+        Icon="/Assets/WinNutNg.ico"
+        Width="480" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel Margin="24,20">
+        <TextBlock x:Name="NameText" FontFamily="Consolas" FontWeight="SemiBold" FontSize="14" FlowDirection="LeftToRight" HorizontalAlignment="Left" />
+        <TextBlock x:Name="DescriptionText" Style="{StaticResource Caption}" TextWrapping="Wrap" FlowDirection="LeftToRight" HorizontalAlignment="Left" Margin="0,2,0,0" />
+        <TextBlock x:Name="NowText" Margin="0,12,0,0" />
+
+        <Grid Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{loc:Tr SetValue_New}" Style="{StaticResource FieldLabel}" />
+            <TextBox x:Name="ValueInput" Grid.Column="1" FlowDirection="LeftToRight" TextChanged="OnInputChanged" />
+            <ComboBox x:Name="ChoiceInput" Grid.Column="1" Visibility="Collapsed" SelectionChanged="OnInputChanged" />
+        </Grid>
+        <TextBlock x:Name="HintText" Style="{StaticResource Help}" Margin="0,4,0,0" />
+
+        <DockPanel Margin="0,8,0,0">
+            <Button DockPanel.Dock="Right" Content="{loc:Tr Control_ChangeLogin}" Click="OnChangeLogin" Padding="10,4" />
+            <TextBlock x:Name="LoginText" Style="{StaticResource Caption}" VerticalAlignment="Center" TextWrapping="Wrap" />
+        </DockPanel>
+        <TextBlock x:Name="ResultText" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="ChangeButton" Content="{loc:Tr SetValue_Change}" IsDefault="True" MinWidth="100" Click="OnChange"
+                    Style="{DynamicResource AccentButtonStyle}" IsEnabled="False" />
+            <Button Content="{loc:Tr Action_Close}" IsCancel="True" MinWidth="100" Margin="8,0,0,0" />
+        </StackPanel>
+    </StackPanel>
+</Window>

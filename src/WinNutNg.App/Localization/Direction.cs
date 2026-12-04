@@ -90,11 +90,12 @@ public static partial class Loc
 /// <summary>Message boxes that read right to left in Arabic and Hebrew.</summary>
 public static class Dialog
 {
-    public static MessageBoxResult Show(Window? owner, string text, string caption, MessageBoxButton button, MessageBoxImage icon)
+    public static MessageBoxResult Show(Window? owner, string text, string caption, MessageBoxButton button, MessageBoxImage icon,
+        MessageBoxResult defaultResult = MessageBoxResult.None)
     {
         var options = Loc.IsRightToLeft ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign : MessageBoxOptions.None;
         return owner is null
-            ? MessageBox.Show(text, caption, button, icon, MessageBoxResult.None, options)
-            : MessageBox.Show(owner, text, caption, button, icon, MessageBoxResult.None, options);
+            ? MessageBox.Show(text, caption, button, icon, defaultResult, options)
+            : MessageBox.Show(owner, text, caption, button, icon, defaultResult, options);
     }
 }

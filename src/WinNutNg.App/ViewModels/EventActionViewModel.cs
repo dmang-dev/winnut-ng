@@ -33,7 +33,7 @@ public sealed partial class EventActionViewModel : ObservableObject
     [
         UpsEventKind.OnBattery, UpsEventKind.OnLine, UpsEventKind.LowBattery, UpsEventKind.ReplaceBattery, UpsEventKind.Overload,
         UpsEventKind.ForcedShutdown, UpsEventKind.ConnectionLost, UpsEventKind.ConnectionRestored, UpsEventKind.ShutdownStarting,
-        UpsEventKind.ShutdownCancelled, UpsEventKind.BeforeShutdown,
+        UpsEventKind.ShutdownCancelled, UpsEventKind.BeforeShutdown, UpsEventKind.BatteryTestResult, UpsEventKind.BatteryTestNotStarted,
     ];
 
     private readonly bool _serviceMode;

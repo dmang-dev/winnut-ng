@@ -168,15 +168,79 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
     public Task LoginAsync(string ups, CancellationToken cancellationToken = default) =>
         ExpectAsync(NutTokenizer.BuildCommand("LOGIN", ups), "OK", 1, cancellationToken);
 
-    public Task SetVariableAsync(string ups, string variable, string value, CancellationToken cancellationToken = default) =>
-        ExpectAsync(NutTokenizer.BuildCommand("SET VAR", ups, variable, value), "OK", 1, cancellationToken);
+    /// <summary><c>GET TYPE</c>: whether the variable can be set, and what kind of value it takes.</summary>
+    public async Task<VariableType> GetVariableTypeAsync(string ups, string variable, CancellationToken cancellationToken = default) =>
+        VariableType.Parse((await ExpectAsync(NutTokenizer.BuildCommand("GET TYPE", ups, variable), "TYPE", 3, cancellationToken)
+            .ConfigureAwait(false)).Skip(3));
 
-    public Task RunCommandAsync(string ups, string command, string? value = null, CancellationToken cancellationToken = default) =>
-        ExpectAsync(
+    /// <summary><c>LIST ENUM</c>: the values an <see cref="VariableKind.Choice"/> variable accepts.</summary>
+    public async Task<IReadOnlyList<string>> ListEnumAsync(string ups, string variable, CancellationToken cancellationToken = default)
+    {
+        var reply = await SendAsync(NutTokenizer.BuildCommand("LIST ENUM", ups, variable), isList: true, cancellationToken).ConfigureAwait(false);
+        return reply.Items.Where(t => t.Count >= 4 && t[0] == "ENUM").Select(t => t[3]).ToList();
+    }
+
+    /// <summary><c>LIST RANGE</c>: the ranges a <see cref="VariableKind.Range"/> variable accepts.</summary>
+    public async Task<IReadOnlyList<ValueRange>> ListRangesAsync(string ups, string variable, CancellationToken cancellationToken = default)
+    {
+        var reply = await SendAsync(NutTokenizer.BuildCommand("LIST RANGE", ups, variable), isList: true, cancellationToken).ConfigureAwait(false);
+        return reply.Items.Where(t => t.Count >= 5 && t[0] == "RANGE").Select(t => new ValueRange(t[3], t[4])).ToList();
+    }
+
+    /// <summary>
+    /// <c>SET TRACKING ON</c> or <c>OFF</c> (NUT 2.8.0 and later, after <see cref="AuthenticateAsync"/>). With tracking
+    /// on, <see cref="SetVariableAsync"/> and <see cref="RunCommandAsync"/> return an id for
+    /// <see cref="GetTrackingStatusAsync"/>. False when the server can't track, or not for this client.
+    /// </summary>
+    public async Task<bool> SetTrackingAsync(bool on, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await ExpectAsync(NutTokenizer.BuildCommand("SET TRACKING", on ? "ON" : "OFF"), "OK", 1, cancellationToken).ConfigureAwait(false);
+            return true;
+        }
+        catch (NutException ex) when (ex.Code is NutErrorCode.InvalidArgument or NutErrorCode.UnknownCommand or NutErrorCode.FeatureNotSupported
+                                          or NutErrorCode.FeatureNotConfigured or NutErrorCode.UsernameRequired or NutErrorCode.PasswordRequired
+                                          or NutErrorCode.AccessDenied)
+        {
+            return false;
+        }
+    }
+
+    /// <summary><c>GET TRACKING &lt;id&gt;</c>: whether the driver has carried out a tracked SET or INSTCMD.</summary>
+    public async Task<TrackingStatus> GetTrackingStatusAsync(string id, CancellationToken cancellationToken = default)
+    {
+        var command = NutTokenizer.BuildCommand("GET TRACKING", id);
+        try
+        {
+            var line = (await SendAsync(command, isList: false, cancellationToken).ConfigureAwait(false)).Line;
+            return line switch
+            {
+                "PENDING" => TrackingStatus.Pending,
+                "SUCCESS" => TrackingStatus.Success,
+                _ => throw new NutException(NutErrorCode.ProtocolViolation, command, line),
+            };
+        }
+        catch (NutException ex) when (ex.Code != NutErrorCode.ProtocolViolation)
+        {
+            return ex.Response == "ERR FAILED" ? TrackingStatus.Failed : TrackingStatus.Unknown;
+        }
+    }
+
+    /// <summary><c>SET VAR</c>. Returns the tracking id if tracking is on (<see cref="SetTrackingAsync"/>), otherwise null.</summary>
+    public async Task<string?> SetVariableAsync(string ups, string variable, string value, CancellationToken cancellationToken = default) =>
+        TrackingId(await ExpectAsync(NutTokenizer.BuildCommand("SET VAR", ups, variable, value), "OK", 1, cancellationToken).ConfigureAwait(false));
+
+    /// <summary><c>INSTCMD</c>, with an optional parameter. Returns the tracking id if tracking is on, otherwise null.</summary>
+    public async Task<string?> RunCommandAsync(string ups, string command, string? value = null, CancellationToken cancellationToken = default) =>
+        TrackingId(await ExpectAsync(
             value is null ? NutTokenizer.BuildCommand("INSTCMD", ups, command) : NutTokenizer.BuildCommand("INSTCMD", ups, command, value),
             "OK",
             1,
-            cancellationToken);
+            cancellationToken).ConfigureAwait(false));
+
+    private static string? TrackingId(IReadOnlyList<string> tokens) =>
+        tokens.Count >= 3 && tokens[1] == "TRACKING" ? tokens[2] : null;
 
     public Task LogoutAsync(CancellationToken cancellationToken = default) =>
         ExpectAsync("LOGOUT", "OK", 1, cancellationToken);

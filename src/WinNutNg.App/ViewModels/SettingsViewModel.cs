@@ -218,6 +218,16 @@ public sealed partial class SettingsViewModel : ObservableObject
     public IReadOnlyList<Choice<int>> Hours { get; } =
         [.. Enumerable.Range(0, 24).Select(h => new Choice<int>(h, new DateTime(2000, 1, 1, h, 0, 0, DateTimeKind.Local).ToString("t", System.Globalization.CultureInfo.CurrentCulture)))];
 
+    /// <summary>How often a UPS's battery is tested.</summary>
+    public IReadOnlyList<Choice<int>> BatteryTestIntervals { get; } =
+    [
+        new(0, Loc.Get("BatteryTest_Never")),
+        new(7, Loc.Get("BatteryTest_Weekly")),
+        new(14, Loc.Get("BatteryTest_TwoWeeks")),
+        new(30, Loc.Get("BatteryTest_Monthly")),
+        new(91, Loc.Get("BatteryTest_Quarterly")),
+    ];
+
     public IReadOnlyList<Choice<PowerAction>> PowerActions { get; } =
     [
         new(PowerAction.Shutdown, Loc.Get("PowerAction_Shutdown")),
@@ -659,6 +669,18 @@ public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> d
     {
         get => Model.RegisterAsClient;
         set => Set(Model.RegisterAsClient, value, (m, v) => m.RegisterAsClient = v);
+    }
+
+    public int BatteryTestDays
+    {
+        get => Model.BatteryTestDays;
+        set => Set(Model.BatteryTestDays, value, (m, v) => m.BatteryTestDays = v);
+    }
+
+    public int BatteryTestHour
+    {
+        get => Model.BatteryTestHour;
+        set => Set(Model.BatteryTestHour, value, (m, v) => m.BatteryTestHour = v);
     }
 
     private void Set<T>(T current, T value, Action<UpsProfile, T> apply, [System.Runtime.CompilerServices.CallerMemberName] string? name = null)

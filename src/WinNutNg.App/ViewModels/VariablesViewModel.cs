@@ -4,6 +4,7 @@ using System.Text;
 using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using WinNutNg.Core.Control;
 using WinNutNg.Core.Engine;
 using WinNutNg.Core.Monitoring;
 
@@ -18,6 +19,13 @@ public sealed partial class VariableRow(string name) : ObservableObject
 
     [ObservableProperty]
     private string _description = string.Empty;
+
+    /// <summary>What the UPS accepts for this variable, if clients may change it.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsWritable))]
+    private WritableVariable? _writable;
+
+    public bool IsWritable => Writable is not null;
 }
 
 /// <summary>Live list of every variable the UPS reports, with server-side descriptions.</summary>
@@ -52,7 +60,13 @@ public sealed partial class VariablesViewModel : ObservableObject
     [ObservableProperty]
     private bool _isLoadingDescriptions;
 
-    public string CountText => Localization.Loc.Format("Variables_Count", Rows.Count);
+    public string CountText => WritableCount > 0
+        ? Localization.Loc.Format("Variables_CountWritable", Rows.Count, WritableCount)
+        : Localization.Loc.Format("Variables_Count", Rows.Count);
+
+    public IUpsEngine Engine => _engine;
+
+    partial void OnWritableCountChanged(int value) => OnPropertyChanged(nameof(CountText));
 
     partial void OnFilterChanged(string value) => View.Refresh();
 
@@ -71,7 +85,7 @@ public sealed partial class VariablesViewModel : ObservableObject
             }
             else
             {
-                row = new VariableRow(name) { Value = value };
+                row = new VariableRow(name) { Value = value, Writable = _writable.GetValueOrDefault(name) };
                 _byName[name] = row;
                 Rows.Add(row);
             }
@@ -84,6 +98,38 @@ public sealed partial class VariablesViewModel : ObservableObject
         }
 
         OnPropertyChanged(nameof(CountText));
+    }
+
+    /// <summary>The variables the UPS lets clients change, by name, also for rows that appear later.</summary>
+    private Dictionary<string, WritableVariable> _writable = new(StringComparer.Ordinal);
+
+    [ObservableProperty]
+    private int _writableCount;
+
+    /// <summary>Asks the server which variables can be changed, and marks their rows.</summary>
+    public async Task LoadWritableAsync()
+    {
+        if (!Ups.IsConnected)
+        {
+            return;
+        }
+
+        try
+        {
+            _writable = (await _engine.ListWritableAsync(Ups.Profile.Id)).ToDictionary(w => w.Name, StringComparer.Ordinal);
+            foreach (var row in Rows)
+            {
+                row.Writable = _writable.GetValueOrDefault(row.Name);
+            }
+
+            WritableCount = _writable.Count;
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or IOException or TimeoutException or System.Net.Sockets.SocketException
+                                       or System.Security.Authentication.AuthenticationException or WinNutNg.Nut.NutException
+                                       or WinNutNg.Core.Remote.ServiceRequestException)
+        {
+            // Changing values is extra; the list still shows them.
+        }
     }
 
     public async Task LoadDescriptionsAsync()

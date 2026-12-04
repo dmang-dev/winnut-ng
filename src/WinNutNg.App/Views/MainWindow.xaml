@@ -36,6 +36,14 @@
                         <TextBlock Text="{loc:Tr Action_Variables}" />
                     </StackPanel>
                 </Button>
+                <Button AutomationProperties.Name="{loc:Tr Action_Commands}" Command="{Binding OpenCommandsCommand}" Margin="0,0,6,0" Padding="12,6"
+                        Visibility="{Binding HasUps, Converter={StaticResource VisibleWhen}}"
+                        ToolTip="{loc:Tr Action_Commands_Tip}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE945;" Margin="0,0,8,0" />
+                        <TextBlock Text="{loc:Tr Action_Commands}" />
+                    </StackPanel>
+                </Button>
                 <Button AutomationProperties.Name="{loc:Tr Action_Settings}" Command="{Binding OpenSettingsCommand}" Margin="0,0,6,0" Padding="12,6">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource Icon}" Text="&#xE713;" Margin="0,0,8,0" />

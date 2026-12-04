@@ -24,6 +24,13 @@ public sealed class FakeUps
 
     public ConcurrentDictionary<string, byte> Writable { get; } = new(StringComparer.Ordinal);
 
+    /// <summary>What <c>GET TYPE</c> answers after the variable name, such as <c>RW ENUM</c>; by default NUMBER, with RW if writable.</summary>
+    public ConcurrentDictionary<string, string> Types { get; } = new(StringComparer.Ordinal);
+
+    public ConcurrentDictionary<string, string[]> Enums { get; } = new(StringComparer.Ordinal);
+
+    public ConcurrentDictionary<string, (string Min, string Max)[]> Ranges { get; } = new(StringComparer.Ordinal);
+
     public ConcurrentQueue<string> ExecutedCommands { get; } = new();
 
     /// <summary>When set, data queries answer <c>ERR DATA-STALE</c>.</summary>

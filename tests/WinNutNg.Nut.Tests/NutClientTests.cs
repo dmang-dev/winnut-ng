@@ -154,6 +154,70 @@ public sealed class NutClientTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Reads_variable_types_with_their_choices_and_ranges()
+    {
+        _ups.Set("ups.delay.shutdown", "20");
+        _ups.Set("input.sensitivity", "medium");
+        _ups.Set("ups.id", "Office");
+        _ups.Types["ups.delay.shutdown"] = "RW RANGE";
+        _ups.Ranges["ups.delay.shutdown"] = [("0", "600"), ("900", "900")];
+        _ups.Types["input.sensitivity"] = "RW ENUM";
+        _ups.Enums["input.sensitivity"] = ["low", "medium", "high"];
+        _ups.Types["ups.id"] = "RW STRING:8";
+        await using var client = await NutClient.ConnectAsync(Options());
+
+        Assert.Equal(new VariableType(true, VariableKind.Range), await client.GetVariableTypeAsync("ups", "ups.delay.shutdown"));
+        Assert.Equal([new ValueRange("0", "600"), new ValueRange("900", "900")], await client.ListRangesAsync("ups", "ups.delay.shutdown"));
+        Assert.Equal(new VariableType(true, VariableKind.Choice), await client.GetVariableTypeAsync("ups", "input.sensitivity"));
+        Assert.Equal(["low", "medium", "high"], await client.ListEnumAsync("ups", "input.sensitivity"));
+        Assert.Equal(new VariableType(true, VariableKind.Text, 8), await client.GetVariableTypeAsync("ups", "ups.id"));
+        Assert.Equal(new VariableType(false, VariableKind.Number), await client.GetVariableTypeAsync("ups", "battery.charge"));
+        Assert.Empty(await client.ListEnumAsync("ups", "battery.charge"));
+    }
+
+    [Theory]
+    [InlineData("RW STRING:32", true, VariableKind.Text, 32)]
+    [InlineData("STRING", false, VariableKind.Text, null)]
+    [InlineData("", false, VariableKind.Number, null)]
+    [InlineData("RW NUMBER", true, VariableKind.Number, null)]
+    [InlineData("ENUM RW", true, VariableKind.Choice, null)]
+    public void Parses_type_words(string words, bool writable, VariableKind kind, int? maxLength) =>
+        Assert.Equal(new VariableType(writable, kind, maxLength), VariableType.Parse(words.Split(' ', StringSplitOptions.RemoveEmptyEntries)));
+
+    [Fact]
+    public async Task Tracks_whether_the_driver_carried_out_a_command()
+    {
+        _server.Username = "admin";
+        _server.Password = "pw";
+        _server.TrackingResult = what => what == "beeper.enable" ? "ERR FAILED" : "SUCCESS";
+        _ups.Commands["beeper.enable"] = "Enable the UPS beeper";
+        await using var client = await NutClient.ConnectAsync(Options());
+        await client.AuthenticateAsync("admin", "pw");
+
+        Assert.True(await client.SetTrackingAsync(true));
+        var done = await client.RunCommandAsync("ups", "beeper.disable");
+        var failed = await client.RunCommandAsync("ups", "beeper.enable");
+        var set = await client.SetVariableAsync("ups", "battery.charge.low", "20");
+
+        Assert.NotNull(done);
+        Assert.Equal(TrackingStatus.Success, await client.GetTrackingStatusAsync(done));
+        Assert.Equal(TrackingStatus.Failed, await client.GetTrackingStatusAsync(failed!));
+        Assert.Equal(TrackingStatus.Success, await client.GetTrackingStatusAsync(set!));
+        Assert.Equal(TrackingStatus.Unknown, await client.GetTrackingStatusAsync("no-such-id"));
+    }
+
+    [Fact]
+    public async Task A_server_without_tracking_just_says_OK()
+    {
+        _server.SupportsTracking = false;
+        await using var client = await NutClient.ConnectAsync(Options());
+
+        Assert.False(await client.SetTrackingAsync(true));
+        Assert.Null(await client.RunCommandAsync("ups", "beeper.disable"));
+        Assert.True(client.IsConnected);
+    }
+
+    [Fact]
     public async Task Unresponsive_server_times_out_and_marks_connection_broken()
     {
         _server.Unresponsive = true;

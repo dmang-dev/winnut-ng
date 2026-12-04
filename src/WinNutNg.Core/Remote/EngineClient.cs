@@ -6,6 +6,7 @@ using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using WinNutNg.Core.Actions;
+using WinNutNg.Core.Control;
 using WinNutNg.Core.Engine;
 using WinNutNg.Core.History;
 using WinNutNg.Core.Monitoring;
@@ -23,6 +24,9 @@ public sealed partial class EngineClient : IUpsEngine
     public const string ServiceUnreachableMessage = "The WinNUT-ng service isn't running.";
 
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(30);
+
+    /// <summary>Commands wait for the UPS to report back, and listing a UPS's variables asks the server many questions.</summary>
+    private static readonly TimeSpan ControlTimeout = TimeSpan.FromSeconds(90);
 
     private readonly string _pipeName;
     private readonly bool _requireService;
@@ -135,6 +139,39 @@ public sealed partial class EngineClient : IUpsEngine
         var reply = await RequestAsync(ServiceProtocol.Ops.Descriptions, new DescriptionsRequest(profileId, [.. variables]), cancellationToken)
             .ConfigureAwait(false);
         return reply.Read<Dictionary<string, string>>() ?? [];
+    }
+
+    public async Task<IReadOnlyList<UpsCommandInfo>> ListCommandsAsync(Guid profileId, CancellationToken cancellationToken = default) =>
+        (await RequestAsync(ServiceProtocol.Ops.Commands, new ProfileRequest(profileId), ControlTimeout, cancellationToken).ConfigureAwait(false))
+        .Read<List<UpsCommandInfo>>() ?? [];
+
+    public async Task<IReadOnlyList<WritableVariable>> ListWritableAsync(Guid profileId, CancellationToken cancellationToken = default) =>
+        (await RequestAsync(ServiceProtocol.Ops.Writable, new ProfileRequest(profileId), ControlTimeout, cancellationToken).ConfigureAwait(false))
+        .Read<List<WritableVariable>>() ?? [];
+
+    public Task<ControlResult> RunCommandAsync(Guid profileId, string command, string? value, ControlLogin? login,
+        CancellationToken cancellationToken = default) =>
+        ControlAsync(ServiceProtocol.Ops.RunCommand, new ControlRequest(profileId, command, null, value, login), cancellationToken);
+
+    public Task<ControlResult> SetVariableAsync(Guid profileId, string variable, string value, ControlLogin? login,
+        CancellationToken cancellationToken = default) =>
+        ControlAsync(ServiceProtocol.Ops.SetVariable, new ControlRequest(profileId, null, variable, value, login), cancellationToken);
+
+    private async Task<ControlResult> ControlAsync(string op, ControlRequest request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return (await RequestAsync(op, request, ControlTimeout, cancellationToken).ConfigureAwait(false)).Read<ControlResult>()
+                ?? ControlResult.Failed(ControlProblem.Other, "The service sent no result.");
+        }
+        catch (ServiceRequestException ex) when (ex.Code == ServiceProtocol.Errors.Denied)
+        {
+            return ControlResult.Failed(ControlProblem.AdministratorNeeded, ex.Message);
+        }
+        catch (ServiceRequestException ex)
+        {
+            return ControlResult.Failed(ControlProblem.Other, ex.Message);
+        }
     }
 
     public async Task<IReadOnlyList<OutageRecord>> GetHistoryAsync(DateTimeOffset? since = null, DateTimeOffset? until = null,

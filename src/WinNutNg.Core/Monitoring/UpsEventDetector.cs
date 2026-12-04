@@ -32,6 +32,15 @@ public enum UpsEventKind
 
     /// <summary>Not a real event: an action's Test button.</summary>
     Test,
+
+    /// <summary>A scheduled battery test started.</summary>
+    BatteryTestStarted,
+
+    /// <summary>A scheduled battery test couldn't start; <see cref="Engine.UpsEvent.Detail"/> says why.</summary>
+    BatteryTestNotStarted,
+
+    /// <summary>A battery test ended, however it was started; <see cref="Engine.UpsEvent.Detail"/> has the UPS's result.</summary>
+    BatteryTestResult,
 }
 
 /// <summary>Turns consecutive snapshots into the power events worth telling the user about.</summary>
@@ -78,6 +87,30 @@ public static class UpsEventDetector
 
         return events;
     }
+
+    /// <summary>The UPS's <c>ups.test.result</c>, when a battery test has just ended; otherwise null.</summary>
+    public static string? DetectTestResult(UpsSnapshot? previous, UpsSnapshot current)
+    {
+        ArgumentNullException.ThrowIfNull(current);
+        if (previous is null or { IsStale: true } || current.IsStale
+            || !current.Variables.TryGetValue(TestResultVariable, out var result) || string.IsNullOrWhiteSpace(result)
+            || previous.Variables.GetValueOrDefault(TestResultVariable) == result)
+        {
+            return null;
+        }
+
+        // Not an ending: a test that started or was scheduled, or a UPS that forgot its last result.
+        return result.Contains("progress", StringComparison.OrdinalIgnoreCase)
+            || result.Contains("scheduled", StringComparison.OrdinalIgnoreCase)
+            || result.Contains("no test", StringComparison.OrdinalIgnoreCase)
+            ? null
+            : result.Trim();
+    }
+
+    /// <summary>Whether a test result reads as a pass, such as "Done and passed".</summary>
+    public static bool IsPass(string? result) => result?.Contains("pass", StringComparison.OrdinalIgnoreCase) == true;
+
+    private const string TestResultVariable = "ups.test.result";
 
     /// <summary>
     /// Conditions that ended between two readings: their flag was set and now isn't. Mains power returning is the

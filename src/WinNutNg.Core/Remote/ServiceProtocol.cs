@@ -74,6 +74,10 @@ public static class ServiceProtocol
         public const string SetSettings = "setSettings";
         public const string TestAction = "testAction";
         public const string ExportSecrets = "exportSecrets";
+        public const string Commands = "commands";
+        public const string Writable = "writable";
+        public const string RunCommand = "runCommand";
+        public const string SetVariable = "setVariable";
     }
 
     internal static class Errors
@@ -148,6 +152,9 @@ internal sealed record UpdatingDto(string Version);
 internal sealed record DescriptionsRequest(Guid Id, List<string> Names);
 
 internal sealed record HistoryRequest(DateTimeOffset? Since, DateTimeOffset? Until);
+
+/// <summary>An instant command, or with <see cref="Variable"/> a change. Without a login, the service uses its own (administrators only).</summary>
+internal sealed record ControlRequest(Guid Id, string? Command, string? Variable, string? Value, WinNutNg.Core.Control.ControlLogin? Login);
 
 internal sealed record CancellationDto(PendingShutdown Pending, ShutdownCancelReason Reason);
 

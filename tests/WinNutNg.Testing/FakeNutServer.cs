@@ -58,6 +58,17 @@ public sealed class FakeNutServer : IAsyncDisposable
 
     public Action<string>? Log { get; set; }
 
+    /// <summary>Whether <c>SET TRACKING</c> works, as on NUT 2.8.0 and later.</summary>
+    public bool SupportsTracking { get; set; } = true;
+
+    /// <summary>What <c>GET TRACKING</c> answers for each tracked SET or INSTCMD: <c>SUCCESS</c> unless set otherwise.</summary>
+    public Func<string, string> TrackingResult { get; set; } = _ => "SUCCESS";
+
+    /// <summary>Commands and the SET action the configured user lacks, as if upsd.users didn't grant them.</summary>
+    public ConcurrentDictionary<string, byte> Forbidden { get; } = new(StringComparer.Ordinal);
+
+    private readonly ConcurrentDictionary<string, string> _tracked = new(StringComparer.Ordinal);
+
     public FakeUps AddUps(string name, string description = "")
     {
         var ups = new FakeUps(name, description);
@@ -314,6 +325,53 @@ public sealed class FakeNutServer : IAsyncDisposable
                     ? [$"NUMLOGINS {a[2]} {Logins.GetValueOrDefault(a[2]).ToString(CultureInfo.InvariantCulture)}"]
                     : ["ERR UNKNOWN-UPS"];
 
+            case "GET" when a.Count == 4 && Cmd(1) == "TYPE":
+            {
+                if (Lookup(a[2], out var ups) is { } err)
+                {
+                    return [err];
+                }
+
+                if (!ups.Variables.ContainsKey(a[3]))
+                {
+                    return ["ERR VAR-NOT-SUPPORTED"];
+                }
+
+                var type = ups.Types.GetValueOrDefault(a[3]) ?? (ups.Writable.ContainsKey(a[3]) ? "RW NUMBER" : "NUMBER");
+                return [$"TYPE {ups.Name} {a[3]} {type}"];
+            }
+
+            case "LIST" when a.Count == 4 && Cmd(1) is "ENUM" or "RANGE":
+            {
+                if (Lookup(a[2], out var ups) is { } err)
+                {
+                    return [err];
+                }
+
+                var kind = Cmd(1);
+                IEnumerable<string> body = kind == "ENUM"
+                    ? ups.Enums.GetValueOrDefault(a[3], []).Select(v => $"ENUM {ups.Name} {a[3]} {Q(v)}")
+                    : ups.Ranges.GetValueOrDefault(a[3], []).Select(r => $"RANGE {ups.Name} {a[3]} {Q(r.Min)} {Q(r.Max)}");
+                return [$"BEGIN LIST {kind} {ups.Name} {a[3]}", .. body, $"END LIST {kind} {ups.Name} {a[3]}"];
+            }
+
+            case "SET" when a.Count == 3 && Cmd(1) == "TRACKING":
+                if (!SupportsTracking)
+                {
+                    return ["ERR INVALID-ARGUMENT"];
+                }
+
+                if (Authorize(s) is { } trackingDenied && trackingDenied != "ERR ACCESS-DENIED")
+                {
+                    return [trackingDenied];
+                }
+
+                s.Tracking = Cmd(2) == "ON";
+                return Cmd(2) is "ON" or "OFF" ? ["OK"] : ["ERR INVALID-ARGUMENT"];
+
+            case "GET" when a.Count == 3 && Cmd(1) == "TRACKING":
+                return _tracked.TryGetValue(a[2], out var tracked) ? [tracked] : ["ERR UNKNOWN"];
+
             case "SET" when a.Count == 5 && Cmd(1) == "VAR":
             {
                 if (!Devices.TryGetValue(a[2], out var ups))
@@ -326,13 +384,23 @@ public sealed class FakeNutServer : IAsyncDisposable
                     return [denied];
                 }
 
+                if (Forbidden.ContainsKey("SET"))
+                {
+                    return ["ERR ACCESS-DENIED"];
+                }
+
                 if (!ups.Writable.ContainsKey(a[3]))
                 {
                     return ["ERR READONLY"];
                 }
 
+                if (ups.Enums.TryGetValue(a[3], out var allowed) && !allowed.Contains(a[4]))
+                {
+                    return ["ERR INVALID-VALUE"];
+                }
+
                 ups.Variables[a[3]] = a[4];
-                return ["OK"];
+                return [Track(s, $"SET {a[3]}")];
             }
 
             case "INSTCMD" when a.Count is 3 or 4:
@@ -347,13 +415,18 @@ public sealed class FakeNutServer : IAsyncDisposable
                     return [denied];
                 }
 
+                if (Forbidden.ContainsKey(a[2]))
+                {
+                    return ["ERR ACCESS-DENIED"];
+                }
+
                 if (!ups.Commands.ContainsKey(a[2]))
                 {
                     return ["ERR CMD-NOT-SUPPORTED"];
                 }
 
                 ups.ExecutedCommands.Enqueue(a.Count == 4 ? $"{a[2]} {a[3]}" : a[2]);
-                return ["OK"];
+                return [Track(s, a[2])];
             }
 
             default:
@@ -374,6 +447,18 @@ public sealed class FakeNutServer : IAsyncDisposable
         }
 
         return ups.DataStale ? "ERR DATA-STALE" : null;
+    }
+
+    private string Track(Session s, string what)
+    {
+        if (!s.Tracking)
+        {
+            return "OK";
+        }
+
+        var id = Guid.NewGuid().ToString();
+        _tracked[id] = TrackingResult(what);
+        return $"OK TRACKING {id}";
     }
 
     private string? Authorize(Session s)
@@ -471,5 +556,7 @@ public sealed class FakeNutServer : IAsyncDisposable
         public string? LoggedInUps { get; set; }
 
         public bool Tls { get; set; }
+
+        public bool Tracking { get; set; }
     }
 }

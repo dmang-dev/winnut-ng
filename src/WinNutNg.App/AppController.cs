@@ -245,6 +245,10 @@ public sealed partial class AppController : IAsyncDisposable
             UpsEventKind.ForcedShutdown => (Loc.Format("Event_ForcedShutdown", vm.ChargeText, vm.RuntimeText), Severity.Critical),
             UpsEventKind.ConnectionLost => (Loc.Format("Event_ConnectionLost", e.Detail), Severity.Caution),
             UpsEventKind.ConnectionRestored => (Loc.Get("Event_Reconnected"), Severity.Success),
+            UpsEventKind.BatteryTestStarted => (Loc.Get("Event_BatteryTestStarted"), Severity.Neutral),
+            UpsEventKind.BatteryTestNotStarted => (Loc.Format("Event_BatteryTestNotStarted", e.Detail), Severity.Caution),
+            UpsEventKind.BatteryTestResult => (Loc.Format("Event_BatteryTestResult", e.Detail),
+                UpsEventDetector.IsPass(e.Detail) ? Severity.Success : Severity.Caution),
 
             // The countdown has its own window and Activity lines.
             _ => null,
@@ -818,6 +822,12 @@ public sealed partial class AppController : IAsyncDisposable
     public void OpenVariables(UpsViewModel ups)
     {
         var window = new VariablesWindow(new VariablesViewModel(ups, _engine)) { Owner = _mainWindow };
+        window.Show();
+    }
+
+    public void OpenCommands(UpsViewModel ups)
+    {
+        var window = new CommandsWindow(new CommandsViewModel(ups, _engine)) { Owner = _mainWindow };
         window.Show();
     }
 

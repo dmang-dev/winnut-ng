@@ -96,6 +96,15 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void OpenCommands()
+    {
+        if (Selected is not null)
+        {
+            _controller.OpenCommands(Selected);
+        }
+    }
+
+    [RelayCommand]
     private void OpenHistory() => _controller.OpenHistory();
 
     [RelayCommand]

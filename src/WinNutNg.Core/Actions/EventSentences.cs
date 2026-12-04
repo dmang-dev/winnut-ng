@@ -29,6 +29,9 @@ public static class EventSentences
             UpsEventKind.ShutdownCancelled => "The shutdown was cancelled.",
             UpsEventKind.BeforeShutdown => "The countdown has ended; this computer is shutting down.",
             UpsEventKind.Test => "This is a test from WinNUT-ng.",
+            UpsEventKind.BatteryTestStarted => "The scheduled battery test started.",
+            UpsEventKind.BatteryTestNotStarted => $"The scheduled battery test couldn't start: {e.Detail}",
+            UpsEventKind.BatteryTestResult => $"Battery test finished: {e.Detail}",
             _ => e.Kind.ToString(),
         };
     }

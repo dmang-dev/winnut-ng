@@ -1,4 +1,5 @@
 using WinNutNg.Core.Actions;
+using WinNutNg.Core.Control;
 using WinNutNg.Core.History;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
@@ -110,6 +111,23 @@ public interface IUpsEngine : IAsyncDisposable
     Task ExecuteNowAsync();
 
     Task<IReadOnlyDictionary<string, string>> GetDescriptionsAsync(Guid profileId, IReadOnlyCollection<string> variables,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>The UPS's instant commands, common ones first. Throws if the server can't be reached.</summary>
+    Task<IReadOnlyList<UpsCommandInfo>> ListCommandsAsync(Guid profileId, CancellationToken cancellationToken = default);
+
+    /// <summary>The variables the UPS lets clients change. Throws if the server can't be reached.</summary>
+    Task<IReadOnlyList<WritableVariable>> ListWritableAsync(Guid profileId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Runs an instant command with <paramref name="login"/>, or the login stored with the UPS. In service mode only an
+    /// administrator may use the stored login.
+    /// </summary>
+    Task<ControlResult> RunCommandAsync(Guid profileId, string command, string? value, ControlLogin? login,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Changes a writable variable, like <see cref="RunCommandAsync"/>.</summary>
+    Task<ControlResult> SetVariableAsync(Guid profileId, string variable, string value, ControlLogin? login,
         CancellationToken cancellationToken = default);
 
     /// <summary>Outages that started in the range (finished ones oldest first, then any still going).</summary>

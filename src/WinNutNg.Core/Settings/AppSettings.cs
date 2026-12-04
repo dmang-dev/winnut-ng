@@ -52,6 +52,8 @@ public sealed class AppSettings
         {
             ups.Port = ups.Port is > 0 and <= 65535 ? ups.Port : NutClientOptions.DefaultPort;
             ups.PollIntervalSeconds = Math.Clamp(ups.PollIntervalSeconds, 0.5, 300);
+            ups.BatteryTestDays = Math.Clamp(ups.BatteryTestDays, 0, 365);
+            ups.BatteryTestHour = Math.Clamp(ups.BatteryTestHour, 0, 23);
             ups.Host = (ups.Host ?? string.Empty).Trim();
             ups.UpsName = (ups.UpsName ?? string.Empty).Trim();
             ups.Limits?.Normalize();
@@ -123,6 +125,12 @@ public sealed class UpsProfile
 
     /// <summary>Rated power and battery voltages the user entered, for a UPS that reports them wrongly or not at all.</summary>
     public PowerOverrides? Power { get; set; }
+
+    /// <summary>Days between scheduled battery tests, or 0 for none.</summary>
+    public int BatteryTestDays { get; set; }
+
+    /// <summary>The hour of the day, in local time, when a scheduled battery test may start.</summary>
+    public int BatteryTestHour { get; set; } = 10;
 
     [JsonIgnore]
     public string Title => string.IsNullOrWhiteSpace(DisplayName) ? $"{UpsName}@{Host}" : DisplayName;
