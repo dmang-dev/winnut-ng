@@ -694,9 +694,9 @@ From a scan of about 2,000 issue, discussion and comment texts in both upstream 
 | Role | First choice | Fallback |
 
 **How Weblate would plug in**
-- One component: file mask `src/WinNutNg.App/Resources/Source/strings.*.json`, base file `strings.en.json`, format "JSON file".
+- One component: file mask `src/WinNutNg.App/Translations/strings.*.json`, base file `strings.en.json`, format "JSON file".
 - Weblate pulls on a GitHub webhook and pushes via a push URL or pull requests ([continuous localization](https://docs.weblate.org/en/latest/admin/continuous.html)).
-- CI on Weblate's PRs runs `tools/make_resx.py`, which already catches missing keys and placeholder mismatches.
+- CI on Weblate's PRs runs `TranslationTests`, which catches missing keys and placeholder mismatches.
 - Simple JSON can't carry in-file comments ([Weblate JSON docs](https://docs.weblate.org/en/latest/formats/json.html)).
 - `Loc.AvailableLanguages` still needs updating by hand, or generating from the files.
 - Upstream must leave the deprecated Multilingual App Toolkit anyway (#226, #58), and Coco.Nut has the same 7 languages, so a shared Weblate project could serve WinNUT, Coco.Nut and WinNUT-ng.
@@ -730,7 +730,7 @@ Also noted, not tracked as a problem: malformed list lines are dropped silently.
 - **Reddit:** not reachable (blocked for the search tool). User-voice evidence comes from GitHub and the Netgate, Unraid and Synoforum forums.
 - **Not found:** "Kirill's .NET nutclient", any PowerShell NUT client, and a 2025 field report of upsmon or `nut.exe` failing a Windows shutdown.
 - **Windows display-language share:** no usable data; Steam is a proxy.
-- **Weblate Libre terms:** not confirmed (403 from hosted.weblate.org).
+- **Weblate Libre terms:** confirmed from https://hosted.weblate.org/hosting/ (2026-12-03): OSI/FSF licence, public source, translations in the same repository, Weblate named in the README, and "established" projects, with a reasonable number of contributions and at least three months of active development. A 14-day trial; projects not approved by then are removed. WinNUT-ng qualifies about March 2027.
 - **LOGIN refusal for anonymous users:** expected from the protocol, not tested on a real upsd.
 - **Open issue count:** 44 (full issue read) vs 46 (client survey).
 - **NUT 2.8.5 date:** 2026-04-07 on networkupstools.org, 3 April on the GitHub release page. The GitHub release page's dates for 2.8.3 and 2.8.4 didn't match the site's news and are not used here.

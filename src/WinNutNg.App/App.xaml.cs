@@ -163,8 +163,15 @@ public partial class App : Application
         // WPF picks fonts (the right glyphs for Japanese, Korean and Chinese) and formats numbers in bindings by
         // Language, which is en-US unless set. Text elements such as Run inherit it from the element they are in. Once
         // only: the language changes with a restart.
-        var language = XmlLanguage.GetLanguage(DisplayCulture(CultureInfo.CurrentUICulture, CultureInfo.CurrentCulture).IetfLanguageTag);
-        FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(language));
+        // Not for Arabic: with an Arabic Language, WPF lays out digits in Latin text as Arabic numbers, so that
+        // "ups@192.168.1.10:3493" shows as "192.168.1.10:3493@ups" and "SHA-256" as "256-SHA", whatever direction marks
+        // the text has. Arabic letters render and join the same without it.
+        var display = DisplayCulture(CultureInfo.CurrentUICulture, CultureInfo.CurrentCulture);
+        if (display.TwoLetterISOLanguageName != "ar")
+        {
+            var language = XmlLanguage.GetLanguage(display.IetfLanguageTag);
+            FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(language));
+        }
     }
 
     /// <summary>

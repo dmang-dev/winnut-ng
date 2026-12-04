@@ -256,17 +256,19 @@ $env:WINNUTNG_HOME = "$env:TEMP\winnut-ng-test"; dotnet run --project src/WinNut
 
 ## Translations
 
-The source of truth for UI text is `src/WinNutNg.App/Resources/Source/strings.<culture>.json`, where `strings.en.json` is English. To add or fix a string:
+UI text is in `src/WinNutNg.App/Translations/strings.<culture>.json`, where `strings.en.json` is English. The app embeds these files and reads them as they are; there is nothing to generate. To add or fix a string:
 
-1. Edit the JSON files. Every language needs the same keys and the same `{0}` placeholders. Write whole sentences: a string never has another translated string inserted into it, and counts are written as "Outages: {0}" so that they need no plural.
-2. If a string has placeholders or could be read more than one way, say what it means in `strings.context.json`. Translators see these comments.
-3. Run `python tools/make_resx.py`. It checks the files, regenerates the `.resx` resources and the list of languages, and stops if something is missing. CI fails if they're out of date.
+1. Edit the JSON files. Every language needs the same keys and the same `{0}` placeholders. A string a translation lacks or leaves empty is shown in English. Write whole sentences: a string never has another translated string inserted into it, and counts are written as "Outages: {0}" so that they need no plural.
+2. If a string has placeholders or could be read more than one way, say what it means in `context.json`. Translators see these comments.
+3. Run the tests (`dotnet test`). `TranslationTests` checks every file against English: no unknown keys, the same placeholders, a `Language_Name`, a real culture name. CI runs them too.
 
 To add a language, copy `strings.en.json` to `strings.<culture>.json`, translate it, including `Language_Name` (the language's own name, as the language picker shows it), and add the culture to `SatelliteResourceLanguages` in `src/WinNutNg.App/WinNutNg.App.csproj`. Use the neutral culture (`es`, not `es-ES`; `zh-Hans` and `zh-Hant` for Chinese), so that Windows set to any country's variant finds it. Only Brazilian Portuguese (`pt-BR`) names a country, since it differs from Portugal's.
 
-New translations start as machine drafts, and the language picker marks them "machine translation, not reviewed yet". Once a native speaker has gone through one, add its culture to `reviewed` in `Resources/Source/languages.json`.
+New translations start as machine drafts, and the language picker marks them "machine translation, not reviewed yet". Once a native speaker has gone through one, add its culture to `reviewed` in `Translations/languages.json`.
 
-To check that longer text fits, run `python tools/make_resx.py --pseudo` and set `"language": "qps-ploc"` in a test `settings.json` (see [Trying it without a UPS](#trying-it-without-a-ups)). A Debug build then shows every string accented, 40 % longer and in brackets, so text that is cut off or not translated stands out.
+The files are in Weblate's "JSON file" format, ready for a Weblate component (file mask `src/WinNutNg.App/Translations/strings.*.json`, base file `strings.en.json`); `tools/weblate_context.py` uploads the comments from `context.json`. Until a Weblate project exists, send translations as pull requests.
+
+To check that longer text fits, set `"language": "qps-ploc"` in a test `settings.json` (see [Trying it without a UPS](#trying-it-without-a-ups)) and run a Debug build. It shows every string accented, 40 % longer and in brackets, so text that is cut off or not translated stands out.
 
 ## License
 

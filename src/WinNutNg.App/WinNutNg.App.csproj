@@ -34,8 +34,8 @@
     <Resource Include="Assets\WinNutNg.ico" />
   </ItemGroup>
 
-  <!-- The pseudo-translation (tools/make_resx.py with the pseudo option) is for checking layouts in Debug builds only. -->
-  <ItemGroup Condition="'$(Configuration)' != 'Debug'">
-    <EmbeddedResource Remove="Resources\Strings.qps-ploc.resx" />
+  <!-- UI text, read by Localization/Loc.cs, in the app itself (WithCulture: not in satellite assemblies, which the file names would suggest). The comments for translators (context.json) aren't shipped. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Translations\strings.*.json;Translations\languages.json" LogicalName="WinNutNg.App.Translations.%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>
 </Project>

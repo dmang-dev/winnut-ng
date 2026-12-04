@@ -6,5 +6,3 @@ artifacts/
 TestResults/
 # Reference checkout of the original VB.NET client
 upstream/
-# Pseudo-translation for checking layouts: tools/make_resx.py --pseudo
-src/WinNutNg.App/Resources/Strings.qps-ploc.resx

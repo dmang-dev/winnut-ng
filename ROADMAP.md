@@ -111,15 +111,16 @@ WinNUT-ng ships 7 languages, as do upstream and Coco.Nut. The most among the oth
 - Done: **neutral culture names:** rename `de-DE` to `de`, `fr-FR` to `fr`, and so on (`zh-Hans` and `zh-Hant` for Chinese), so Windows set to de-AT, fr-CA or zh-HK no longer falls back to English. Map the old names in existing settings.
 - Done: **WPF `Language` follows the UI culture**, so Japanese, Korean and Chinese get the right glyphs.
 - Done: **whole sentences only:** one string per action instead of inserting a translated action name (`Event_Executing`, `Event_TestModeExecuted`), and count strings without plurals (`Variables_Count`). Polish, Czech and Arabic have up to six plural forms.
-- Done: **pseudo-localization** (+40 % length, accented characters; `tools/make_resx.py --pseudo`) and fixes for what it found: gauge names ran into the scale values, and two History headers were cut off. The Settings list (240 px), the dashboard's left column (300 px), the Variables columns and the countdown window (520 px) held. Hungarian and German run longest, so check them again once they exist.
-- Done: **translator context:** a comment for each string that has placeholders or could be read two ways, in `strings.context.json`.
-- **Hosted Weblate** (Libre plan), with `strings.en.json` as the source. Done: `Loc.AvailableLanguages` is generated from the files.
+- Done: **pseudo-localization** (+40 % length, accented characters; `"language": "qps-ploc"` in a Debug build) and fixes for what it found: gauge names ran into the scale values, and two History headers were cut off. The Settings list (240 px), the dashboard's left column (300 px), the Variables columns and the countdown window (520 px) held. Hungarian and German run longest, so check them again once they exist.
+- Done: **translator context:** a comment for each string that has placeholders or could be read two ways, in `Translations/context.json`.
+- Done: **the JSON files are what the app reads** (embedded, no generated `.resx`), so a change on Weblate needs no build step; `TranslationTests` checks keys and placeholders. `Loc.AvailableLanguages` comes from the files.
+- **Hosted Weblate** (Libre plan), with `strings.en.json` as the source. The repository is ready (`tools/weblate_context.py` uploads the comments). The Libre plan asks for three months of active development, so the project waits until about March 2027; translations come as pull requests until then.
 
 **Right-to-left layout**, for Arabic and Hebrew:
 
 - Done: `FlowDirection` for every window, context menu and tooltip from the language (`Loc.ApplyDirection`); message boxes with `RtlReading` (`Dialog.Show`).
 - Done: the gauges stay left-to-right (the tray icon is drawn with GDI and isn't mirrored; there are no charts). So do the UPS's details on the dashboard, the Variables columns, the History dates and UPS names, and the times in recent events (`LeftToRightCell`).
-- Done: host names, addresses, UPS names and certificate hashes stay left-to-right inside sentences (`Loc.Format` wraps left-to-right values in an embedding; `make_resx.py` does the same for terms such as SHA-256 in the Arabic and Hebrew text), and in the fields where they are typed.
+- Done: host names, addresses, UPS names and certificate hashes stay left-to-right inside sentences (`Loc.Format` puts left-to-right marks around values; WPF ignores embeddings and isolates), and in the fields where they are typed. WPF's `Language` isn't set for Arabic: with it, WPF lays out "SHA-256" as "256-SHA" and moves the digits of an address, whatever marks the text has.
 - Done: Western digits, as Windows uses by default for Arabic.
 
 **Languages:**

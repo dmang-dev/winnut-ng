@@ -69,7 +69,15 @@
                 <DataGridTextColumn Header="{loc:Tr History_Ups}" Binding="{Binding Ups}" ElementStyle="{StaticResource LeftToRightCell}" Width="150" />
                 <DataGridTextColumn Header="{loc:Tr History_LowestCharge}" Binding="{Binding LowestChargeText}" SortMemberPath="Record.LowestCharge" Width="Auto" MinWidth="110" />
                 <DataGridTextColumn Header="{loc:Tr History_LowestRuntime}" Binding="{Binding LowestRuntimeText}" SortMemberPath="Record.LowestRuntimeSeconds" Width="Auto" MinWidth="120" />
-                <DataGridTextColumn Header="{loc:Tr History_Outcome}" Binding="{Binding OutcomeText}" Width="*" />
+                <DataGridTextColumn Header="{loc:Tr History_Outcome}" Binding="{Binding OutcomeText}" Width="*">
+                    <!-- A long outcome ends in an ellipsis; the tooltip has all of it. -->
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock" BasedOn="{x:Static DataGridTextColumn.DefaultElementStyle}">
+                            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                            <Setter Property="ToolTip" Value="{Binding OutcomeText}" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>
 

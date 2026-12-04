@@ -14,6 +14,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 - In dark mode, the rows of the outage history were white with white text, so they couldn't be read.
 - On the dashboard, a gauge's name could run into the values at the ends of its scale in languages with longer words. The name now has a line of its own.
 - In the outage history, the headers of the lowest charge and runtime columns were cut off in languages with longer words. The columns now widen to fit.
+- In **Settings**, the labels of check boxes were cut off when the window was narrow. They now wrap.
+- On the dashboard, long labels in the UPS's details (such as manufacturer and firmware) left little room for the values. The labels now wrap.
+- In the outage history, a long outcome was cut off. It now ends in "…", and the whole text shows when you point at it.
 
 ### Changed
 - The test mode and "shutting down now" messages in the list of recent events are now whole sentences in every language, instead of a sentence with the action's name put in. The variable count reads "Variables: 26".

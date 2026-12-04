@@ -11,10 +11,8 @@ namespace WinNutNg.App.Localization;
 /// </summary>
 public static partial class Loc
 {
-    // Left-to-right embedding and pop directional formatting. WPF's text layout honours them; the newer isolates
-    // (U+2066-U+2069) it may not.
-    private const char LeftToRightEmbedding = '\u202A';
-    private const char PopDirectionalFormatting = '\u202C';
+    // WPF's text layout ignores embeddings and isolates (U+202A-U+202E, U+2066-U+2069), but honours this mark.
+    private const char LeftToRightMark = '\u200E';
 
     private static bool _directionApplied;
 
@@ -58,8 +56,9 @@ public static partial class Loc
 
     /// <summary>
     /// A value put into a right-to-left sentence: kept left-to-right when it is written left to right, so that
-    /// "ups@192.168.1.10" or "2.8.2" isn't reordered around its punctuation. Values in Arabic or Hebrew, and every value
-    /// in a left-to-right language, are left as they are.
+    /// "ups@192.168.1.10" or ".NET 10.0.1" isn't reordered around its punctuation. A left-to-right mark on each side
+    /// makes the punctuation at its ends belong to it. Values in Arabic or Hebrew, and every value in a left-to-right
+    /// language, are left as they are.
     /// </summary>
     internal static object? Isolate(object? value)
     {
@@ -70,7 +69,7 @@ public static partial class Loc
         }
 
         var text = value.ToString() ?? string.Empty;
-        return text.Length == 0 || HasRightToLeftLetter(text) ? text : $"{LeftToRightEmbedding}{text}{PopDirectionalFormatting}";
+        return text.Length == 0 || HasRightToLeftLetter(text) ? text : $"{LeftToRightMark}{text}{LeftToRightMark}";
     }
 
     private static bool HasRightToLeftLetter(string text)

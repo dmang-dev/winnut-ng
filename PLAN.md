@@ -264,7 +264,7 @@ Each language is about 1,000 words (229 strings), roughly half a day to a day fo
 
 Use **Hosted Weblate (Libre plan)**, which is free for public, libre-licensed projects.
 - It reads the existing `strings.*.json` files directly, with `strings.en.json` as the source.
-- It sends changes back as pull requests, which CI checks with `tools/make_resx.py` (that already catches missing keys and placeholder mismatches).
+- It sends changes back as pull requests, which CI checks with `TranslationTests` (missing keys and placeholder mismatches).
 - Crowdin's open-source plan is the fallback. Its terms are stricter, and translations are added to Crowdin's shared memory.
 - New languages still need adding to `Loc.AvailableLanguages` by hand, or that list could be generated from the files.
 - Upstream also has to leave the deprecated Multilingual App Toolkit (#226). A shared Weblate project could serve WinNUT, Coco.Nut and WinNUT-ng.
