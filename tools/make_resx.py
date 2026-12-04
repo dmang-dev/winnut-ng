@@ -8,7 +8,8 @@ strings.en.json is the source of truth. Each strings.<culture>.json must have th
 translators, by key; they go into the English Strings.resx too.
 
 The languages the app offers come from the files: Languages.g.cs lists each culture with its Language_Name. Each must
-also be in SatelliteResourceLanguages in WinNutNg.App.csproj, or .NET's own messages stay in English.
+also be in SatelliteResourceLanguages in WinNutNg.App.csproj, or .NET's own messages stay in English. languages.json
+lists the translations a native speaker has reviewed; the language picker marks the others as machine translations.
 
 The pseudo-translation is English with accented letters, 40 % longer and in brackets, so text that is cut off, or
 not translated at all, shows. Debug builds include it; choose it with "language": "qps-ploc" in settings.json. It is
@@ -34,6 +35,10 @@ HEADER = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 PLACEHOLDER = re.compile(r"\{\d+(?::[^}]*)?\}")
+# Right-to-left languages, and the left-to-right terms in their text that WPF would reorder: "SHA-256" shows as
+# "256-SHA". The resources keep them left to right with an embedding (U+202A ... U+202C); the JSON stays plain.
+RIGHT_TO_LEFT = {"ar", "he"}
+LEFT_TO_RIGHT_TERM = re.compile(r"[A-Za-z]+-\d+")
 PSEUDO = "qps-ploc"
 ACCENTED = str.maketrans(
     "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
@@ -68,6 +73,10 @@ def check_project(cultures: list[str]) -> list[str]:
     return [f"{c}: add it to SatelliteResourceLanguages in {PROJECT.name}" for c in cultures if c not in listed]
 
 
+def keep_left_to_right(text: str) -> str:
+    return LEFT_TO_RIGHT_TERM.sub(lambda m: chr(0x202A) + m.group(0) + chr(0x202C), text)
+
+
 def write(strings: dict[str, str], out: pathlib.Path, comments: dict[str, str] | None = None) -> None:
     with out.open("w", encoding="utf-8", newline="\r\n") as f:
         f.write(HEADER)
@@ -81,7 +90,7 @@ def cs_string(text: str) -> str:
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def write_languages(names: dict[str, str], out: pathlib.Path) -> None:
+def write_languages(names: dict[str, str], reviewed: set[str], out: pathlib.Path) -> None:
     """English first, then the others by culture name."""
     cultures = ["en"] + sorted(c for c in names if c != "en")
     lines = [
@@ -94,12 +103,13 @@ def write_languages(names: dict[str, str], out: pathlib.Path) -> None:
         "public static partial class Loc",
         "{",
         "    /// <summary>",
-        "    /// Languages with a translation, as neutral culture name and the language's own name. Neutral names let Windows",
-        "    /// set to any country's variant (de-AT, fr-CA, zh-HK) find the translation.",
+        "    /// Languages with a translation, as neutral culture name, the language's own name, and whether a native speaker",
+        "    /// has reviewed it (Resources/Source/languages.json). Neutral names let Windows set to any country's variant",
+        "    /// (de-AT, fr-CA, zh-HK) find the translation.",
         "    /// </summary>",
-        "    public static IReadOnlyList<(string Culture, string Name)> AvailableLanguages { get; } =",
+        "    public static IReadOnlyList<(string Culture, string Name, bool Reviewed)> AvailableLanguages { get; } =",
         "    [",
-        *[f"        ({cs_string(c)}, {cs_string(names[c])})," for c in cultures],
+        *[f"        ({cs_string(c)}, {cs_string(names[c])}, {'true' if c == 'en' or c in reviewed else 'false'})," for c in cultures],
         "    ];",
         "}",
         "",
@@ -121,6 +131,8 @@ def main() -> int:
         if culture in ("en", CONTEXT):
             continue
         tables[culture] = load(path)
+        if culture in RIGHT_TO_LEFT:
+            tables[culture] = {key: keep_left_to_right(value) for key, value in tables[culture].items()}
         problems += check(culture, english, tables[culture])
 
     comments = load(SOURCE / f"strings.{CONTEXT}.json")
@@ -128,6 +140,8 @@ def main() -> int:
     names = {(culture or "en"): strings.get("Language_Name", "") for culture, strings in tables.items()}
     problems += [f"{c}: missing Language_Name" for c, name in names.items() if not name]
     problems += check_project(list(names))
+    reviewed = set(load(SOURCE / "languages.json")["reviewed"])
+    problems += [f"languages.json: no strings.{c}.json for reviewed {c}" for c in sorted(reviewed - names.keys())]
 
     if problems:
         print("\n".join(problems), file=sys.stderr)
@@ -139,7 +153,7 @@ def main() -> int:
         print(f"{len(strings)} strings -> {out.relative_to(ROOT.parent.parent.parent)}")
 
     out = ROOT / "Languages.g.cs"
-    write_languages(names, out)
+    write_languages(names, reviewed, out)
     print(f"{len(names)} languages -> {out.relative_to(ROOT.parent.parent.parent)}")
     return 0
 

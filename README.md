@@ -30,7 +30,7 @@ What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes 
 | NUT `LOGIN` | – | Optional, so the NUT primary waits for this computer before it cuts power |
 | Variables | List | Searchable list with descriptions from the server. Copy or export as CSV/TSV. |
 | Logs | Single file | One file per day, deleted after a set number of days |
-| Languages | en, de, fr, ru, uk, zh-CN, zh-TW | Same set |
+| Languages | en, de, fr, ru, uk, zh-CN, zh-TW | 25: English, Arabic, Chinese (Simplified and Traditional), Czech, Danish, Dutch, French, German, Hebrew, Hungarian, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil), Russian, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese. Arabic and Hebrew read right to left. Languages a native speaker hasn't reviewed yet are marked as machine translations. |
 
 ## Requirements
 
@@ -263,6 +263,8 @@ The source of truth for UI text is `src/WinNutNg.App/Resources/Source/strings.<c
 3. Run `python tools/make_resx.py`. It checks the files, regenerates the `.resx` resources and the list of languages, and stops if something is missing. CI fails if they're out of date.
 
 To add a language, copy `strings.en.json` to `strings.<culture>.json`, translate it, including `Language_Name` (the language's own name, as the language picker shows it), and add the culture to `SatelliteResourceLanguages` in `src/WinNutNg.App/WinNutNg.App.csproj`. Use the neutral culture (`es`, not `es-ES`; `zh-Hans` and `zh-Hant` for Chinese), so that Windows set to any country's variant finds it. Only Brazilian Portuguese (`pt-BR`) names a country, since it differs from Portugal's.
+
+New translations start as machine drafts, and the language picker marks them "machine translation, not reviewed yet". Once a native speaker has gone through one, add its culture to `reviewed` in `Resources/Source/languages.json`.
 
 To check that longer text fits, run `python tools/make_resx.py --pseudo` and set `"language": "qps-ploc"` in a test `settings.json` (see [Trying it without a UPS](#trying-it-without-a-ups)). A Debug build then shows every string accented, 40 % longer and in brackets, so text that is cut off or not translated stands out.
 

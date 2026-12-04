@@ -28,9 +28,9 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <TextBlock Text="{loc:Tr Passphrase_Label}" Style="{StaticResource FieldLabel}" />
-            <PasswordBox x:Name="PassphraseInput" Grid.Column="1" PasswordChanged="OnPassphraseChanged" />
+            <PasswordBox FlowDirection="LeftToRight" x:Name="PassphraseInput" Grid.Column="1" PasswordChanged="OnPassphraseChanged" />
             <TextBlock x:Name="RepeatLabel" Grid.Row="2" Text="{loc:Tr Passphrase_Repeat}" Style="{StaticResource FieldLabel}" />
-            <PasswordBox x:Name="RepeatInput" Grid.Row="2" Grid.Column="1" PasswordChanged="OnPassphraseChanged" />
+            <PasswordBox FlowDirection="LeftToRight" x:Name="RepeatInput" Grid.Row="2" Grid.Column="1" PasswordChanged="OnPassphraseChanged" />
         </Grid>
         <TextBlock x:Name="HelpText" Style="{StaticResource Help}" />
         <TextBlock x:Name="ErrorText" Foreground="{StaticResource CriticalBrush}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed" />

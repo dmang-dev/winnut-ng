@@ -1,7 +1,9 @@
 {
   "Language_Name": "The name of this language in this language, as the language picker in Settings shows it: Deutsch, Français, 日本語. Not a translation of the word \"English\".",
+  "Language_Draft": "In the language picker in Settings, after a language that only has a machine translation so far. {0}: that language's own name, such as Deutsch.",
   "About_Version": "{0}: WinNUT-ng's version, such as 3.1.0. {1}: the .NET version, such as 10.0.1.",
   "Crash_Message": "{0}: the error message, in English. {1}: the path of the log folder.",
+  "Device_PowerSource": "Dashboard label for how the watts figure was obtained. The value next to it is, for example, \"Measured (ups.realpower)\" or \"Estimated from rated VA × load\".",
   "Discover_Found": "{0}: the UPS names the server has, one per line.",
   "Duration_HoursMinutes": "A duration. {0}: hours. {1}: minutes, always two digits. Keep it short: it appears in narrow places. Use your language's usual abbreviations.",
   "Duration_MinutesSeconds": "A duration. {0}: minutes. {1}: seconds, always two digits. Keep it short. Use your language's usual abbreviations.",
@@ -24,6 +26,7 @@
   "Runtime_Remaining": "{0}: a duration such as \"32 min 21 s\". Shown under the battery charge, and inside Event_OnBattery and Event_LowBattery.",
   "Runtime_RemainingEstimated": "{0}: a duration such as \"32 min 21 s\", which WinNUT-ng estimated because the UPS doesn't report it.",
   "Shutdown_Extend": "A button in the countdown window. {0}: how much time it adds, a duration such as \"1 min 00 s\". Postpones the shutdown once.",
+  "Status_Online": "The UPS status: running on mains power (NUT status OL), not on battery. Not about a network connection.",
   "Test_CertificateSeen": "{0}: the certificate's SHA-256 fingerprint, 64 hexadecimal digits.",
   "Test_Connected": "{0}: the NUT server's version, such as \"upsd 2.8.2\".",
   "Test_LoginOk": "{0}: the user name.",

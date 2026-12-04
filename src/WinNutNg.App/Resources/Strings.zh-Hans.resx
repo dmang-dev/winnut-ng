@@ -756,6 +756,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Import_WithoutSecrets" xml:space="preserve">
     <value>跳过密码</value>
   </data>
+  <data name="Language_Draft" xml:space="preserve">
+    <value>{0}（机器翻译，尚未审校）</value>
+  </data>
   <data name="Language_Name" xml:space="preserve">
     <value>简体中文</value>
   </data>

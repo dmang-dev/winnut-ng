@@ -1,0 +1,1313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About_Credits" xml:space="preserve">
+    <value>Gawindx'in WinNUT'u ve NUTDotNet katkıda bulunanlarının WinNUT-Client'ı temel alınarak geliştirilmiştir. GNU GPL v3 veya sonraki sürümleri kapsamında özgür yazılımdır.</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Bir Network UPS Tools (NUT) sunucusundaki UPS'leri izler ve akü bitmeden önce bu bilgisayarı güvenli bir şekilde kapatır.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>WinNUT-ng hakkında</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Sürüm {0} · .NET {1}</value>
+  </data>
+  <data name="ActionEvent_BeforeShutdown" xml:space="preserve">
+    <value>Kapatmadan hemen önce</value>
+  </data>
+  <data name="ActionEvent_ConnectionLost" xml:space="preserve">
+    <value>Bağlantı kesildi</value>
+  </data>
+  <data name="ActionEvent_ConnectionRestored" xml:space="preserve">
+    <value>Bağlantı yeniden kuruldu</value>
+  </data>
+  <data name="ActionEvent_ForcedShutdown" xml:space="preserve">
+    <value>Zorunlu kapatma (FSD)</value>
+  </data>
+  <data name="ActionEvent_LowBattery" xml:space="preserve">
+    <value>Akü zayıf</value>
+  </data>
+  <data name="ActionEvent_OnBattery" xml:space="preserve">
+    <value>Elektrik kesintisi (aküde)</value>
+  </data>
+  <data name="ActionEvent_OnLine" xml:space="preserve">
+    <value>Elektrik geri geldi</value>
+  </data>
+  <data name="ActionEvent_Overload" xml:space="preserve">
+    <value>Aşırı yük</value>
+  </data>
+  <data name="ActionEvent_ReplaceBattery" xml:space="preserve">
+    <value>Akü değiştirilmeli</value>
+  </data>
+  <data name="ActionEvent_ShutdownCancelled" xml:space="preserve">
+    <value>Kapatma iptal edildi</value>
+  </data>
+  <data name="ActionEvent_ShutdownStarting" xml:space="preserve">
+    <value>Kapatma geri sayımı başladı</value>
+  </data>
+  <data name="ActionType_Email" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="ActionType_Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="ActionType_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Action_About" xml:space="preserve">
+    <value>Hakkında</value>
+  </data>
+  <data name="Action_AddUps" xml:space="preserve">
+    <value>UPS ekle</value>
+  </data>
+  <data name="Action_Browse" xml:space="preserve">
+    <value>Gözat…</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Action_CheckUpdates" xml:space="preserve">
+    <value>Güncellemeleri denetle</value>
+  </data>
+  <data name="Action_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Action_Connect" xml:space="preserve">
+    <value>Bağlan</value>
+  </data>
+  <data name="Action_Continue" xml:space="preserve">
+    <value>Devam</value>
+  </data>
+  <data name="Action_Copy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="Action_Disconnect" xml:space="preserve">
+    <value>Bağlantıyı kes</value>
+  </data>
+  <data name="Action_Discover" xml:space="preserve">
+    <value>Keşfet</value>
+  </data>
+  <data name="Action_Discover_Tip" xml:space="preserve">
+    <value>Sunucuya hangi UPS'leri sunduğunu sor</value>
+  </data>
+  <data name="Action_Dismiss" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Action_Email_Help" xml:space="preserve">
+    <value>Oturum açma gerektirmeyen bir aktarıcı için kullanıcı adını boş bırakın. Parola şifrelenmiş olarak saklanır. Port 465 (baştan itibaren TLS) desteklenmez; posta sağlayıcıları STARTTLS ile port 587'yi de sunar. Kendinden imzalı sertifikası olan bir sunucu STARTTLS ile kullanılamaz.</value>
+  </data>
+  <data name="Action_Exit" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="Action_Export" xml:space="preserve">
+    <value>Dışa aktar…</value>
+  </data>
+  <data name="Action_Failed" xml:space="preserve">
+    <value>“{0}” eylemi başarısız oldu: {1}</value>
+  </data>
+  <data name="Action_History" xml:space="preserve">
+    <value>Kesinti geçmişi</value>
+  </data>
+  <data name="Action_HttpWarning" xml:space="preserve">
+    <value>http:// isteği ve içindeki her türlü belirteci şifrelemeden gönderir. Yalnızca kendi ağınızda kullanın.</value>
+  </data>
+  <data name="Action_Import" xml:space="preserve">
+    <value>İçe aktar</value>
+  </data>
+  <data name="Action_More" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="Action_OpenLogs" xml:space="preserve">
+    <value>Günlük klasörünü aç</value>
+  </data>
+  <data name="Action_Placeholders_Help" xml:space="preserve">
+    <value>Yer tutucular: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (saniye), {time} (UTC), {detail}, {message} (Son olaylar listesinde gösterilen cümle) ve {test}. JSON gövdesinde bunlar sizin için otomatik olarak kaçış karakteriyle işlenir.</value>
+  </data>
+  <data name="Action_ProgramFilter" xml:space="preserve">
+    <value>Programlar ve betikler</value>
+  </data>
+  <data name="Action_ProgramUntrusted" xml:space="preserve">
+    <value>Hizmet bunu çalıştırmayı reddedecek: {0}</value>
+  </data>
+  <data name="Action_Program_Help" xml:space="preserve">
+    <value>Tam yolu kullanın; .bat, .cmd ve .ps1 dosyaları da çalışır. Program pencere olmadan çalışır ve olayı ortam değişkenlerinden okur: WINNUTNG_EVENT, WINNUTNG_UPS, WINNUTNG_UPS_ID, WINNUTNG_STATUS, WINNUTNG_CHARGE, WINNUTNG_RUNTIME, WINNUTNG_TIME, WINNUTNG_MESSAGE ve WINNUTNG_TEST.</value>
+  </data>
+  <data name="Action_Program_ServiceHelp" xml:space="preserve">
+    <value>WinNUT-ng hizmeti bu programı arka planda SYSTEM olarak çalıştırır; program orada ekranda hiçbir şey gösteremez. Hizmet, yöneticiler dışında birinin değiştirebileceği bir programı veya böyle birinin değiştirebileceği bir klasörde bulunan programı çalıştırmayı reddeder.</value>
+  </data>
+  <data name="Action_Reconnect" xml:space="preserve">
+    <value>Yeniden bağlan</value>
+  </data>
+  <data name="Action_ReconnectAll" xml:space="preserve">
+    <value>Tümünü yeniden bağla</value>
+  </data>
+  <data name="Action_Refused" xml:space="preserve">
+    <value>“{0}” eylemi çalıştırılmadı: {1}</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Action_Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Action_Simulated" xml:space="preserve">
+    <value>Test modu: “{0}” eylemi şimdi çalışacaktı. Hiçbir işlem yapılmadı.</value>
+  </data>
+  <data name="Action_Skipped" xml:space="preserve">
+    <value>“{0}” eylemi atlandı: önceki çalıştırması henüz bitmedi.</value>
+  </data>
+  <data name="Action_StoredHint" xml:space="preserve">
+    <value>Kaydedildi. Değiştirmek için yeni bir değer yazın.</value>
+  </data>
+  <data name="Action_Succeeded" xml:space="preserve">
+    <value>“{0}” eylemi çalıştırıldı.</value>
+  </data>
+  <data name="Action_Test" xml:space="preserve">
+    <value>Test et</value>
+  </data>
+  <data name="Action_TestConnection" xml:space="preserve">
+    <value>Bağlantıyı test et</value>
+  </data>
+  <data name="Action_Test_Help" xml:space="preserve">
+    <value>Bu eylemi, bu sayfadaki hâliyle ve kaydetmeden önce bile, bir test olayıyla şimdi çalıştır.</value>
+  </data>
+  <data name="Action_Testing" xml:space="preserve">
+    <value>Çalışıyor…</value>
+  </data>
+  <data name="Action_TrustCertificate" xml:space="preserve">
+    <value>Bu sertifikaya güven</value>
+  </data>
+  <data name="Action_Variables" xml:space="preserve">
+    <value>Değişkenler</value>
+  </data>
+  <data name="Action_Variables_Tip" xml:space="preserve">
+    <value>UPS'in bildirdiği tüm değerler</value>
+  </data>
+  <data name="Action_ViewRelease" xml:space="preserve">
+    <value>Sürümü görüntüle</value>
+  </data>
+  <data name="Actions_None" xml:space="preserve">
+    <value>Henüz eylem yok. Bir eylem, bir UPS'te elektrik kesintisi gibi bir olay olduğunda bir program çalıştırır, bir webhook çağırır veya bir e-posta gönderir. Eylem oluşturmak için Ekle düğmesini kullanın.</value>
+  </data>
+  <data name="Activity_Empty" xml:space="preserve">
+    <value>Henüz bir şey olmadı.</value>
+  </data>
+  <data name="Card_Activity" xml:space="preserve">
+    <value>Son olaylar</value>
+  </data>
+  <data name="Card_Battery" xml:space="preserve">
+    <value>Akü</value>
+  </data>
+  <data name="Card_Device" xml:space="preserve">
+    <value>Cihaz</value>
+  </data>
+  <data name="Chip_Alarm" xml:space="preserve">
+    <value>Alarm</value>
+  </data>
+  <data name="Chip_Boosting" xml:space="preserve">
+    <value>Gerilim yükseltiliyor</value>
+  </data>
+  <data name="Chip_Calibrating" xml:space="preserve">
+    <value>Kalibre ediliyor</value>
+  </data>
+  <data name="Chip_Charging" xml:space="preserve">
+    <value>Şarj oluyor</value>
+  </data>
+  <data name="Chip_Discharging" xml:space="preserve">
+    <value>Deşarj oluyor</value>
+  </data>
+  <data name="Chip_Eco" xml:space="preserve">
+    <value>Eko modu</value>
+  </data>
+  <data name="Chip_Overloaded" xml:space="preserve">
+    <value>Aşırı yük</value>
+  </data>
+  <data name="Chip_ReplaceBattery" xml:space="preserve">
+    <value>Aküyü değiştirin</value>
+  </data>
+  <data name="Chip_Testing" xml:space="preserve">
+    <value>Otomatik test</value>
+  </data>
+  <data name="Chip_Trimming" xml:space="preserve">
+    <value>Gerilim düşürülüyor</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Bir sorun oluştu: {0}
+
+WinNUT-ng çalışmaya ve izlemeye devam ediyor. Ayrıntılar günlük klasöründe:
+{1}</value>
+  </data>
+  <data name="Device_Firmware" xml:space="preserve">
+    <value>Üretici yazılımı</value>
+  </data>
+  <data name="Device_Manufacturer" xml:space="preserve">
+    <value>Üretici</value>
+  </data>
+  <data name="Device_Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Device_PowerSource" xml:space="preserve">
+    <value>Güç ölçümü</value>
+  </data>
+  <data name="Device_Registered" xml:space="preserve">
+    <value>Kayıtlı istemci</value>
+  </data>
+  <data name="Device_Security" xml:space="preserve">
+    <value>Bağlantı</value>
+  </data>
+  <data name="Device_Serial" xml:space="preserve">
+    <value>Seri numarası</value>
+  </data>
+  <data name="Device_Server" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Device_Version" xml:space="preserve">
+    <value>NUT sunucusu</value>
+  </data>
+  <data name="Discover_Found" xml:space="preserve">
+    <value>Sunucunun sunduğu UPS'ler:
+{0}</value>
+  </data>
+  <data name="Discover_NeedsLogin" xml:space="preserve">
+    <value>Sunucu UPS listesini göndermeye başladı ancak tamamlamadı. UniFi UPS Tower gibi bazı sunucular listeyi yalnızca oturum açtıktan sonra gönderir: kullanıcı adını ve parolayı girip yeniden deneyin.</value>
+  </data>
+  <data name="Discover_None" xml:space="preserve">
+    <value>Sunucu yanıt verdi ancak hiç UPS listelemiyor.</value>
+  </data>
+  <data name="Display_AutoScale" xml:space="preserve">
+    <value>Göstergeleri otomatik ölçekle</value>
+  </data>
+  <data name="Display_AutoScale_Help" xml:space="preserve">
+    <value>UPS'in bildirdiği nominal gerilimi ve frekansı kullanır; böylece hem 120 V hem de 230 V tesisatlarda göstergeler iyi okunur. Aralıkları elle ayarlamak için kapatın.</value>
+  </data>
+  <data name="Display_Max" xml:space="preserve">
+    <value>En yüksek</value>
+  </data>
+  <data name="Display_Min" xml:space="preserve">
+    <value>En düşük</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} sa {1:00} dk</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} dk {1:00} sn</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} sn</value>
+  </data>
+  <data name="Email_Security_None" xml:space="preserve">
+    <value>Yok (ağınızdaki bir aktarıcı, genellikle port 25)</value>
+  </data>
+  <data name="Email_Security_StartTls" xml:space="preserve">
+    <value>STARTTLS (genellikle port 587)</value>
+  </data>
+  <data name="Empty_Body" xml:space="preserve">
+    <value>Bu bilgisayarın bağlı olduğu NUT sunucusunu ve UPS'i ekleyin. WinNUT-ng onu izler ve akü bitmeden önce bilgisayarı güvenli bir şekilde kapatır.</value>
+  </data>
+  <data name="Empty_Title" xml:space="preserve">
+    <value>Henüz UPS yapılandırılmadı</value>
+  </data>
+  <data name="Event_BeforeShutdown" xml:space="preserve">
+    <value>Geri sayım sona erdi; bu bilgisayar kapatılıyor.</value>
+  </data>
+  <data name="Event_ConnectFailed" xml:space="preserve">
+    <value>Bağlanılamadı: {0}</value>
+  </data>
+  <data name="Event_Connected" xml:space="preserve">
+    <value>Bağlandı ({0}).</value>
+  </data>
+  <data name="Event_ConnectionLost" xml:space="preserve">
+    <value>Bağlantı kesildi: {0}</value>
+  </data>
+  <data name="Event_Disconnected" xml:space="preserve">
+    <value>Bağlantı kapatıldı.</value>
+  </data>
+  <data name="Event_ExecuteFailed" xml:space="preserve">
+    <value>Güç eylemi başarısız oldu: {0}</value>
+  </data>
+  <data name="Event_Executing_Hibernate" xml:space="preserve">
+    <value>Bilgisayar şimdi hazırda bekletiliyor.</value>
+  </data>
+  <data name="Event_Executing_Shutdown" xml:space="preserve">
+    <value>Bilgisayar şimdi kapatılıyor.</value>
+  </data>
+  <data name="Event_Executing_Sleep" xml:space="preserve">
+    <value>Bilgisayar şimdi uyku moduna geçiyor.</value>
+  </data>
+  <data name="Event_ForcedShutdown" xml:space="preserve">
+    <value>NUT sunucusu zorunlu kapatma (FSD) emri verdi.</value>
+  </data>
+  <data name="Event_HibernateUnavailable" xml:space="preserve">
+    <value>Bu bilgisayar hazırda bekletilemedi; bu nedenle onun yerine kapatılıyor.</value>
+  </data>
+  <data name="Event_LowBattery" xml:space="preserve">
+    <value>Akü zayıf: %{0} kaldı ({1}).</value>
+  </data>
+  <data name="Event_OnBattery" xml:space="preserve">
+    <value>Elektrik kesintisi: akü ile çalışılıyor (%{0}, {1}).</value>
+  </data>
+  <data name="Event_OnLine" xml:space="preserve">
+    <value>Elektrik geri geldi. Yeniden şebekeden çalışılıyor.</value>
+  </data>
+  <data name="Event_Overload" xml:space="preserve">
+    <value>UPS aşırı yüklendi.</value>
+  </data>
+  <data name="Event_Reconnected" xml:space="preserve">
+    <value>Bağlantı yeniden kuruldu.</value>
+  </data>
+  <data name="Event_ReplaceBattery" xml:space="preserve">
+    <value>UPS, aküsünün değiştirilmesi gerektiğini bildiriyor.</value>
+  </data>
+  <data name="Event_SettingsSaved" xml:space="preserve">
+    <value>Ayarlar kaydedildi.</value>
+  </data>
+  <data name="Event_ShutdownCancelled" xml:space="preserve">
+    <value>Elektrik geri geldi; kapatma iptal edildi.</value>
+  </data>
+  <data name="Event_ShutdownCancelledAny" xml:space="preserve">
+    <value>Kapatma iptal edildi.</value>
+  </data>
+  <data name="Event_ShutdownCancelledByUser" xml:space="preserve">
+    <value>Kapatma iptal edildi. Şebeke elektriği geri gelene kadar bu UPS için kendi sınırlarınız devre dışı kalır; zayıf akü ve FSD yine de geçerlidir.</value>
+  </data>
+  <data name="Event_ShutdownCancelledServerBack" xml:space="preserve">
+    <value>NUT sunucusu yeniden yanıt veriyor; kapatma iptal edildi.</value>
+  </data>
+  <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
+    <value>Geri sayımı yürüten WinNUT-ng hizmetiyle bağlantı kesildi. Hizmetin çalıştığını denetleyin.</value>
+  </data>
+  <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
+    <value>Bilgisayar uyandı. Daha önce işleyen geri sayım sona erdi; bir UPS hâlâ kapatma gerektiriyorsa yeni bir geri sayım başlar.</value>
+  </data>
+  <data name="Event_ShutdownStarted" xml:space="preserve">
+    <value>Kapatma koşulu oluştu; geri sayım başladı.</value>
+  </data>
+  <data name="Event_SleepUnavailable" xml:space="preserve">
+    <value>Bu bilgisayar uyku moduna geçemedi; bu nedenle onun yerine kapatılıyor.</value>
+  </data>
+  <data name="Event_Test" xml:space="preserve">
+    <value>Bu, WinNUT-ng'den gönderilen bir testtir.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Hibernate" xml:space="preserve">
+    <value>Test modu: bilgisayar şimdi hazırda bekletilecekti. Hiçbir işlem yapılmadı.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Shutdown" xml:space="preserve">
+    <value>Test modu: bilgisayar şimdi kapanacaktı. Hiçbir işlem yapılmadı.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Sleep" xml:space="preserve">
+    <value>Test modu: bilgisayar şimdi uyku moduna geçecekti. Hiçbir işlem yapılmadı.</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Ayarlar dışa aktarılamadı: {0}</value>
+  </data>
+  <data name="Export_HasSecrets" xml:space="preserve">
+    <value>Bu ayarlar parolalar veya webhook URL'leri gibi başka gizli bilgiler içeriyor.</value>
+  </data>
+  <data name="Export_Include" xml:space="preserve">
+    <value>Bunları bir parola ifadesiyle şifreleyerek ekle</value>
+  </data>
+  <data name="Export_LeaveOut" xml:space="preserve">
+    <value>Bunları dosyaya ekleme</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>Ayarları dışa aktar</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared" xml:space="preserve">
+    <value>Beklerken koşul ortadan kalkarsa iptal et</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared_Help" xml:space="preserve">
+    <value>Örneğin, bekleme bitmeden elektrik geri gelirse. Başlamış bir çalıştırma durdurulmaz.</value>
+  </data>
+  <data name="Field_ActionDelay" xml:space="preserve">
+    <value>Önce bekle</value>
+  </data>
+  <data name="Field_ActionEnabled" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="Field_ActionName" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Field_ActionRunInTestMode" xml:space="preserve">
+    <value>Test modunda da çalıştır</value>
+  </data>
+  <data name="Field_ActionUps" xml:space="preserve">
+    <value>Yalnızca şu UPS'ler için:</value>
+  </data>
+  <data name="Field_ActionUps_Help" xml:space="preserve">
+    <value>Hiçbiri işaretli değilse tüm UPS'lerden gelen olaylar dikkate alınır.</value>
+  </data>
+  <data name="Field_AllowUntrusted" xml:space="preserve">
+    <value>Her sertifikayı kabul et (şifreler ancak sunucuyu doğrulamaz)</value>
+  </data>
+  <data name="Field_AutoReconnect" xml:space="preserve">
+    <value>Bağlantı koptuğunda otomatik olarak yeniden bağlan</value>
+  </data>
+  <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
+    <value>Boş akü gerilimi (V)</value>
+  </data>
+  <data name="Field_BatteryVoltageFull" xml:space="preserve">
+    <value>Dolu akü gerilimi (V)</value>
+  </data>
+  <data name="Field_CredentialsHelp" xml:space="preserve">
+    <value>Bir UPS'i izlemek için kullanıcı adı ve parola isteğe bağlıdır. İstemci olarak kaydolmak için ise gereklidir (aşağıya bakın). Parola yalnızca sizin Windows hesabınız için şifrelenmiş olarak saklanır.</value>
+  </data>
+  <data name="Field_DisplayName" xml:space="preserve">
+    <value>Görünen ad</value>
+  </data>
+  <data name="Field_EmailBody" xml:space="preserve">
+    <value>İleti</value>
+  </data>
+  <data name="Field_EmailFrom" xml:space="preserve">
+    <value>Kimden</value>
+  </data>
+  <data name="Field_EmailSecurity" xml:space="preserve">
+    <value>Güvenlik</value>
+  </data>
+  <data name="Field_EmailServer" xml:space="preserve">
+    <value>Posta sunucusu</value>
+  </data>
+  <data name="Field_EmailSubject" xml:space="preserve">
+    <value>Konu</value>
+  </data>
+  <data name="Field_EmailTo" xml:space="preserve">
+    <value>Kime</value>
+  </data>
+  <data name="Field_EmailTo_Help" xml:space="preserve">
+    <value>Birden fazla adresi virgül veya noktalı virgülle ayırın.</value>
+  </data>
+  <data name="Field_Host" xml:space="preserve">
+    <value>Sunucu</value>
+  </data>
+  <data name="Field_NominalVa" xml:space="preserve">
+    <value>Görünür anma gücü (VA)</value>
+  </data>
+  <data name="Field_NominalWatts" xml:space="preserve">
+    <value>Anma gücü (W)</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="Field_PinnedCertificate" xml:space="preserve">
+    <value>Güvenilen sertifika (SHA-256 parmak izi)</value>
+  </data>
+  <data name="Field_PinnedCertificate_Help" xml:space="preserve">
+    <value>Kendinden imzalı bir upsd sertifikası için. Sertifikayı sunucudan okumak için “Bağlantıyı test et” düğmesini, ardından “Bu sertifikaya güven” düğmesini kullanın.</value>
+  </data>
+  <data name="Field_PollInterval" xml:space="preserve">
+    <value>Yenileme aralığı</value>
+  </data>
+  <data name="Field_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Field_PowerFactor" xml:space="preserve">
+    <value>Güç faktörü (W ÷ VA, boşsa 0,8)</value>
+  </data>
+  <data name="Field_PowersThisComputer" xml:space="preserve">
+    <value>Bu bilgisayar bu UPS'ten beslenir</value>
+  </data>
+  <data name="Field_PowersThisComputer_Help" xml:space="preserve">
+    <value>Bu bilgisayarın kapatılmasını yalnızca bu UPS'ler tetikleyebilir. Yalnızca izlemek istediğiniz UPS'ler için kapatın.</value>
+  </data>
+  <data name="Field_ProgramArguments" xml:space="preserve">
+    <value>Argümanlar</value>
+  </data>
+  <data name="Field_ProgramFolder" xml:space="preserve">
+    <value>Başlama yeri</value>
+  </data>
+  <data name="Field_ProgramPath" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Field_ProgramTimeLimit" xml:space="preserve">
+    <value>Süre sınırı</value>
+  </data>
+  <data name="Field_ProgramWaitForIt" xml:space="preserve">
+    <value>Kapatmadan önce bitmesini bekle</value>
+  </data>
+  <data name="Field_ProgramWaitForIt_Help" xml:space="preserve">
+    <value>Yalnızca “Kapatmadan hemen önce” için: kapatma, program bitene veya süre sınırı (en fazla 10 dakika) dolana kadar bekler.</value>
+  </data>
+  <data name="Field_RegisterAsClient" xml:space="preserve">
+    <value>Sunucuya beslenen istemci olarak kaydol (LOGIN)</value>
+  </data>
+  <data name="Field_RegisterAsClient_Help" xml:space="preserve">
+    <value>upsd.users dosyasından bir kullanıcı adı ve parola gerektirir. Bu durumda NUT birincil sunucusu, zorunlu kapatma sırasında bu bilgisayarı bekler.</value>
+  </data>
+  <data name="Field_UpsName" xml:space="preserve">
+    <value>UPS adı</value>
+  </data>
+  <data name="Field_UseTls" xml:space="preserve">
+    <value>Bağlantıyı şifrele (STARTTLS)</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>Kullanıcı adı</value>
+  </data>
+  <data name="Field_WebhookBody" xml:space="preserve">
+    <value>Gövde</value>
+  </data>
+  <data name="Field_WebhookContentType" xml:space="preserve">
+    <value>İçerik türü</value>
+  </data>
+  <data name="Field_WebhookHeaders" xml:space="preserve">
+    <value>Üst bilgiler</value>
+  </data>
+  <data name="Field_WebhookHeaders_Help" xml:space="preserve">
+    <value>Her satıra bir tane, Ad: değer biçiminde. URL ve üst bilgiler şifrelenmiş olarak saklanır.</value>
+  </data>
+  <data name="Field_WebhookMethod" xml:space="preserve">
+    <value>Yöntem</value>
+  </data>
+  <data name="Field_WebhookPreset" xml:space="preserve">
+    <value>Şablon</value>
+  </data>
+  <data name="Field_WebhookPreset_Help" xml:space="preserve">
+    <value>Bir hizmet için URL kalıbını, gövdeyi ve üst bilgileri doldurur. Ardından URL'nin açılı ayraç içindeki kısımlarını değiştirin.</value>
+  </data>
+  <data name="Field_WebhookUrl" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Gauge_BatteryCharge" xml:space="preserve">
+    <value>Akü şarjı</value>
+  </data>
+  <data name="Gauge_BatteryVoltage" xml:space="preserve">
+    <value>Akü gerilimi</value>
+  </data>
+  <data name="Gauge_InputFrequency" xml:space="preserve">
+    <value>Giriş frekansı</value>
+  </data>
+  <data name="Gauge_InputVoltage" xml:space="preserve">
+    <value>Giriş gerilimi</value>
+  </data>
+  <data name="Gauge_Load" xml:space="preserve">
+    <value>Yük</value>
+  </data>
+  <data name="Gauge_OutputVoltage" xml:space="preserve">
+    <value>Çıkış gerilimi</value>
+  </data>
+  <data name="General_CloseToTray" xml:space="preserve">
+    <value>Pencere kapatıldığında WinNUT-ng bildirim alanında çalışmaya devam eder</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="General_MinimizeToTray" xml:space="preserve">
+    <value>Simge durumuna küçültülen pencere bildirim alanına gizlenir</value>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>Güç olayları için bildirim göster</value>
+  </data>
+  <data name="General_StartMinimized" xml:space="preserve">
+    <value>Bildirim alanında gizli olarak başlat</value>
+  </data>
+  <data name="General_StartWithWindows" xml:space="preserve">
+    <value>Windows'ta oturum açtığımda başlat</value>
+  </data>
+  <data name="General_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="History_AllUps" xml:space="preserve">
+    <value>Tüm UPS'ler</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>Gösterilen kesintiler: {0}</value>
+  </data>
+  <data name="History_Countdown" xml:space="preserve">
+    <value>Kapatma geri sayımı ({0})</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>Süre</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Henüz kaydedilmiş kesinti yok. WinNUT-ng, bir UPS'in aküyle çalışmaya her geçişini kaydeder.</value>
+  </data>
+  <data name="History_End" xml:space="preserve">
+    <value>Bitiş</value>
+  </data>
+  <data name="History_EndApproximate" xml:space="preserve">
+    <value>bitiş zamanı yaklaşık (bağlantı kesilmişti)</value>
+  </data>
+  <data name="History_End_MonitoringStopped" xml:space="preserve">
+    <value>izleme durdu</value>
+  </data>
+  <data name="History_End_Ongoing" xml:space="preserve">
+    <value>hâlâ aküde</value>
+  </data>
+  <data name="History_End_PowerRestored" xml:space="preserve">
+    <value>elektrik geri geldi</value>
+  </data>
+  <data name="History_End_Shutdown" xml:space="preserve">
+    <value>kapatmayla sona erdi</value>
+  </data>
+  <data name="History_End_Unknown" xml:space="preserve">
+    <value>WinNUT-ng, kesinti bitmeden durdu</value>
+  </data>
+  <data name="History_Export_Tip" xml:space="preserve">
+    <value>Gösterilen kesintileri CSV dosyası olarak kaydet</value>
+  </data>
+  <data name="History_HideShorter" xml:space="preserve">
+    <value>{0} altındaki kesintileri gizle</value>
+  </data>
+  <data name="History_Last12Months_Title" xml:space="preserve">
+    <value>Son 12 ay</value>
+  </data>
+  <data name="History_Last30Days_Title" xml:space="preserve">
+    <value>Son 30 gün</value>
+  </data>
+  <data name="History_LengthFilter" xml:space="preserve">
+    <value>Kısa kesintileri gizle</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>Geçmiş yüklenemedi: {0}</value>
+  </data>
+  <data name="History_LowestCharge" xml:space="preserve">
+    <value>En düşük şarj</value>
+  </data>
+  <data name="History_LowestRuntime" xml:space="preserve">
+    <value>En kısa kalan süre</value>
+  </data>
+  <data name="History_NoOutages" xml:space="preserve">
+    <value>Kesinti yok.</value>
+  </data>
+  <data name="History_Ongoing" xml:space="preserve">
+    <value>Devam ediyor</value>
+  </data>
+  <data name="History_Outcome" xml:space="preserve">
+    <value>Ne oldu</value>
+  </data>
+  <data name="History_Refresh_Tip" xml:space="preserve">
+    <value>Geçmişi yeniden yükle</value>
+  </data>
+  <data name="History_ShowAll" xml:space="preserve">
+    <value>Tüm kesintiler</value>
+  </data>
+  <data name="History_Shutdown_Executed" xml:space="preserve">
+    <value>güç eylemi uygulandı</value>
+  </data>
+  <data name="History_Shutdown_Failed" xml:space="preserve">
+    <value>güç eylemi başarısız oldu</value>
+  </data>
+  <data name="History_Shutdown_Simulated" xml:space="preserve">
+    <value>test modu: kapatma yalnızca günlüğe yazıldı</value>
+  </data>
+  <data name="History_Start" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="History_StartedBefore_Tip" xml:space="preserve">
+    <value>İzleme başladığında UPS zaten aküyle çalışıyordu; bu nedenle bu kesinti en az bu kadar sürdü.</value>
+  </data>
+  <data name="History_Summary" xml:space="preserve">
+    <value>Kesintiler: {0}. Aküde geçen toplam süre: {1}; en uzun kesinti: {2}.</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Kesinti geçmişi</value>
+  </data>
+  <data name="History_Trigger_ChargeBelowThreshold" xml:space="preserve">
+    <value>şarj sınırı</value>
+  </data>
+  <data name="History_Trigger_ForcedShutdown" xml:space="preserve">
+    <value>FSD</value>
+  </data>
+  <data name="History_Trigger_LowBatteryFlag" xml:space="preserve">
+    <value>zayıf akü</value>
+  </data>
+  <data name="History_Trigger_RuntimeBelowThreshold" xml:space="preserve">
+    <value>kalan süre sınırı</value>
+  </data>
+  <data name="History_Trigger_ServerLost" xml:space="preserve">
+    <value>sunucu kaybı</value>
+  </data>
+  <data name="History_Trigger_TimeOnBattery" xml:space="preserve">
+    <value>aküde geçen süre</value>
+  </data>
+  <data name="History_Ups" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="History_UpsFilter" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Import_Confirm" xml:space="preserve">
+    <value>Bu penceredeki her şey “{0}” dosyasındaki ayarlarla değiştirilsin mi?
+
+Siz kaydedene kadar hiçbir şey değişmez.</value>
+  </data>
+  <data name="Import_Failed" xml:space="preserve">
+    <value>Dosya okunamadı: {0}</value>
+  </data>
+  <data name="Import_HasSecrets" xml:space="preserve">
+    <value>Bu dosya, bir parola ifadesiyle şifrelenmiş parolalar içeriyor. Bunları da içe aktarmak için parola ifadesini girin.</value>
+  </data>
+  <data name="Import_Newer" xml:space="preserve">
+    <value>Bu dosya, bu sürümden daha yeni olan WinNUT-ng {0} ile dışa aktarılmış. İçe aktarmak için WinNUT-ng'yi güncelleyin.</value>
+  </data>
+  <data name="Import_NotSettings" xml:space="preserve">
+    <value>Bu bir WinNUT-ng ayar dosyası değil veya dosya bozuk.</value>
+  </data>
+  <data name="Import_Prompt" xml:space="preserve">
+    <value>WinNUT-Client 2.x ayarları bulundu ({0}).
+
+Bu ayarlar WinNUT-ng'ye aktarılsın mı? Kimlik bilgileriniz de aktarılır.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Ayarları içe aktar</value>
+  </data>
+  <data name="Import_WithoutSecrets" xml:space="preserve">
+    <value>Parolaları atla</value>
+  </data>
+  <data name="Language_Draft" xml:space="preserve">
+    <value>{0} (makine çevirisi, henüz gözden geçirilmedi)</value>
+  </data>
+  <data name="Language_Name" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Windows varsayılanı</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>Güncellenme: {0}</value>
+  </data>
+  <data name="Limits_Own" xml:space="preserve">
+    <value>Kapatma sayfasındaki varsayılanlar yerine kendi kapatma sınırlarını kullan</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>Hata ayıklama (her şey)</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>Yalnızca hatalar</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>Uyarılar ve hatalar</value>
+  </data>
+  <data name="Logging_Help" xml:space="preserve">
+    <value>Günlük dosyaları 14 gün saklanır. Dosyaya günlük kaydıyla ilgili değişiklikler yeniden başlatmadan sonra geçerli olur.</value>
+  </data>
+  <data name="Logging_Level" xml:space="preserve">
+    <value>Ayrıntı</value>
+  </data>
+  <data name="Logging_ToFile" xml:space="preserve">
+    <value>Günlük dosyası yaz</value>
+  </data>
+  <data name="Note_EstimatedFromVoltage" xml:space="preserve">
+    <value>Akü geriliminden tahmin edildi</value>
+  </data>
+  <data name="Passphrase_Help" xml:space="preserve">
+    <value>En az {0} karakter. Parolaları içe aktarmak için buna ihtiyacınız olacak ve kurtarılamaz.</value>
+  </data>
+  <data name="Passphrase_Label" xml:space="preserve">
+    <value>Parola ifadesi</value>
+  </data>
+  <data name="Passphrase_Mismatch" xml:space="preserve">
+    <value>İki parola ifadesi eşleşmiyor.</value>
+  </data>
+  <data name="Passphrase_Repeat" xml:space="preserve">
+    <value>Tekrar</value>
+  </data>
+  <data name="Passphrase_TooShort" xml:space="preserve">
+    <value>Parola ifadesi en az {0} karakter olmalıdır.</value>
+  </data>
+  <data name="Passphrase_Wrong" xml:space="preserve">
+    <value>Parola ifadesi yanlış.</value>
+  </data>
+  <data name="PowerAction_Hibernate" xml:space="preserve">
+    <value>Hazırda beklet</value>
+  </data>
+  <data name="PowerAction_Shutdown" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="PowerAction_Sleep" xml:space="preserve">
+    <value>Uyku</value>
+  </data>
+  <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Anma VA × yük üzerinden tahmin edildi</value>
+  </data>
+  <data name="PowerMethod_NominalInputTimesLoad" xml:space="preserve">
+    <value>Anma girişi × yük üzerinden tahmin edildi</value>
+  </data>
+  <data name="PowerMethod_NominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Anma watt × yük üzerinden tahmin edildi</value>
+  </data>
+  <data name="PowerMethod_OutputCurrentTimesVoltage" xml:space="preserve">
+    <value>Çıkış akımı × gerilim üzerinden tahmin edildi</value>
+  </data>
+  <data name="PowerMethod_OutputRealPower" xml:space="preserve">
+    <value>Ölçüldü (output.realpower)</value>
+  </data>
+  <data name="PowerMethod_Unavailable" xml:space="preserve">
+    <value>Bildirilmiyor</value>
+  </data>
+  <data name="PowerMethod_UpsRealPower" xml:space="preserve">
+    <value>Ölçüldü (ups.realpower)</value>
+  </data>
+  <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Girdiğiniz anma VA × yük üzerinden tahmin edildi</value>
+  </data>
+  <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Girdiğiniz anma watt × yük üzerinden tahmin edildi</value>
+  </data>
+  <data name="Power_Action" xml:space="preserve">
+    <value>Eylem</value>
+  </data>
+  <data name="Power_AllowExtension" xml:space="preserve">
+    <value>Bir kez şu kadar ertelemeye izin ver</value>
+  </data>
+  <data name="Power_ChargeFloor" xml:space="preserve">
+    <value>Akü şarjı şu değerde veya altında</value>
+  </data>
+  <data name="Power_Countdown" xml:space="preserve">
+    <value>Geri sayım süresi</value>
+  </data>
+  <data name="Power_Defaults_Help" xml:space="preserve">
+    <value>Bunlar, bu bilgisayarı besleyen her UPS için varsayılan sınırlardır. Bir UPS'in UPS'ler sayfasında kendi sınırları olabilir.</value>
+  </data>
+  <data name="Power_ForceClose" xml:space="preserve">
+    <value>Uygulamaları beklemeden kapat</value>
+  </data>
+  <data name="Power_HibernateUnavailable" xml:space="preserve">
+    <value>Hazırda bekletme bu bilgisayarda kapalı veya desteklenmiyor. Zamanı geldiğinde WinNUT-ng bilgisayarı onun yerine kapatır. Bir yönetici, hazırda bekletmeyi powercfg /hibernate on komutuyla açabilir.</value>
+  </data>
+  <data name="Power_Immediate" xml:space="preserve">
+    <value>Geri sayım olmadan hemen uygula</value>
+  </data>
+  <data name="Power_LimitOff_Help" xml:space="preserve">
+    <value>Bir sınırı kapatmak için 0 olarak ayarlayın.</value>
+  </data>
+  <data name="Power_LowBatteryFlag" xml:space="preserve">
+    <value>UPS'in kendisi akünün zayıf olduğunu bildiriyor</value>
+  </data>
+  <data name="Power_OnBatteryLimit" xml:space="preserve">
+    <value>UPS'in aküyle çalışma süresi</value>
+  </data>
+  <data name="Power_Redundancy" xml:space="preserve">
+    <value>Şu durumda kapat</value>
+  </data>
+  <data name="Power_Redundancy_Help" xml:space="preserve">
+    <value>Yalnızca bu bilgisayarı birden fazla UPS beslediğinde önemlidir. Yedekli güç kaynakları ayrı UPS'lere bağlı bir bilgisayar için ikinci seçeneği belirleyin: bilgisayar ancak bir UPS sınırlarına ulaştığında ve diğerlerinden hiçbiri onu artık besleyemediğinde kapanır. Ulaşılamayan bir UPS, 30 saniye sonra kapatmayı geciktirmeyi bırakır ve bir FSD yalnızca kendi UPS'i için geçerlidir.</value>
+  </data>
+  <data name="Power_RespectFsd" xml:space="preserve">
+    <value>NUT sunucusu zorunlu kapatma (FSD) emri veriyor</value>
+  </data>
+  <data name="Power_RespectFsd_Help" xml:space="preserve">
+    <value>NUT birincil sunucusu elektriği kesmek üzereyken gönderir. Kapalı olması gerektiğinden emin değilseniz açık bırakın. WinNUT-ng başladığında, şebeke elektriği varken zaten ayarlanmış olan bir FSD bayrağı önceden kalmış sayılır ve yok sayılır.</value>
+  </data>
+  <data name="Power_RuntimeFloor" xml:space="preserve">
+    <value>Kalan çalışma süresi şu değerde veya altında</value>
+  </data>
+  <data name="Power_ServerLost" xml:space="preserve">
+    <value>Sunucu şu süre boyunca sessiz kalırsa kapat</value>
+  </data>
+  <data name="Power_ServerLost_Help" xml:space="preserve">
+    <value>Yalnızca NUT sunucusu yanıt vermeyi bıraktığında veya verileri eskidiğinde UPS aküyle çalışıyorsa. upsmon'un DEADTIME ayarına benzer. 0 bunu kapatır.</value>
+  </data>
+  <data name="Power_SleepUnavailable" xml:space="preserve">
+    <value>Bu bilgisayar uyku moduna geçemiyor. Zamanı geldiğinde WinNUT-ng bilgisayarı onun yerine kapatır.</value>
+  </data>
+  <data name="Power_TestMode" xml:space="preserve">
+    <value>Test modu: geri sayımı yürüt ama asla gerçekten kapatma</value>
+  </data>
+  <data name="Power_TestMode_Help" xml:space="preserve">
+    <value>Eşiklerinizi güvenle denetlemek için kullanın; örneğin UPS'in fişini çekerek.</value>
+  </data>
+  <data name="Power_TrustEstimates" xml:space="preserve">
+    <value>WinNUT-ng'nin tahmin ettiği şarja ve çalışma süresine göre de işlem yap</value>
+  </data>
+  <data name="Power_TrustEstimates_Help" xml:space="preserve">
+    <value>UPS bunları bildirmediğinde kullanılır. Akü geriliminden yapılan bir tahmin çok yanlış olabilir; bu nedenle bu seçenek açık olmadıkça asla kapatmayı tetiklemez.</value>
+  </data>
+  <data name="Power_When_Help" xml:space="preserve">
+    <value>Bu bilgisayarı besleyen bir UPS aküyle çalışırken, aşağıdakilerden herhangi biri gerçekleştiğinde işlem yap:</value>
+  </data>
+  <data name="RatedBattery_Help" xml:space="preserve">
+    <value>UPS şarjı bildirmediğinde şarjı tahmin etmek için ve akü gerilimi göstergesinin aralığı olarak kullanılır.</value>
+  </data>
+  <data name="RatedPower_Help" xml:space="preserve">
+    <value>Yalnızca UPS bunları yanlış bildiriyorsa veya hiç bildirmiyorsa gereklidir. UPS'in bildirdiği değeri kullanmak için alanı boş bırakın. UPS'in kendi ölçtüğü watt değeri her zaman önceliklidir.</value>
+  </data>
+  <data name="Reason_AllDown" xml:space="preserve">
+    <value>Bu bilgisayarı besleyen UPS'lerin hiçbiri artık onu besleyemiyor: {0}.</value>
+  </data>
+  <data name="Reason_Charge" xml:space="preserve">
+    <value>{0} adlı UPS aküyle çalışıyor ve şarj %{1}; bu, %{2} olan sınırınızda veya altında.</value>
+  </data>
+  <data name="Reason_Fsd" xml:space="preserve">
+    <value>NUT sunucusu, {0} adlı UPS için zorunlu kapatma emri verdi.</value>
+  </data>
+  <data name="Reason_LowBattery" xml:space="preserve">
+    <value>{0} adlı UPS akünün zayıf olduğunu bildiriyor (%{1}, kalan süre: {2}).</value>
+  </data>
+  <data name="Reason_Runtime" xml:space="preserve">
+    <value>{0} adlı UPS aküyle çalışıyor ve kalan süre {1}; bu, {2} olan sınırınızda veya altında.</value>
+  </data>
+  <data name="Reason_ServerLost" xml:space="preserve">
+    <value>{0} adlı UPS, NUT sunucusu yanıt vermeyi bıraktığında aküyle çalışıyordu; sunucu {1} süredir sessiz.</value>
+  </data>
+  <data name="Reason_TimeOnBattery" xml:space="preserve">
+    <value>{0} adlı UPS, ayarladığınız sınır olan {1} boyunca aküyle çalıştı. Şarj: %{2}.</value>
+  </data>
+  <data name="Redundancy_All" xml:space="preserve">
+    <value>hiçbir UPS bu bilgisayarı artık besleyemediğinde</value>
+  </data>
+  <data name="Redundancy_Any" xml:space="preserve">
+    <value>herhangi bir UPS sınırlarına ulaştığında</value>
+  </data>
+  <data name="Registration_No" xml:space="preserve">
+    <value>Hayır</value>
+  </data>
+  <data name="Registration_Yes" xml:space="preserve">
+    <value>Evet (oturum açıldı)</value>
+  </data>
+  <data name="Runtime_Remaining" xml:space="preserve">
+    <value>{0} kaldı</value>
+  </data>
+  <data name="Runtime_RemainingEstimated" xml:space="preserve">
+    <value>Yaklaşık {0} kaldı (tahmini)</value>
+  </data>
+  <data name="Runtime_Unknown" xml:space="preserve">
+    <value>Çalışma süresi bildirilmiyor</value>
+  </data>
+  <data name="Secret_Unreadable" xml:space="preserve">
+    <value>Başka bir Windows kullanıcısı tarafından veya başka bir bilgisayarda kaydedildiği için burada okunamıyor. Yeniden girin.</value>
+  </data>
+  <data name="Section_ActionWhen" xml:space="preserve">
+    <value>Ne zaman</value>
+  </data>
+  <data name="Section_Appearance" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="Section_Countdown" xml:space="preserve">
+    <value>Geri sayım</value>
+  </data>
+  <data name="Section_Email" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="Section_Gauges" xml:space="preserve">
+    <value>Göstergeler</value>
+  </data>
+  <data name="Section_Logging" xml:space="preserve">
+    <value>Günlük kaydı</value>
+  </data>
+  <data name="Section_Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Section_RatedPower" xml:space="preserve">
+    <value>Anma gücü ve akü</value>
+  </data>
+  <data name="Section_Redundancy" xml:space="preserve">
+    <value>Birden çok UPS</value>
+  </data>
+  <data name="Section_ServerLost" xml:space="preserve">
+    <value>Sunucuya ulaşılamazsa</value>
+  </data>
+  <data name="Section_Startup" xml:space="preserve">
+    <value>Başlangıç ve pencere</value>
+  </data>
+  <data name="Section_Testing" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Section_Tls" xml:space="preserve">
+    <value>Güvenlik</value>
+  </data>
+  <data name="Section_Transfer" xml:space="preserve">
+    <value>Dışa ve içe aktarma</value>
+  </data>
+  <data name="Section_Updates" xml:space="preserve">
+    <value>Güncellemeler</value>
+  </data>
+  <data name="Section_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Section_What" xml:space="preserve">
+    <value>Ne yapılacak</value>
+  </data>
+  <data name="Section_When" xml:space="preserve">
+    <value>Ne zaman</value>
+  </data>
+  <data name="Security_Plain" xml:space="preserve">
+    <value>Şifrelenmemiş</value>
+  </data>
+  <data name="Security_Tls" xml:space="preserve">
+    <value>Şifreli (TLS)</value>
+  </data>
+  <data name="Service_Connected" xml:space="preserve">
+    <value>WinNUT-ng hizmetine bağlanıldı ({0}).</value>
+  </data>
+  <data name="Service_Mode" xml:space="preserve">
+    <value>Hizmet modu: WinNUT-ng hizmeti UPS'i izler ve bu bilgisayarı kapatır. Bu pencere, hizmetin gördüklerini gösterir.</value>
+  </data>
+  <data name="Service_NeedsAdmin" xml:space="preserve">
+    <value>Hizmetin ayarlarını değiştirmek için yönetici hakları gerekir.</value>
+  </data>
+  <data name="Service_RequestFailed" xml:space="preserve">
+    <value>WinNUT-ng hizmeti bu işlemi yapamadı: {0}</value>
+  </data>
+  <data name="Service_Unreachable" xml:space="preserve">
+    <value>WinNUT-ng hizmetine ulaşılamıyor. Hizmeti Hizmetler'den (services.msc) başlatın. Hizmet çalışana kadar UPS'i hiçbir şey izlemez.</value>
+  </data>
+  <data name="Settings_Add" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Settings_AddAction" xml:space="preserve">
+    <value>Eylem ekle</value>
+  </data>
+  <data name="Settings_AddUps" xml:space="preserve">
+    <value>UPS ekle</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Ayarları dışa aktar…</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Ayarları içe aktar…</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Dili değiştirmek için WinNUT-ng'yi yeniden başlatın.</value>
+  </data>
+  <data name="Settings_NoUps" xml:space="preserve">
+    <value>Yapılandırılmış UPS yok. Bir UPS ayarlamak için Ekle düğmesini kullanın.</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Settings_RemoveAction" xml:space="preserve">
+    <value>Seçili eylemi kaldır</value>
+  </data>
+  <data name="Settings_RemoveUps" xml:space="preserve">
+    <value>Seçili UPS'i kaldır</value>
+  </data>
+  <data name="Settings_Tab_Actions" xml:space="preserve">
+    <value>Eylemler</value>
+  </data>
+  <data name="Settings_Tab_Connections" xml:space="preserve">
+    <value>UPS'ler</value>
+  </data>
+  <data name="Settings_Tab_Display" xml:space="preserve">
+    <value>Ekran</value>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="Settings_Tab_Power" xml:space="preserve">
+    <value>Kapatma</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>WinNUT-ng ayarları</value>
+  </data>
+  <data name="Shutdown_Extend" xml:space="preserve">
+    <value>{0} ertele</value>
+  </data>
+  <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
+    <value>Bu bilgisayar hazırda bekletilecek</value>
+  </data>
+  <data name="Shutdown_Heading_Shutdown" xml:space="preserve">
+    <value>Bu bilgisayar kapatılacak</value>
+  </data>
+  <data name="Shutdown_Heading_Sleep" xml:space="preserve">
+    <value>Bu bilgisayar uyku moduna geçecek</value>
+  </data>
+  <data name="Shutdown_Now_Hibernate" xml:space="preserve">
+    <value>Şimdi hazırda beklet</value>
+  </data>
+  <data name="Shutdown_Now_Shutdown" xml:space="preserve">
+    <value>Şimdi kapat</value>
+  </data>
+  <data name="Shutdown_Now_Sleep" xml:space="preserve">
+    <value>Şimdi uyku moduna al</value>
+  </data>
+  <data name="Shutdown_Preparing" xml:space="preserve">
+    <value>Kapatma öncesi komutlar çalıştırılıyor… Bunlar bitince güç eylemi uygulanacak.</value>
+  </data>
+  <data name="Shutdown_SaveWork" xml:space="preserve">
+    <value>Çalışmanızı kaydedin. Şebeke elektriği geri gelirse geri sayım kendiliğinden durur.</value>
+  </data>
+  <data name="Shutdown_SaveWork_Fsd" xml:space="preserve">
+    <value>Çalışmanızı kaydedin. Zorunlu kapatma, şebeke elektriği geri gelse bile gerçekleşir.</value>
+  </data>
+  <data name="Shutdown_SaveWork_ServerLost" xml:space="preserve">
+    <value>Çalışmanızı kaydedin. Sunucu yeniden yanıt verirse geri sayım kendiliğinden durur.</value>
+  </data>
+  <data name="Shutdown_TestModeBanner" xml:space="preserve">
+    <value>Test modu açık: geri sayım bittiğinde gerçekte hiçbir şey olmayacak.</value>
+  </data>
+  <data name="Shutdown_TestModeDone" xml:space="preserve">
+    <value>Test modu: geri sayım bitti. Gerçek bir çalıştırmada işlem şimdi uygulanırdı.</value>
+  </data>
+  <data name="State_Connecting" xml:space="preserve">
+    <value>Bağlanıyor…</value>
+  </data>
+  <data name="State_Disconnected" xml:space="preserve">
+    <value>Bağlantı yok</value>
+  </data>
+  <data name="State_Faulted" xml:space="preserve">
+    <value>Bağlantı başarısız</value>
+  </data>
+  <data name="State_Reconnecting" xml:space="preserve">
+    <value>Yeniden bağlanıyor…</value>
+  </data>
+  <data name="Status_Bypass" xml:space="preserve">
+    <value>Baypasta</value>
+  </data>
+  <data name="Status_ForcedShutdown" xml:space="preserve">
+    <value>Zorunlu kapatma</value>
+  </data>
+  <data name="Status_LowBattery" xml:space="preserve">
+    <value>Akü zayıf</value>
+  </data>
+  <data name="Status_Off" xml:space="preserve">
+    <value>Çıkış kapalı</value>
+  </data>
+  <data name="Status_OnBattery" xml:space="preserve">
+    <value>Aküde</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>Şebekede</value>
+  </data>
+  <data name="Status_Stale" xml:space="preserve">
+    <value>Veri eski</value>
+  </data>
+  <data name="Status_Unknown" xml:space="preserve">
+    <value>Bilinmiyor</value>
+  </data>
+  <data name="Test_CertificatePinned" xml:space="preserve">
+    <value>Sertifika sabitlendi. Saklamak için kaydedin.</value>
+  </data>
+  <data name="Test_CertificateSeen" xml:space="preserve">
+    <value>Sunucunun sunduğu sertifika: SHA-256 {0}.</value>
+  </data>
+  <data name="Test_Connected" xml:space="preserve">
+    <value>Bağlandı: {0}</value>
+  </data>
+  <data name="Test_LoginOk" xml:space="preserve">
+    <value>Oturum açıldı. Kullanıcı: {0}.</value>
+  </data>
+  <data name="Test_Plain" xml:space="preserve">
+    <value>Bağlantı şifrelenmemiş.</value>
+  </data>
+  <data name="Test_Running" xml:space="preserve">
+    <value>Test ediliyor…</value>
+  </data>
+  <data name="Test_Tls" xml:space="preserve">
+    <value>TLS ile şifreli (sertifika SHA-256 {0}).</value>
+  </data>
+  <data name="Test_UpsFound" xml:space="preserve">
+    <value>“{0}” adlı UPS bulundu.</value>
+  </data>
+  <data name="Test_UpsMissing" xml:space="preserve">
+    <value>“{0}” adlı bir UPS yok. Sunucudakiler: {1}</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Windows'a uy</value>
+  </data>
+  <data name="Transfer_FileFilter" xml:space="preserve">
+    <value>WinNUT-ng ayarları</value>
+  </data>
+  <data name="Transfer_Help" xml:space="preserve">
+    <value>Bu ayarları başka bir bilgisayara kopyalayın veya yedek olarak saklayın. Parolalar dosyaya yalnızca siz isterseniz, bir parola ifadesiyle şifrelenerek eklenir.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>WinNUT-ng'yi aç</value>
+  </data>
+  <data name="Unit_Minutes" xml:space="preserve">
+    <value>dakika</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>saniye</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>WinNUT-ng {0} kullanıma sunuldu.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Güncellemeler denetlenemedi: {0}</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>En son sürümü kullanıyorsunuz ({0}).</value>
+  </data>
+  <data name="Updates_CheckOnStartup" xml:space="preserve">
+    <value>WinNUT-ng başladığında yeni sürümleri denetle</value>
+  </data>
+  <data name="Updates_Prereleases" xml:space="preserve">
+    <value>Ön sürümleri dahil et</value>
+  </data>
+  <data name="Validate_ActionNoEvents" xml:space="preserve">
+    <value>“{0}” eylemi için en az bir olay seçin.</value>
+  </data>
+  <data name="Validate_BatteryVoltages" xml:space="preserve">
+    <value>“{0}” adlı UPS için akü gerilimleri 0'dan büyük olmalı ve boş akü gerilimi dolu akü geriliminden düşük olmalıdır.</value>
+  </data>
+  <data name="Validate_EmailFrom" xml:space="preserve">
+    <value>“{0}” eylemi için geçerli bir Kimden adresi girin.</value>
+  </data>
+  <data name="Validate_EmailPassword" xml:space="preserve">
+    <value>“{0}” eylemi için parolayı girin veya kullanıcı adını boş bırakın.</value>
+  </data>
+  <data name="Validate_EmailPort465" xml:space="preserve">
+    <value>Port 465 desteklenmez (“{0}” eylemi). STARTTLS ile port 587'yi kullanın.</value>
+  </data>
+  <data name="Validate_EmailServer" xml:space="preserve">
+    <value>“{0}” eylemi için posta sunucusunu girin.</value>
+  </data>
+  <data name="Validate_EmailTo" xml:space="preserve">
+    <value>“{0}” eylemi için geçerli alıcı adresleri girin.</value>
+  </data>
+  <data name="Validate_HostRequired" xml:space="preserve">
+    <value>Her UPS için bir sunucu adresi gerekir.</value>
+  </data>
+  <data name="Validate_Number" xml:space="preserve">
+    <value>“{0}” adlı UPS için girilen bir anma gücü veya akü değeri sayı değil. Düzeltin veya alanı boş bırakın.</value>
+  </data>
+  <data name="Validate_PowerFactor" xml:space="preserve">
+    <value>“{0}” adlı UPS için güç faktörü 0,1 ile 1 arasında olmalıdır.</value>
+  </data>
+  <data name="Validate_ProgramPath" xml:space="preserve">
+    <value>“{0}” eylemi için programın tam yolunu girin.</value>
+  </data>
+  <data name="Validate_RatedPower" xml:space="preserve">
+    <value>“{0}” adlı UPS için anma gücü 0'dan büyük olmalıdır.</value>
+  </data>
+  <data name="Validate_UpsRequired" xml:space="preserve">
+    <value>Her UPS için bir UPS adı gerekir (listelemek için Keşfet düğmesini kullanın).</value>
+  </data>
+  <data name="Validate_WebhookHeaders" xml:space="preserve">
+    <value>“{0}” eyleminin her üst bilgisi kendi satırında Ad: değer biçiminde olmalıdır.</value>
+  </data>
+  <data name="Validate_WebhookUrl" xml:space="preserve">
+    <value>“{0}” eylemi için URL'yi girin.</value>
+  </data>
+  <data name="Validate_WebhookUrlInvalid" xml:space="preserve">
+    <value>“{0}” eyleminin URL'si http:// veya https:// ile başlayan tam bir adres olmalıdır.</value>
+  </data>
+  <data name="Variables_ClipboardBusy" xml:space="preserve">
+    <value>Kopyalanamadı: Panoyu başka bir program kullanıyor. Biraz sonra yeniden deneyin.
+
+{0}</value>
+  </data>
+  <data name="Variables_Copy_Tip" xml:space="preserve">
+    <value>Seçili satırları (veya tümünü) sekmeyle ayrılmış metin olarak kopyala</value>
+  </data>
+  <data name="Variables_Count" xml:space="preserve">
+    <value>Değişkenler: {0}</value>
+  </data>
+  <data name="Variables_Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Variables_Descriptions_Tip" xml:space="preserve">
+    <value>Açıklamaları sunucudan yeniden yükle</value>
+  </data>
+  <data name="Variables_Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Variables_Title" xml:space="preserve">
+    <value>Değişkenler — {0}</value>
+  </data>
+  <data name="Variables_Value" xml:space="preserve">
+    <value>Değer</value>
+  </data>
+</root>

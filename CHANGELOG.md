@@ -4,6 +4,10 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- 18 more languages: Arabic, Czech, Danish, Dutch, Hebrew, Hungarian, Indonesian, Italian, Japanese, Korean, Norwegian (Bokmål), Polish, Portuguese (Brazil), Spanish, Swedish, Thai, Turkish and Vietnamese, for 25 in all. Like the first six, they are machine translations; **Settings → General** marks a language as not reviewed yet until a native speaker has gone through it.
+- Arabic and Hebrew read right to left: windows, menus, tooltips and message boxes are mirrored. The gauges stay left to right, and so does text that isn't translated: host names, addresses, paths and certificate hashes, in fields and inside sentences, and the UPS's details, variables and dates.
+
 ### Fixed
 - Windows set to a country's variant of a language that WinNUT-ng has, such as Austrian or Swiss German, Canadian French or Hong Kong Chinese, showed WinNUT-ng in English. The translations now cover every variant of their language. A language chosen in **Settings → General** is kept.
 - Text was laid out as if it were American English whatever the language, so Chinese could be shown with Japanese glyph shapes, and numbers in some fields used English formats. WinNUT-ng now tells Windows which language its text is in.

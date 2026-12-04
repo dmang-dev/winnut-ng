@@ -756,6 +756,9 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Import_WithoutSecrets" xml:space="preserve">
     <value>Sans les mots de passe</value>
   </data>
+  <data name="Language_Draft" xml:space="preserve">
+    <value>{0} (traduction automatique, pas encore relue)</value>
+  </data>
   <data name="Language_Name" xml:space="preserve">
     <value>Français</value>
   </data>

@@ -12,8 +12,9 @@ public static partial class Loc
     public static string Get(string key) =>
         Resources.GetString(key, CultureInfo.CurrentUICulture) ?? $"[{key}]";
 
+    /// <summary>A translated sentence with values put in; see <see cref="Isolate"/> for right-to-left languages.</summary>
     public static string Format(string key, params object?[] args) =>
-        string.Format(CultureInfo.CurrentCulture, Get(key), args);
+        string.Format(CultureInfo.CurrentCulture, Get(key), IsRightToLeft ? [.. args.Select(Isolate)] : args);
 }
 
 /// <summary>XAML: <c>Text="{loc:Tr Settings_Host}"</c>.</summary>

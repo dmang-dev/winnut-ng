@@ -117,6 +117,7 @@
   "General_Theme": "主題",
   "Import_Prompt": "偵測到 WinNUT-Client 2.x 的設定 ({0})。\n\n要匯入至 WinNUT-ng 嗎？您的認證資料也會一併帶入。",
   "Language_System": "Windows 預設",
+  "Language_Draft": "{0}（機器翻譯，尚未校閱）",
   "LastUpdated": "更新於 {0}",
   "Logging_Help": "記錄檔會保留 14 天。檔案記錄的變更須重新啟動後才會生效。",
   "Logging_Level": "詳細程度",

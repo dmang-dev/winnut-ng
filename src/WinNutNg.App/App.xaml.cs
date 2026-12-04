@@ -158,6 +158,8 @@ public partial class App : Application
             }
         }
 
+        Loc.ApplyDirection();
+
         // WPF picks fonts (the right glyphs for Japanese, Korean and Chinese) and formats numbers in bindings by
         // Language, which is en-US unless set. Text elements such as Run inherit it from the element they are in. Once
         // only: the language changes with a restart.
@@ -194,7 +196,7 @@ public partial class App : Application
                 return null;
             }
 
-            var answer = MessageBox.Show(
+            var answer = Dialog.Show(null, 
                 Loc.Format("Import_Prompt", imported.Ups[0].Title),
                 "WinNUT-ng",
                 MessageBoxButton.YesNo,
@@ -226,7 +228,7 @@ public partial class App : Application
         DispatcherUnhandledException += (_, args) =>
         {
             LogCrash(_log!, args.Exception);
-            MessageBox.Show(Loc.Format("Crash_Message", args.Exception.Message, AppPaths.LogDirectory), "WinNUT-ng",
+            Dialog.Show(null, Loc.Format("Crash_Message", args.Exception.Message, AppPaths.LogDirectory), "WinNUT-ng",
                 MessageBoxButton.OK, MessageBoxImage.Error);
 
             // Keep running: this app may be the only thing that shuts the computer down on power loss.

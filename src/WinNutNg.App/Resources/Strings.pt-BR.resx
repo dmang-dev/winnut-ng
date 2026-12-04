@@ -1,0 +1,1313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About_Credits" xml:space="preserve">
+    <value>Baseado no WinNUT, de Gawindx, e no WinNUT-Client, dos colaboradores do NUTDotNet. Software livre sob a GNU GPL v3 ou posterior.</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Monitora nobreaks em um servidor Network UPS Tools (NUT) e desliga este computador com segurança antes que a bateria acabe.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Sobre o WinNUT-ng</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Versão {0} · .NET {1}</value>
+  </data>
+  <data name="ActionEvent_BeforeShutdown" xml:space="preserve">
+    <value>Logo antes de desligar</value>
+  </data>
+  <data name="ActionEvent_ConnectionLost" xml:space="preserve">
+    <value>Conexão perdida</value>
+  </data>
+  <data name="ActionEvent_ConnectionRestored" xml:space="preserve">
+    <value>Conexão restabelecida</value>
+  </data>
+  <data name="ActionEvent_ForcedShutdown" xml:space="preserve">
+    <value>Desligamento forçado (FSD)</value>
+  </data>
+  <data name="ActionEvent_LowBattery" xml:space="preserve">
+    <value>Bateria fraca</value>
+  </data>
+  <data name="ActionEvent_OnBattery" xml:space="preserve">
+    <value>Falta de energia (na bateria)</value>
+  </data>
+  <data name="ActionEvent_OnLine" xml:space="preserve">
+    <value>Energia restabelecida</value>
+  </data>
+  <data name="ActionEvent_Overload" xml:space="preserve">
+    <value>Sobrecarga</value>
+  </data>
+  <data name="ActionEvent_ReplaceBattery" xml:space="preserve">
+    <value>Bateria precisa ser substituída</value>
+  </data>
+  <data name="ActionEvent_ShutdownCancelled" xml:space="preserve">
+    <value>Desligamento cancelado</value>
+  </data>
+  <data name="ActionEvent_ShutdownStarting" xml:space="preserve">
+    <value>Contagem regressiva de desligamento iniciada</value>
+  </data>
+  <data name="ActionType_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="ActionType_Program" xml:space="preserve">
+    <value>Programa</value>
+  </data>
+  <data name="ActionType_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Action_About" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="Action_AddUps" xml:space="preserve">
+    <value>Adicionar nobreak</value>
+  </data>
+  <data name="Action_Browse" xml:space="preserve">
+    <value>Procurar…</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Action_CheckUpdates" xml:space="preserve">
+    <value>Verificar atualizações</value>
+  </data>
+  <data name="Action_Close" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="Action_Connect" xml:space="preserve">
+    <value>Conectar</value>
+  </data>
+  <data name="Action_Continue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="Action_Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Action_Disconnect" xml:space="preserve">
+    <value>Desconectar</value>
+  </data>
+  <data name="Action_Discover" xml:space="preserve">
+    <value>Descobrir</value>
+  </data>
+  <data name="Action_Discover_Tip" xml:space="preserve">
+    <value>Perguntar ao servidor quais nobreaks ele atende</value>
+  </data>
+  <data name="Action_Dismiss" xml:space="preserve">
+    <value>Ignorar</value>
+  </data>
+  <data name="Action_Email_Help" xml:space="preserve">
+    <value>Deixe o nome de usuário vazio para um relay que não exige entrada. A senha é armazenada criptografada. A porta 465 (TLS desde o início) não é compatível; os provedores de email também oferecem a porta 587 com STARTTLS. Um servidor com certificado autoassinado não pode ser usado com STARTTLS.</value>
+  </data>
+  <data name="Action_Exit" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="Action_Export" xml:space="preserve">
+    <value>Exportar…</value>
+  </data>
+  <data name="Action_Failed" xml:space="preserve">
+    <value>A ação “{0}” falhou: {1}</value>
+  </data>
+  <data name="Action_History" xml:space="preserve">
+    <value>Histórico de quedas</value>
+  </data>
+  <data name="Action_HttpWarning" xml:space="preserve">
+    <value>http:// envia a solicitação, e qualquer token nela, sem criptografia. Use apenas na sua própria rede.</value>
+  </data>
+  <data name="Action_Import" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="Action_More" xml:space="preserve">
+    <value>Mais</value>
+  </data>
+  <data name="Action_OpenLogs" xml:space="preserve">
+    <value>Abrir pasta de logs</value>
+  </data>
+  <data name="Action_Placeholders_Help" xml:space="preserve">
+    <value>Espaços reservados: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (segundos), {time} (UTC), {detail}, {message} (a frase exibida na lista de atividades) e {test}. Em um corpo JSON, eles são escapados automaticamente.</value>
+  </data>
+  <data name="Action_ProgramFilter" xml:space="preserve">
+    <value>Programas e scripts</value>
+  </data>
+  <data name="Action_ProgramUntrusted" xml:space="preserve">
+    <value>O serviço vai se recusar a executar isto: {0}</value>
+  </data>
+  <data name="Action_Program_Help" xml:space="preserve">
+    <value>Use o caminho completo; arquivos .bat, .cmd e .ps1 também funcionam. O programa é executado sem janela e recebe o evento em variáveis de ambiente: WINNUTNG_EVENT, WINNUTNG_UPS, WINNUTNG_UPS_ID, WINNUTNG_STATUS, WINNUTNG_CHARGE, WINNUTNG_RUNTIME, WINNUTNG_TIME, WINNUTNG_MESSAGE e WINNUTNG_TEST.</value>
+  </data>
+  <data name="Action_Program_ServiceHelp" xml:space="preserve">
+    <value>O serviço do WinNUT-ng executa este programa como SYSTEM, em segundo plano, onde ele não pode mostrar nada na tela. O serviço recusa um programa que possa ser alterado por quem não é administrador ou que esteja em uma pasta que essas pessoas possam alterar.</value>
+  </data>
+  <data name="Action_Reconnect" xml:space="preserve">
+    <value>Reconectar</value>
+  </data>
+  <data name="Action_ReconnectAll" xml:space="preserve">
+    <value>Reconectar todos</value>
+  </data>
+  <data name="Action_Refused" xml:space="preserve">
+    <value>A ação “{0}” não foi executada: {1}</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="Action_Settings" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="Action_Simulated" xml:space="preserve">
+    <value>Modo de teste: a ação “{0}” seria executada agora. Nada foi feito.</value>
+  </data>
+  <data name="Action_Skipped" xml:space="preserve">
+    <value>A ação “{0}” foi ignorada: a execução anterior ainda não terminou.</value>
+  </data>
+  <data name="Action_StoredHint" xml:space="preserve">
+    <value>Armazenado. Digite um novo valor para substituí-lo.</value>
+  </data>
+  <data name="Action_Succeeded" xml:space="preserve">
+    <value>A ação “{0}” foi executada.</value>
+  </data>
+  <data name="Action_Test" xml:space="preserve">
+    <value>Testar</value>
+  </data>
+  <data name="Action_TestConnection" xml:space="preserve">
+    <value>Testar conexão</value>
+  </data>
+  <data name="Action_Test_Help" xml:space="preserve">
+    <value>Executar esta ação agora com um evento de teste, como está nesta página, mesmo antes de salvar.</value>
+  </data>
+  <data name="Action_Testing" xml:space="preserve">
+    <value>Executando…</value>
+  </data>
+  <data name="Action_TrustCertificate" xml:space="preserve">
+    <value>Confiar neste certificado</value>
+  </data>
+  <data name="Action_Variables" xml:space="preserve">
+    <value>Variáveis</value>
+  </data>
+  <data name="Action_Variables_Tip" xml:space="preserve">
+    <value>Todos os valores que o nobreak informa</value>
+  </data>
+  <data name="Action_ViewRelease" xml:space="preserve">
+    <value>Ver versão</value>
+  </data>
+  <data name="Actions_None" xml:space="preserve">
+    <value>Nenhuma ação ainda. Uma ação executa um programa, chama um webhook ou envia um email quando algo acontece com um nobreak, como uma falta de energia. Use Adicionar para criar uma.</value>
+  </data>
+  <data name="Activity_Empty" xml:space="preserve">
+    <value>Nada aconteceu ainda.</value>
+  </data>
+  <data name="Card_Activity" xml:space="preserve">
+    <value>Eventos recentes</value>
+  </data>
+  <data name="Card_Battery" xml:space="preserve">
+    <value>Bateria</value>
+  </data>
+  <data name="Card_Device" xml:space="preserve">
+    <value>Dispositivo</value>
+  </data>
+  <data name="Chip_Alarm" xml:space="preserve">
+    <value>Alarme</value>
+  </data>
+  <data name="Chip_Boosting" xml:space="preserve">
+    <value>Elevando a tensão</value>
+  </data>
+  <data name="Chip_Calibrating" xml:space="preserve">
+    <value>Calibrando</value>
+  </data>
+  <data name="Chip_Charging" xml:space="preserve">
+    <value>Carregando</value>
+  </data>
+  <data name="Chip_Discharging" xml:space="preserve">
+    <value>Descarregando</value>
+  </data>
+  <data name="Chip_Eco" xml:space="preserve">
+    <value>Modo eco</value>
+  </data>
+  <data name="Chip_Overloaded" xml:space="preserve">
+    <value>Sobrecarregado</value>
+  </data>
+  <data name="Chip_ReplaceBattery" xml:space="preserve">
+    <value>Substituir bateria</value>
+  </data>
+  <data name="Chip_Testing" xml:space="preserve">
+    <value>Autoteste</value>
+  </data>
+  <data name="Chip_Trimming" xml:space="preserve">
+    <value>Reduzindo a tensão</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Algo deu errado: {0}
+
+O WinNUT-ng continua em execução e monitorando. Os detalhes estão na pasta de logs:
+{1}</value>
+  </data>
+  <data name="Device_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="Device_Manufacturer" xml:space="preserve">
+    <value>Fabricante</value>
+  </data>
+  <data name="Device_Model" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="Device_PowerSource" xml:space="preserve">
+    <value>Potência</value>
+  </data>
+  <data name="Device_Registered" xml:space="preserve">
+    <value>Cliente registrado</value>
+  </data>
+  <data name="Device_Security" xml:space="preserve">
+    <value>Conexão</value>
+  </data>
+  <data name="Device_Serial" xml:space="preserve">
+    <value>Número de série</value>
+  </data>
+  <data name="Device_Server" xml:space="preserve">
+    <value>Nobreak</value>
+  </data>
+  <data name="Device_Version" xml:space="preserve">
+    <value>Servidor NUT</value>
+  </data>
+  <data name="Discover_Found" xml:space="preserve">
+    <value>O servidor atende:
+{0}</value>
+  </data>
+  <data name="Discover_NeedsLogin" xml:space="preserve">
+    <value>O servidor começou a lista de nobreaks, mas não a concluiu. Alguns servidores, como o UniFi UPS Tower, só os listam depois que você faz login: insira o nome de usuário e a senha e tente novamente.</value>
+  </data>
+  <data name="Discover_None" xml:space="preserve">
+    <value>O servidor respondeu, mas não lista nenhum nobreak.</value>
+  </data>
+  <data name="Display_AutoScale" xml:space="preserve">
+    <value>Escala automática dos medidores</value>
+  </data>
+  <data name="Display_AutoScale_Help" xml:space="preserve">
+    <value>Usa a tensão e a frequência nominais informadas pelo nobreak, para que instalações de 120 V e de 230 V sejam exibidas corretamente. Desative para definir os intervalos manualmente.</value>
+  </data>
+  <data name="Display_Max" xml:space="preserve">
+    <value>Máximo</value>
+  </data>
+  <data name="Display_Min" xml:space="preserve">
+    <value>Mínimo</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} h {1:00} min</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} min {1:00} s</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Email_Security_None" xml:space="preserve">
+    <value>Nenhuma (um relay na sua rede, geralmente porta 25)</value>
+  </data>
+  <data name="Email_Security_StartTls" xml:space="preserve">
+    <value>STARTTLS (geralmente porta 587)</value>
+  </data>
+  <data name="Empty_Body" xml:space="preserve">
+    <value>Adicione o servidor NUT e o nobreak ao qual este computador está conectado. O WinNUT-ng vai monitorá-lo e desligar com segurança antes que a bateria acabe.</value>
+  </data>
+  <data name="Empty_Title" xml:space="preserve">
+    <value>Nenhum nobreak configurado ainda</value>
+  </data>
+  <data name="Event_BeforeShutdown" xml:space="preserve">
+    <value>A contagem regressiva terminou; este computador está sendo desligado.</value>
+  </data>
+  <data name="Event_ConnectFailed" xml:space="preserve">
+    <value>Não foi possível conectar: {0}</value>
+  </data>
+  <data name="Event_Connected" xml:space="preserve">
+    <value>Conectado ({0}).</value>
+  </data>
+  <data name="Event_ConnectionLost" xml:space="preserve">
+    <value>Conexão perdida: {0}</value>
+  </data>
+  <data name="Event_Disconnected" xml:space="preserve">
+    <value>Desconectado.</value>
+  </data>
+  <data name="Event_ExecuteFailed" xml:space="preserve">
+    <value>A ação de energia falhou: {0}</value>
+  </data>
+  <data name="Event_Executing_Hibernate" xml:space="preserve">
+    <value>O computador está hibernando agora.</value>
+  </data>
+  <data name="Event_Executing_Shutdown" xml:space="preserve">
+    <value>O computador está sendo desligado agora.</value>
+  </data>
+  <data name="Event_Executing_Sleep" xml:space="preserve">
+    <value>O computador está entrando em suspensão agora.</value>
+  </data>
+  <data name="Event_ForcedShutdown" xml:space="preserve">
+    <value>O servidor NUT ordenou um desligamento forçado (FSD).</value>
+  </data>
+  <data name="Event_HibernateUnavailable" xml:space="preserve">
+    <value>Não foi possível hibernar este computador; por isso, ele está sendo desligado.</value>
+  </data>
+  <data name="Event_LowBattery" xml:space="preserve">
+    <value>Bateria fraca: {0} % restante ({1}).</value>
+  </data>
+  <data name="Event_OnBattery" xml:space="preserve">
+    <value>Falta de energia: funcionando na bateria ({0} %, {1}).</value>
+  </data>
+  <data name="Event_OnLine" xml:space="preserve">
+    <value>Energia restabelecida. Funcionando novamente na rede elétrica.</value>
+  </data>
+  <data name="Event_Overload" xml:space="preserve">
+    <value>O nobreak está sobrecarregado.</value>
+  </data>
+  <data name="Event_Reconnected" xml:space="preserve">
+    <value>Conexão restabelecida.</value>
+  </data>
+  <data name="Event_ReplaceBattery" xml:space="preserve">
+    <value>O nobreak informa que a bateria precisa ser substituída.</value>
+  </data>
+  <data name="Event_SettingsSaved" xml:space="preserve">
+    <value>Configurações salvas.</value>
+  </data>
+  <data name="Event_ShutdownCancelled" xml:space="preserve">
+    <value>Energia restabelecida; o desligamento foi cancelado.</value>
+  </data>
+  <data name="Event_ShutdownCancelledAny" xml:space="preserve">
+    <value>O desligamento foi cancelado.</value>
+  </data>
+  <data name="Event_ShutdownCancelledByUser" xml:space="preserve">
+    <value>Desligamento cancelado. Seus próprios limites ficam desativados para este nobreak até que a energia da rede elétrica volte; bateria fraca e FSD continuam valendo.</value>
+  </data>
+  <data name="Event_ShutdownCancelledServerBack" xml:space="preserve">
+    <value>O servidor NUT voltou a responder; o desligamento foi cancelado.</value>
+  </data>
+  <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
+    <value>A conexão com o serviço do WinNUT-ng, que executa a contagem regressiva, foi perdida. Verifique se o serviço está em execução.</value>
+  </data>
+  <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
+    <value>O computador foi reativado. A contagem regressiva anterior foi encerrada; se um nobreak ainda exigir um desligamento, uma nova contagem começará.</value>
+  </data>
+  <data name="Event_ShutdownStarted" xml:space="preserve">
+    <value>Condição de desligamento atingida; contagem regressiva iniciada.</value>
+  </data>
+  <data name="Event_SleepUnavailable" xml:space="preserve">
+    <value>Não foi possível suspender este computador; por isso, ele está sendo desligado.</value>
+  </data>
+  <data name="Event_Test" xml:space="preserve">
+    <value>Este é um teste do WinNUT-ng.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Hibernate" xml:space="preserve">
+    <value>Modo de teste: o computador hibernaria agora. Nada foi feito.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Shutdown" xml:space="preserve">
+    <value>Modo de teste: o computador seria desligado agora. Nada foi feito.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Sleep" xml:space="preserve">
+    <value>Modo de teste: o computador entraria em suspensão agora. Nada foi feito.</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Não foi possível exportar as configurações: {0}</value>
+  </data>
+  <data name="Export_HasSecrets" xml:space="preserve">
+    <value>Estas configurações incluem senhas ou outros segredos, como URLs de webhooks.</value>
+  </data>
+  <data name="Export_Include" xml:space="preserve">
+    <value>Incluí-los, criptografados com uma frase secreta</value>
+  </data>
+  <data name="Export_LeaveOut" xml:space="preserve">
+    <value>Deixá-los fora do arquivo</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>Exportar configurações</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared" xml:space="preserve">
+    <value>Cancelar se a condição deixar de existir durante a espera</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared_Help" xml:space="preserve">
+    <value>Por exemplo, quando a energia volta antes do fim da espera. Uma execução já iniciada não é interrompida.</value>
+  </data>
+  <data name="Field_ActionDelay" xml:space="preserve">
+    <value>Aguardar antes</value>
+  </data>
+  <data name="Field_ActionEnabled" xml:space="preserve">
+    <value>Ativada</value>
+  </data>
+  <data name="Field_ActionName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Field_ActionRunInTestMode" xml:space="preserve">
+    <value>Executar também no modo de teste</value>
+  </data>
+  <data name="Field_ActionUps" xml:space="preserve">
+    <value>Somente para estes nobreaks:</value>
+  </data>
+  <data name="Field_ActionUps_Help" xml:space="preserve">
+    <value>Se nenhum estiver marcado, os eventos de todos os nobreaks contam.</value>
+  </data>
+  <data name="Field_AllowUntrusted" xml:space="preserve">
+    <value>Aceitar qualquer certificado (criptografa, mas não verifica o servidor)</value>
+  </data>
+  <data name="Field_AutoReconnect" xml:space="preserve">
+    <value>Reconectar automaticamente quando a conexão cair</value>
+  </data>
+  <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
+    <value>Tensão da bateria vazia (V)</value>
+  </data>
+  <data name="Field_BatteryVoltageFull" xml:space="preserve">
+    <value>Tensão da bateria cheia (V)</value>
+  </data>
+  <data name="Field_CredentialsHelp" xml:space="preserve">
+    <value>Nome de usuário e senha são opcionais para monitorar um nobreak. Eles são necessários para registrar este computador como cliente (veja abaixo). A senha é armazenada criptografada, apenas para sua conta do Windows.</value>
+  </data>
+  <data name="Field_DisplayName" xml:space="preserve">
+    <value>Nome de exibição</value>
+  </data>
+  <data name="Field_EmailBody" xml:space="preserve">
+    <value>Mensagem</value>
+  </data>
+  <data name="Field_EmailFrom" xml:space="preserve">
+    <value>De</value>
+  </data>
+  <data name="Field_EmailSecurity" xml:space="preserve">
+    <value>Segurança</value>
+  </data>
+  <data name="Field_EmailServer" xml:space="preserve">
+    <value>Servidor de email</value>
+  </data>
+  <data name="Field_EmailSubject" xml:space="preserve">
+    <value>Assunto</value>
+  </data>
+  <data name="Field_EmailTo" xml:space="preserve">
+    <value>Para</value>
+  </data>
+  <data name="Field_EmailTo_Help" xml:space="preserve">
+    <value>Separe vários endereços com vírgulas ou ponto e vírgula.</value>
+  </data>
+  <data name="Field_Host" xml:space="preserve">
+    <value>Servidor</value>
+  </data>
+  <data name="Field_NominalVa" xml:space="preserve">
+    <value>Potência aparente nominal (VA)</value>
+  </data>
+  <data name="Field_NominalWatts" xml:space="preserve">
+    <value>Potência nominal (W)</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Senha</value>
+  </data>
+  <data name="Field_PinnedCertificate" xml:space="preserve">
+    <value>Certificado confiável (impressão digital SHA-256)</value>
+  </data>
+  <data name="Field_PinnedCertificate_Help" xml:space="preserve">
+    <value>Para um certificado autoassinado do upsd. Use “Testar conexão” para lê-lo no servidor e, em seguida, “Confiar neste certificado”.</value>
+  </data>
+  <data name="Field_PollInterval" xml:space="preserve">
+    <value>Atualizar a cada</value>
+  </data>
+  <data name="Field_Port" xml:space="preserve">
+    <value>Porta</value>
+  </data>
+  <data name="Field_PowerFactor" xml:space="preserve">
+    <value>Fator de potência (W ÷ VA; 0,8 se vazio)</value>
+  </data>
+  <data name="Field_PowersThisComputer" xml:space="preserve">
+    <value>Este computador é alimentado por este nobreak</value>
+  </data>
+  <data name="Field_PowersThisComputer_Help" xml:space="preserve">
+    <value>Somente esses nobreaks podem acionar o desligamento deste computador. Desative para nobreaks que você só quer monitorar.</value>
+  </data>
+  <data name="Field_ProgramArguments" xml:space="preserve">
+    <value>Argumentos</value>
+  </data>
+  <data name="Field_ProgramFolder" xml:space="preserve">
+    <value>Iniciar em</value>
+  </data>
+  <data name="Field_ProgramPath" xml:space="preserve">
+    <value>Programa</value>
+  </data>
+  <data name="Field_ProgramTimeLimit" xml:space="preserve">
+    <value>Tempo limite</value>
+  </data>
+  <data name="Field_ProgramWaitForIt" xml:space="preserve">
+    <value>Aguardar a conclusão antes de desligar</value>
+  </data>
+  <data name="Field_ProgramWaitForIt_Help" xml:space="preserve">
+    <value>Somente para “Logo antes de desligar”: o desligamento aguarda até que o programa termine ou que o tempo limite dele (no máximo 10 minutos) se esgote.</value>
+  </data>
+  <data name="Field_RegisterAsClient" xml:space="preserve">
+    <value>Registrar no servidor como cliente alimentado (LOGIN)</value>
+  </data>
+  <data name="Field_RegisterAsClient_Help" xml:space="preserve">
+    <value>Requer um nome de usuário e uma senha do upsd.users. O primário do NUT então aguarda este computador durante um desligamento forçado.</value>
+  </data>
+  <data name="Field_UpsName" xml:space="preserve">
+    <value>Nome do nobreak</value>
+  </data>
+  <data name="Field_UseTls" xml:space="preserve">
+    <value>Criptografar a conexão (STARTTLS)</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>Nome de usuário</value>
+  </data>
+  <data name="Field_WebhookBody" xml:space="preserve">
+    <value>Corpo</value>
+  </data>
+  <data name="Field_WebhookContentType" xml:space="preserve">
+    <value>Tipo de conteúdo</value>
+  </data>
+  <data name="Field_WebhookHeaders" xml:space="preserve">
+    <value>Cabeçalhos</value>
+  </data>
+  <data name="Field_WebhookHeaders_Help" xml:space="preserve">
+    <value>Um por linha, no formato Nome: valor. A URL e os cabeçalhos são armazenados criptografados.</value>
+  </data>
+  <data name="Field_WebhookMethod" xml:space="preserve">
+    <value>Método</value>
+  </data>
+  <data name="Field_WebhookPreset" xml:space="preserve">
+    <value>Começar com</value>
+  </data>
+  <data name="Field_WebhookPreset_Help" xml:space="preserve">
+    <value>Preenche o padrão de URL, o corpo e os cabeçalhos para um serviço. Depois, substitua as partes da URL entre sinais de menor e maior.</value>
+  </data>
+  <data name="Field_WebhookUrl" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Gauge_BatteryCharge" xml:space="preserve">
+    <value>Carga da bateria</value>
+  </data>
+  <data name="Gauge_BatteryVoltage" xml:space="preserve">
+    <value>Tensão da bateria</value>
+  </data>
+  <data name="Gauge_InputFrequency" xml:space="preserve">
+    <value>Frequência de entrada</value>
+  </data>
+  <data name="Gauge_InputVoltage" xml:space="preserve">
+    <value>Tensão de entrada</value>
+  </data>
+  <data name="Gauge_Load" xml:space="preserve">
+    <value>Carga</value>
+  </data>
+  <data name="Gauge_OutputVoltage" xml:space="preserve">
+    <value>Tensão de saída</value>
+  </data>
+  <data name="General_CloseToTray" xml:space="preserve">
+    <value>Fechar a janela mantém o WinNUT-ng em execução na área de notificação</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="General_MinimizeToTray" xml:space="preserve">
+    <value>Minimizar oculta a janela na área de notificação</value>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>Mostrar notificações de eventos de energia</value>
+  </data>
+  <data name="General_StartMinimized" xml:space="preserve">
+    <value>Iniciar oculto na área de notificação</value>
+  </data>
+  <data name="General_StartWithWindows" xml:space="preserve">
+    <value>Iniciar quando eu entrar no Windows</value>
+  </data>
+  <data name="General_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="History_AllUps" xml:space="preserve">
+    <value>Todos os nobreaks</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>Quedas exibidas: {0}</value>
+  </data>
+  <data name="History_Countdown" xml:space="preserve">
+    <value>Contagem regressiva de desligamento ({0})</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>Duração</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Nenhuma queda registrada ainda. O WinNUT-ng registra cada vez que um nobreak funciona na bateria.</value>
+  </data>
+  <data name="History_End" xml:space="preserve">
+    <value>Fim</value>
+  </data>
+  <data name="History_EndApproximate" xml:space="preserve">
+    <value>horário de término aproximado (a conexão foi perdida)</value>
+  </data>
+  <data name="History_End_MonitoringStopped" xml:space="preserve">
+    <value>monitoramento interrompido</value>
+  </data>
+  <data name="History_End_Ongoing" xml:space="preserve">
+    <value>ainda na bateria</value>
+  </data>
+  <data name="History_End_PowerRestored" xml:space="preserve">
+    <value>energia restabelecida</value>
+  </data>
+  <data name="History_End_Shutdown" xml:space="preserve">
+    <value>encerrada pelo desligamento</value>
+  </data>
+  <data name="History_End_Unknown" xml:space="preserve">
+    <value>o WinNUT-ng parou antes do fim</value>
+  </data>
+  <data name="History_Export_Tip" xml:space="preserve">
+    <value>Salvar as quedas exibidas como um arquivo CSV</value>
+  </data>
+  <data name="History_HideShorter" xml:space="preserve">
+    <value>Ocultar quedas com menos de {0}</value>
+  </data>
+  <data name="History_Last12Months_Title" xml:space="preserve">
+    <value>Últimos 12 meses</value>
+  </data>
+  <data name="History_Last30Days_Title" xml:space="preserve">
+    <value>Últimos 30 dias</value>
+  </data>
+  <data name="History_LengthFilter" xml:space="preserve">
+    <value>Ocultar quedas curtas</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>Não foi possível carregar o histórico: {0}</value>
+  </data>
+  <data name="History_LowestCharge" xml:space="preserve">
+    <value>Menor carga</value>
+  </data>
+  <data name="History_LowestRuntime" xml:space="preserve">
+    <value>Menor autonomia</value>
+  </data>
+  <data name="History_NoOutages" xml:space="preserve">
+    <value>Nenhuma queda.</value>
+  </data>
+  <data name="History_Ongoing" xml:space="preserve">
+    <value>Em andamento</value>
+  </data>
+  <data name="History_Outcome" xml:space="preserve">
+    <value>O que aconteceu</value>
+  </data>
+  <data name="History_Refresh_Tip" xml:space="preserve">
+    <value>Recarregar o histórico</value>
+  </data>
+  <data name="History_ShowAll" xml:space="preserve">
+    <value>Todas as quedas</value>
+  </data>
+  <data name="History_Shutdown_Executed" xml:space="preserve">
+    <value>ação de energia executada</value>
+  </data>
+  <data name="History_Shutdown_Failed" xml:space="preserve">
+    <value>a ação de energia falhou</value>
+  </data>
+  <data name="History_Shutdown_Simulated" xml:space="preserve">
+    <value>modo de teste: desligamento apenas registrado</value>
+  </data>
+  <data name="History_Start" xml:space="preserve">
+    <value>Início</value>
+  </data>
+  <data name="History_StartedBefore_Tip" xml:space="preserve">
+    <value>O nobreak já estava na bateria quando o monitoramento começou, então esta queda durou pelo menos esse tempo.</value>
+  </data>
+  <data name="History_Summary" xml:space="preserve">
+    <value>Quedas: {0}. Total na bateria: {1}; a mais longa durou {2}.</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Histórico de quedas</value>
+  </data>
+  <data name="History_Trigger_ChargeBelowThreshold" xml:space="preserve">
+    <value>limite de carga</value>
+  </data>
+  <data name="History_Trigger_ForcedShutdown" xml:space="preserve">
+    <value>FSD</value>
+  </data>
+  <data name="History_Trigger_LowBatteryFlag" xml:space="preserve">
+    <value>bateria fraca</value>
+  </data>
+  <data name="History_Trigger_RuntimeBelowThreshold" xml:space="preserve">
+    <value>limite de autonomia</value>
+  </data>
+  <data name="History_Trigger_ServerLost" xml:space="preserve">
+    <value>servidor perdido</value>
+  </data>
+  <data name="History_Trigger_TimeOnBattery" xml:space="preserve">
+    <value>tempo na bateria</value>
+  </data>
+  <data name="History_Ups" xml:space="preserve">
+    <value>Nobreak</value>
+  </data>
+  <data name="History_UpsFilter" xml:space="preserve">
+    <value>Nobreak</value>
+  </data>
+  <data name="Import_Confirm" xml:space="preserve">
+    <value>Substituir tudo nesta janela pelas configurações de “{0}”?
+
+Nada muda até você salvar.</value>
+  </data>
+  <data name="Import_Failed" xml:space="preserve">
+    <value>Não foi possível ler o arquivo: {0}</value>
+  </data>
+  <data name="Import_HasSecrets" xml:space="preserve">
+    <value>Este arquivo inclui senhas, criptografadas com uma frase secreta. Insira-a para importá-las também.</value>
+  </data>
+  <data name="Import_Newer" xml:space="preserve">
+    <value>Este arquivo foi exportado pelo WinNUT-ng {0}, que é mais recente que esta versão. Atualize o WinNUT-ng para importá-lo.</value>
+  </data>
+  <data name="Import_NotSettings" xml:space="preserve">
+    <value>Este não é um arquivo de configurações do WinNUT-ng, ou ele está danificado.</value>
+  </data>
+  <data name="Import_Prompt" xml:space="preserve">
+    <value>Foram encontradas configurações do WinNUT-Client 2.x ({0}).
+
+Importá-las para o WinNUT-ng? Suas credenciais serão transferidas.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Importar configurações</value>
+  </data>
+  <data name="Import_WithoutSecrets" xml:space="preserve">
+    <value>Ignorar senhas</value>
+  </data>
+  <data name="Language_Draft" xml:space="preserve">
+    <value>{0} (tradução automática, ainda não revisada)</value>
+  </data>
+  <data name="Language_Name" xml:space="preserve">
+    <value>Português (Brasil)</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Padrão do Windows</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>Atualizado: {0}</value>
+  </data>
+  <data name="Limits_Own" xml:space="preserve">
+    <value>Usar limites de desligamento próprios em vez dos padrões da página Desligamento</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>Depuração (tudo)</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>Somente erros</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>Avisos e erros</value>
+  </data>
+  <data name="Logging_Help" xml:space="preserve">
+    <value>Os arquivos de log são mantidos por 14 dias. Alterações no log em arquivo entram em vigor após reiniciar.</value>
+  </data>
+  <data name="Logging_Level" xml:space="preserve">
+    <value>Detalhe</value>
+  </data>
+  <data name="Logging_ToFile" xml:space="preserve">
+    <value>Gravar arquivo de log</value>
+  </data>
+  <data name="Note_EstimatedFromVoltage" xml:space="preserve">
+    <value>Estimada pela tensão da bateria</value>
+  </data>
+  <data name="Passphrase_Help" xml:space="preserve">
+    <value>Pelo menos {0} caracteres. Você vai precisar dela para importar as senhas, e ela não pode ser recuperada.</value>
+  </data>
+  <data name="Passphrase_Label" xml:space="preserve">
+    <value>Frase secreta</value>
+  </data>
+  <data name="Passphrase_Mismatch" xml:space="preserve">
+    <value>As duas frases secretas não coincidem.</value>
+  </data>
+  <data name="Passphrase_Repeat" xml:space="preserve">
+    <value>Repetir</value>
+  </data>
+  <data name="Passphrase_TooShort" xml:space="preserve">
+    <value>A frase secreta precisa ter pelo menos {0} caracteres.</value>
+  </data>
+  <data name="Passphrase_Wrong" xml:space="preserve">
+    <value>Essa frase secreta está incorreta.</value>
+  </data>
+  <data name="PowerAction_Hibernate" xml:space="preserve">
+    <value>Hibernar</value>
+  </data>
+  <data name="PowerAction_Shutdown" xml:space="preserve">
+    <value>Desligar</value>
+  </data>
+  <data name="PowerAction_Sleep" xml:space="preserve">
+    <value>Suspender</value>
+  </data>
+  <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Estimada por VA nominal × carga</value>
+  </data>
+  <data name="PowerMethod_NominalInputTimesLoad" xml:space="preserve">
+    <value>Estimada por entrada nominal × carga</value>
+  </data>
+  <data name="PowerMethod_NominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Estimada por watts nominais × carga</value>
+  </data>
+  <data name="PowerMethod_OutputCurrentTimesVoltage" xml:space="preserve">
+    <value>Estimada por corrente × tensão de saída</value>
+  </data>
+  <data name="PowerMethod_OutputRealPower" xml:space="preserve">
+    <value>Medida (output.realpower)</value>
+  </data>
+  <data name="PowerMethod_Unavailable" xml:space="preserve">
+    <value>Não informada</value>
+  </data>
+  <data name="PowerMethod_UpsRealPower" xml:space="preserve">
+    <value>Medida (ups.realpower)</value>
+  </data>
+  <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Estimada pelo seu VA nominal × carga</value>
+  </data>
+  <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Estimada pelos seus watts nominais × carga</value>
+  </data>
+  <data name="Power_Action" xml:space="preserve">
+    <value>Ação</value>
+  </data>
+  <data name="Power_AllowExtension" xml:space="preserve">
+    <value>Permitir adiar uma vez por</value>
+  </data>
+  <data name="Power_ChargeFloor" xml:space="preserve">
+    <value>A carga da bateria está em ou abaixo de</value>
+  </data>
+  <data name="Power_Countdown" xml:space="preserve">
+    <value>Contagem regressiva de</value>
+  </data>
+  <data name="Power_Defaults_Help" xml:space="preserve">
+    <value>Estes são os limites padrão para todos os nobreaks que alimentam este computador. Um nobreak pode ter limites próprios na página Nobreaks.</value>
+  </data>
+  <data name="Power_ForceClose" xml:space="preserve">
+    <value>Fechar os aplicativos sem esperar por eles</value>
+  </data>
+  <data name="Power_HibernateUnavailable" xml:space="preserve">
+    <value>A hibernação está desativada ou não é compatível com este computador. Quando chegar a hora, o WinNUT-ng vai desligá-lo. Um administrador pode ativar a hibernação com powercfg /hibernate on.</value>
+  </data>
+  <data name="Power_Immediate" xml:space="preserve">
+    <value>Agir imediatamente, sem contagem regressiva</value>
+  </data>
+  <data name="Power_LimitOff_Help" xml:space="preserve">
+    <value>Defina um limite como 0 para desativá-lo.</value>
+  </data>
+  <data name="Power_LowBatteryFlag" xml:space="preserve">
+    <value>O próprio nobreak informa bateria fraca</value>
+  </data>
+  <data name="Power_OnBatteryLimit" xml:space="preserve">
+    <value>O nobreak está na bateria há</value>
+  </data>
+  <data name="Power_Redundancy" xml:space="preserve">
+    <value>Desligar quando</value>
+  </data>
+  <data name="Power_Redundancy_Help" xml:space="preserve">
+    <value>Só importa quando mais de um nobreak alimenta este computador. Para um computador com fontes de alimentação redundantes em nobreaks separados, escolha a segunda opção: assim, ele só é desligado quando um nobreak atingir seus limites e nenhum dos outros puder mais sustentá-lo. Um nobreak inacessível deixa de impedir o desligamento após 30 segundos, e um FSD vale apenas para o próprio nobreak.</value>
+  </data>
+  <data name="Power_RespectFsd" xml:space="preserve">
+    <value>O servidor NUT ordena um desligamento forçado (FSD)</value>
+  </data>
+  <data name="Power_RespectFsd_Help" xml:space="preserve">
+    <value>Enviado pelo primário do NUT quando está prestes a cortar a energia. Deixe ativado, a menos que você saiba que precisa desativá-lo. Um sinal FSD que já esteja definido com a rede elétrica presente quando o WinNUT-ng é iniciado é ignorado como resíduo.</value>
+  </data>
+  <data name="Power_RuntimeFloor" xml:space="preserve">
+    <value>A autonomia restante está em ou abaixo de</value>
+  </data>
+  <data name="Power_ServerLost" xml:space="preserve">
+    <value>Desligar quando o servidor ficar em silêncio por</value>
+  </data>
+  <data name="Power_ServerLost_Help" xml:space="preserve">
+    <value>Somente se o nobreak estava na bateria quando o servidor NUT dele parou de responder ou os dados dele ficaram desatualizados. Como o DEADTIME do upsmon. 0 desativa esta opção.</value>
+  </data>
+  <data name="Power_SleepUnavailable" xml:space="preserve">
+    <value>Este computador não pode entrar em suspensão. Quando chegar a hora, o WinNUT-ng vai desligá-lo.</value>
+  </data>
+  <data name="Power_TestMode" xml:space="preserve">
+    <value>Modo de teste: fazer a contagem regressiva, mas nunca desligar de fato</value>
+  </data>
+  <data name="Power_TestMode_Help" xml:space="preserve">
+    <value>Use para verificar seus limites com segurança, por exemplo, desconectando o nobreak da tomada.</value>
+  </data>
+  <data name="Power_TrustEstimates" xml:space="preserve">
+    <value>Agir também com base na carga e na autonomia estimadas pelo WinNUT-ng</value>
+  </data>
+  <data name="Power_TrustEstimates_Help" xml:space="preserve">
+    <value>Usadas quando o nobreak não as informa. Uma estimativa feita a partir da tensão da bateria pode ser muito imprecisa, por isso ela nunca aciona um desligamento, a menos que esta opção esteja ativada.</value>
+  </data>
+  <data name="Power_When_Help" xml:space="preserve">
+    <value>Enquanto um nobreak que alimenta este computador estiver na bateria, agir quando qualquer uma destas condições for verdadeira:</value>
+  </data>
+  <data name="RatedBattery_Help" xml:space="preserve">
+    <value>Usada para estimar a carga quando o nobreak não a informa e como faixa do medidor de tensão da bateria.</value>
+  </data>
+  <data name="RatedPower_Help" xml:space="preserve">
+    <value>Só é necessário se o nobreak informar esses valores incorretamente ou não os informar. Deixe um campo vazio para usar o que o nobreak informa. Os watts que o próprio nobreak mede sempre têm prioridade.</value>
+  </data>
+  <data name="Reason_AllDown" xml:space="preserve">
+    <value>Nenhum dos nobreaks que alimentam este computador pode mais sustentá-lo: {0}.</value>
+  </data>
+  <data name="Reason_Charge" xml:space="preserve">
+    <value>O nobreak {0} está na bateria e a carga é de {1} %, igual ou abaixo do seu limite de {2} %.</value>
+  </data>
+  <data name="Reason_Fsd" xml:space="preserve">
+    <value>O servidor NUT ordenou um desligamento forçado para o nobreak {0}.</value>
+  </data>
+  <data name="Reason_LowBattery" xml:space="preserve">
+    <value>O nobreak {0} informa bateria fraca ({1} %, restante: {2}).</value>
+  </data>
+  <data name="Reason_Runtime" xml:space="preserve">
+    <value>O nobreak {0} está na bateria com autonomia restante de {1}, igual ou abaixo do seu limite de {2}.</value>
+  </data>
+  <data name="Reason_ServerLost" xml:space="preserve">
+    <value>O nobreak {0} estava na bateria quando o servidor NUT dele parou de responder, e o servidor está em silêncio há {1}.</value>
+  </data>
+  <data name="Reason_TimeOnBattery" xml:space="preserve">
+    <value>O nobreak {0} está na bateria há {1}, o limite que você definiu. A carga é de {2} %.</value>
+  </data>
+  <data name="Redundancy_All" xml:space="preserve">
+    <value>nenhum nobreak puder mais sustentar este computador</value>
+  </data>
+  <data name="Redundancy_Any" xml:space="preserve">
+    <value>qualquer nobreak atingir seus limites</value>
+  </data>
+  <data name="Registration_No" xml:space="preserve">
+    <value>Não</value>
+  </data>
+  <data name="Registration_Yes" xml:space="preserve">
+    <value>Sim (login efetuado)</value>
+  </data>
+  <data name="Runtime_Remaining" xml:space="preserve">
+    <value>Restante: {0}</value>
+  </data>
+  <data name="Runtime_RemainingEstimated" xml:space="preserve">
+    <value>Restante: cerca de {0} (estimado)</value>
+  </data>
+  <data name="Runtime_Unknown" xml:space="preserve">
+    <value>Autonomia não informada</value>
+  </data>
+  <data name="Secret_Unreadable" xml:space="preserve">
+    <value>Salvo por outro usuário do Windows ou em outro computador, por isso não pode ser lido aqui. Insira-o novamente.</value>
+  </data>
+  <data name="Section_ActionWhen" xml:space="preserve">
+    <value>Quando</value>
+  </data>
+  <data name="Section_Appearance" xml:space="preserve">
+    <value>Aparência</value>
+  </data>
+  <data name="Section_Countdown" xml:space="preserve">
+    <value>Contagem regressiva</value>
+  </data>
+  <data name="Section_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Section_Gauges" xml:space="preserve">
+    <value>Medidores</value>
+  </data>
+  <data name="Section_Logging" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="Section_Program" xml:space="preserve">
+    <value>Programa</value>
+  </data>
+  <data name="Section_RatedPower" xml:space="preserve">
+    <value>Potência nominal e bateria</value>
+  </data>
+  <data name="Section_Redundancy" xml:space="preserve">
+    <value>Vários nobreaks</value>
+  </data>
+  <data name="Section_ServerLost" xml:space="preserve">
+    <value>Se o servidor for perdido</value>
+  </data>
+  <data name="Section_Startup" xml:space="preserve">
+    <value>Inicialização e janela</value>
+  </data>
+  <data name="Section_Testing" xml:space="preserve">
+    <value>Teste</value>
+  </data>
+  <data name="Section_Tls" xml:space="preserve">
+    <value>Segurança</value>
+  </data>
+  <data name="Section_Transfer" xml:space="preserve">
+    <value>Exportar e importar</value>
+  </data>
+  <data name="Section_Updates" xml:space="preserve">
+    <value>Atualizações</value>
+  </data>
+  <data name="Section_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Section_What" xml:space="preserve">
+    <value>O que fazer</value>
+  </data>
+  <data name="Section_When" xml:space="preserve">
+    <value>Quando agir</value>
+  </data>
+  <data name="Security_Plain" xml:space="preserve">
+    <value>Não criptografada</value>
+  </data>
+  <data name="Security_Tls" xml:space="preserve">
+    <value>Criptografada (TLS)</value>
+  </data>
+  <data name="Service_Connected" xml:space="preserve">
+    <value>Conectado ao serviço do WinNUT-ng ({0}).</value>
+  </data>
+  <data name="Service_Mode" xml:space="preserve">
+    <value>Modo de serviço: o serviço do WinNUT-ng monitora o nobreak e desliga este computador. Esta janela mostra o que ele vê.</value>
+  </data>
+  <data name="Service_NeedsAdmin" xml:space="preserve">
+    <value>Alterar as configurações do serviço requer direitos de administrador.</value>
+  </data>
+  <data name="Service_RequestFailed" xml:space="preserve">
+    <value>O serviço do WinNUT-ng não conseguiu fazer isso: {0}</value>
+  </data>
+  <data name="Service_Unreachable" xml:space="preserve">
+    <value>Não é possível acessar o serviço do WinNUT-ng. Inicie-o em Serviços (services.msc). Enquanto ele não estiver em execução, nada monitora o nobreak.</value>
+  </data>
+  <data name="Settings_Add" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="Settings_AddAction" xml:space="preserve">
+    <value>Adicionar ação</value>
+  </data>
+  <data name="Settings_AddUps" xml:space="preserve">
+    <value>Adicionar nobreak</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Exportar configurações…</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Importar configurações…</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Reinicie o WinNUT-ng para trocar o idioma.</value>
+  </data>
+  <data name="Settings_NoUps" xml:space="preserve">
+    <value>Nenhum nobreak configurado. Use Adicionar para configurar um.</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="Settings_RemoveAction" xml:space="preserve">
+    <value>Remover a ação selecionada</value>
+  </data>
+  <data name="Settings_RemoveUps" xml:space="preserve">
+    <value>Remover o nobreak selecionado</value>
+  </data>
+  <data name="Settings_Tab_Actions" xml:space="preserve">
+    <value>Ações</value>
+  </data>
+  <data name="Settings_Tab_Connections" xml:space="preserve">
+    <value>Nobreaks</value>
+  </data>
+  <data name="Settings_Tab_Display" xml:space="preserve">
+    <value>Exibição</value>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>Geral</value>
+  </data>
+  <data name="Settings_Tab_Power" xml:space="preserve">
+    <value>Desligamento</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Configurações do WinNUT-ng</value>
+  </data>
+  <data name="Shutdown_Extend" xml:space="preserve">
+    <value>Adiar {0}</value>
+  </data>
+  <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
+    <value>Este computador vai hibernar</value>
+  </data>
+  <data name="Shutdown_Heading_Shutdown" xml:space="preserve">
+    <value>Este computador vai desligar</value>
+  </data>
+  <data name="Shutdown_Heading_Sleep" xml:space="preserve">
+    <value>Este computador vai entrar em suspensão</value>
+  </data>
+  <data name="Shutdown_Now_Hibernate" xml:space="preserve">
+    <value>Hibernar agora</value>
+  </data>
+  <data name="Shutdown_Now_Shutdown" xml:space="preserve">
+    <value>Desligar agora</value>
+  </data>
+  <data name="Shutdown_Now_Sleep" xml:space="preserve">
+    <value>Suspender agora</value>
+  </data>
+  <data name="Shutdown_Preparing" xml:space="preserve">
+    <value>Executando os comandos anteriores ao desligamento… A ação de energia vem em seguida, quando eles terminarem.</value>
+  </data>
+  <data name="Shutdown_SaveWork" xml:space="preserve">
+    <value>Salve seu trabalho. A contagem regressiva para sozinha se a energia da rede elétrica voltar.</value>
+  </data>
+  <data name="Shutdown_SaveWork_Fsd" xml:space="preserve">
+    <value>Salve seu trabalho. Um desligamento forçado prossegue mesmo que a energia da rede elétrica volte.</value>
+  </data>
+  <data name="Shutdown_SaveWork_ServerLost" xml:space="preserve">
+    <value>Salve seu trabalho. A contagem regressiva para sozinha se o servidor voltar a responder.</value>
+  </data>
+  <data name="Shutdown_TestModeBanner" xml:space="preserve">
+    <value>O modo de teste está ativado: nada vai acontecer de fato quando a contagem regressiva terminar.</value>
+  </data>
+  <data name="Shutdown_TestModeDone" xml:space="preserve">
+    <value>Modo de teste: a contagem regressiva terminou. Uma execução real teria agido agora.</value>
+  </data>
+  <data name="State_Connecting" xml:space="preserve">
+    <value>Conectando…</value>
+  </data>
+  <data name="State_Disconnected" xml:space="preserve">
+    <value>Desconectado</value>
+  </data>
+  <data name="State_Faulted" xml:space="preserve">
+    <value>Falha na conexão</value>
+  </data>
+  <data name="State_Reconnecting" xml:space="preserve">
+    <value>Reconectando…</value>
+  </data>
+  <data name="Status_Bypass" xml:space="preserve">
+    <value>Em bypass</value>
+  </data>
+  <data name="Status_ForcedShutdown" xml:space="preserve">
+    <value>Desligamento forçado</value>
+  </data>
+  <data name="Status_LowBattery" xml:space="preserve">
+    <value>Bateria fraca</value>
+  </data>
+  <data name="Status_Off" xml:space="preserve">
+    <value>Saída desligada</value>
+  </data>
+  <data name="Status_OnBattery" xml:space="preserve">
+    <value>Na bateria</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>Na rede</value>
+  </data>
+  <data name="Status_Stale" xml:space="preserve">
+    <value>Dados antigos</value>
+  </data>
+  <data name="Status_Unknown" xml:space="preserve">
+    <value>Desconhecido</value>
+  </data>
+  <data name="Test_CertificatePinned" xml:space="preserve">
+    <value>Certificado fixado. Salve para mantê-lo.</value>
+  </data>
+  <data name="Test_CertificateSeen" xml:space="preserve">
+    <value>O servidor apresentou o certificado SHA-256 {0}.</value>
+  </data>
+  <data name="Test_Connected" xml:space="preserve">
+    <value>Conectado: {0}</value>
+  </data>
+  <data name="Test_LoginOk" xml:space="preserve">
+    <value>Login efetuado como {0}.</value>
+  </data>
+  <data name="Test_Plain" xml:space="preserve">
+    <value>A conexão não está criptografada.</value>
+  </data>
+  <data name="Test_Running" xml:space="preserve">
+    <value>Testando…</value>
+  </data>
+  <data name="Test_Tls" xml:space="preserve">
+    <value>Criptografada com TLS (certificado SHA-256 {0}).</value>
+  </data>
+  <data name="Test_UpsFound" xml:space="preserve">
+    <value>Nobreak “{0}” encontrado.</value>
+  </data>
+  <data name="Test_UpsMissing" xml:space="preserve">
+    <value>Nenhum nobreak chamado “{0}”. O servidor tem: {1}</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Escuro</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Seguir o Windows</value>
+  </data>
+  <data name="Transfer_FileFilter" xml:space="preserve">
+    <value>Configurações do WinNUT-ng</value>
+  </data>
+  <data name="Transfer_Help" xml:space="preserve">
+    <value>Copie estas configurações para outro computador ou mantenha um backup. As senhas só vão para o arquivo se você escolher, criptografadas com uma frase secreta.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Abrir o WinNUT-ng</value>
+  </data>
+  <data name="Unit_Minutes" xml:space="preserve">
+    <value>minutos</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>segundos</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>O WinNUT-ng {0} está disponível.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Não foi possível verificar se há atualizações: {0}</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Você tem a versão mais recente ({0}).</value>
+  </data>
+  <data name="Updates_CheckOnStartup" xml:space="preserve">
+    <value>Verificar se há novas versões quando o WinNUT-ng for iniciado</value>
+  </data>
+  <data name="Updates_Prereleases" xml:space="preserve">
+    <value>Incluir pré-lançamentos</value>
+  </data>
+  <data name="Validate_ActionNoEvents" xml:space="preserve">
+    <value>Escolha pelo menos um evento para a ação “{0}”.</value>
+  </data>
+  <data name="Validate_BatteryVoltages" xml:space="preserve">
+    <value>As tensões da bateria do nobreak “{0}” devem ser maiores que 0, com a tensão vazia menor que a cheia.</value>
+  </data>
+  <data name="Validate_EmailFrom" xml:space="preserve">
+    <value>Insira um endereço válido no campo De para a ação “{0}”.</value>
+  </data>
+  <data name="Validate_EmailPassword" xml:space="preserve">
+    <value>Insira a senha para a ação “{0}” ou deixe o nome de usuário vazio.</value>
+  </data>
+  <data name="Validate_EmailPort465" xml:space="preserve">
+    <value>A porta 465 não é compatível (ação “{0}”). Use a porta 587 com STARTTLS.</value>
+  </data>
+  <data name="Validate_EmailServer" xml:space="preserve">
+    <value>Insira o servidor de email para a ação “{0}”.</value>
+  </data>
+  <data name="Validate_EmailTo" xml:space="preserve">
+    <value>Insira endereços de destinatário válidos para a ação “{0}”.</value>
+  </data>
+  <data name="Validate_HostRequired" xml:space="preserve">
+    <value>Todo nobreak precisa de um endereço de servidor.</value>
+  </data>
+  <data name="Validate_Number" xml:space="preserve">
+    <value>Um valor de potência nominal ou de bateria do nobreak “{0}” não é um número. Corrija-o ou deixe o campo vazio.</value>
+  </data>
+  <data name="Validate_PowerFactor" xml:space="preserve">
+    <value>O fator de potência do nobreak “{0}” deve estar entre 0,1 e 1.</value>
+  </data>
+  <data name="Validate_ProgramPath" xml:space="preserve">
+    <value>Insira o caminho completo do programa para a ação “{0}”.</value>
+  </data>
+  <data name="Validate_RatedPower" xml:space="preserve">
+    <value>A potência nominal do nobreak “{0}” deve ser maior que 0.</value>
+  </data>
+  <data name="Validate_UpsRequired" xml:space="preserve">
+    <value>Todo nobreak precisa de um nome de nobreak (use Descobrir para listá-los).</value>
+  </data>
+  <data name="Validate_WebhookHeaders" xml:space="preserve">
+    <value>Cada cabeçalho da ação “{0}” deve estar em uma linha própria, no formato Nome: valor.</value>
+  </data>
+  <data name="Validate_WebhookUrl" xml:space="preserve">
+    <value>Insira a URL para a ação “{0}”.</value>
+  </data>
+  <data name="Validate_WebhookUrlInvalid" xml:space="preserve">
+    <value>A URL da ação “{0}” deve ser um endereço completo que comece com http:// ou https://.</value>
+  </data>
+  <data name="Variables_ClipboardBusy" xml:space="preserve">
+    <value>Não foi possível copiar: outro programa está usando a área de transferência. Tente novamente em instantes.
+
+{0}</value>
+  </data>
+  <data name="Variables_Copy_Tip" xml:space="preserve">
+    <value>Copiar as linhas selecionadas (ou todas) como texto separado por tabulações</value>
+  </data>
+  <data name="Variables_Count" xml:space="preserve">
+    <value>Variáveis: {0}</value>
+  </data>
+  <data name="Variables_Description" xml:space="preserve">
+    <value>Descrição</value>
+  </data>
+  <data name="Variables_Descriptions_Tip" xml:space="preserve">
+    <value>Recarregar as descrições do servidor</value>
+  </data>
+  <data name="Variables_Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Variables_Title" xml:space="preserve">
+    <value>Variáveis — {0}</value>
+  </data>
+  <data name="Variables_Value" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+</root>

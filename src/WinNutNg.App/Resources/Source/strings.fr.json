@@ -117,6 +117,7 @@
   "General_Theme": "Thème",
   "Import_Prompt": "Des paramètres de WinNUT-Client 2.x ont été trouvés ({0}).\n\nLes importer dans WinNUT-ng ? Vos identifiants sont conservés.",
   "Language_System": "Par défaut de Windows",
+  "Language_Draft": "{0} (traduction automatique, pas encore relue)",
   "LastUpdated": "Mis à jour {0}",
   "Logging_Help": "Les fichiers journaux sont conservés 14 jours. Les modifications de la journalisation dans un fichier prennent effet après un redémarrage.",
   "Logging_Level": "Niveau de détail",

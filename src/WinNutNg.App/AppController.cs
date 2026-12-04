@@ -472,7 +472,7 @@ public sealed partial class AppController : IAsyncDisposable
                 break;
             case PowerActionOutcome.Failed:
                 Activity.Add("WinNUT-ng", Loc.Format("Event_ExecuteFailed", notice.Error), Severity.Critical);
-                MessageBox.Show(Loc.Format("Event_ExecuteFailed", notice.Error), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Error);
+                Dialog.Show(null, Loc.Format("Event_ExecuteFailed", notice.Error), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Error);
                 break;
         }
     }
@@ -578,7 +578,7 @@ public sealed partial class AppController : IAsyncDisposable
     {
         if (!client.IsConnected)
         {
-            MessageBox.Show(Loc.Get("Service_Unreachable"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dialog.Show(null, Loc.Get("Service_Unreachable"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
             EndSettingsOnly();
             return;
         }
@@ -587,7 +587,7 @@ public sealed partial class AppController : IAsyncDisposable
         {
             if (_settingsOnly)
             {
-                MessageBox.Show(Loc.Get("Service_NeedsAdmin"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+                Dialog.Show(null, Loc.Get("Service_NeedsAdmin"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
                 EndSettingsOnly();
             }
             else
@@ -605,7 +605,7 @@ public sealed partial class AppController : IAsyncDisposable
         }
         catch (ServiceRequestException ex)
         {
-            MessageBox.Show(Loc.Format("Service_RequestFailed", ex.Message), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dialog.Show(null, Loc.Format("Service_RequestFailed", ex.Message), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
             EndSettingsOnly();
             return;
         }
@@ -678,7 +678,7 @@ public sealed partial class AppController : IAsyncDisposable
         }
         catch (ServiceRequestException ex)
         {
-            MessageBox.Show(Loc.Format("Service_RequestFailed", ex.Message), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dialog.Show(null, Loc.Format("Service_RequestFailed", ex.Message), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -693,7 +693,7 @@ public sealed partial class AppController : IAsyncDisposable
         Activity.Add("WinNUT-ng", Loc.Get("Event_SettingsSaved"));
         if (languageChanged && !_settingsOnly)
         {
-            MessageBox.Show(Loc.Get("Settings_LanguageRestart"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Information);
+            Dialog.Show(null, Loc.Get("Settings_LanguageRestart"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 
@@ -850,7 +850,7 @@ public sealed partial class AppController : IAsyncDisposable
 
         if (languageChanged)
         {
-            MessageBox.Show(Loc.Get("Settings_LanguageRestart"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Information);
+            Dialog.Show(null, Loc.Get("Settings_LanguageRestart"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 
@@ -871,7 +871,7 @@ public sealed partial class AppController : IAsyncDisposable
             }
             else if (userInitiated)
             {
-                MessageBox.Show(Loc.Format("Update_None", Version), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Information);
+                Dialog.Show(null, Loc.Format("Update_None", Version), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
@@ -879,7 +879,7 @@ public sealed partial class AppController : IAsyncDisposable
             LogUpdateFailed(_log, ex);
             if (userInitiated)
             {
-                MessageBox.Show(Loc.Format("Update_Failed", ex.Message), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+                Dialog.Show(null, Loc.Format("Update_Failed", ex.Message), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
     }

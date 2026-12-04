@@ -215,17 +215,17 @@
                                 <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
                             </Grid.RowDefinitions>
                             <TextBlock Grid.Row="0" Text="{loc:Tr Device_Manufacturer}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" />
-                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Manufacturer}" ToolTip="{Binding Manufacturer}" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Left" Text="{Binding Manufacturer}" ToolTip="{Binding Manufacturer}" />
                             <TextBlock Grid.Row="1" Text="{loc:Tr Device_Model}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" />
-                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Model}" ToolTip="{Binding Model}" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Left" Text="{Binding Model}" ToolTip="{Binding Model}" />
                             <TextBlock Grid.Row="2" Text="{loc:Tr Device_Serial}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" />
-                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Serial}" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Left" Text="{Binding Serial}" />
                             <TextBlock Grid.Row="3" Text="{loc:Tr Device_Firmware}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" />
-                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Firmware}" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Left" Text="{Binding Firmware}" />
                             <TextBlock Grid.Row="4" Text="{loc:Tr Device_Server}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" />
-                            <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding Endpoint}" ToolTip="{Binding ServerText}" />
+                            <TextBlock Grid.Row="4" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Left" Text="{Binding Endpoint}" ToolTip="{Binding ServerText}" />
                             <TextBlock Grid.Row="5" Text="{loc:Tr Device_Version}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" />
-                            <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding ServerText}" ToolTip="{Binding ServerText}" />
+                            <TextBlock Grid.Row="5" Grid.Column="1" FlowDirection="LeftToRight" HorizontalAlignment="Left" Text="{Binding ServerText}" ToolTip="{Binding ServerText}" />
                             <TextBlock Grid.Row="6" Text="{loc:Tr Device_Security}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" />
                             <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SecurityText}" />
                             <TextBlock Grid.Row="7" Text="{loc:Tr Device_Registered}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,12,2" />
@@ -254,7 +254,7 @@
                                     <DockPanel Margin="0,3">
                                         <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Margin="0,5,10,0" VerticalAlignment="Top"
                                                  Fill="{Binding Severity, Converter={StaticResource SeverityBrush}}" />
-                                        <TextBlock DockPanel.Dock="Right" Text="{Binding TimeText}" Style="{StaticResource Caption}" Margin="12,1,0,0" />
+                                        <TextBlock DockPanel.Dock="Right" FlowDirection="LeftToRight" Text="{Binding TimeText}" Style="{StaticResource Caption}" Margin="12,1,0,0" />
                                         <TextBlock TextWrapping="Wrap">
                                             <Run Text="{Binding Source, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" " /><Run Text="{Binding Message, Mode=OneWay}" />
                                         </TextBlock>

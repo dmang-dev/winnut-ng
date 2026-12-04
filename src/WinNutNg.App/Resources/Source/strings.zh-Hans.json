@@ -117,6 +117,7 @@
   "General_Theme": "主题",
   "Import_Prompt": "发现了 WinNUT-Client 2.x 的设置（{0}）。\n\n要将其导入 WinNUT-ng 吗？你的凭据也会一并导入。",
   "Language_System": "Windows 默认",
+  "Language_Draft": "{0}（机器翻译，尚未审校）",
   "LastUpdated": "更新于 {0}",
   "Logging_Help": "日志文件保留 14 天。文件日志的更改将在重启后生效。",
   "Logging_Level": "详细程度",

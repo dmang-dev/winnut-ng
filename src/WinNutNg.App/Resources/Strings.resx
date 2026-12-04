@@ -260,6 +260,7 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="Device_PowerSource" xml:space="preserve">
     <value>Power reading</value>
+    <comment>Dashboard label for how the watts figure was obtained. The value next to it is, for example, "Measured (ups.realpower)" or "Estimated from rated VA × load".</comment>
   </data>
   <data name="Device_Registered" xml:space="preserve">
     <value>Registered client</value>
@@ -787,6 +788,10 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Import_WithoutSecrets" xml:space="preserve">
     <value>Skip passwords</value>
   </data>
+  <data name="Language_Draft" xml:space="preserve">
+    <value>{0} (machine translation, not reviewed yet)</value>
+    <comment>In the language picker in Settings, after a language that only has a machine translation so far. {0}: that language's own name, such as Deutsch.</comment>
+  </data>
   <data name="Language_Name" xml:space="preserve">
     <value>English</value>
     <comment>The name of this language in this language, as the language picker in Settings shows it: Deutsch, Français, 日本語. Not a translation of the word "English".</comment>
@@ -1210,6 +1215,7 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Status_Online" xml:space="preserve">
     <value>Online</value>
+    <comment>The UPS status: running on mains power (NUT status OL), not on battery. Not about a network connection.</comment>
   </data>
   <data name="Status_Stale" xml:space="preserve">
     <value>Data stale</value>

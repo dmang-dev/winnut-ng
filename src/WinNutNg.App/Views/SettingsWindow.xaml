@@ -129,10 +129,10 @@
 
                                 <TextBlock Grid.Row="2" Text="{loc:Tr Field_Host}" Style="{StaticResource FieldLabel}" />
                                 <DockPanel Grid.Row="2" Grid.Column="1">
-                                    <TextBox DockPanel.Dock="Right" Width="90" Margin="8,0,0,0" ToolTip="{loc:Tr Field_Port}"
+                                    <TextBox FlowDirection="LeftToRight" DockPanel.Dock="Right" Width="90" Margin="8,0,0,0" ToolTip="{loc:Tr Field_Port}"
                                              Text="{Binding Port, UpdateSourceTrigger=PropertyChanged}" />
                                     <TextBlock DockPanel.Dock="Right" Text="{loc:Tr Field_Port}" VerticalAlignment="Center" Margin="12,0,0,0" />
-                                    <TextBox Text="{Binding Host, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBox FlowDirection="LeftToRight" Text="{Binding Host, UpdateSourceTrigger=PropertyChanged}" />
                                 </DockPanel>
 
                                 <TextBlock Grid.Row="4" Text="{loc:Tr Field_UpsName}" Style="{StaticResource FieldLabel}" />
@@ -145,11 +145,11 @@
                                 </DockPanel>
 
                                 <TextBlock Grid.Row="6" Text="{loc:Tr Field_Username}" Style="{StaticResource FieldLabel}" />
-                                <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox FlowDirection="LeftToRight" Grid.Row="6" Grid.Column="1" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" />
 
                                 <TextBlock Grid.Row="8" Text="{loc:Tr Field_Password}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,6,12,0" />
                                 <StackPanel Grid.Row="8" Grid.Column="1">
-                                    <PasswordBox x:Name="PasswordInput" PasswordChanged="OnPasswordChanged" />
+                                    <PasswordBox FlowDirection="LeftToRight" x:Name="PasswordInput" PasswordChanged="OnPasswordChanged" />
                                     <TextBlock Text="{loc:Tr Secret_Unreadable}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
                                                Visibility="{Binding PasswordUnreadable, Converter={StaticResource VisibleWhen}}" />
                                 </StackPanel>
@@ -209,7 +209,7 @@
                             <CheckBox Content="{loc:Tr Field_UseTls}" IsChecked="{Binding UseTls}" />
                             <StackPanel Margin="28,0,0,0" IsEnabled="{Binding UseTls}">
                                 <TextBlock Text="{loc:Tr Field_PinnedCertificate}" Margin="0,6,0,4" />
-                                <TextBox Text="{Binding PinnedCertificateSha256, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" />
+                                <TextBox FlowDirection="LeftToRight" Text="{Binding PinnedCertificateSha256, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" />
                                 <TextBlock Text="{loc:Tr Field_PinnedCertificate_Help}" Style="{StaticResource Help}" />
                                 <CheckBox Content="{loc:Tr Field_AllowUntrusted}" IsChecked="{Binding AllowUntrustedCertificate}" />
                             </StackPanel>
@@ -414,12 +414,12 @@
                                     <TextBlock Text="{loc:Tr Field_ProgramPath}" Style="{StaticResource FieldLabel}" />
                                     <DockPanel Grid.Column="1">
                                         <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{loc:Tr Action_Browse}" Click="OnBrowseProgram" />
-                                        <TextBox Text="{Binding ProgramPath, UpdateSourceTrigger=PropertyChanged}" />
+                                        <TextBox FlowDirection="LeftToRight" Text="{Binding ProgramPath, UpdateSourceTrigger=PropertyChanged}" />
                                     </DockPanel>
                                     <TextBlock Grid.Row="2" Text="{loc:Tr Field_ProgramArguments}" Style="{StaticResource FieldLabel}" />
-                                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding ProgramArguments, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBox FlowDirection="LeftToRight" Grid.Row="2" Grid.Column="1" Text="{Binding ProgramArguments, UpdateSourceTrigger=PropertyChanged}" />
                                     <TextBlock Grid.Row="4" Text="{loc:Tr Field_ProgramFolder}" Style="{StaticResource FieldLabel}" />
-                                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding WorkingDirectory, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBox FlowDirection="LeftToRight" Grid.Row="4" Grid.Column="1" Text="{Binding WorkingDirectory, UpdateSourceTrigger=PropertyChanged}" />
                                     <TextBlock Grid.Row="6" Text="{loc:Tr Field_ProgramTimeLimit}" Style="{StaticResource FieldLabel}" />
                                     <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal">
                                         <TextBox Style="{StaticResource Num}" Text="{Binding TimeLimitSeconds, UpdateSourceTrigger=PropertyChanged}" />
@@ -455,7 +455,7 @@
                                               SelectedItem="{Binding SelectedPreset}" ToolTip="{loc:Tr Field_WebhookPreset_Help}" />
 
                                     <TextBlock Grid.Row="2" Text="{loc:Tr Field_WebhookUrl}" Style="{StaticResource FieldLabel}" />
-                                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding WebhookUrl, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBox FlowDirection="LeftToRight" Grid.Row="2" Grid.Column="1" Text="{Binding WebhookUrl, UpdateSourceTrigger=PropertyChanged}" />
                                     <StackPanel Grid.Row="3" Grid.Column="1">
                                         <TextBlock Text="{loc:Tr Action_StoredHint}" Style="{StaticResource Help}"
                                                    Visibility="{Binding WebhookUrlStored, Converter={StaticResource VisibleWhen}}" />
@@ -469,16 +469,16 @@
                                     <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal">
                                         <ComboBox MinWidth="100" ItemsSource="{Binding Methods}" SelectedItem="{Binding WebhookMethod}" />
                                         <TextBlock Text="{loc:Tr Field_WebhookContentType}" VerticalAlignment="Center" Margin="16,0,8,0" />
-                                        <TextBox MinWidth="180" Text="{Binding ContentType, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding HasBody}" />
+                                        <TextBox FlowDirection="LeftToRight" MinWidth="180" Text="{Binding ContentType, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding HasBody}" />
                                     </StackPanel>
 
                                     <TextBlock Grid.Row="7" Text="{loc:Tr Field_WebhookBody}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,6,0,0" />
-                                    <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding WebhookBody, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding HasBody}"
+                                    <TextBox FlowDirection="LeftToRight" Grid.Row="7" Grid.Column="1" Text="{Binding WebhookBody, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding HasBody}"
                                              AcceptsReturn="True" AcceptsTab="True" TextWrapping="Wrap" MinHeight="110" MaxHeight="260"
                                              VerticalScrollBarVisibility="Auto" FontFamily="Consolas" />
 
                                     <TextBlock Grid.Row="9" Text="{loc:Tr Field_WebhookHeaders}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,6,0,0" />
-                                    <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding WebhookHeaders, UpdateSourceTrigger=PropertyChanged}"
+                                    <TextBox FlowDirection="LeftToRight" Grid.Row="9" Grid.Column="1" Text="{Binding WebhookHeaders, UpdateSourceTrigger=PropertyChanged}"
                                              AcceptsReturn="True" TextWrapping="NoWrap" MinHeight="56" MaxHeight="160"
                                              VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" FontFamily="Consolas" />
                                     <StackPanel Grid.Row="10" Grid.Column="1">
@@ -512,26 +512,26 @@
                                     </Grid.RowDefinitions>
                                     <TextBlock Text="{loc:Tr Field_EmailServer}" Style="{StaticResource FieldLabel}" />
                                     <DockPanel Grid.Column="1">
-                                        <TextBox DockPanel.Dock="Right" Width="90" Margin="8,0,0,0" ToolTip="{loc:Tr Field_Port}"
+                                        <TextBox FlowDirection="LeftToRight" DockPanel.Dock="Right" Width="90" Margin="8,0,0,0" ToolTip="{loc:Tr Field_Port}"
                                                  Text="{Binding Port, UpdateSourceTrigger=PropertyChanged}" />
                                         <TextBlock DockPanel.Dock="Right" Text="{loc:Tr Field_Port}" VerticalAlignment="Center" Margin="12,0,0,0" />
-                                        <TextBox Text="{Binding Server, UpdateSourceTrigger=PropertyChanged}" />
+                                        <TextBox FlowDirection="LeftToRight" Text="{Binding Server, UpdateSourceTrigger=PropertyChanged}" />
                                     </DockPanel>
                                     <TextBlock Grid.Row="2" Text="{loc:Tr Field_EmailSecurity}" Style="{StaticResource FieldLabel}" />
                                     <ComboBox Grid.Row="2" Grid.Column="1" MinWidth="240" HorizontalAlignment="Left" ItemsSource="{Binding SecurityChoices}"
                                               DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Security}" />
                                     <TextBlock Grid.Row="4" Text="{loc:Tr Field_Username}" Style="{StaticResource FieldLabel}" />
-                                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBox FlowDirection="LeftToRight" Grid.Row="4" Grid.Column="1" Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" />
                                     <TextBlock Grid.Row="6" Text="{loc:Tr Field_Password}" Style="{StaticResource FieldLabel}" />
-                                    <PasswordBox Grid.Row="6" Grid.Column="1" x:Name="EmailPasswordInput" PasswordChanged="OnEmailPasswordChanged" />
+                                    <PasswordBox FlowDirection="LeftToRight" Grid.Row="6" Grid.Column="1" x:Name="EmailPasswordInput" PasswordChanged="OnEmailPasswordChanged" />
                                     <TextBlock Grid.Row="7" Grid.Column="1" Text="{loc:Tr Action_StoredHint}" Style="{StaticResource Help}"
                                                Visibility="{Binding EmailPasswordStored, Converter={StaticResource VisibleWhen}}" />
                                     <TextBlock Grid.Row="7" Grid.Column="1" Text="{loc:Tr Secret_Unreadable}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap"
                                                Visibility="{Binding EmailPasswordUnreadable, Converter={StaticResource VisibleWhen}}" />
                                     <TextBlock Grid.Row="9" Text="{loc:Tr Field_EmailFrom}" Style="{StaticResource FieldLabel}" />
-                                    <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding From, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBox FlowDirection="LeftToRight" Grid.Row="9" Grid.Column="1" Text="{Binding From, UpdateSourceTrigger=PropertyChanged}" />
                                     <TextBlock Grid.Row="11" Text="{loc:Tr Field_EmailTo}" Style="{StaticResource FieldLabel}" />
-                                    <TextBox Grid.Row="11" Grid.Column="1" Text="{Binding To, UpdateSourceTrigger=LostFocus}" ToolTip="{loc:Tr Field_EmailTo_Help}" />
+                                    <TextBox FlowDirection="LeftToRight" Grid.Row="11" Grid.Column="1" Text="{Binding To, UpdateSourceTrigger=LostFocus}" ToolTip="{loc:Tr Field_EmailTo_Help}" />
                                     <TextBlock Grid.Row="13" Text="{loc:Tr Field_EmailSubject}" Style="{StaticResource FieldLabel}" />
                                     <TextBox Grid.Row="13" Grid.Column="1" Text="{Binding Subject, UpdateSourceTrigger=PropertyChanged}" />
                                     <TextBlock Grid.Row="15" Text="{loc:Tr Field_EmailBody}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,6,0,0" />

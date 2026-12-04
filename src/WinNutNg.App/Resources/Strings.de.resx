@@ -756,6 +756,9 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Import_WithoutSecrets" xml:space="preserve">
     <value>Ohne Passwörter</value>
   </data>
+  <data name="Language_Draft" xml:space="preserve">
+    <value>{0} (maschinelle Übersetzung, noch nicht geprüft)</value>
+  </data>
   <data name="Language_Name" xml:space="preserve">
     <value>Deutsch</value>
   </data>

@@ -1,0 +1,1313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About_Credits" xml:space="preserve">
+    <value>Basato su WinNUT di Gawindx e su WinNUT-Client dei collaboratori di NUTDotNet. Software libero distribuito con licenza GNU GPL v3 o successiva.</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Monitora gli UPS di un server Network UPS Tools (NUT) e arresta questo computer in modo sicuro prima che la batteria si esaurisca.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Informazioni su WinNUT-ng</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Versione {0} · .NET {1}</value>
+  </data>
+  <data name="ActionEvent_BeforeShutdown" xml:space="preserve">
+    <value>Subito prima dell'arresto</value>
+  </data>
+  <data name="ActionEvent_ConnectionLost" xml:space="preserve">
+    <value>Connessione persa</value>
+  </data>
+  <data name="ActionEvent_ConnectionRestored" xml:space="preserve">
+    <value>Connessione ripristinata</value>
+  </data>
+  <data name="ActionEvent_ForcedShutdown" xml:space="preserve">
+    <value>Arresto forzato (FSD)</value>
+  </data>
+  <data name="ActionEvent_LowBattery" xml:space="preserve">
+    <value>Batteria scarica</value>
+  </data>
+  <data name="ActionEvent_OnBattery" xml:space="preserve">
+    <value>Interruzione di corrente (a batteria)</value>
+  </data>
+  <data name="ActionEvent_OnLine" xml:space="preserve">
+    <value>Corrente ripristinata</value>
+  </data>
+  <data name="ActionEvent_Overload" xml:space="preserve">
+    <value>Sovraccarico</value>
+  </data>
+  <data name="ActionEvent_ReplaceBattery" xml:space="preserve">
+    <value>Batteria da sostituire</value>
+  </data>
+  <data name="ActionEvent_ShutdownCancelled" xml:space="preserve">
+    <value>Arresto annullato</value>
+  </data>
+  <data name="ActionEvent_ShutdownStarting" xml:space="preserve">
+    <value>Conto alla rovescia per l'arresto avviato</value>
+  </data>
+  <data name="ActionType_Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="ActionType_Program" xml:space="preserve">
+    <value>Programma</value>
+  </data>
+  <data name="ActionType_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Action_About" xml:space="preserve">
+    <value>Informazioni</value>
+  </data>
+  <data name="Action_AddUps" xml:space="preserve">
+    <value>Aggiungi un UPS</value>
+  </data>
+  <data name="Action_Browse" xml:space="preserve">
+    <value>Sfoglia…</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="Action_CheckUpdates" xml:space="preserve">
+    <value>Verifica aggiornamenti</value>
+  </data>
+  <data name="Action_Close" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="Action_Connect" xml:space="preserve">
+    <value>Connetti</value>
+  </data>
+  <data name="Action_Continue" xml:space="preserve">
+    <value>Continua</value>
+  </data>
+  <data name="Action_Copy" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="Action_Disconnect" xml:space="preserve">
+    <value>Disconnetti</value>
+  </data>
+  <data name="Action_Discover" xml:space="preserve">
+    <value>Rileva</value>
+  </data>
+  <data name="Action_Discover_Tip" xml:space="preserve">
+    <value>Chiedi al server quali UPS gestisce</value>
+  </data>
+  <data name="Action_Dismiss" xml:space="preserve">
+    <value>Ignora</value>
+  </data>
+  <data name="Action_Email_Help" xml:space="preserve">
+    <value>Lascia vuoto il nome utente per un relay che non richiede l'accesso. La password viene archiviata crittografata. La porta 465 (TLS fin dall'inizio) non è supportata; i provider di posta offrono anche la porta 587 con STARTTLS. Un server con certificato autofirmato non può essere usato con STARTTLS.</value>
+  </data>
+  <data name="Action_Exit" xml:space="preserve">
+    <value>Esci</value>
+  </data>
+  <data name="Action_Export" xml:space="preserve">
+    <value>Esporta…</value>
+  </data>
+  <data name="Action_Failed" xml:space="preserve">
+    <value>L'azione «{0}» non è riuscita: {1}</value>
+  </data>
+  <data name="Action_History" xml:space="preserve">
+    <value>Cronologia interruzioni</value>
+  </data>
+  <data name="Action_HttpWarning" xml:space="preserve">
+    <value>http:// invia la richiesta, ed eventuali token contenuti, senza crittografia. Usalo solo nella tua rete.</value>
+  </data>
+  <data name="Action_Import" xml:space="preserve">
+    <value>Importa</value>
+  </data>
+  <data name="Action_More" xml:space="preserve">
+    <value>Altro</value>
+  </data>
+  <data name="Action_OpenLogs" xml:space="preserve">
+    <value>Apri cartella dei log</value>
+  </data>
+  <data name="Action_Placeholders_Help" xml:space="preserve">
+    <value>Segnaposto: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (secondi), {time} (UTC), {detail}, {message} (la frase mostrata nell'elenco degli eventi recenti) e {test}. In un corpo JSON vengono sottoposti a escape automaticamente.</value>
+  </data>
+  <data name="Action_ProgramFilter" xml:space="preserve">
+    <value>Programmi e script</value>
+  </data>
+  <data name="Action_ProgramUntrusted" xml:space="preserve">
+    <value>Il servizio si rifiuterà di eseguirlo: {0}</value>
+  </data>
+  <data name="Action_Program_Help" xml:space="preserve">
+    <value>Usa il percorso completo; funzionano anche i file .bat, .cmd e .ps1. Il programma viene eseguito senza finestra e riceve l'evento tramite variabili d'ambiente: WINNUTNG_EVENT, WINNUTNG_UPS, WINNUTNG_UPS_ID, WINNUTNG_STATUS, WINNUTNG_CHARGE, WINNUTNG_RUNTIME, WINNUTNG_TIME, WINNUTNG_MESSAGE e WINNUTNG_TEST.</value>
+  </data>
+  <data name="Action_Program_ServiceHelp" xml:space="preserve">
+    <value>Il servizio WinNUT-ng esegue questo programma come SYSTEM, in background, dove non può mostrare nulla sullo schermo. Rifiuta un programma che può essere modificato da utenti diversi dagli amministratori o che si trova in una cartella modificabile da tali utenti.</value>
+  </data>
+  <data name="Action_Reconnect" xml:space="preserve">
+    <value>Riconnetti</value>
+  </data>
+  <data name="Action_ReconnectAll" xml:space="preserve">
+    <value>Riconnetti tutti</value>
+  </data>
+  <data name="Action_Refused" xml:space="preserve">
+    <value>L'azione «{0}» non è stata eseguita: {1}</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="Action_Settings" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="Action_Simulated" xml:space="preserve">
+    <value>Modalità test: l'azione «{0}» verrebbe eseguita ora. Non è stato fatto nulla.</value>
+  </data>
+  <data name="Action_Skipped" xml:space="preserve">
+    <value>L'azione «{0}» è stata saltata: l'esecuzione precedente non è ancora terminata.</value>
+  </data>
+  <data name="Action_StoredHint" xml:space="preserve">
+    <value>Archiviato. Digita un nuovo valore per sostituirlo.</value>
+  </data>
+  <data name="Action_Succeeded" xml:space="preserve">
+    <value>Azione «{0}» eseguita.</value>
+  </data>
+  <data name="Action_Test" xml:space="preserve">
+    <value>Prova</value>
+  </data>
+  <data name="Action_TestConnection" xml:space="preserve">
+    <value>Prova connessione</value>
+  </data>
+  <data name="Action_Test_Help" xml:space="preserve">
+    <value>Esegui subito questa azione con un evento di test, così com'è in questa pagina, anche prima di salvare.</value>
+  </data>
+  <data name="Action_Testing" xml:space="preserve">
+    <value>Esecuzione…</value>
+  </data>
+  <data name="Action_TrustCertificate" xml:space="preserve">
+    <value>Considera attendibile</value>
+  </data>
+  <data name="Action_Variables" xml:space="preserve">
+    <value>Variabili</value>
+  </data>
+  <data name="Action_Variables_Tip" xml:space="preserve">
+    <value>Tutti i valori riportati dall'UPS</value>
+  </data>
+  <data name="Action_ViewRelease" xml:space="preserve">
+    <value>Visualizza versione</value>
+  </data>
+  <data name="Actions_None" xml:space="preserve">
+    <value>Nessuna azione definita. Un'azione esegue un programma, chiama un webhook o invia un'e-mail quando succede qualcosa a un UPS, ad esempio un'interruzione di corrente. Usa Aggiungi per crearne una.</value>
+  </data>
+  <data name="Activity_Empty" xml:space="preserve">
+    <value>Non è ancora successo nulla.</value>
+  </data>
+  <data name="Card_Activity" xml:space="preserve">
+    <value>Eventi recenti</value>
+  </data>
+  <data name="Card_Battery" xml:space="preserve">
+    <value>Batteria</value>
+  </data>
+  <data name="Card_Device" xml:space="preserve">
+    <value>Dispositivo</value>
+  </data>
+  <data name="Chip_Alarm" xml:space="preserve">
+    <value>Allarme</value>
+  </data>
+  <data name="Chip_Boosting" xml:space="preserve">
+    <value>Aumento tensione</value>
+  </data>
+  <data name="Chip_Calibrating" xml:space="preserve">
+    <value>Calibrazione</value>
+  </data>
+  <data name="Chip_Charging" xml:space="preserve">
+    <value>In carica</value>
+  </data>
+  <data name="Chip_Discharging" xml:space="preserve">
+    <value>In scarica</value>
+  </data>
+  <data name="Chip_Eco" xml:space="preserve">
+    <value>Modalità Eco</value>
+  </data>
+  <data name="Chip_Overloaded" xml:space="preserve">
+    <value>Sovraccarico</value>
+  </data>
+  <data name="Chip_ReplaceBattery" xml:space="preserve">
+    <value>Batteria da sostituire</value>
+  </data>
+  <data name="Chip_Testing" xml:space="preserve">
+    <value>Autotest</value>
+  </data>
+  <data name="Chip_Trimming" xml:space="preserve">
+    <value>Riduzione tensione</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Si è verificato un problema: {0}
+
+WinNUT-ng continua a funzionare e a monitorare. I dettagli si trovano nella cartella dei log:
+{1}</value>
+  </data>
+  <data name="Device_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="Device_Manufacturer" xml:space="preserve">
+    <value>Produttore</value>
+  </data>
+  <data name="Device_Model" xml:space="preserve">
+    <value>Modello</value>
+  </data>
+  <data name="Device_PowerSource" xml:space="preserve">
+    <value>Lettura potenza</value>
+  </data>
+  <data name="Device_Registered" xml:space="preserve">
+    <value>Client registrato</value>
+  </data>
+  <data name="Device_Security" xml:space="preserve">
+    <value>Connessione</value>
+  </data>
+  <data name="Device_Serial" xml:space="preserve">
+    <value>Numero di serie</value>
+  </data>
+  <data name="Device_Server" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Device_Version" xml:space="preserve">
+    <value>Server NUT</value>
+  </data>
+  <data name="Discover_Found" xml:space="preserve">
+    <value>Il server gestisce:
+{0}</value>
+  </data>
+  <data name="Discover_NeedsLogin" xml:space="preserve">
+    <value>Il server ha iniziato l'elenco degli UPS ma non l'ha mai completato. Alcuni server, come UniFi UPS Tower, li elencano solo dopo l'accesso: inserisci nome utente e password, quindi riprova.</value>
+  </data>
+  <data name="Discover_None" xml:space="preserve">
+    <value>Il server ha risposto, ma non elenca alcun UPS.</value>
+  </data>
+  <data name="Display_AutoScale" xml:space="preserve">
+    <value>Scala automaticamente gli indicatori</value>
+  </data>
+  <data name="Display_AutoScale_Help" xml:space="preserve">
+    <value>Usa la tensione e la frequenza nominali riportate dall'UPS, così sia gli impianti a 120 V sia quelli a 230 V vengono visualizzati correttamente. Disattiva per impostare gli intervalli manualmente.</value>
+  </data>
+  <data name="Display_Max" xml:space="preserve">
+    <value>Massimo</value>
+  </data>
+  <data name="Display_Min" xml:space="preserve">
+    <value>Minimo</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} h {1:00} min</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} min {1:00} s</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Email_Security_None" xml:space="preserve">
+    <value>Nessuna (un relay nella tua rete, di solito porta 25)</value>
+  </data>
+  <data name="Email_Security_StartTls" xml:space="preserve">
+    <value>STARTTLS (di solito porta 587)</value>
+  </data>
+  <data name="Empty_Body" xml:space="preserve">
+    <value>Aggiungi il server NUT e l'UPS a cui è collegato questo computer. WinNUT-ng lo monitorerà e arresterà il computer in modo sicuro prima che la batteria si esaurisca.</value>
+  </data>
+  <data name="Empty_Title" xml:space="preserve">
+    <value>Nessun UPS ancora configurato</value>
+  </data>
+  <data name="Event_BeforeShutdown" xml:space="preserve">
+    <value>Il conto alla rovescia è terminato; questo computer si sta arrestando.</value>
+  </data>
+  <data name="Event_ConnectFailed" xml:space="preserve">
+    <value>Impossibile connettersi: {0}</value>
+  </data>
+  <data name="Event_Connected" xml:space="preserve">
+    <value>Connesso ({0}).</value>
+  </data>
+  <data name="Event_ConnectionLost" xml:space="preserve">
+    <value>Connessione persa: {0}</value>
+  </data>
+  <data name="Event_Disconnected" xml:space="preserve">
+    <value>Disconnesso.</value>
+  </data>
+  <data name="Event_ExecuteFailed" xml:space="preserve">
+    <value>L'azione di alimentazione non è riuscita: {0}</value>
+  </data>
+  <data name="Event_Executing_Hibernate" xml:space="preserve">
+    <value>Il computer sta andando in ibernazione ora.</value>
+  </data>
+  <data name="Event_Executing_Shutdown" xml:space="preserve">
+    <value>Il computer si sta arrestando ora.</value>
+  </data>
+  <data name="Event_Executing_Sleep" xml:space="preserve">
+    <value>Il computer sta andando in sospensione ora.</value>
+  </data>
+  <data name="Event_ForcedShutdown" xml:space="preserve">
+    <value>Il server NUT ha ordinato un arresto forzato (FSD).</value>
+  </data>
+  <data name="Event_HibernateUnavailable" xml:space="preserve">
+    <value>Questo computer non è riuscito ad andare in ibernazione, quindi si sta arrestando.</value>
+  </data>
+  <data name="Event_LowBattery" xml:space="preserve">
+    <value>Batteria scarica: {0} % rimanente ({1}).</value>
+  </data>
+  <data name="Event_OnBattery" xml:space="preserve">
+    <value>Interruzione di corrente: funzionamento a batteria ({0} %, {1}).</value>
+  </data>
+  <data name="Event_OnLine" xml:space="preserve">
+    <value>Corrente ripristinata. Di nuovo alimentato dalla rete elettrica.</value>
+  </data>
+  <data name="Event_Overload" xml:space="preserve">
+    <value>L'UPS è in sovraccarico.</value>
+  </data>
+  <data name="Event_Reconnected" xml:space="preserve">
+    <value>Connessione ripristinata.</value>
+  </data>
+  <data name="Event_ReplaceBattery" xml:space="preserve">
+    <value>L'UPS segnala che la batteria deve essere sostituita.</value>
+  </data>
+  <data name="Event_SettingsSaved" xml:space="preserve">
+    <value>Impostazioni salvate.</value>
+  </data>
+  <data name="Event_ShutdownCancelled" xml:space="preserve">
+    <value>Corrente ripristinata; l'arresto è stato annullato.</value>
+  </data>
+  <data name="Event_ShutdownCancelledAny" xml:space="preserve">
+    <value>L'arresto è stato annullato.</value>
+  </data>
+  <data name="Event_ShutdownCancelledByUser" xml:space="preserve">
+    <value>Arresto annullato. I tuoi limiti restano disattivati per questo UPS finché non torna la corrente di rete; la batteria scarica e l'FSD restano validi.</value>
+  </data>
+  <data name="Event_ShutdownCancelledServerBack" xml:space="preserve">
+    <value>Il server NUT risponde di nuovo; l'arresto è stato annullato.</value>
+  </data>
+  <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
+    <value>Connessione persa con il servizio WinNUT-ng, che gestisce il conto alla rovescia. Verifica che il servizio sia in esecuzione.</value>
+  </data>
+  <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
+    <value>Il computer è stato riattivato. Il conto alla rovescia già eseguito è terminato; se un UPS richiede ancora un arresto, ne viene avviato uno nuovo.</value>
+  </data>
+  <data name="Event_ShutdownStarted" xml:space="preserve">
+    <value>Condizione di arresto raggiunta; conto alla rovescia avviato.</value>
+  </data>
+  <data name="Event_SleepUnavailable" xml:space="preserve">
+    <value>Questo computer non è riuscito ad andare in sospensione, quindi si sta arrestando.</value>
+  </data>
+  <data name="Event_Test" xml:space="preserve">
+    <value>Questo è un test di WinNUT-ng.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Hibernate" xml:space="preserve">
+    <value>Modalità test: il computer andrebbe in ibernazione ora. Non è stato fatto nulla.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Shutdown" xml:space="preserve">
+    <value>Modalità test: il computer verrebbe arrestato ora. Non è stato fatto nulla.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Sleep" xml:space="preserve">
+    <value>Modalità test: il computer andrebbe in sospensione ora. Non è stato fatto nulla.</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Impossibile esportare le impostazioni: {0}</value>
+  </data>
+  <data name="Export_HasSecrets" xml:space="preserve">
+    <value>Queste impostazioni includono password o altri segreti, come gli URL dei webhook.</value>
+  </data>
+  <data name="Export_Include" xml:space="preserve">
+    <value>Includili, crittografati con una passphrase</value>
+  </data>
+  <data name="Export_LeaveOut" xml:space="preserve">
+    <value>Escludili dal file</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>Esporta impostazioni</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared" xml:space="preserve">
+    <value>Annulla se la condizione scompare durante l'attesa</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared_Help" xml:space="preserve">
+    <value>Ad esempio, quando torna la corrente prima della fine dell'attesa. Un'esecuzione già avviata non viene interrotta.</value>
+  </data>
+  <data name="Field_ActionDelay" xml:space="preserve">
+    <value>Attendi prima</value>
+  </data>
+  <data name="Field_ActionEnabled" xml:space="preserve">
+    <value>Abilitata</value>
+  </data>
+  <data name="Field_ActionName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Field_ActionRunInTestMode" xml:space="preserve">
+    <value>Esegui anche in modalità test</value>
+  </data>
+  <data name="Field_ActionUps" xml:space="preserve">
+    <value>Solo per questi UPS:</value>
+  </data>
+  <data name="Field_ActionUps_Help" xml:space="preserve">
+    <value>Se non ne è selezionato nessuno, contano gli eventi di tutti gli UPS.</value>
+  </data>
+  <data name="Field_AllowUntrusted" xml:space="preserve">
+    <value>Accetta qualsiasi certificato (crittografa, ma non verifica il server)</value>
+  </data>
+  <data name="Field_AutoReconnect" xml:space="preserve">
+    <value>Riconnetti automaticamente quando la connessione cade</value>
+  </data>
+  <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
+    <value>Tensione a batteria scarica (V)</value>
+  </data>
+  <data name="Field_BatteryVoltageFull" xml:space="preserve">
+    <value>Tensione a batteria carica (V)</value>
+  </data>
+  <data name="Field_CredentialsHelp" xml:space="preserve">
+    <value>Nome utente e password sono facoltativi per monitorare un UPS. Servono per registrarsi come client (vedi sotto). La password viene archiviata crittografata e solo per il tuo account Windows.</value>
+  </data>
+  <data name="Field_DisplayName" xml:space="preserve">
+    <value>Nome visualizzato</value>
+  </data>
+  <data name="Field_EmailBody" xml:space="preserve">
+    <value>Messaggio</value>
+  </data>
+  <data name="Field_EmailFrom" xml:space="preserve">
+    <value>Da</value>
+  </data>
+  <data name="Field_EmailSecurity" xml:space="preserve">
+    <value>Sicurezza</value>
+  </data>
+  <data name="Field_EmailServer" xml:space="preserve">
+    <value>Server di posta</value>
+  </data>
+  <data name="Field_EmailSubject" xml:space="preserve">
+    <value>Oggetto</value>
+  </data>
+  <data name="Field_EmailTo" xml:space="preserve">
+    <value>A</value>
+  </data>
+  <data name="Field_EmailTo_Help" xml:space="preserve">
+    <value>Separa più indirizzi con virgole o punti e virgola.</value>
+  </data>
+  <data name="Field_Host" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Field_NominalVa" xml:space="preserve">
+    <value>Potenza apparente nominale (VA)</value>
+  </data>
+  <data name="Field_NominalWatts" xml:space="preserve">
+    <value>Potenza nominale (W)</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Field_PinnedCertificate" xml:space="preserve">
+    <value>Certificato attendibile (impronta SHA-256)</value>
+  </data>
+  <data name="Field_PinnedCertificate_Help" xml:space="preserve">
+    <value>Per un certificato upsd autofirmato. Usa «Prova connessione» per leggerlo dal server, poi «Considera attendibile».</value>
+  </data>
+  <data name="Field_PollInterval" xml:space="preserve">
+    <value>Aggiorna ogni</value>
+  </data>
+  <data name="Field_Port" xml:space="preserve">
+    <value>Porta</value>
+  </data>
+  <data name="Field_PowerFactor" xml:space="preserve">
+    <value>Fattore di potenza (W ÷ VA, 0,8 se vuoto)</value>
+  </data>
+  <data name="Field_PowersThisComputer" xml:space="preserve">
+    <value>Questo UPS alimenta questo computer</value>
+  </data>
+  <data name="Field_PowersThisComputer_Help" xml:space="preserve">
+    <value>Solo questi UPS possono attivare l'arresto di questo computer. Disattiva per gli UPS che vuoi solo monitorare.</value>
+  </data>
+  <data name="Field_ProgramArguments" xml:space="preserve">
+    <value>Argomenti</value>
+  </data>
+  <data name="Field_ProgramFolder" xml:space="preserve">
+    <value>Avvia in</value>
+  </data>
+  <data name="Field_ProgramPath" xml:space="preserve">
+    <value>Programma</value>
+  </data>
+  <data name="Field_ProgramTimeLimit" xml:space="preserve">
+    <value>Tempo massimo</value>
+  </data>
+  <data name="Field_ProgramWaitForIt" xml:space="preserve">
+    <value>Attendi che termini prima dell'arresto</value>
+  </data>
+  <data name="Field_ProgramWaitForIt_Help" xml:space="preserve">
+    <value>Solo per «Subito prima dell'arresto»: l'arresto attende finché il programma non termina o non scade il suo tempo massimo (al massimo 10 minuti).</value>
+  </data>
+  <data name="Field_RegisterAsClient" xml:space="preserve">
+    <value>Registrati sul server come client alimentato (LOGIN)</value>
+  </data>
+  <data name="Field_RegisterAsClient_Help" xml:space="preserve">
+    <value>Richiede nome utente e password da upsd.users. Il server primario NUT attenderà quindi questo computer durante un arresto forzato.</value>
+  </data>
+  <data name="Field_UpsName" xml:space="preserve">
+    <value>Nome UPS</value>
+  </data>
+  <data name="Field_UseTls" xml:space="preserve">
+    <value>Crittografa la connessione (STARTTLS)</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>Nome utente</value>
+  </data>
+  <data name="Field_WebhookBody" xml:space="preserve">
+    <value>Corpo</value>
+  </data>
+  <data name="Field_WebhookContentType" xml:space="preserve">
+    <value>Tipo di contenuto</value>
+  </data>
+  <data name="Field_WebhookHeaders" xml:space="preserve">
+    <value>Intestazioni</value>
+  </data>
+  <data name="Field_WebhookHeaders_Help" xml:space="preserve">
+    <value>Una per riga, nel formato Nome: valore. L'URL e le intestazioni vengono archiviati crittografati.</value>
+  </data>
+  <data name="Field_WebhookMethod" xml:space="preserve">
+    <value>Metodo</value>
+  </data>
+  <data name="Field_WebhookPreset" xml:space="preserve">
+    <value>Parti da</value>
+  </data>
+  <data name="Field_WebhookPreset_Help" xml:space="preserve">
+    <value>Compila lo schema dell'URL, il corpo e le intestazioni per un servizio. Poi sostituisci le parti dell'URL tra parentesi angolari.</value>
+  </data>
+  <data name="Field_WebhookUrl" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Gauge_BatteryCharge" xml:space="preserve">
+    <value>Carica batteria</value>
+  </data>
+  <data name="Gauge_BatteryVoltage" xml:space="preserve">
+    <value>Tensione batteria</value>
+  </data>
+  <data name="Gauge_InputFrequency" xml:space="preserve">
+    <value>Frequenza in ingresso</value>
+  </data>
+  <data name="Gauge_InputVoltage" xml:space="preserve">
+    <value>Tensione in ingresso</value>
+  </data>
+  <data name="Gauge_Load" xml:space="preserve">
+    <value>Carico</value>
+  </data>
+  <data name="Gauge_OutputVoltage" xml:space="preserve">
+    <value>Tensione in uscita</value>
+  </data>
+  <data name="General_CloseToTray" xml:space="preserve">
+    <value>Chiudendo la finestra, WinNUT-ng resta in esecuzione nell'area di notifica</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="General_MinimizeToTray" xml:space="preserve">
+    <value>Riducendo a icona, la finestra viene nascosta nell'area di notifica</value>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>Mostra notifiche per gli eventi di alimentazione</value>
+  </data>
+  <data name="General_StartMinimized" xml:space="preserve">
+    <value>Avvia nascosto nell'area di notifica</value>
+  </data>
+  <data name="General_StartWithWindows" xml:space="preserve">
+    <value>Avvia all'accesso a Windows</value>
+  </data>
+  <data name="General_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="History_AllUps" xml:space="preserve">
+    <value>Tutti gli UPS</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>Interruzioni visualizzate: {0}</value>
+  </data>
+  <data name="History_Countdown" xml:space="preserve">
+    <value>Conto alla rovescia per l'arresto ({0})</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>Durata</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Nessuna interruzione ancora registrata. WinNUT-ng registra ogni volta che un UPS funziona a batteria.</value>
+  </data>
+  <data name="History_End" xml:space="preserve">
+    <value>Fine</value>
+  </data>
+  <data name="History_EndApproximate" xml:space="preserve">
+    <value>ora di fine approssimativa (la connessione è stata persa)</value>
+  </data>
+  <data name="History_End_MonitoringStopped" xml:space="preserve">
+    <value>monitoraggio interrotto</value>
+  </data>
+  <data name="History_End_Ongoing" xml:space="preserve">
+    <value>ancora a batteria</value>
+  </data>
+  <data name="History_End_PowerRestored" xml:space="preserve">
+    <value>corrente ripristinata</value>
+  </data>
+  <data name="History_End_Shutdown" xml:space="preserve">
+    <value>terminata con l'arresto</value>
+  </data>
+  <data name="History_End_Unknown" xml:space="preserve">
+    <value>WinNUT-ng si è fermato prima della fine</value>
+  </data>
+  <data name="History_Export_Tip" xml:space="preserve">
+    <value>Salva le interruzioni visualizzate come file CSV</value>
+  </data>
+  <data name="History_HideShorter" xml:space="preserve">
+    <value>Nascondi interruzioni inferiori a {0}</value>
+  </data>
+  <data name="History_Last12Months_Title" xml:space="preserve">
+    <value>Ultimi 12 mesi</value>
+  </data>
+  <data name="History_Last30Days_Title" xml:space="preserve">
+    <value>Ultimi 30 giorni</value>
+  </data>
+  <data name="History_LengthFilter" xml:space="preserve">
+    <value>Nascondi interruzioni brevi</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>Impossibile caricare la cronologia: {0}</value>
+  </data>
+  <data name="History_LowestCharge" xml:space="preserve">
+    <value>Carica minima</value>
+  </data>
+  <data name="History_LowestRuntime" xml:space="preserve">
+    <value>Autonomia minima</value>
+  </data>
+  <data name="History_NoOutages" xml:space="preserve">
+    <value>Nessuna interruzione.</value>
+  </data>
+  <data name="History_Ongoing" xml:space="preserve">
+    <value>In corso</value>
+  </data>
+  <data name="History_Outcome" xml:space="preserve">
+    <value>Esito</value>
+  </data>
+  <data name="History_Refresh_Tip" xml:space="preserve">
+    <value>Ricarica la cronologia</value>
+  </data>
+  <data name="History_ShowAll" xml:space="preserve">
+    <value>Tutte le interruzioni</value>
+  </data>
+  <data name="History_Shutdown_Executed" xml:space="preserve">
+    <value>azione di alimentazione eseguita</value>
+  </data>
+  <data name="History_Shutdown_Failed" xml:space="preserve">
+    <value>azione di alimentazione non riuscita</value>
+  </data>
+  <data name="History_Shutdown_Simulated" xml:space="preserve">
+    <value>modalità test: arresto solo registrato</value>
+  </data>
+  <data name="History_Start" xml:space="preserve">
+    <value>Inizio</value>
+  </data>
+  <data name="History_StartedBefore_Tip" xml:space="preserve">
+    <value>L'UPS era già a batteria quando è iniziato il monitoraggio, quindi questa interruzione è durata almeno questo tempo.</value>
+  </data>
+  <data name="History_Summary" xml:space="preserve">
+    <value>Interruzioni: {0}. Tempo totale a batteria: {1}; la più lunga è durata {2}.</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Cronologia interruzioni</value>
+  </data>
+  <data name="History_Trigger_ChargeBelowThreshold" xml:space="preserve">
+    <value>limite di carica</value>
+  </data>
+  <data name="History_Trigger_ForcedShutdown" xml:space="preserve">
+    <value>FSD</value>
+  </data>
+  <data name="History_Trigger_LowBatteryFlag" xml:space="preserve">
+    <value>batteria scarica</value>
+  </data>
+  <data name="History_Trigger_RuntimeBelowThreshold" xml:space="preserve">
+    <value>limite di autonomia</value>
+  </data>
+  <data name="History_Trigger_ServerLost" xml:space="preserve">
+    <value>server non raggiungibile</value>
+  </data>
+  <data name="History_Trigger_TimeOnBattery" xml:space="preserve">
+    <value>tempo a batteria</value>
+  </data>
+  <data name="History_Ups" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="History_UpsFilter" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Import_Confirm" xml:space="preserve">
+    <value>Sostituire tutto il contenuto di questa finestra con le impostazioni di «{0}»?
+
+Non cambia nulla finché non salvi.</value>
+  </data>
+  <data name="Import_Failed" xml:space="preserve">
+    <value>Impossibile leggere il file: {0}</value>
+  </data>
+  <data name="Import_HasSecrets" xml:space="preserve">
+    <value>Questo file include password crittografate con una passphrase. Inseriscila per importare anche le password.</value>
+  </data>
+  <data name="Import_Newer" xml:space="preserve">
+    <value>Questo file è stato esportato da WinNUT-ng {0}, una versione più recente di questa. Aggiorna WinNUT-ng per importarlo.</value>
+  </data>
+  <data name="Import_NotSettings" xml:space="preserve">
+    <value>Questo non è un file di impostazioni di WinNUT-ng, oppure è danneggiato.</value>
+  </data>
+  <data name="Import_Prompt" xml:space="preserve">
+    <value>Sono state trovate impostazioni di WinNUT-Client 2.x ({0}).
+
+Importarle in WinNUT-ng? Verranno trasferite anche le credenziali.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Importa impostazioni</value>
+  </data>
+  <data name="Import_WithoutSecrets" xml:space="preserve">
+    <value>Salta le password</value>
+  </data>
+  <data name="Language_Draft" xml:space="preserve">
+    <value>{0} (traduzione automatica, non ancora revisionata)</value>
+  </data>
+  <data name="Language_Name" xml:space="preserve">
+    <value>Italiano</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Predefinita di Windows</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>Aggiornato: {0}</value>
+  </data>
+  <data name="Limits_Own" xml:space="preserve">
+    <value>Usa limiti di arresto propri anziché quelli predefiniti della pagina Arresto</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>Debug (tutto)</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>Solo errori</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>Normale</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>Avvisi ed errori</value>
+  </data>
+  <data name="Logging_Help" xml:space="preserve">
+    <value>I file di log vengono conservati per 14 giorni. Le modifiche alla registrazione su file hanno effetto dopo un riavvio.</value>
+  </data>
+  <data name="Logging_Level" xml:space="preserve">
+    <value>Dettaglio</value>
+  </data>
+  <data name="Logging_ToFile" xml:space="preserve">
+    <value>Scrivi un file di log</value>
+  </data>
+  <data name="Note_EstimatedFromVoltage" xml:space="preserve">
+    <value>Stimato dalla tensione della batteria</value>
+  </data>
+  <data name="Passphrase_Help" xml:space="preserve">
+    <value>Almeno {0} caratteri. Ti servirà per importare le password e non può essere recuperata.</value>
+  </data>
+  <data name="Passphrase_Label" xml:space="preserve">
+    <value>Passphrase</value>
+  </data>
+  <data name="Passphrase_Mismatch" xml:space="preserve">
+    <value>Le due passphrase non corrispondono.</value>
+  </data>
+  <data name="Passphrase_Repeat" xml:space="preserve">
+    <value>Ripeti</value>
+  </data>
+  <data name="Passphrase_TooShort" xml:space="preserve">
+    <value>La passphrase deve contenere almeno {0} caratteri.</value>
+  </data>
+  <data name="Passphrase_Wrong" xml:space="preserve">
+    <value>La passphrase non è corretta.</value>
+  </data>
+  <data name="PowerAction_Hibernate" xml:space="preserve">
+    <value>Iberna</value>
+  </data>
+  <data name="PowerAction_Shutdown" xml:space="preserve">
+    <value>Arresta il sistema</value>
+  </data>
+  <data name="PowerAction_Sleep" xml:space="preserve">
+    <value>Sospendi</value>
+  </data>
+  <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Stimato da VA nominali × carico</value>
+  </data>
+  <data name="PowerMethod_NominalInputTimesLoad" xml:space="preserve">
+    <value>Stimato da ingresso nominale × carico</value>
+  </data>
+  <data name="PowerMethod_NominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Stimato da watt nominali × carico</value>
+  </data>
+  <data name="PowerMethod_OutputCurrentTimesVoltage" xml:space="preserve">
+    <value>Stimato da corrente di uscita × tensione</value>
+  </data>
+  <data name="PowerMethod_OutputRealPower" xml:space="preserve">
+    <value>Misurato (output.realpower)</value>
+  </data>
+  <data name="PowerMethod_Unavailable" xml:space="preserve">
+    <value>Non riportato</value>
+  </data>
+  <data name="PowerMethod_UpsRealPower" xml:space="preserve">
+    <value>Misurato (ups.realpower)</value>
+  </data>
+  <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Stimato dai tuoi VA nominali × carico</value>
+  </data>
+  <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Stimato dai tuoi watt nominali × carico</value>
+  </data>
+  <data name="Power_Action" xml:space="preserve">
+    <value>Azione</value>
+  </data>
+  <data name="Power_AllowExtension" xml:space="preserve">
+    <value>Consenti di rimandare una volta di</value>
+  </data>
+  <data name="Power_ChargeFloor" xml:space="preserve">
+    <value>La carica della batteria è pari o inferiore a</value>
+  </data>
+  <data name="Power_Countdown" xml:space="preserve">
+    <value>Durata del conto alla rovescia</value>
+  </data>
+  <data name="Power_Defaults_Help" xml:space="preserve">
+    <value>Questi sono i limiti predefiniti per tutti gli UPS che alimentano questo computer. Un UPS può avere limiti propri nella pagina UPS.</value>
+  </data>
+  <data name="Power_ForceClose" xml:space="preserve">
+    <value>Chiudi le applicazioni senza attendere</value>
+  </data>
+  <data name="Power_HibernateUnavailable" xml:space="preserve">
+    <value>L'ibernazione è disattivata o non è supportata su questo computer. Al momento opportuno, WinNUT-ng lo arresterà. Un amministratore può attivare l'ibernazione con powercfg /hibernate on.</value>
+  </data>
+  <data name="Power_Immediate" xml:space="preserve">
+    <value>Agisci subito, senza conto alla rovescia</value>
+  </data>
+  <data name="Power_LimitOff_Help" xml:space="preserve">
+    <value>Imposta un limite su 0 per disattivarlo.</value>
+  </data>
+  <data name="Power_LowBatteryFlag" xml:space="preserve">
+    <value>L'UPS stesso segnala batteria scarica</value>
+  </data>
+  <data name="Power_OnBatteryLimit" xml:space="preserve">
+    <value>L'UPS è a batteria da</value>
+  </data>
+  <data name="Power_Redundancy" xml:space="preserve">
+    <value>Arresta il sistema quando</value>
+  </data>
+  <data name="Power_Redundancy_Help" xml:space="preserve">
+    <value>Conta solo quando questo computer è alimentato da più UPS. Per un computer con alimentatori ridondanti collegati a UPS separati, scegli la seconda opzione: il computer viene arrestato solo quando un UPS ha raggiunto i suoi limiti e nessuno degli altri è più in grado di alimentarlo. Un UPS non raggiungibile smette di trattenere l'arresto dopo 30 secondi e un FSD vale solo per il proprio UPS.</value>
+  </data>
+  <data name="Power_RespectFsd" xml:space="preserve">
+    <value>Il server NUT ordina un arresto forzato (FSD)</value>
+  </data>
+  <data name="Power_RespectFsd_Help" xml:space="preserve">
+    <value>Inviato dal server primario NUT quando sta per togliere l'alimentazione. Lascialo attivo, a meno che tu non sappia di doverlo disattivare. Un flag FSD già impostato con alimentazione da rete all'avvio di WinNUT-ng viene ignorato come residuo.</value>
+  </data>
+  <data name="Power_RuntimeFloor" xml:space="preserve">
+    <value>L'autonomia residua è pari o inferiore a</value>
+  </data>
+  <data name="Power_ServerLost" xml:space="preserve">
+    <value>Arresta il sistema se il server non risponde per</value>
+  </data>
+  <data name="Power_ServerLost_Help" xml:space="preserve">
+    <value>Solo se l'UPS era a batteria quando il suo server NUT ha smesso di rispondere o i suoi dati sono diventati obsoleti. Come DEADTIME di upsmon. 0 disattiva questa opzione.</value>
+  </data>
+  <data name="Power_SleepUnavailable" xml:space="preserve">
+    <value>Questo computer non può andare in sospensione. Al momento opportuno, WinNUT-ng lo arresterà.</value>
+  </data>
+  <data name="Power_TestMode" xml:space="preserve">
+    <value>Modalità test: esegui il conto alla rovescia, ma senza mai arrestare davvero il sistema</value>
+  </data>
+  <data name="Power_TestMode_Help" xml:space="preserve">
+    <value>Usala per verificare le soglie in sicurezza, ad esempio staccando la spina dell'UPS.</value>
+  </data>
+  <data name="Power_TrustEstimates" xml:space="preserve">
+    <value>Agisci anche in base a carica e autonomia stimate da WinNUT-ng</value>
+  </data>
+  <data name="Power_TrustEstimates_Help" xml:space="preserve">
+    <value>Usate quando l'UPS non le riporta. Una stima basata sulla tensione della batteria può essere molto imprecisa, quindi non attiva mai un arresto se questa opzione è disattivata.</value>
+  </data>
+  <data name="Power_When_Help" xml:space="preserve">
+    <value>Mentre un UPS che alimenta questo computer è a batteria, agisci quando una di queste condizioni è vera:</value>
+  </data>
+  <data name="RatedBattery_Help" xml:space="preserve">
+    <value>Usato per stimare la carica quando l'UPS non la riporta e come intervallo dell'indicatore della tensione della batteria.</value>
+  </data>
+  <data name="RatedPower_Help" xml:space="preserve">
+    <value>Necessario solo se l'UPS riporta questi valori in modo errato o non li riporta affatto. Lascia vuoto un campo per usare il valore riportato dall'UPS. I watt misurati dall'UPS stesso hanno sempre la precedenza.</value>
+  </data>
+  <data name="Reason_AllDown" xml:space="preserve">
+    <value>Nessuno degli UPS che alimentano questo computer è più in grado di farlo: {0}.</value>
+  </data>
+  <data name="Reason_Charge" xml:space="preserve">
+    <value>L'UPS {0} è a batteria e la carica è al {1} %, pari o inferiore al limite impostato del {2} %.</value>
+  </data>
+  <data name="Reason_Fsd" xml:space="preserve">
+    <value>Il server NUT ha ordinato un arresto forzato per l'UPS {0}.</value>
+  </data>
+  <data name="Reason_LowBattery" xml:space="preserve">
+    <value>L'UPS {0} segnala batteria scarica ({1} %, {2} rimanenti).</value>
+  </data>
+  <data name="Reason_Runtime" xml:space="preserve">
+    <value>L'UPS {0} è a batteria con {1} di autonomia, pari o inferiore al limite impostato di {2}.</value>
+  </data>
+  <data name="Reason_ServerLost" xml:space="preserve">
+    <value>L'UPS {0} era a batteria quando il suo server NUT ha smesso di rispondere, e il server non risponde da {1}.</value>
+  </data>
+  <data name="Reason_TimeOnBattery" xml:space="preserve">
+    <value>L'UPS {0} è a batteria da {1}, il limite impostato. La carica è al {2} %.</value>
+  </data>
+  <data name="Redundancy_All" xml:space="preserve">
+    <value>nessun UPS è più in grado di alimentare questo computer</value>
+  </data>
+  <data name="Redundancy_Any" xml:space="preserve">
+    <value>un UPS qualsiasi raggiunge i suoi limiti</value>
+  </data>
+  <data name="Registration_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Registration_Yes" xml:space="preserve">
+    <value>Sì (accesso eseguito)</value>
+  </data>
+  <data name="Runtime_Remaining" xml:space="preserve">
+    <value>{0} rimanenti</value>
+  </data>
+  <data name="Runtime_RemainingEstimated" xml:space="preserve">
+    <value>Circa {0} rimanenti (stima)</value>
+  </data>
+  <data name="Runtime_Unknown" xml:space="preserve">
+    <value>Autonomia non riportata</value>
+  </data>
+  <data name="Secret_Unreadable" xml:space="preserve">
+    <value>Salvato da un altro utente di Windows o su un altro computer, quindi non può essere letto qui. Inseriscilo di nuovo.</value>
+  </data>
+  <data name="Section_ActionWhen" xml:space="preserve">
+    <value>Quando</value>
+  </data>
+  <data name="Section_Appearance" xml:space="preserve">
+    <value>Aspetto</value>
+  </data>
+  <data name="Section_Countdown" xml:space="preserve">
+    <value>Conto alla rovescia</value>
+  </data>
+  <data name="Section_Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Section_Gauges" xml:space="preserve">
+    <value>Indicatori</value>
+  </data>
+  <data name="Section_Logging" xml:space="preserve">
+    <value>Registrazione</value>
+  </data>
+  <data name="Section_Program" xml:space="preserve">
+    <value>Programma</value>
+  </data>
+  <data name="Section_RatedPower" xml:space="preserve">
+    <value>Potenza nominale e batteria</value>
+  </data>
+  <data name="Section_Redundancy" xml:space="preserve">
+    <value>Più UPS</value>
+  </data>
+  <data name="Section_ServerLost" xml:space="preserve">
+    <value>Se il server non è raggiungibile</value>
+  </data>
+  <data name="Section_Startup" xml:space="preserve">
+    <value>Avvio e finestra</value>
+  </data>
+  <data name="Section_Testing" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Section_Tls" xml:space="preserve">
+    <value>Sicurezza</value>
+  </data>
+  <data name="Section_Transfer" xml:space="preserve">
+    <value>Esportazione e importazione</value>
+  </data>
+  <data name="Section_Updates" xml:space="preserve">
+    <value>Aggiornamenti</value>
+  </data>
+  <data name="Section_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Section_What" xml:space="preserve">
+    <value>Cosa fare</value>
+  </data>
+  <data name="Section_When" xml:space="preserve">
+    <value>Quando agire</value>
+  </data>
+  <data name="Security_Plain" xml:space="preserve">
+    <value>Non crittografata</value>
+  </data>
+  <data name="Security_Tls" xml:space="preserve">
+    <value>Crittografata (TLS)</value>
+  </data>
+  <data name="Service_Connected" xml:space="preserve">
+    <value>Connesso al servizio WinNUT-ng ({0}).</value>
+  </data>
+  <data name="Service_Mode" xml:space="preserve">
+    <value>Modalità servizio: il servizio WinNUT-ng monitora l'UPS e arresta questo computer. Questa finestra mostra ciò che vede il servizio.</value>
+  </data>
+  <data name="Service_NeedsAdmin" xml:space="preserve">
+    <value>Per modificare le impostazioni del servizio sono necessari i diritti di amministratore.</value>
+  </data>
+  <data name="Service_RequestFailed" xml:space="preserve">
+    <value>Il servizio WinNUT-ng non è riuscito a eseguire l'operazione: {0}</value>
+  </data>
+  <data name="Service_Unreachable" xml:space="preserve">
+    <value>Impossibile raggiungere il servizio WinNUT-ng. Avvialo in Servizi (services.msc). Finché non è in esecuzione, nessuno monitora l'UPS.</value>
+  </data>
+  <data name="Settings_Add" xml:space="preserve">
+    <value>Aggiungi</value>
+  </data>
+  <data name="Settings_AddAction" xml:space="preserve">
+    <value>Aggiungi un'azione</value>
+  </data>
+  <data name="Settings_AddUps" xml:space="preserve">
+    <value>Aggiungi un UPS</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Esporta impostazioni…</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Importa impostazioni…</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Riavvia WinNUT-ng per cambiare lingua.</value>
+  </data>
+  <data name="Settings_NoUps" xml:space="preserve">
+    <value>Nessun UPS configurato. Usa Aggiungi per configurarne uno.</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>Rimuovi</value>
+  </data>
+  <data name="Settings_RemoveAction" xml:space="preserve">
+    <value>Rimuovi l'azione selezionata</value>
+  </data>
+  <data name="Settings_RemoveUps" xml:space="preserve">
+    <value>Rimuovi l'UPS selezionato</value>
+  </data>
+  <data name="Settings_Tab_Actions" xml:space="preserve">
+    <value>Azioni</value>
+  </data>
+  <data name="Settings_Tab_Connections" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Settings_Tab_Display" xml:space="preserve">
+    <value>Vista</value>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>Generale</value>
+  </data>
+  <data name="Settings_Tab_Power" xml:space="preserve">
+    <value>Arresto</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Impostazioni di WinNUT-ng</value>
+  </data>
+  <data name="Shutdown_Extend" xml:space="preserve">
+    <value>Rimanda di {0}</value>
+  </data>
+  <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
+    <value>Questo computer andrà in ibernazione</value>
+  </data>
+  <data name="Shutdown_Heading_Shutdown" xml:space="preserve">
+    <value>Questo computer verrà arrestato</value>
+  </data>
+  <data name="Shutdown_Heading_Sleep" xml:space="preserve">
+    <value>Questo computer andrà in sospensione</value>
+  </data>
+  <data name="Shutdown_Now_Hibernate" xml:space="preserve">
+    <value>Iberna ora</value>
+  </data>
+  <data name="Shutdown_Now_Shutdown" xml:space="preserve">
+    <value>Arresta ora</value>
+  </data>
+  <data name="Shutdown_Now_Sleep" xml:space="preserve">
+    <value>Sospendi ora</value>
+  </data>
+  <data name="Shutdown_Preparing" xml:space="preserve">
+    <value>Esecuzione dei comandi pre-arresto… L'azione di alimentazione seguirà al loro termine.</value>
+  </data>
+  <data name="Shutdown_SaveWork" xml:space="preserve">
+    <value>Salva il tuo lavoro. Il conto alla rovescia si interrompe da solo se torna la corrente di rete.</value>
+  </data>
+  <data name="Shutdown_SaveWork_Fsd" xml:space="preserve">
+    <value>Salva il tuo lavoro. Un arresto forzato prosegue anche se torna la corrente di rete.</value>
+  </data>
+  <data name="Shutdown_SaveWork_ServerLost" xml:space="preserve">
+    <value>Salva il tuo lavoro. Il conto alla rovescia si interrompe da solo se il server torna a rispondere.</value>
+  </data>
+  <data name="Shutdown_TestModeBanner" xml:space="preserve">
+    <value>La modalità test è attiva: alla fine del conto alla rovescia non succederà nulla.</value>
+  </data>
+  <data name="Shutdown_TestModeDone" xml:space="preserve">
+    <value>Modalità test: il conto alla rovescia è terminato. In un caso reale ora sarebbe stata eseguita l'azione.</value>
+  </data>
+  <data name="State_Connecting" xml:space="preserve">
+    <value>Connessione…</value>
+  </data>
+  <data name="State_Disconnected" xml:space="preserve">
+    <value>Disconnesso</value>
+  </data>
+  <data name="State_Faulted" xml:space="preserve">
+    <value>Connessione non riuscita</value>
+  </data>
+  <data name="State_Reconnecting" xml:space="preserve">
+    <value>Riconnessione…</value>
+  </data>
+  <data name="Status_Bypass" xml:space="preserve">
+    <value>In bypass</value>
+  </data>
+  <data name="Status_ForcedShutdown" xml:space="preserve">
+    <value>Arresto forzato</value>
+  </data>
+  <data name="Status_LowBattery" xml:space="preserve">
+    <value>Batteria scarica</value>
+  </data>
+  <data name="Status_Off" xml:space="preserve">
+    <value>Uscita spenta</value>
+  </data>
+  <data name="Status_OnBattery" xml:space="preserve">
+    <value>A batteria</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>In linea</value>
+  </data>
+  <data name="Status_Stale" xml:space="preserve">
+    <value>Dati non aggiornati</value>
+  </data>
+  <data name="Status_Unknown" xml:space="preserve">
+    <value>Sconosciuto</value>
+  </data>
+  <data name="Test_CertificatePinned" xml:space="preserve">
+    <value>Certificato memorizzato. Salva per mantenerlo.</value>
+  </data>
+  <data name="Test_CertificateSeen" xml:space="preserve">
+    <value>Il server ha presentato il certificato SHA-256 {0}.</value>
+  </data>
+  <data name="Test_Connected" xml:space="preserve">
+    <value>Connesso: {0}</value>
+  </data>
+  <data name="Test_LoginOk" xml:space="preserve">
+    <value>Accesso eseguito come {0}.</value>
+  </data>
+  <data name="Test_Plain" xml:space="preserve">
+    <value>La connessione non è crittografata.</value>
+  </data>
+  <data name="Test_Running" xml:space="preserve">
+    <value>Test in corso…</value>
+  </data>
+  <data name="Test_Tls" xml:space="preserve">
+    <value>Crittografata con TLS (certificato SHA-256 {0}).</value>
+  </data>
+  <data name="Test_UpsFound" xml:space="preserve">
+    <value>UPS «{0}» trovato.</value>
+  </data>
+  <data name="Test_UpsMissing" xml:space="preserve">
+    <value>Nessun UPS denominato «{0}». Il server ha: {1}</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Scuro</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Chiaro</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Come Windows</value>
+  </data>
+  <data name="Transfer_FileFilter" xml:space="preserve">
+    <value>Impostazioni di WinNUT-ng</value>
+  </data>
+  <data name="Transfer_Help" xml:space="preserve">
+    <value>Copia queste impostazioni su un altro computer o conservane un backup. Le password vengono incluse nel file solo se lo scegli, crittografate con una passphrase.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Apri WinNUT-ng</value>
+  </data>
+  <data name="Unit_Minutes" xml:space="preserve">
+    <value>minuti</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>secondi</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>È disponibile WinNUT-ng {0}.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Impossibile verificare la disponibilità di aggiornamenti: {0}</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Hai la versione più recente ({0}).</value>
+  </data>
+  <data name="Updates_CheckOnStartup" xml:space="preserve">
+    <value>Verifica la disponibilità di nuove versioni all'avvio di WinNUT-ng</value>
+  </data>
+  <data name="Updates_Prereleases" xml:space="preserve">
+    <value>Includi le versioni preliminari</value>
+  </data>
+  <data name="Validate_ActionNoEvents" xml:space="preserve">
+    <value>Scegli almeno un evento per l'azione «{0}».</value>
+  </data>
+  <data name="Validate_BatteryVoltages" xml:space="preserve">
+    <value>Le tensioni della batteria per «{0}» devono essere maggiori di 0, con la tensione a batteria scarica inferiore a quella a batteria carica.</value>
+  </data>
+  <data name="Validate_EmailFrom" xml:space="preserve">
+    <value>Inserisci un indirizzo mittente valido per l'azione «{0}».</value>
+  </data>
+  <data name="Validate_EmailPassword" xml:space="preserve">
+    <value>Inserisci la password per l'azione «{0}» oppure lascia vuoto il nome utente.</value>
+  </data>
+  <data name="Validate_EmailPort465" xml:space="preserve">
+    <value>La porta 465 non è supportata (azione «{0}»). Usa la porta 587 con STARTTLS.</value>
+  </data>
+  <data name="Validate_EmailServer" xml:space="preserve">
+    <value>Inserisci il server di posta per l'azione «{0}».</value>
+  </data>
+  <data name="Validate_EmailTo" xml:space="preserve">
+    <value>Inserisci indirizzi destinatario validi per l'azione «{0}».</value>
+  </data>
+  <data name="Validate_HostRequired" xml:space="preserve">
+    <value>Ogni UPS richiede un indirizzo del server.</value>
+  </data>
+  <data name="Validate_Number" xml:space="preserve">
+    <value>Un valore di potenza nominale o della batteria per «{0}» non è un numero. Correggilo o lascia vuoto il campo.</value>
+  </data>
+  <data name="Validate_PowerFactor" xml:space="preserve">
+    <value>Il fattore di potenza per «{0}» deve essere compreso tra 0,1 e 1.</value>
+  </data>
+  <data name="Validate_ProgramPath" xml:space="preserve">
+    <value>Inserisci il percorso completo del programma per l'azione «{0}».</value>
+  </data>
+  <data name="Validate_RatedPower" xml:space="preserve">
+    <value>La potenza nominale per «{0}» deve essere maggiore di 0.</value>
+  </data>
+  <data name="Validate_UpsRequired" xml:space="preserve">
+    <value>Ogni UPS richiede un nome UPS (usa Rileva per elencarli).</value>
+  </data>
+  <data name="Validate_WebhookHeaders" xml:space="preserve">
+    <value>Ogni intestazione dell'azione «{0}» deve trovarsi su una riga propria nel formato Nome: valore.</value>
+  </data>
+  <data name="Validate_WebhookUrl" xml:space="preserve">
+    <value>Inserisci l'URL per l'azione «{0}».</value>
+  </data>
+  <data name="Validate_WebhookUrlInvalid" xml:space="preserve">
+    <value>L'URL dell'azione «{0}» deve essere un indirizzo completo che inizia con http:// o https://.</value>
+  </data>
+  <data name="Variables_ClipboardBusy" xml:space="preserve">
+    <value>Impossibile copiare: un altro programma sta usando gli Appunti. Riprova tra qualche istante.
+
+{0}</value>
+  </data>
+  <data name="Variables_Copy_Tip" xml:space="preserve">
+    <value>Copia le righe selezionate (o tutte) come testo separato da tabulazioni</value>
+  </data>
+  <data name="Variables_Count" xml:space="preserve">
+    <value>Variabili: {0}</value>
+  </data>
+  <data name="Variables_Description" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="Variables_Descriptions_Tip" xml:space="preserve">
+    <value>Ricarica le descrizioni dal server</value>
+  </data>
+  <data name="Variables_Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Variables_Title" xml:space="preserve">
+    <value>Variabili — {0}</value>
+  </data>
+  <data name="Variables_Value" xml:space="preserve">
+    <value>Valore</value>
+  </data>
+</root>

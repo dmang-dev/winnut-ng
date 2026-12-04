@@ -63,10 +63,10 @@
                   CanUserResizeRows="False" EnableRowVirtualization="True" LoadingRow="OnLoadingRow"
                   AutomationProperties.Name="{loc:Tr History_Title}">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="{loc:Tr History_Start}" Binding="{Binding StartText}" SortMemberPath="Start" Width="150" />
-                <DataGridTextColumn Header="{loc:Tr History_End}" Binding="{Binding EndText}" SortMemberPath="Record.End" Width="150" />
+                <DataGridTextColumn Header="{loc:Tr History_Start}" Binding="{Binding StartText}" ElementStyle="{StaticResource LeftToRightCell}" SortMemberPath="Start" Width="150" />
+                <DataGridTextColumn Header="{loc:Tr History_End}" Binding="{Binding EndText}" ElementStyle="{StaticResource LeftToRightCell}" SortMemberPath="Record.End" Width="150" />
                 <DataGridTextColumn Header="{loc:Tr History_Duration}" Binding="{Binding DurationText}" SortMemberPath="Duration" Width="Auto" MinWidth="110" />
-                <DataGridTextColumn Header="{loc:Tr History_Ups}" Binding="{Binding Ups}" Width="150" />
+                <DataGridTextColumn Header="{loc:Tr History_Ups}" Binding="{Binding Ups}" ElementStyle="{StaticResource LeftToRightCell}" Width="150" />
                 <DataGridTextColumn Header="{loc:Tr History_LowestCharge}" Binding="{Binding LowestChargeText}" SortMemberPath="Record.LowestCharge" Width="Auto" MinWidth="110" />
                 <DataGridTextColumn Header="{loc:Tr History_LowestRuntime}" Binding="{Binding LowestRuntimeText}" SortMemberPath="Record.LowestRuntimeSeconds" Width="Auto" MinWidth="120" />
                 <DataGridTextColumn Header="{loc:Tr History_Outcome}" Binding="{Binding OutcomeText}" Width="*" />

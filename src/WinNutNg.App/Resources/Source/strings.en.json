@@ -117,6 +117,7 @@
   "General_Theme": "Theme",
   "Import_Prompt": "Settings from WinNUT-Client 2.x were found ({0}).\n\nImport them into WinNUT-ng? Your credentials are carried over.",
   "Language_System": "Windows default",
+  "Language_Draft": "{0} (machine translation, not reviewed yet)",
   "LastUpdated": "Updated {0}",
   "Logging_Help": "Log files are kept for 14 days. Changes to file logging take effect after a restart.",
   "Logging_Level": "Detail",

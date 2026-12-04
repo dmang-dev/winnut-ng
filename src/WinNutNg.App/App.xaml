@@ -65,6 +65,14 @@
                 <Setter Property="SecondaryBrush" Value="{DynamicResource TextFillColorSecondaryBrush}" />
                 <Setter Property="Margin" Value="4" />
                 <Setter Property="MinHeight" Value="130" />
+                <!-- A meter reads left to right in every language; in Arabic and Hebrew the window is mirrored, not the gauge. -->
+                <Setter Property="FlowDirection" Value="LeftToRight" />
+            </Style>
+
+            <!-- Grid cells with text from the UPS or Windows (names, values, dates): left to right in every language. -->
+            <Style x:Key="LeftToRightCell" TargetType="TextBlock" BasedOn="{x:Static DataGridTextColumn.DefaultElementStyle}">
+                <Setter Property="FlowDirection" Value="LeftToRight" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
             </Style>
 
             <!-- Label + control rows in forms. -->

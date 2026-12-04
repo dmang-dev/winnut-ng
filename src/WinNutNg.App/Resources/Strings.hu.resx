@@ -1,0 +1,1313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About_Credits" xml:space="preserve">
+    <value>Alapja Gawindx WinNUT programja és a NUTDotNet közreműködőinek WinNUT-Client programja. Szabad szoftver a GNU GPL v3 vagy újabb licenc alapján.</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Figyeli a Network UPS Tools (NUT) kiszolgálón lévő UPS-eket, és biztonságosan leállítja ezt a számítógépet, mielőtt az akkumulátor lemerül.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>A WinNUT-ng névjegye</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Verzió: {0} · .NET {1}</value>
+  </data>
+  <data name="ActionEvent_BeforeShutdown" xml:space="preserve">
+    <value>Közvetlenül leállítás előtt</value>
+  </data>
+  <data name="ActionEvent_ConnectionLost" xml:space="preserve">
+    <value>Megszakadt a kapcsolat</value>
+  </data>
+  <data name="ActionEvent_ConnectionRestored" xml:space="preserve">
+    <value>Helyreállt a kapcsolat</value>
+  </data>
+  <data name="ActionEvent_ForcedShutdown" xml:space="preserve">
+    <value>Kényszerleállítás (FSD)</value>
+  </data>
+  <data name="ActionEvent_LowBattery" xml:space="preserve">
+    <value>Alacsony akkuszint</value>
+  </data>
+  <data name="ActionEvent_OnBattery" xml:space="preserve">
+    <value>Áramszünet (akkumulátoron)</value>
+  </data>
+  <data name="ActionEvent_OnLine" xml:space="preserve">
+    <value>Áram visszatért</value>
+  </data>
+  <data name="ActionEvent_Overload" xml:space="preserve">
+    <value>Túlterhelés</value>
+  </data>
+  <data name="ActionEvent_ReplaceBattery" xml:space="preserve">
+    <value>Akkumulátorcsere szükséges</value>
+  </data>
+  <data name="ActionEvent_ShutdownCancelled" xml:space="preserve">
+    <value>Leállítás visszavonva</value>
+  </data>
+  <data name="ActionEvent_ShutdownStarting" xml:space="preserve">
+    <value>Elindult a leállítási visszaszámlálás</value>
+  </data>
+  <data name="ActionType_Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="ActionType_Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="ActionType_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Action_About" xml:space="preserve">
+    <value>Névjegy</value>
+  </data>
+  <data name="Action_AddUps" xml:space="preserve">
+    <value>Új UPS</value>
+  </data>
+  <data name="Action_Browse" xml:space="preserve">
+    <value>Tallózás…</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="Action_CheckUpdates" xml:space="preserve">
+    <value>Frissítések keresése</value>
+  </data>
+  <data name="Action_Close" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="Action_Connect" xml:space="preserve">
+    <value>Csatlakozás</value>
+  </data>
+  <data name="Action_Continue" xml:space="preserve">
+    <value>Tovább</value>
+  </data>
+  <data name="Action_Copy" xml:space="preserve">
+    <value>Másolás</value>
+  </data>
+  <data name="Action_Disconnect" xml:space="preserve">
+    <value>Leválasztás</value>
+  </data>
+  <data name="Action_Discover" xml:space="preserve">
+    <value>Keresés</value>
+  </data>
+  <data name="Action_Discover_Tip" xml:space="preserve">
+    <value>Lekérdezi a kiszolgálótól, mely UPS-eket szolgálja ki</value>
+  </data>
+  <data name="Action_Dismiss" xml:space="preserve">
+    <value>Elvetés</value>
+  </data>
+  <data name="Action_Email_Help" xml:space="preserve">
+    <value>Bejelentkezést nem igénylő továbbítónál hagyja üresen a felhasználónevet. A jelszót titkosítva tárolja a program. A 465-ös port (TLS az elejétől) nem támogatott; a levelezési szolgáltatók a 587-es portot is kínálják STARTTLS-sel. Önaláírt tanúsítványú kiszolgáló STARTTLS-sel nem használható.</value>
+  </data>
+  <data name="Action_Exit" xml:space="preserve">
+    <value>Kilépés</value>
+  </data>
+  <data name="Action_Export" xml:space="preserve">
+    <value>Exportálás…</value>
+  </data>
+  <data name="Action_Failed" xml:space="preserve">
+    <value>A művelet („{0}”) sikertelen: {1}</value>
+  </data>
+  <data name="Action_History" xml:space="preserve">
+    <value>Áramszünet-napló</value>
+  </data>
+  <data name="Action_HttpWarning" xml:space="preserve">
+    <value>A http:// titkosítatlanul küldi el a kérést és a benne lévő tokeneket. Csak a saját hálózatán használja.</value>
+  </data>
+  <data name="Action_Import" xml:space="preserve">
+    <value>Importálás</value>
+  </data>
+  <data name="Action_More" xml:space="preserve">
+    <value>Továbbiak</value>
+  </data>
+  <data name="Action_OpenLogs" xml:space="preserve">
+    <value>Naplómappa megnyitása</value>
+  </data>
+  <data name="Action_Placeholders_Help" xml:space="preserve">
+    <value>Helyőrzők: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (másodperc), {time} (UTC), {detail}, {message} (a Legutóbbi események listájában látható mondat) és {test}. JSON-törzsben a szükséges escape-elést a program elvégzi.</value>
+  </data>
+  <data name="Action_ProgramFilter" xml:space="preserve">
+    <value>Programok és parancsfájlok</value>
+  </data>
+  <data name="Action_ProgramUntrusted" xml:space="preserve">
+    <value>A szolgáltatás nem fogja futtatni: {0}</value>
+  </data>
+  <data name="Action_Program_Help" xml:space="preserve">
+    <value>Adja meg a teljes elérési utat; a .bat, .cmd és .ps1 fájlok is működnek. A program ablak nélkül fut, és környezeti változókból kapja meg az eseményt: WINNUTNG_EVENT, WINNUTNG_UPS, WINNUTNG_UPS_ID, WINNUTNG_STATUS, WINNUTNG_CHARGE, WINNUTNG_RUNTIME, WINNUTNG_TIME, WINNUTNG_MESSAGE és WINNUTNG_TEST.</value>
+  </data>
+  <data name="Action_Program_ServiceHelp" xml:space="preserve">
+    <value>A WinNUT-ng szolgáltatás ezt a programot SYSTEM fiókként, a háttérben futtatja, ahol semmit sem tud megjeleníteni a képernyőn. Nem futtat olyan programot, amelyet a rendszergazdákon kívül bárki módosíthat, vagy amely olyan mappában van, amelyet ők módosíthatnak.</value>
+  </data>
+  <data name="Action_Reconnect" xml:space="preserve">
+    <value>Újracsatlakozás</value>
+  </data>
+  <data name="Action_ReconnectAll" xml:space="preserve">
+    <value>Újracsatlakozás (mind)</value>
+  </data>
+  <data name="Action_Refused" xml:space="preserve">
+    <value>A művelet („{0}”) nem futott le: {1}</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>Mentés</value>
+  </data>
+  <data name="Action_Settings" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="Action_Simulated" xml:space="preserve">
+    <value>Tesztmód: a művelet („{0}”) most lefutna. Semmi sem történt.</value>
+  </data>
+  <data name="Action_Skipped" xml:space="preserve">
+    <value>A művelet („{0}”) kimaradt: az előző futása még nem fejeződött be.</value>
+  </data>
+  <data name="Action_StoredHint" xml:space="preserve">
+    <value>Tárolva. A cseréjéhez írjon be új értéket.</value>
+  </data>
+  <data name="Action_Succeeded" xml:space="preserve">
+    <value>A művelet („{0}”) lefutott.</value>
+  </data>
+  <data name="Action_Test" xml:space="preserve">
+    <value>Teszt</value>
+  </data>
+  <data name="Action_TestConnection" xml:space="preserve">
+    <value>Kapcsolat tesztelése</value>
+  </data>
+  <data name="Action_Test_Help" xml:space="preserve">
+    <value>A művelet futtatása most egy teszteseménnyel, az ezen a lapon látható állapotában, akár mentés előtt is.</value>
+  </data>
+  <data name="Action_Testing" xml:space="preserve">
+    <value>Fut…</value>
+  </data>
+  <data name="Action_TrustCertificate" xml:space="preserve">
+    <value>Megbízom a tanúsítványban</value>
+  </data>
+  <data name="Action_Variables" xml:space="preserve">
+    <value>Változók</value>
+  </data>
+  <data name="Action_Variables_Tip" xml:space="preserve">
+    <value>Az UPS által jelentett összes érték</value>
+  </data>
+  <data name="Action_ViewRelease" xml:space="preserve">
+    <value>Kiadás megtekintése</value>
+  </data>
+  <data name="Actions_None" xml:space="preserve">
+    <value>Még nincsenek műveletek. Egy művelet programot futtat, webhookot hív meg vagy e-mailt küld, ha valami történik egy UPS-sel, például áramszünet. Létrehozáshoz használja az Új gombot.</value>
+  </data>
+  <data name="Activity_Empty" xml:space="preserve">
+    <value>Még nem történt semmi.</value>
+  </data>
+  <data name="Card_Activity" xml:space="preserve">
+    <value>Legutóbbi események</value>
+  </data>
+  <data name="Card_Battery" xml:space="preserve">
+    <value>Akkumulátor</value>
+  </data>
+  <data name="Card_Device" xml:space="preserve">
+    <value>Eszköz</value>
+  </data>
+  <data name="Chip_Alarm" xml:space="preserve">
+    <value>Riasztás</value>
+  </data>
+  <data name="Chip_Boosting" xml:space="preserve">
+    <value>Feszültségemelés</value>
+  </data>
+  <data name="Chip_Calibrating" xml:space="preserve">
+    <value>Kalibrálás</value>
+  </data>
+  <data name="Chip_Charging" xml:space="preserve">
+    <value>Töltés</value>
+  </data>
+  <data name="Chip_Discharging" xml:space="preserve">
+    <value>Kisütés</value>
+  </data>
+  <data name="Chip_Eco" xml:space="preserve">
+    <value>Eco mód</value>
+  </data>
+  <data name="Chip_Overloaded" xml:space="preserve">
+    <value>Túlterhelés</value>
+  </data>
+  <data name="Chip_ReplaceBattery" xml:space="preserve">
+    <value>Akkumulátorcsere</value>
+  </data>
+  <data name="Chip_Testing" xml:space="preserve">
+    <value>Önteszt</value>
+  </data>
+  <data name="Chip_Trimming" xml:space="preserve">
+    <value>Feszültségcsökkentés</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Hiba történt: {0}
+
+A WinNUT-ng tovább fut és figyel. A részletek a naplómappában találhatók:
+{1}</value>
+  </data>
+  <data name="Device_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="Device_Manufacturer" xml:space="preserve">
+    <value>Gyártó</value>
+  </data>
+  <data name="Device_Model" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="Device_PowerSource" xml:space="preserve">
+    <value>Teljesítmény</value>
+  </data>
+  <data name="Device_Registered" xml:space="preserve">
+    <value>Regisztrált kliens</value>
+  </data>
+  <data name="Device_Security" xml:space="preserve">
+    <value>Kapcsolat</value>
+  </data>
+  <data name="Device_Serial" xml:space="preserve">
+    <value>Sorozatszám</value>
+  </data>
+  <data name="Device_Server" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Device_Version" xml:space="preserve">
+    <value>NUT-kiszolgáló</value>
+  </data>
+  <data name="Discover_Found" xml:space="preserve">
+    <value>A kiszolgáló UPS-ei:
+{0}</value>
+  </data>
+  <data name="Discover_NeedsLogin" xml:space="preserve">
+    <value>A kiszolgáló elkezdte küldeni az UPS-ek listáját, de nem fejezte be. Egyes kiszolgálók, például a UniFi UPS Tower, csak bejelentkezés után adják meg a listát: adja meg a felhasználónevet és a jelszót, majd próbálja újra.</value>
+  </data>
+  <data name="Discover_None" xml:space="preserve">
+    <value>A kiszolgáló válaszolt, de egyetlen UPS-t sem sorol fel.</value>
+  </data>
+  <data name="Display_AutoScale" xml:space="preserve">
+    <value>Mérők automatikus skálázása</value>
+  </data>
+  <data name="Display_AutoScale_Help" xml:space="preserve">
+    <value>Az UPS által jelentett névleges feszültséget és frekvenciát használja, így a 120 V-os és a 230 V-os hálózatokon is jól olvashatók. Kapcsolja ki, ha kézzel szeretné megadni a tartományokat.</value>
+  </data>
+  <data name="Display_Max" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="Display_Min" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} ó {1:00} p</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} p {1:00} mp</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} mp</value>
+  </data>
+  <data name="Email_Security_None" xml:space="preserve">
+    <value>Nincs (továbbító a saját hálózaton, általában a 25-ös port)</value>
+  </data>
+  <data name="Email_Security_StartTls" xml:space="preserve">
+    <value>STARTTLS (általában a 587-es port)</value>
+  </data>
+  <data name="Empty_Body" xml:space="preserve">
+    <value>Adja hozzá azt a NUT-kiszolgálót és UPS-t, amelyre ez a számítógép csatlakozik. A WinNUT-ng figyeli, és az akkumulátor lemerülése előtt biztonságosan leállítja a számítógépet.</value>
+  </data>
+  <data name="Empty_Title" xml:space="preserve">
+    <value>Még nincs beállított UPS</value>
+  </data>
+  <data name="Event_BeforeShutdown" xml:space="preserve">
+    <value>A visszaszámlálás véget ért; a számítógép leáll.</value>
+  </data>
+  <data name="Event_ConnectFailed" xml:space="preserve">
+    <value>Nem sikerült csatlakozni: {0}</value>
+  </data>
+  <data name="Event_Connected" xml:space="preserve">
+    <value>Csatlakozva ({0}).</value>
+  </data>
+  <data name="Event_ConnectionLost" xml:space="preserve">
+    <value>Megszakadt a kapcsolat: {0}</value>
+  </data>
+  <data name="Event_Disconnected" xml:space="preserve">
+    <value>Leválasztva.</value>
+  </data>
+  <data name="Event_ExecuteFailed" xml:space="preserve">
+    <value>Az energiagazdálkodási művelet nem sikerült: {0}</value>
+  </data>
+  <data name="Event_Executing_Hibernate" xml:space="preserve">
+    <value>A számítógép most hibernál.</value>
+  </data>
+  <data name="Event_Executing_Shutdown" xml:space="preserve">
+    <value>A számítógép most leáll.</value>
+  </data>
+  <data name="Event_Executing_Sleep" xml:space="preserve">
+    <value>A számítógép most alvó állapotba vált.</value>
+  </data>
+  <data name="Event_ForcedShutdown" xml:space="preserve">
+    <value>A NUT-kiszolgáló kényszerleállítást (FSD) rendelt el.</value>
+  </data>
+  <data name="Event_HibernateUnavailable" xml:space="preserve">
+    <value>A számítógép nem tudott hibernálni, ezért helyette leáll.</value>
+  </data>
+  <data name="Event_LowBattery" xml:space="preserve">
+    <value>Alacsony akkumulátortöltöttség: {0}% maradt ({1}).</value>
+  </data>
+  <data name="Event_OnBattery" xml:space="preserve">
+    <value>Áramszünet: akkumulátorról üzemel ({0}%, {1}).</value>
+  </data>
+  <data name="Event_OnLine" xml:space="preserve">
+    <value>Az áramellátás helyreállt. Ismét hálózatról üzemel.</value>
+  </data>
+  <data name="Event_Overload" xml:space="preserve">
+    <value>Az UPS túlterhelt.</value>
+  </data>
+  <data name="Event_Reconnected" xml:space="preserve">
+    <value>A kapcsolat helyreállt.</value>
+  </data>
+  <data name="Event_ReplaceBattery" xml:space="preserve">
+    <value>Az UPS jelzése szerint cserélni kell az akkumulátorát.</value>
+  </data>
+  <data name="Event_SettingsSaved" xml:space="preserve">
+    <value>Beállítások mentve.</value>
+  </data>
+  <data name="Event_ShutdownCancelled" xml:space="preserve">
+    <value>Az áramellátás helyreállt; a leállítás visszavonva.</value>
+  </data>
+  <data name="Event_ShutdownCancelledAny" xml:space="preserve">
+    <value>A leállítás visszavonva.</value>
+  </data>
+  <data name="Event_ShutdownCancelledByUser" xml:space="preserve">
+    <value>Leállítás visszavonva. A hálózati áram visszatéréséig az Ön által beállított korlátok ki vannak kapcsolva ennél az UPS-nél; az alacsony akkuszint és az FSD továbbra is érvényes.</value>
+  </data>
+  <data name="Event_ShutdownCancelledServerBack" xml:space="preserve">
+    <value>A NUT-kiszolgáló ismét válaszol; a leállítás visszavonva.</value>
+  </data>
+  <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
+    <value>Megszakadt a kapcsolat a visszaszámlálást futtató WinNUT-ng szolgáltatással. Ellenőrizze, hogy fut-e a szolgáltatás.</value>
+  </data>
+  <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
+    <value>A számítógép felébredt. A már lefutott visszaszámlálásnak vége; ha egy UPS még mindig leállítást kíván, új visszaszámlálás indul.</value>
+  </data>
+  <data name="Event_ShutdownStarted" xml:space="preserve">
+    <value>Teljesült a leállítási feltétel; elindult a visszaszámlálás.</value>
+  </data>
+  <data name="Event_SleepUnavailable" xml:space="preserve">
+    <value>A számítógép nem tudott alvó állapotba váltani, ezért helyette leáll.</value>
+  </data>
+  <data name="Event_Test" xml:space="preserve">
+    <value>Ez egy teszt a WinNUT-ng programtól.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Hibernate" xml:space="preserve">
+    <value>Tesztmód: a számítógép most hibernálna. Semmi sem történt.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Shutdown" xml:space="preserve">
+    <value>Tesztmód: a számítógép most leállna. Semmi sem történt.</value>
+  </data>
+  <data name="Event_TestModeExecuted_Sleep" xml:space="preserve">
+    <value>Tesztmód: a számítógép most alvó állapotba váltana. Semmi sem történt.</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Nem sikerült exportálni a beállításokat: {0}</value>
+  </data>
+  <data name="Export_HasSecrets" xml:space="preserve">
+    <value>Ezek a beállítások jelszavakat vagy más titkos adatokat, például webhook-URL-eket tartalmaznak.</value>
+  </data>
+  <data name="Export_Include" xml:space="preserve">
+    <value>Kerüljenek bele, jelmondattal titkosítva</value>
+  </data>
+  <data name="Export_LeaveOut" xml:space="preserve">
+    <value>Ne kerüljenek a fájlba</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>Beállítások exportálása</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared" xml:space="preserve">
+    <value>Elvetés, ha a feltétel várakozás közben megszűnik</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared_Help" xml:space="preserve">
+    <value>Például ha az áramellátás a várakozás vége előtt helyreáll. A már elindult futást nem állítja le.</value>
+  </data>
+  <data name="Field_ActionDelay" xml:space="preserve">
+    <value>Késleltetés</value>
+  </data>
+  <data name="Field_ActionEnabled" xml:space="preserve">
+    <value>Engedélyezve</value>
+  </data>
+  <data name="Field_ActionName" xml:space="preserve">
+    <value>Név</value>
+  </data>
+  <data name="Field_ActionRunInTestMode" xml:space="preserve">
+    <value>Futtatás tesztmódban is</value>
+  </data>
+  <data name="Field_ActionUps" xml:space="preserve">
+    <value>Csak ezeknél az UPS-eknél:</value>
+  </data>
+  <data name="Field_ActionUps_Help" xml:space="preserve">
+    <value>Ha egy sincs bejelölve, minden UPS eseményei számítanak.</value>
+  </data>
+  <data name="Field_AllowUntrusted" xml:space="preserve">
+    <value>Bármely tanúsítvány elfogadása (titkosít, de nem ellenőrzi a kiszolgálót)</value>
+  </data>
+  <data name="Field_AutoReconnect" xml:space="preserve">
+    <value>Automatikus újracsatlakozás, ha a kapcsolat megszakad</value>
+  </data>
+  <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
+    <value>Akkufeszültség lemerülten (V)</value>
+  </data>
+  <data name="Field_BatteryVoltageFull" xml:space="preserve">
+    <value>Akkufeszültség feltöltve (V)</value>
+  </data>
+  <data name="Field_CredentialsHelp" xml:space="preserve">
+    <value>Az UPS figyeléséhez a felhasználónév és a jelszó nem kötelező. A kliensként való regisztrációhoz szükségesek (lásd lent). A jelszót titkosítva tárolja a program, csak az Ön Windows-fiókja számára.</value>
+  </data>
+  <data name="Field_DisplayName" xml:space="preserve">
+    <value>Megjelenített név</value>
+  </data>
+  <data name="Field_EmailBody" xml:space="preserve">
+    <value>Üzenet</value>
+  </data>
+  <data name="Field_EmailFrom" xml:space="preserve">
+    <value>Feladó</value>
+  </data>
+  <data name="Field_EmailSecurity" xml:space="preserve">
+    <value>Biztonság</value>
+  </data>
+  <data name="Field_EmailServer" xml:space="preserve">
+    <value>Levelezőkiszolgáló</value>
+  </data>
+  <data name="Field_EmailSubject" xml:space="preserve">
+    <value>Tárgy</value>
+  </data>
+  <data name="Field_EmailTo" xml:space="preserve">
+    <value>Címzett</value>
+  </data>
+  <data name="Field_EmailTo_Help" xml:space="preserve">
+    <value>Több címet vesszővel vagy pontosvesszővel válasszon el.</value>
+  </data>
+  <data name="Field_Host" xml:space="preserve">
+    <value>Kiszolgáló</value>
+  </data>
+  <data name="Field_NominalVa" xml:space="preserve">
+    <value>Névleges látszólagos teljesítmény (VA)</value>
+  </data>
+  <data name="Field_NominalWatts" xml:space="preserve">
+    <value>Névleges teljesítmény (W)</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Jelszó</value>
+  </data>
+  <data name="Field_PinnedCertificate" xml:space="preserve">
+    <value>Megbízható tanúsítvány (SHA-256 ujjlenyomat)</value>
+  </data>
+  <data name="Field_PinnedCertificate_Help" xml:space="preserve">
+    <value>Önaláírt upsd-tanúsítványhoz. A „Kapcsolat tesztelése” gombbal olvassa be a kiszolgálóról, majd kattintson a „Megbízom a tanúsítványban” gombra.</value>
+  </data>
+  <data name="Field_PollInterval" xml:space="preserve">
+    <value>Frissítési időköz</value>
+  </data>
+  <data name="Field_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Field_PowerFactor" xml:space="preserve">
+    <value>Teljesítménytényező (W ÷ VA, üresen 0,8)</value>
+  </data>
+  <data name="Field_PowersThisComputer" xml:space="preserve">
+    <value>Ez az UPS táplálja ezt a számítógépet</value>
+  </data>
+  <data name="Field_PowersThisComputer_Help" xml:space="preserve">
+    <value>Csak ezek az UPS-ek indíthatják el a számítógép leállítását. Kapcsolja ki azoknál az UPS-eknél, amelyeket csak figyelni szeretne.</value>
+  </data>
+  <data name="Field_ProgramArguments" xml:space="preserve">
+    <value>Argumentumok</value>
+  </data>
+  <data name="Field_ProgramFolder" xml:space="preserve">
+    <value>Indítás helye</value>
+  </data>
+  <data name="Field_ProgramPath" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Field_ProgramTimeLimit" xml:space="preserve">
+    <value>Időkorlát</value>
+  </data>
+  <data name="Field_ProgramWaitForIt" xml:space="preserve">
+    <value>Befejeződés megvárása a leállítás előtt</value>
+  </data>
+  <data name="Field_ProgramWaitForIt_Help" xml:space="preserve">
+    <value>Csak a „Közvetlenül leállítás előtt” eseménynél: a leállítás megvárja, amíg a program befejeződik, vagy lejár az időkorlátja (legfeljebb 10 perc).</value>
+  </data>
+  <data name="Field_RegisterAsClient" xml:space="preserve">
+    <value>Regisztráció a kiszolgálón táplált kliensként (LOGIN)</value>
+  </data>
+  <data name="Field_RegisterAsClient_Help" xml:space="preserve">
+    <value>Felhasználónevet és jelszót igényel az upsd.users fájlból. A NUT elsődleges gépe ekkor kényszerleállításkor megvárja ezt a számítógépet.</value>
+  </data>
+  <data name="Field_UpsName" xml:space="preserve">
+    <value>UPS neve</value>
+  </data>
+  <data name="Field_UseTls" xml:space="preserve">
+    <value>A kapcsolat titkosítása (STARTTLS)</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>Felhasználónév</value>
+  </data>
+  <data name="Field_WebhookBody" xml:space="preserve">
+    <value>Törzs</value>
+  </data>
+  <data name="Field_WebhookContentType" xml:space="preserve">
+    <value>Tartalomtípus</value>
+  </data>
+  <data name="Field_WebhookHeaders" xml:space="preserve">
+    <value>Fejlécek</value>
+  </data>
+  <data name="Field_WebhookHeaders_Help" xml:space="preserve">
+    <value>Soronként egy, Név: érték formában. Az URL-t és a fejléceket titkosítva tárolja a program.</value>
+  </data>
+  <data name="Field_WebhookMethod" xml:space="preserve">
+    <value>Metódus</value>
+  </data>
+  <data name="Field_WebhookPreset" xml:space="preserve">
+    <value>Sablon</value>
+  </data>
+  <data name="Field_WebhookPreset_Help" xml:space="preserve">
+    <value>Kitölti egy szolgáltatás URL-mintáját, törzsét és fejléceit. Ezután cserélje le az URL csúcsos zárójelek közötti részeit.</value>
+  </data>
+  <data name="Field_WebhookUrl" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Gauge_BatteryCharge" xml:space="preserve">
+    <value>Akkutöltöttség</value>
+  </data>
+  <data name="Gauge_BatteryVoltage" xml:space="preserve">
+    <value>Akkufeszültség</value>
+  </data>
+  <data name="Gauge_InputFrequency" xml:space="preserve">
+    <value>Bemeneti frekvencia</value>
+  </data>
+  <data name="Gauge_InputVoltage" xml:space="preserve">
+    <value>Bemeneti feszültség</value>
+  </data>
+  <data name="Gauge_Load" xml:space="preserve">
+    <value>Terhelés</value>
+  </data>
+  <data name="Gauge_OutputVoltage" xml:space="preserve">
+    <value>Kimeneti feszültség</value>
+  </data>
+  <data name="General_CloseToTray" xml:space="preserve">
+    <value>Az ablak bezárásakor a WinNUT-ng tovább fut az értesítési területen</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>Nyelv</value>
+  </data>
+  <data name="General_MinimizeToTray" xml:space="preserve">
+    <value>Kis méretre állításkor az ablak az értesítési területre kerül</value>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>Értesítések megjelenítése az áramellátási eseményekről</value>
+  </data>
+  <data name="General_StartMinimized" xml:space="preserve">
+    <value>Indítás rejtve, az értesítési területen</value>
+  </data>
+  <data name="General_StartWithWindows" xml:space="preserve">
+    <value>Indítás a Windowsba való bejelentkezéskor</value>
+  </data>
+  <data name="General_Theme" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="History_AllUps" xml:space="preserve">
+    <value>Minden UPS</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>Megjelenítve: {0}</value>
+  </data>
+  <data name="History_Countdown" xml:space="preserve">
+    <value>Leállítási visszaszámlálás ({0})</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>Időtartam</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Még nincs rögzített áramszünet. A WinNUT-ng minden alkalmat rögzít, amikor egy UPS akkumulátorról üzemel.</value>
+  </data>
+  <data name="History_End" xml:space="preserve">
+    <value>Vége</value>
+  </data>
+  <data name="History_EndApproximate" xml:space="preserve">
+    <value>a befejezés ideje közelítő (megszakadt a kapcsolat)</value>
+  </data>
+  <data name="History_End_MonitoringStopped" xml:space="preserve">
+    <value>a figyelés leállt</value>
+  </data>
+  <data name="History_End_Ongoing" xml:space="preserve">
+    <value>még akkumulátoron</value>
+  </data>
+  <data name="History_End_PowerRestored" xml:space="preserve">
+    <value>áram visszatért</value>
+  </data>
+  <data name="History_End_Shutdown" xml:space="preserve">
+    <value>a leállítással ért véget</value>
+  </data>
+  <data name="History_End_Unknown" xml:space="preserve">
+    <value>a WinNUT-ng a vége előtt leállt</value>
+  </data>
+  <data name="History_Export_Tip" xml:space="preserve">
+    <value>A megjelenített áramszünetek mentése CSV-fájlba</value>
+  </data>
+  <data name="History_HideShorter" xml:space="preserve">
+    <value>{0} alatti áramszünetek elrejtése</value>
+  </data>
+  <data name="History_Last12Months_Title" xml:space="preserve">
+    <value>Az elmúlt 12 hónap</value>
+  </data>
+  <data name="History_Last30Days_Title" xml:space="preserve">
+    <value>Az elmúlt 30 nap</value>
+  </data>
+  <data name="History_LengthFilter" xml:space="preserve">
+    <value>Rövidek elrejtése</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>Nem sikerült betölteni a naplót: {0}</value>
+  </data>
+  <data name="History_LowestCharge" xml:space="preserve">
+    <value>Min. töltöttség</value>
+  </data>
+  <data name="History_LowestRuntime" xml:space="preserve">
+    <value>Min. üzemidő</value>
+  </data>
+  <data name="History_NoOutages" xml:space="preserve">
+    <value>Nem volt áramszünet.</value>
+  </data>
+  <data name="History_Ongoing" xml:space="preserve">
+    <value>Még tart</value>
+  </data>
+  <data name="History_Outcome" xml:space="preserve">
+    <value>Mi történt</value>
+  </data>
+  <data name="History_Refresh_Tip" xml:space="preserve">
+    <value>A napló újratöltése</value>
+  </data>
+  <data name="History_ShowAll" xml:space="preserve">
+    <value>Minden áramszünet</value>
+  </data>
+  <data name="History_Shutdown_Executed" xml:space="preserve">
+    <value>a művelet végrehajtva</value>
+  </data>
+  <data name="History_Shutdown_Failed" xml:space="preserve">
+    <value>a művelet sikertelen</value>
+  </data>
+  <data name="History_Shutdown_Simulated" xml:space="preserve">
+    <value>tesztmód: a leállítás csak naplózva</value>
+  </data>
+  <data name="History_Start" xml:space="preserve">
+    <value>Kezdete</value>
+  </data>
+  <data name="History_StartedBefore_Tip" xml:space="preserve">
+    <value>Az UPS már akkumulátorról üzemelt, amikor a figyelés elindult, így ez az áramszünet legalább ennyi ideig tartott.</value>
+  </data>
+  <data name="History_Summary" xml:space="preserve">
+    <value>Áramszünetek: {0}. Akkumulátoros üzem összesen: {1}; a leghosszabb: {2}.</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Áramszünet-napló</value>
+  </data>
+  <data name="History_Trigger_ChargeBelowThreshold" xml:space="preserve">
+    <value>töltöttségi korlát</value>
+  </data>
+  <data name="History_Trigger_ForcedShutdown" xml:space="preserve">
+    <value>FSD</value>
+  </data>
+  <data name="History_Trigger_LowBatteryFlag" xml:space="preserve">
+    <value>alacsony akkuszint</value>
+  </data>
+  <data name="History_Trigger_RuntimeBelowThreshold" xml:space="preserve">
+    <value>üzemidőkorlát</value>
+  </data>
+  <data name="History_Trigger_ServerLost" xml:space="preserve">
+    <value>kiszolgálóvesztés</value>
+  </data>
+  <data name="History_Trigger_TimeOnBattery" xml:space="preserve">
+    <value>akkumulátoros üzemidő</value>
+  </data>
+  <data name="History_Ups" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="History_UpsFilter" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Import_Confirm" xml:space="preserve">
+    <value>Lecseréli az ablak összes beállítását a következő fájl beállításaira: „{0}”?
+
+Mentésig semmi sem változik.</value>
+  </data>
+  <data name="Import_Failed" xml:space="preserve">
+    <value>Nem sikerült beolvasni a fájlt: {0}</value>
+  </data>
+  <data name="Import_HasSecrets" xml:space="preserve">
+    <value>Ez a fájl jelmondattal titkosított jelszavakat tartalmaz. Ha ezeket is importálni szeretné, adja meg a jelmondatot.</value>
+  </data>
+  <data name="Import_Newer" xml:space="preserve">
+    <value>Ezt a fájlt a WinNUT-ng {0} verziója exportálta, amely újabb ennél a verziónál. Az importáláshoz frissítse a WinNUT-ng programot.</value>
+  </data>
+  <data name="Import_NotSettings" xml:space="preserve">
+    <value>Ez nem WinNUT-ng-beállításfájl, vagy sérült.</value>
+  </data>
+  <data name="Import_Prompt" xml:space="preserve">
+    <value>A program megtalálta a WinNUT-Client 2.x beállításait ({0}).
+
+Importálja őket a WinNUT-ng programba? A hitelesítő adatok is átkerülnek.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Beállítások importálása</value>
+  </data>
+  <data name="Import_WithoutSecrets" xml:space="preserve">
+    <value>Jelszavak nélkül</value>
+  </data>
+  <data name="Language_Draft" xml:space="preserve">
+    <value>{0} (gépi fordítás, még nincs ellenőrizve)</value>
+  </data>
+  <data name="Language_Name" xml:space="preserve">
+    <value>Magyar</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>A Windows nyelve</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>Frissítve: {0}</value>
+  </data>
+  <data name="Limits_Own" xml:space="preserve">
+    <value>Saját leállítási korlátok használata a Leállítás lap alapértékei helyett</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>Hibakeresés (minden)</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>Csak hibák</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>Normál</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>Figyelmeztetések és hibák</value>
+  </data>
+  <data name="Logging_Help" xml:space="preserve">
+    <value>A naplófájlokat 14 napig őrzi meg a program. A fájlba naplózás módosításai újraindítás után lépnek életbe.</value>
+  </data>
+  <data name="Logging_Level" xml:space="preserve">
+    <value>Részletesség</value>
+  </data>
+  <data name="Logging_ToFile" xml:space="preserve">
+    <value>Naplófájl írása</value>
+  </data>
+  <data name="Note_EstimatedFromVoltage" xml:space="preserve">
+    <value>Az akkumulátorfeszültségből becsülve</value>
+  </data>
+  <data name="Passphrase_Help" xml:space="preserve">
+    <value>Legalább {0} karakter. Szüksége lesz rá a jelszavak importálásához, és nem állítható helyre.</value>
+  </data>
+  <data name="Passphrase_Label" xml:space="preserve">
+    <value>Jelmondat</value>
+  </data>
+  <data name="Passphrase_Mismatch" xml:space="preserve">
+    <value>A két jelmondat nem egyezik.</value>
+  </data>
+  <data name="Passphrase_Repeat" xml:space="preserve">
+    <value>Ismét</value>
+  </data>
+  <data name="Passphrase_TooShort" xml:space="preserve">
+    <value>A jelmondatnak legalább {0} karakterből kell állnia.</value>
+  </data>
+  <data name="Passphrase_Wrong" xml:space="preserve">
+    <value>Hibás jelmondat.</value>
+  </data>
+  <data name="PowerAction_Hibernate" xml:space="preserve">
+    <value>Hibernálás</value>
+  </data>
+  <data name="PowerAction_Shutdown" xml:space="preserve">
+    <value>Leállítás</value>
+  </data>
+  <data name="PowerAction_Sleep" xml:space="preserve">
+    <value>Alvó állapot</value>
+  </data>
+  <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Becsült: névleges VA × terhelés</value>
+  </data>
+  <data name="PowerMethod_NominalInputTimesLoad" xml:space="preserve">
+    <value>Becsült: névleges bemenet × terhelés</value>
+  </data>
+  <data name="PowerMethod_NominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Becsült: névleges watt × terhelés</value>
+  </data>
+  <data name="PowerMethod_OutputCurrentTimesVoltage" xml:space="preserve">
+    <value>Becsült: kimeneti áram × feszültség</value>
+  </data>
+  <data name="PowerMethod_OutputRealPower" xml:space="preserve">
+    <value>Mért (output.realpower)</value>
+  </data>
+  <data name="PowerMethod_Unavailable" xml:space="preserve">
+    <value>Nincs adat</value>
+  </data>
+  <data name="PowerMethod_UpsRealPower" xml:space="preserve">
+    <value>Mért (ups.realpower)</value>
+  </data>
+  <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>Becsült: az Ön által megadott névleges VA × terhelés</value>
+  </data>
+  <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
+    <value>Becsült: az Ön által megadott névleges watt × terhelés</value>
+  </data>
+  <data name="Power_Action" xml:space="preserve">
+    <value>Művelet</value>
+  </data>
+  <data name="Power_AllowExtension" xml:space="preserve">
+    <value>Egyszeri halasztás ennyivel</value>
+  </data>
+  <data name="Power_ChargeFloor" xml:space="preserve">
+    <value>Az akkumulátor töltöttsége legfeljebb</value>
+  </data>
+  <data name="Power_Countdown" xml:space="preserve">
+    <value>Visszaszámlálás</value>
+  </data>
+  <data name="Power_Defaults_Help" xml:space="preserve">
+    <value>Ezek az alapértelmezett korlátok minden olyan UPS-hez, amely ezt a számítógépet táplálja. Egy UPS-nek saját korlátai is lehetnek az UPS-ek lapon.</value>
+  </data>
+  <data name="Power_ForceClose" xml:space="preserve">
+    <value>Alkalmazások bezárása várakozás nélkül</value>
+  </data>
+  <data name="Power_HibernateUnavailable" xml:space="preserve">
+    <value>A hibernálás ki van kapcsolva, vagy ez a számítógép nem támogatja. Amikor eljön az ideje, a WinNUT-ng helyette leállítja. A rendszergazda a powercfg /hibernate on paranccsal kapcsolhatja be a hibernálást.</value>
+  </data>
+  <data name="Power_Immediate" xml:space="preserve">
+    <value>Azonnali végrehajtás, visszaszámlálás nélkül</value>
+  </data>
+  <data name="Power_LimitOff_Help" xml:space="preserve">
+    <value>Egy korlát kikapcsolásához állítsa 0-ra.</value>
+  </data>
+  <data name="Power_LowBatteryFlag" xml:space="preserve">
+    <value>Maga az UPS alacsony töltöttséget jelez</value>
+  </data>
+  <data name="Power_OnBatteryLimit" xml:space="preserve">
+    <value>Az UPS ennyi ideje üzemel akkumulátorról</value>
+  </data>
+  <data name="Power_Redundancy" xml:space="preserve">
+    <value>Leállítás, ha</value>
+  </data>
+  <data name="Power_Redundancy_Help" xml:space="preserve">
+    <value>Csak akkor számít, ha a számítógépet egynél több UPS táplálja. Külön UPS-ekre kötött redundáns tápegységekkel rendelkező számítógépnél válassza a második lehetőséget: a gép csak akkor áll le, ha egy UPS elérte a korlátait, és a többi közül egyik sem tudja már ellátni. Az elérhetetlen UPS 30 másodperc után már nem tartja vissza a leállítást, az FSD pedig csak a saját UPS-ére vonatkozik.</value>
+  </data>
+  <data name="Power_RespectFsd" xml:space="preserve">
+    <value>A NUT-kiszolgáló kényszerleállítást (FSD) rendel el</value>
+  </data>
+  <data name="Power_RespectFsd_Help" xml:space="preserve">
+    <value>A NUT elsődleges gépe küldi, mielőtt lekapcsolja az áramot. Hagyja bekapcsolva, hacsak nem tudja biztosan, hogy ki kell kapcsolnia. Ha a WinNUT-ng indulásakor hálózati üzemben már be van állítva egy FSD-jelző, a program korábbi maradványnak tekinti, és figyelmen kívül hagyja.</value>
+  </data>
+  <data name="Power_RuntimeFloor" xml:space="preserve">
+    <value>A hátralévő üzemidő legfeljebb</value>
+  </data>
+  <data name="Power_ServerLost" xml:space="preserve">
+    <value>Leállítás, ha a kiszolgáló ennyi ideje nem válaszol</value>
+  </data>
+  <data name="Power_ServerLost_Help" xml:space="preserve">
+    <value>Csak ha az UPS akkumulátorról üzemelt, amikor a NUT-kiszolgálója nem válaszolt többé, vagy az adatai elavultak. Hasonló az upsmon DEADTIME beállításához. A 0 kikapcsolja.</value>
+  </data>
+  <data name="Power_SleepUnavailable" xml:space="preserve">
+    <value>Ez a számítógép nem tud alvó állapotba váltani. Amikor eljön az ideje, a WinNUT-ng helyette leállítja.</value>
+  </data>
+  <data name="Power_TestMode" xml:space="preserve">
+    <value>Tesztmód: a visszaszámlálás lefut, de a gép soha nem áll le ténylegesen</value>
+  </data>
+  <data name="Power_TestMode_Help" xml:space="preserve">
+    <value>Ezzel biztonságosan ellenőrizheti a küszöbértékeket, például az UPS csatlakozójának kihúzásával.</value>
+  </data>
+  <data name="Power_TrustEstimates" xml:space="preserve">
+    <value>A WinNUT-ng által becsült töltöttség és üzemidő alapján is</value>
+  </data>
+  <data name="Power_TrustEstimates_Help" xml:space="preserve">
+    <value>Akkor használatos, ha az UPS nem jelenti ezeket. Az akkumulátorfeszültségből számolt becslés nagyon pontatlan lehet, ezért csak akkor indíthat leállítást, ha ez be van kapcsolva.</value>
+  </data>
+  <data name="Power_When_Help" xml:space="preserve">
+    <value>Amíg a számítógépet tápláló UPS akkumulátorról üzemel, a művelet akkor indul, ha az alábbiak bármelyike teljesül:</value>
+  </data>
+  <data name="RatedBattery_Help" xml:space="preserve">
+    <value>A töltöttség becsléséhez használatos, ha az UPS nem jelenti, valamint az akkufeszültség-mérő tartományaként.</value>
+  </data>
+  <data name="RatedPower_Help" xml:space="preserve">
+    <value>Csak akkor kell megadni, ha az UPS ezeket hibásan vagy egyáltalán nem jelenti. Ha egy mezőt üresen hagy, az UPS által jelentett érték érvényes. Az UPS által mért watt mindig elsőbbséget élvez.</value>
+  </data>
+  <data name="Reason_AllDown" xml:space="preserve">
+    <value>A számítógépet tápláló UPS-ek egyike sem tudja tovább ellátni: {0}.</value>
+  </data>
+  <data name="Reason_Charge" xml:space="preserve">
+    <value>{0}: akkumulátorról üzemel, és a töltöttsége ({1}%) elérte a beállított korlátot ({2}%), vagy az alá csökkent.</value>
+  </data>
+  <data name="Reason_Fsd" xml:space="preserve">
+    <value>A NUT-kiszolgáló kényszerleállítást rendelt el ehhez az UPS-hez: {0}.</value>
+  </data>
+  <data name="Reason_LowBattery" xml:space="preserve">
+    <value>{0}: alacsony akkumulátortöltöttséget jelez ({1}%, {2}).</value>
+  </data>
+  <data name="Reason_Runtime" xml:space="preserve">
+    <value>{0}: akkumulátorról üzemel, és a hátralévő üzemidő ({1}) elérte a beállított korlátot ({2}), vagy az alá csökkent.</value>
+  </data>
+  <data name="Reason_ServerLost" xml:space="preserve">
+    <value>{0}: akkumulátorról üzemelt, amikor a NUT-kiszolgálója nem válaszolt többé, és a kiszolgáló már {1} óta hallgat.</value>
+  </data>
+  <data name="Reason_TimeOnBattery" xml:space="preserve">
+    <value>{0}: már {1} óta akkumulátorról üzemel, ez az Ön által beállított korlát. Töltöttség: {2}%.</value>
+  </data>
+  <data name="Redundancy_All" xml:space="preserve">
+    <value>egyik UPS sem tudja tovább ellátni a számítógépet</value>
+  </data>
+  <data name="Redundancy_Any" xml:space="preserve">
+    <value>bármelyik UPS eléri a korlátait</value>
+  </data>
+  <data name="Registration_No" xml:space="preserve">
+    <value>Nem</value>
+  </data>
+  <data name="Registration_Yes" xml:space="preserve">
+    <value>Igen (bejelentkezve)</value>
+  </data>
+  <data name="Runtime_Remaining" xml:space="preserve">
+    <value>{0} van hátra</value>
+  </data>
+  <data name="Runtime_RemainingEstimated" xml:space="preserve">
+    <value>{0} van hátra (becsült)</value>
+  </data>
+  <data name="Runtime_Unknown" xml:space="preserve">
+    <value>Üzemidő: nincs adat</value>
+  </data>
+  <data name="Secret_Unreadable" xml:space="preserve">
+    <value>Egy másik Windows-felhasználó vagy egy másik számítógép mentette, ezért itt nem olvasható. Adja meg újra.</value>
+  </data>
+  <data name="Section_ActionWhen" xml:space="preserve">
+    <value>Mikor</value>
+  </data>
+  <data name="Section_Appearance" xml:space="preserve">
+    <value>Megjelenés</value>
+  </data>
+  <data name="Section_Countdown" xml:space="preserve">
+    <value>Visszaszámlálás</value>
+  </data>
+  <data name="Section_Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Section_Gauges" xml:space="preserve">
+    <value>Mérők</value>
+  </data>
+  <data name="Section_Logging" xml:space="preserve">
+    <value>Naplózás</value>
+  </data>
+  <data name="Section_Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Section_RatedPower" xml:space="preserve">
+    <value>Névleges adatok</value>
+  </data>
+  <data name="Section_Redundancy" xml:space="preserve">
+    <value>Több UPS</value>
+  </data>
+  <data name="Section_ServerLost" xml:space="preserve">
+    <value>Ha a kiszolgáló elérhetetlen</value>
+  </data>
+  <data name="Section_Startup" xml:space="preserve">
+    <value>Indítás és ablak</value>
+  </data>
+  <data name="Section_Testing" xml:space="preserve">
+    <value>Tesztelés</value>
+  </data>
+  <data name="Section_Tls" xml:space="preserve">
+    <value>Biztonság</value>
+  </data>
+  <data name="Section_Transfer" xml:space="preserve">
+    <value>Exportálás és importálás</value>
+  </data>
+  <data name="Section_Updates" xml:space="preserve">
+    <value>Frissítések</value>
+  </data>
+  <data name="Section_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Section_What" xml:space="preserve">
+    <value>Teendő</value>
+  </data>
+  <data name="Section_When" xml:space="preserve">
+    <value>Mikor</value>
+  </data>
+  <data name="Security_Plain" xml:space="preserve">
+    <value>Titkosítatlan</value>
+  </data>
+  <data name="Security_Tls" xml:space="preserve">
+    <value>Titkosított (TLS)</value>
+  </data>
+  <data name="Service_Connected" xml:space="preserve">
+    <value>Csatlakozva a WinNUT-ng szolgáltatáshoz ({0}).</value>
+  </data>
+  <data name="Service_Mode" xml:space="preserve">
+    <value>Szolgáltatásmód: a WinNUT-ng szolgáltatás figyeli az UPS-t, és leállítja ezt a számítógépet. Ez az ablak azt mutatja, amit a szolgáltatás lát.</value>
+  </data>
+  <data name="Service_NeedsAdmin" xml:space="preserve">
+    <value>A szolgáltatás beállításainak módosításához rendszergazdai jogok szükségesek.</value>
+  </data>
+  <data name="Service_RequestFailed" xml:space="preserve">
+    <value>A WinNUT-ng szolgáltatás ezt nem tudta végrehajtani: {0}</value>
+  </data>
+  <data name="Service_Unreachable" xml:space="preserve">
+    <value>A WinNUT-ng szolgáltatás nem érhető el. Indítsa el a Szolgáltatások ablakban (services.msc). Amíg nem fut, semmi sem figyeli az UPS-t.</value>
+  </data>
+  <data name="Settings_Add" xml:space="preserve">
+    <value>Új</value>
+  </data>
+  <data name="Settings_AddAction" xml:space="preserve">
+    <value>Új művelet</value>
+  </data>
+  <data name="Settings_AddUps" xml:space="preserve">
+    <value>Új UPS</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Beállítások exportálása…</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Beállítások importálása…</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>A nyelv váltásához indítsa újra a WinNUT-ng programot.</value>
+  </data>
+  <data name="Settings_NoUps" xml:space="preserve">
+    <value>Nincs beállított UPS. Az Új gombbal adhat hozzá egyet.</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>Törlés</value>
+  </data>
+  <data name="Settings_RemoveAction" xml:space="preserve">
+    <value>A kijelölt művelet törlése</value>
+  </data>
+  <data name="Settings_RemoveUps" xml:space="preserve">
+    <value>A kijelölt UPS törlése</value>
+  </data>
+  <data name="Settings_Tab_Actions" xml:space="preserve">
+    <value>Műveletek</value>
+  </data>
+  <data name="Settings_Tab_Connections" xml:space="preserve">
+    <value>UPS-ek</value>
+  </data>
+  <data name="Settings_Tab_Display" xml:space="preserve">
+    <value>Kijelzés</value>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>Általános</value>
+  </data>
+  <data name="Settings_Tab_Power" xml:space="preserve">
+    <value>Leállítás</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>WinNUT-ng beállításai</value>
+  </data>
+  <data name="Shutdown_Extend" xml:space="preserve">
+    <value>Halasztás: {0}</value>
+  </data>
+  <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
+    <value>A számítógép hibernálni fog</value>
+  </data>
+  <data name="Shutdown_Heading_Shutdown" xml:space="preserve">
+    <value>A számítógép le fog állni</value>
+  </data>
+  <data name="Shutdown_Heading_Sleep" xml:space="preserve">
+    <value>A számítógép alvó állapotba fog váltani</value>
+  </data>
+  <data name="Shutdown_Now_Hibernate" xml:space="preserve">
+    <value>Hibernálás most</value>
+  </data>
+  <data name="Shutdown_Now_Shutdown" xml:space="preserve">
+    <value>Leállítás most</value>
+  </data>
+  <data name="Shutdown_Now_Sleep" xml:space="preserve">
+    <value>Alvó állapot most</value>
+  </data>
+  <data name="Shutdown_Preparing" xml:space="preserve">
+    <value>A leállítás előtti parancsok futnak… Ha befejeződnek, következik az energiagazdálkodási művelet.</value>
+  </data>
+  <data name="Shutdown_SaveWork" xml:space="preserve">
+    <value>Mentse a munkáját. Ha visszatér a hálózati áram, a visszaszámlálás magától leáll.</value>
+  </data>
+  <data name="Shutdown_SaveWork_Fsd" xml:space="preserve">
+    <value>Mentse a munkáját. A kényszerleállítás akkor is végbemegy, ha visszatér a hálózati áram.</value>
+  </data>
+  <data name="Shutdown_SaveWork_ServerLost" xml:space="preserve">
+    <value>Mentse a munkáját. Ha a kiszolgáló ismét válaszol, a visszaszámlálás magától leáll.</value>
+  </data>
+  <data name="Shutdown_TestModeBanner" xml:space="preserve">
+    <value>A tesztmód be van kapcsolva: a visszaszámlálás végén valójában semmi sem történik.</value>
+  </data>
+  <data name="Shutdown_TestModeDone" xml:space="preserve">
+    <value>Tesztmód: a visszaszámlálás véget ért. Éles futásnál most történne meg a művelet.</value>
+  </data>
+  <data name="State_Connecting" xml:space="preserve">
+    <value>Csatlakozás…</value>
+  </data>
+  <data name="State_Disconnected" xml:space="preserve">
+    <value>Nincs kapcsolat</value>
+  </data>
+  <data name="State_Faulted" xml:space="preserve">
+    <value>Sikertelen kapcsolódás</value>
+  </data>
+  <data name="State_Reconnecting" xml:space="preserve">
+    <value>Újracsatlakozás…</value>
+  </data>
+  <data name="Status_Bypass" xml:space="preserve">
+    <value>Bypass üzem</value>
+  </data>
+  <data name="Status_ForcedShutdown" xml:space="preserve">
+    <value>Kényszerleállítás</value>
+  </data>
+  <data name="Status_LowBattery" xml:space="preserve">
+    <value>Alacsony akku</value>
+  </data>
+  <data name="Status_Off" xml:space="preserve">
+    <value>Kimenet ki</value>
+  </data>
+  <data name="Status_OnBattery" xml:space="preserve">
+    <value>Akkumulátoron</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>Hálózatról</value>
+  </data>
+  <data name="Status_Stale" xml:space="preserve">
+    <value>Elavult adatok</value>
+  </data>
+  <data name="Status_Unknown" xml:space="preserve">
+    <value>Ismeretlen</value>
+  </data>
+  <data name="Test_CertificatePinned" xml:space="preserve">
+    <value>Tanúsítvány rögzítve. A megtartásához mentsen.</value>
+  </data>
+  <data name="Test_CertificateSeen" xml:space="preserve">
+    <value>A kiszolgáló által bemutatott tanúsítvány: SHA-256 {0}.</value>
+  </data>
+  <data name="Test_Connected" xml:space="preserve">
+    <value>Csatlakozva: {0}</value>
+  </data>
+  <data name="Test_LoginOk" xml:space="preserve">
+    <value>Bejelentkezve ezzel a felhasználóval: {0}.</value>
+  </data>
+  <data name="Test_Plain" xml:space="preserve">
+    <value>A kapcsolat nincs titkosítva.</value>
+  </data>
+  <data name="Test_Running" xml:space="preserve">
+    <value>Tesztelés…</value>
+  </data>
+  <data name="Test_Tls" xml:space="preserve">
+    <value>TLS-sel titkosítva (tanúsítvány: SHA-256 {0}).</value>
+  </data>
+  <data name="Test_UpsFound" xml:space="preserve">
+    <value>UPS megtalálva: „{0}”.</value>
+  </data>
+  <data name="Test_UpsMissing" xml:space="preserve">
+    <value>Nincs ilyen nevű UPS: „{0}”. A kiszolgálón lévők: {1}</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Sötét</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Világos</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Windows szerint</value>
+  </data>
+  <data name="Transfer_FileFilter" xml:space="preserve">
+    <value>WinNUT-ng-beállítások</value>
+  </data>
+  <data name="Transfer_Help" xml:space="preserve">
+    <value>Másolja át ezeket a beállításokat egy másik számítógépre, vagy készítsen róluk biztonsági másolatot. A jelszavak csak akkor kerülnek a fájlba, ha így dönt, jelmondattal titkosítva.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>WinNUT-ng megnyitása</value>
+  </data>
+  <data name="Unit_Minutes" xml:space="preserve">
+    <value>perc</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>másodperc</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Elérhető a WinNUT-ng {0} verziója.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Nem sikerült frissítéseket keresni: {0}</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>A legújabb verziót használja ({0}).</value>
+  </data>
+  <data name="Updates_CheckOnStartup" xml:space="preserve">
+    <value>Új verziók keresése a WinNUT-ng indításakor</value>
+  </data>
+  <data name="Updates_Prereleases" xml:space="preserve">
+    <value>Előzetes kiadások is</value>
+  </data>
+  <data name="Validate_ActionNoEvents" xml:space="preserve">
+    <value>Válasszon legalább egy eseményt ehhez a művelethez: „{0}”.</value>
+  </data>
+  <data name="Validate_BatteryVoltages" xml:space="preserve">
+    <value>Az UPS („{0}”) akkufeszültségeinek 0-nál nagyobbnak kell lenniük, és a lemerült állapothoz tartozó értéknek kisebbnek kell lennie a feltöltött állapothoz tartozónál.</value>
+  </data>
+  <data name="Validate_EmailFrom" xml:space="preserve">
+    <value>Adjon meg érvényes feladócímet ehhez a művelethez: „{0}”.</value>
+  </data>
+  <data name="Validate_EmailPassword" xml:space="preserve">
+    <value>A művelethez („{0}”) adja meg a jelszót, vagy hagyja üresen a felhasználónevet.</value>
+  </data>
+  <data name="Validate_EmailPort465" xml:space="preserve">
+    <value>A 465-ös port nem támogatott (művelet: „{0}”). Használja a 587-es portot STARTTLS-sel.</value>
+  </data>
+  <data name="Validate_EmailServer" xml:space="preserve">
+    <value>Adja meg a levelezőkiszolgálót ehhez a művelethez: „{0}”.</value>
+  </data>
+  <data name="Validate_EmailTo" xml:space="preserve">
+    <value>Adjon meg érvényes címzettcímeket ehhez a művelethez: „{0}”.</value>
+  </data>
+  <data name="Validate_HostRequired" xml:space="preserve">
+    <value>Minden UPS-hez meg kell adni a kiszolgáló címét.</value>
+  </data>
+  <data name="Validate_Number" xml:space="preserve">
+    <value>Az UPS („{0}”) egyik névleges teljesítmény- vagy akkumulátorértéke nem szám. Javítsa ki, vagy hagyja üresen a mezőt.</value>
+  </data>
+  <data name="Validate_PowerFactor" xml:space="preserve">
+    <value>Az UPS („{0}”) teljesítménytényezőjének 0,1 és 1 között kell lennie.</value>
+  </data>
+  <data name="Validate_ProgramPath" xml:space="preserve">
+    <value>Adja meg a program teljes elérési útját ehhez a művelethez: „{0}”.</value>
+  </data>
+  <data name="Validate_RatedPower" xml:space="preserve">
+    <value>Az UPS („{0}”) névleges teljesítményének 0-nál nagyobbnak kell lennie.</value>
+  </data>
+  <data name="Validate_UpsRequired" xml:space="preserve">
+    <value>Minden UPS-hez meg kell adni egy UPS-nevet (a listázáshoz használja a Keresés gombot).</value>
+  </data>
+  <data name="Validate_WebhookHeaders" xml:space="preserve">
+    <value>A művelet („{0}”) minden fejlécének külön sorban, Név: érték formában kell lennie.</value>
+  </data>
+  <data name="Validate_WebhookUrl" xml:space="preserve">
+    <value>Adja meg az URL-t ehhez a művelethez: „{0}”.</value>
+  </data>
+  <data name="Validate_WebhookUrlInvalid" xml:space="preserve">
+    <value>A művelet („{0}”) URL-jének teljes, http:// vagy https:// kezdetű címnek kell lennie.</value>
+  </data>
+  <data name="Variables_ClipboardBusy" xml:space="preserve">
+    <value>A másolás nem sikerült: egy másik program használja a vágólapot. Próbálja újra egy kis idő múlva.
+
+{0}</value>
+  </data>
+  <data name="Variables_Copy_Tip" xml:space="preserve">
+    <value>A kijelölt sorok (vagy az összes) másolása tabulátorral tagolt szövegként</value>
+  </data>
+  <data name="Variables_Count" xml:space="preserve">
+    <value>Változók: {0}</value>
+  </data>
+  <data name="Variables_Description" xml:space="preserve">
+    <value>Leírás</value>
+  </data>
+  <data name="Variables_Descriptions_Tip" xml:space="preserve">
+    <value>Leírások újratöltése a kiszolgálóról</value>
+  </data>
+  <data name="Variables_Name" xml:space="preserve">
+    <value>Név</value>
+  </data>
+  <data name="Variables_Title" xml:space="preserve">
+    <value>Változók – {0}</value>
+  </data>
+  <data name="Variables_Value" xml:space="preserve">
+    <value>Érték</value>
+  </data>
+</root>

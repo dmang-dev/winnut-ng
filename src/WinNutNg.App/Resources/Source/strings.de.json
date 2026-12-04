@@ -117,6 +117,7 @@
   "General_Theme": "Design",
   "Import_Prompt": "Einstellungen von WinNUT-Client 2.x wurden gefunden ({0}).\n\nSollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.",
   "Language_System": "Windows-Standard",
+  "Language_Draft": "{0} (maschinelle Übersetzung, noch nicht geprüft)",
   "LastUpdated": "Aktualisiert {0}",
   "Logging_Help": "Protokolldateien werden 14 Tage aufbewahrt. Änderungen an der Dateiprotokollierung werden nach einem Neustart wirksam.",
   "Logging_Level": "Detailgrad",

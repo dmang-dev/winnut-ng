@@ -1,0 +1,1313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About_Credits" xml:space="preserve">
+    <value>Gawindx による WinNUT と、NUTDotNet のコントリビューターによる WinNUT-Client をもとにしています。GNU GPL v3 以降のライセンスで提供されるフリー ソフトウェアです。</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Network UPS Tools (NUT) サーバー上の UPS を監視し、バッテリーが切れる前にこのコンピューターを安全にシャットダウンします。</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>WinNUT-ng のバージョン情報</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>バージョン {0} · .NET {1}</value>
+  </data>
+  <data name="ActionEvent_BeforeShutdown" xml:space="preserve">
+    <value>シャットダウンの直前</value>
+  </data>
+  <data name="ActionEvent_ConnectionLost" xml:space="preserve">
+    <value>接続の切断</value>
+  </data>
+  <data name="ActionEvent_ConnectionRestored" xml:space="preserve">
+    <value>接続の復旧</value>
+  </data>
+  <data name="ActionEvent_ForcedShutdown" xml:space="preserve">
+    <value>強制シャットダウン (FSD)</value>
+  </data>
+  <data name="ActionEvent_LowBattery" xml:space="preserve">
+    <value>バッテリー残量低下</value>
+  </data>
+  <data name="ActionEvent_OnBattery" xml:space="preserve">
+    <value>停電 (バッテリー動作)</value>
+  </data>
+  <data name="ActionEvent_OnLine" xml:space="preserve">
+    <value>電源復旧</value>
+  </data>
+  <data name="ActionEvent_Overload" xml:space="preserve">
+    <value>過負荷</value>
+  </data>
+  <data name="ActionEvent_ReplaceBattery" xml:space="preserve">
+    <value>バッテリー交換が必要</value>
+  </data>
+  <data name="ActionEvent_ShutdownCancelled" xml:space="preserve">
+    <value>シャットダウンの取り消し</value>
+  </data>
+  <data name="ActionEvent_ShutdownStarting" xml:space="preserve">
+    <value>シャットダウンのカウントダウン開始</value>
+  </data>
+  <data name="ActionType_Email" xml:space="preserve">
+    <value>メール</value>
+  </data>
+  <data name="ActionType_Program" xml:space="preserve">
+    <value>プログラム</value>
+  </data>
+  <data name="ActionType_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Action_About" xml:space="preserve">
+    <value>バージョン情報</value>
+  </data>
+  <data name="Action_AddUps" xml:space="preserve">
+    <value>UPS の追加</value>
+  </data>
+  <data name="Action_Browse" xml:space="preserve">
+    <value>参照…</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Action_CheckUpdates" xml:space="preserve">
+    <value>更新の確認</value>
+  </data>
+  <data name="Action_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Action_Connect" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="Action_Continue" xml:space="preserve">
+    <value>続行</value>
+  </data>
+  <data name="Action_Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Action_Disconnect" xml:space="preserve">
+    <value>切断</value>
+  </data>
+  <data name="Action_Discover" xml:space="preserve">
+    <value>検出</value>
+  </data>
+  <data name="Action_Discover_Tip" xml:space="preserve">
+    <value>サーバーが提供している UPS を問い合わせます</value>
+  </data>
+  <data name="Action_Dismiss" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Action_Email_Help" xml:space="preserve">
+    <value>サインインが不要なリレーの場合は、ユーザー名を空のままにします。パスワードは暗号化して保存されます。ポート 465 (最初から TLS) はサポートされていません。メール プロバイダーはポート 587 と STARTTLS の組み合わせも提供しています。自己署名証明書を使用するサーバーは、STARTTLS では使用できません。</value>
+  </data>
+  <data name="Action_Exit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="Action_Export" xml:space="preserve">
+    <value>エクスポート…</value>
+  </data>
+  <data name="Action_Failed" xml:space="preserve">
+    <value>アクション「{0}」が失敗しました: {1}</value>
+  </data>
+  <data name="Action_History" xml:space="preserve">
+    <value>停電の履歴</value>
+  </data>
+  <data name="Action_HttpWarning" xml:space="preserve">
+    <value>http:// では、要求とそこに含まれるトークンが暗号化されずに送信されます。自分のネットワーク内でのみ使用してください。</value>
+  </data>
+  <data name="Action_Import" xml:space="preserve">
+    <value>インポート</value>
+  </data>
+  <data name="Action_More" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="Action_OpenLogs" xml:space="preserve">
+    <value>ログ フォルダーを開く</value>
+  </data>
+  <data name="Action_Placeholders_Help" xml:space="preserve">
+    <value>プレースホルダー: {event}、{ups}、{ups_id}、{status}、{charge}、{runtime} (秒)、{time} (UTC)、{detail}、{message} (「最近のイベント」の一覧に表示される文)、{test}。JSON の本文では自動的にエスケープされます。</value>
+  </data>
+  <data name="Action_ProgramFilter" xml:space="preserve">
+    <value>プログラムとスクリプト</value>
+  </data>
+  <data name="Action_ProgramUntrusted" xml:space="preserve">
+    <value>サービスはこのプログラムを実行しません: {0}</value>
+  </data>
+  <data name="Action_Program_Help" xml:space="preserve">
+    <value>フル パスを指定してください。.bat、.cmd、.ps1 ファイルも使用できます。プログラムはウィンドウなしで実行され、イベントの内容を環境変数から取得できます: WINNUTNG_EVENT、WINNUTNG_UPS、WINNUTNG_UPS_ID、WINNUTNG_STATUS、WINNUTNG_CHARGE、WINNUTNG_RUNTIME、WINNUTNG_TIME、WINNUTNG_MESSAGE、WINNUTNG_TEST。</value>
+  </data>
+  <data name="Action_Program_ServiceHelp" xml:space="preserve">
+    <value>WinNUT-ng サービスは、このプログラムを SYSTEM としてバックグラウンドで実行するため、画面には何も表示できません。管理者以外のユーザーが変更できるプログラムや、管理者以外のユーザーが変更できるフォルダーにあるプログラムは実行されません。</value>
+  </data>
+  <data name="Action_Reconnect" xml:space="preserve">
+    <value>再接続</value>
+  </data>
+  <data name="Action_ReconnectAll" xml:space="preserve">
+    <value>すべて再接続</value>
+  </data>
+  <data name="Action_Refused" xml:space="preserve">
+    <value>アクション「{0}」は実行されませんでした: {1}</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Action_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Action_Simulated" xml:space="preserve">
+    <value>テスト モード: 本来はここでアクション「{0}」が実行されます。実際には何も実行されていません。</value>
+  </data>
+  <data name="Action_Skipped" xml:space="preserve">
+    <value>アクション「{0}」はスキップされました: 前回の実行がまだ終了していません。</value>
+  </data>
+  <data name="Action_StoredHint" xml:space="preserve">
+    <value>保存済みです。置き換えるには、新しい値を入力してください。</value>
+  </data>
+  <data name="Action_Succeeded" xml:space="preserve">
+    <value>アクション「{0}」を実行しました。</value>
+  </data>
+  <data name="Action_Test" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="Action_TestConnection" xml:space="preserve">
+    <value>接続のテスト</value>
+  </data>
+  <data name="Action_Test_Help" xml:space="preserve">
+    <value>このページの現在の内容のまま、テスト イベントでこのアクションを今すぐ実行します。保存前でも実行できます。</value>
+  </data>
+  <data name="Action_Testing" xml:space="preserve">
+    <value>実行しています…</value>
+  </data>
+  <data name="Action_TrustCertificate" xml:space="preserve">
+    <value>この証明書を信頼する</value>
+  </data>
+  <data name="Action_Variables" xml:space="preserve">
+    <value>変数</value>
+  </data>
+  <data name="Action_Variables_Tip" xml:space="preserve">
+    <value>UPS が報告するすべての値</value>
+  </data>
+  <data name="Action_ViewRelease" xml:space="preserve">
+    <value>リリースを表示</value>
+  </data>
+  <data name="Actions_None" xml:space="preserve">
+    <value>アクションはまだありません。アクションは、停電など UPS で何かが起きたときに、プログラムの実行、Webhook の呼び出し、またはメールの送信を行います。作成するには「追加」を使用します。</value>
+  </data>
+  <data name="Activity_Empty" xml:space="preserve">
+    <value>まだ何も起きていません。</value>
+  </data>
+  <data name="Card_Activity" xml:space="preserve">
+    <value>最近のイベント</value>
+  </data>
+  <data name="Card_Battery" xml:space="preserve">
+    <value>バッテリー</value>
+  </data>
+  <data name="Card_Device" xml:space="preserve">
+    <value>デバイス</value>
+  </data>
+  <data name="Chip_Alarm" xml:space="preserve">
+    <value>アラーム</value>
+  </data>
+  <data name="Chip_Boosting" xml:space="preserve">
+    <value>昇圧中</value>
+  </data>
+  <data name="Chip_Calibrating" xml:space="preserve">
+    <value>キャリブレーション中</value>
+  </data>
+  <data name="Chip_Charging" xml:space="preserve">
+    <value>充電中</value>
+  </data>
+  <data name="Chip_Discharging" xml:space="preserve">
+    <value>放電中</value>
+  </data>
+  <data name="Chip_Eco" xml:space="preserve">
+    <value>エコ モード</value>
+  </data>
+  <data name="Chip_Overloaded" xml:space="preserve">
+    <value>過負荷</value>
+  </data>
+  <data name="Chip_ReplaceBattery" xml:space="preserve">
+    <value>バッテリー要交換</value>
+  </data>
+  <data name="Chip_Testing" xml:space="preserve">
+    <value>セルフテスト中</value>
+  </data>
+  <data name="Chip_Trimming" xml:space="preserve">
+    <value>降圧中</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>問題が発生しました: {0}
+
+WinNUT-ng は引き続き実行され、監視を続けます。詳細はログ フォルダーにあります:
+{1}</value>
+  </data>
+  <data name="Device_Firmware" xml:space="preserve">
+    <value>ファームウェア</value>
+  </data>
+  <data name="Device_Manufacturer" xml:space="preserve">
+    <value>製造元</value>
+  </data>
+  <data name="Device_Model" xml:space="preserve">
+    <value>モデル</value>
+  </data>
+  <data name="Device_PowerSource" xml:space="preserve">
+    <value>電力値</value>
+  </data>
+  <data name="Device_Registered" xml:space="preserve">
+    <value>クライアント登録</value>
+  </data>
+  <data name="Device_Security" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="Device_Serial" xml:space="preserve">
+    <value>シリアル番号</value>
+  </data>
+  <data name="Device_Server" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Device_Version" xml:space="preserve">
+    <value>NUT サーバー</value>
+  </data>
+  <data name="Discover_Found" xml:space="preserve">
+    <value>サーバーが提供している UPS:
+{0}</value>
+  </data>
+  <data name="Discover_NeedsLogin" xml:space="preserve">
+    <value>サーバーは UPS の一覧の送信を開始しましたが、完了しませんでした。UniFi UPS Tower など一部のサーバーは、ログインした後にのみ一覧を返します。ユーザー名とパスワードを入力してから、もう一度お試しください。</value>
+  </data>
+  <data name="Discover_None" xml:space="preserve">
+    <value>サーバーは応答しましたが、UPS が 1 台も登録されていません。</value>
+  </data>
+  <data name="Display_AutoScale" xml:space="preserve">
+    <value>ゲージの範囲を自動的に調整する</value>
+  </data>
+  <data name="Display_AutoScale_Help" xml:space="preserve">
+    <value>UPS が報告する公称電圧と周波数を使用するため、120 V と 230 V のどちらの環境でも見やすく表示されます。範囲を手動で設定するには、オフにします。</value>
+  </data>
+  <data name="Display_Max" xml:space="preserve">
+    <value>最大</value>
+  </data>
+  <data name="Display_Min" xml:space="preserve">
+    <value>最小</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0}時間{1:00}分</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0}分{1:00}秒</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0}秒</value>
+  </data>
+  <data name="Email_Security_None" xml:space="preserve">
+    <value>なし (ネットワーク内のリレー、通常はポート 25)</value>
+  </data>
+  <data name="Email_Security_StartTls" xml:space="preserve">
+    <value>STARTTLS (通常はポート 587)</value>
+  </data>
+  <data name="Empty_Body" xml:space="preserve">
+    <value>このコンピューターが接続されている NUT サーバーと UPS を追加してください。WinNUT-ng が UPS を監視し、バッテリーが切れる前に安全にシャットダウンします。</value>
+  </data>
+  <data name="Empty_Title" xml:space="preserve">
+    <value>UPS がまだ構成されていません</value>
+  </data>
+  <data name="Event_BeforeShutdown" xml:space="preserve">
+    <value>カウントダウンが終了しました。このコンピューターをシャットダウンしています。</value>
+  </data>
+  <data name="Event_ConnectFailed" xml:space="preserve">
+    <value>接続できませんでした: {0}</value>
+  </data>
+  <data name="Event_Connected" xml:space="preserve">
+    <value>接続しました ({0})。</value>
+  </data>
+  <data name="Event_ConnectionLost" xml:space="preserve">
+    <value>接続が切断されました: {0}</value>
+  </data>
+  <data name="Event_Disconnected" xml:space="preserve">
+    <value>切断しました。</value>
+  </data>
+  <data name="Event_ExecuteFailed" xml:space="preserve">
+    <value>電源操作に失敗しました: {0}</value>
+  </data>
+  <data name="Event_Executing_Hibernate" xml:space="preserve">
+    <value>コンピューターを休止状態にしています。</value>
+  </data>
+  <data name="Event_Executing_Shutdown" xml:space="preserve">
+    <value>コンピューターをシャットダウンしています。</value>
+  </data>
+  <data name="Event_Executing_Sleep" xml:space="preserve">
+    <value>コンピューターをスリープ状態にしています。</value>
+  </data>
+  <data name="Event_ForcedShutdown" xml:space="preserve">
+    <value>NUT サーバーが強制シャットダウン (FSD) を指示しました。</value>
+  </data>
+  <data name="Event_HibernateUnavailable" xml:space="preserve">
+    <value>このコンピューターを休止状態にできなかったため、代わりにシャットダウンしています。</value>
+  </data>
+  <data name="Event_LowBattery" xml:space="preserve">
+    <value>バッテリー残量低下: 残り {0} % ({1})。</value>
+  </data>
+  <data name="Event_OnBattery" xml:space="preserve">
+    <value>停電: バッテリーで動作しています ({0} %、{1})。</value>
+  </data>
+  <data name="Event_OnLine" xml:space="preserve">
+    <value>電源が復旧しました。商用電源での動作に戻りました。</value>
+  </data>
+  <data name="Event_Overload" xml:space="preserve">
+    <value>UPS が過負荷状態です。</value>
+  </data>
+  <data name="Event_Reconnected" xml:space="preserve">
+    <value>接続が復旧しました。</value>
+  </data>
+  <data name="Event_ReplaceBattery" xml:space="preserve">
+    <value>UPS からバッテリーの交換が必要であると報告されています。</value>
+  </data>
+  <data name="Event_SettingsSaved" xml:space="preserve">
+    <value>設定を保存しました。</value>
+  </data>
+  <data name="Event_ShutdownCancelled" xml:space="preserve">
+    <value>電源が復旧したため、シャットダウンは取り消されました。</value>
+  </data>
+  <data name="Event_ShutdownCancelledAny" xml:space="preserve">
+    <value>シャットダウンは取り消されました。</value>
+  </data>
+  <data name="Event_ShutdownCancelledByUser" xml:space="preserve">
+    <value>シャットダウンを取り消しました。商用電源が復旧するまで、この UPS では設定したしきい値が無効になります。バッテリー残量低下と FSD は引き続き適用されます。</value>
+  </data>
+  <data name="Event_ShutdownCancelledServerBack" xml:space="preserve">
+    <value>NUT サーバーが再び応答したため、シャットダウンは取り消されました。</value>
+  </data>
+  <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
+    <value>カウントダウンを実行している WinNUT-ng サービスとの接続が失われました。サービスが実行されていることを確認してください。</value>
+  </data>
+  <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
+    <value>コンピューターが復帰しました。すでに実行されたカウントダウンは終了しています。UPS がまだシャットダウンを必要としている場合は、新しいカウントダウンが開始されます。</value>
+  </data>
+  <data name="Event_ShutdownStarted" xml:space="preserve">
+    <value>シャットダウンの条件に達したため、カウントダウンを開始しました。</value>
+  </data>
+  <data name="Event_SleepUnavailable" xml:space="preserve">
+    <value>このコンピューターをスリープ状態にできなかったため、代わりにシャットダウンしています。</value>
+  </data>
+  <data name="Event_Test" xml:space="preserve">
+    <value>これは WinNUT-ng からのテストです。</value>
+  </data>
+  <data name="Event_TestModeExecuted_Hibernate" xml:space="preserve">
+    <value>テスト モード: 本来はここでコンピューターが休止状態になります。実際には何も実行されていません。</value>
+  </data>
+  <data name="Event_TestModeExecuted_Shutdown" xml:space="preserve">
+    <value>テスト モード: 本来はここでコンピューターがシャットダウンします。実際には何も実行されていません。</value>
+  </data>
+  <data name="Event_TestModeExecuted_Sleep" xml:space="preserve">
+    <value>テスト モード: 本来はここでコンピューターがスリープ状態になります。実際には何も実行されていません。</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>設定をエクスポートできませんでした: {0}</value>
+  </data>
+  <data name="Export_HasSecrets" xml:space="preserve">
+    <value>これらの設定には、パスワードや、Webhook の URL などのその他の機密情報が含まれています。</value>
+  </data>
+  <data name="Export_Include" xml:space="preserve">
+    <value>パスフレーズで暗号化して含める</value>
+  </data>
+  <data name="Export_LeaveOut" xml:space="preserve">
+    <value>ファイルに含めない</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>設定のエクスポート</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared" xml:space="preserve">
+    <value>待機中に条件が解消されたら中止する</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared_Help" xml:space="preserve">
+    <value>たとえば、待機時間が終わる前に電源が復旧した場合です。すでに開始された実行は停止されません。</value>
+  </data>
+  <data name="Field_ActionDelay" xml:space="preserve">
+    <value>待機時間</value>
+  </data>
+  <data name="Field_ActionEnabled" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Field_ActionName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Field_ActionRunInTestMode" xml:space="preserve">
+    <value>テスト モードでも実行する</value>
+  </data>
+  <data name="Field_ActionUps" xml:space="preserve">
+    <value>次の UPS のみ:</value>
+  </data>
+  <data name="Field_ActionUps_Help" xml:space="preserve">
+    <value>何も選択しない場合は、すべての UPS のイベントが対象になります。</value>
+  </data>
+  <data name="Field_AllowUntrusted" xml:space="preserve">
+    <value>すべての証明書を受け入れる (暗号化されますが、サーバーは検証されません)</value>
+  </data>
+  <data name="Field_AutoReconnect" xml:space="preserve">
+    <value>接続が切れたときに自動的に再接続する</value>
+  </data>
+  <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
+    <value>放電時のバッテリー電圧 (V)</value>
+  </data>
+  <data name="Field_BatteryVoltageFull" xml:space="preserve">
+    <value>満充電時のバッテリー電圧 (V)</value>
+  </data>
+  <data name="Field_CredentialsHelp" xml:space="preserve">
+    <value>UPS を監視するだけであれば、ユーザー名とパスワードは省略できます。クライアントとして登録する場合は必要です (下記参照)。パスワードは暗号化され、お使いの Windows アカウントでのみ読み取れるように保存されます。</value>
+  </data>
+  <data name="Field_DisplayName" xml:space="preserve">
+    <value>表示名</value>
+  </data>
+  <data name="Field_EmailBody" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="Field_EmailFrom" xml:space="preserve">
+    <value>差出人</value>
+  </data>
+  <data name="Field_EmailSecurity" xml:space="preserve">
+    <value>セキュリティ</value>
+  </data>
+  <data name="Field_EmailServer" xml:space="preserve">
+    <value>メール サーバー</value>
+  </data>
+  <data name="Field_EmailSubject" xml:space="preserve">
+    <value>件名</value>
+  </data>
+  <data name="Field_EmailTo" xml:space="preserve">
+    <value>宛先</value>
+  </data>
+  <data name="Field_EmailTo_Help" xml:space="preserve">
+    <value>複数のアドレスは、コンマまたはセミコロンで区切ります。</value>
+  </data>
+  <data name="Field_Host" xml:space="preserve">
+    <value>サーバー</value>
+  </data>
+  <data name="Field_NominalVa" xml:space="preserve">
+    <value>定格皮相電力 (VA)</value>
+  </data>
+  <data name="Field_NominalWatts" xml:space="preserve">
+    <value>定格電力 (W)</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="Field_PinnedCertificate" xml:space="preserve">
+    <value>信頼する証明書 (SHA-256 拇印)</value>
+  </data>
+  <data name="Field_PinnedCertificate_Help" xml:space="preserve">
+    <value>自己署名された upsd 証明書の場合に使用します。「接続のテスト」でサーバーから証明書を読み取り、「この証明書を信頼する」を選択します。</value>
+  </data>
+  <data name="Field_PollInterval" xml:space="preserve">
+    <value>更新間隔</value>
+  </data>
+  <data name="Field_Port" xml:space="preserve">
+    <value>ポート</value>
+  </data>
+  <data name="Field_PowerFactor" xml:space="preserve">
+    <value>力率 (W ÷ VA、空の場合は 0.8)</value>
+  </data>
+  <data name="Field_PowersThisComputer" xml:space="preserve">
+    <value>このコンピューターはこの UPS から給電されている</value>
+  </data>
+  <data name="Field_PowersThisComputer_Help" xml:space="preserve">
+    <value>このコンピューターのシャットダウンを開始できるのは、これらの UPS だけです。監視だけを行う UPS では、オフにしてください。</value>
+  </data>
+  <data name="Field_ProgramArguments" xml:space="preserve">
+    <value>引数</value>
+  </data>
+  <data name="Field_ProgramFolder" xml:space="preserve">
+    <value>作業フォルダー</value>
+  </data>
+  <data name="Field_ProgramPath" xml:space="preserve">
+    <value>プログラム</value>
+  </data>
+  <data name="Field_ProgramTimeLimit" xml:space="preserve">
+    <value>制限時間</value>
+  </data>
+  <data name="Field_ProgramWaitForIt" xml:space="preserve">
+    <value>終了を待ってからシャットダウンする</value>
+  </data>
+  <data name="Field_ProgramWaitForIt_Help" xml:space="preserve">
+    <value>「シャットダウンの直前」の場合のみ: プログラムが終了するか、制限時間 (最大 10 分) が経過するまで、シャットダウンを待機します。</value>
+  </data>
+  <data name="Field_RegisterAsClient" xml:space="preserve">
+    <value>給電先クライアントとしてサーバーに登録する (LOGIN)</value>
+  </data>
+  <data name="Field_RegisterAsClient_Help" xml:space="preserve">
+    <value>upsd.users のユーザー名とパスワードが必要です。登録すると、強制シャットダウンの際に NUT プライマリがこのコンピューターのシャットダウンを待機します。</value>
+  </data>
+  <data name="Field_UpsName" xml:space="preserve">
+    <value>UPS 名</value>
+  </data>
+  <data name="Field_UseTls" xml:space="preserve">
+    <value>接続を暗号化する (STARTTLS)</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>ユーザー名</value>
+  </data>
+  <data name="Field_WebhookBody" xml:space="preserve">
+    <value>本文</value>
+  </data>
+  <data name="Field_WebhookContentType" xml:space="preserve">
+    <value>コンテンツ タイプ</value>
+  </data>
+  <data name="Field_WebhookHeaders" xml:space="preserve">
+    <value>ヘッダー</value>
+  </data>
+  <data name="Field_WebhookHeaders_Help" xml:space="preserve">
+    <value>1 行に 1 つずつ、「名前: 値」の形式で入力します。URL とヘッダーは暗号化して保存されます。</value>
+  </data>
+  <data name="Field_WebhookMethod" xml:space="preserve">
+    <value>メソッド</value>
+  </data>
+  <data name="Field_WebhookPreset" xml:space="preserve">
+    <value>プリセット</value>
+  </data>
+  <data name="Field_WebhookPreset_Help" xml:space="preserve">
+    <value>サービス用の URL パターン、本文、ヘッダーを入力します。その後、URL の山かっこで囲まれた部分を置き換えてください。</value>
+  </data>
+  <data name="Field_WebhookUrl" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Gauge_BatteryCharge" xml:space="preserve">
+    <value>バッテリー残量</value>
+  </data>
+  <data name="Gauge_BatteryVoltage" xml:space="preserve">
+    <value>バッテリー電圧</value>
+  </data>
+  <data name="Gauge_InputFrequency" xml:space="preserve">
+    <value>入力周波数</value>
+  </data>
+  <data name="Gauge_InputVoltage" xml:space="preserve">
+    <value>入力電圧</value>
+  </data>
+  <data name="Gauge_Load" xml:space="preserve">
+    <value>負荷</value>
+  </data>
+  <data name="Gauge_OutputVoltage" xml:space="preserve">
+    <value>出力電圧</value>
+  </data>
+  <data name="General_CloseToTray" xml:space="preserve">
+    <value>ウィンドウを閉じても、WinNUT-ng を通知領域で実行し続ける</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="General_MinimizeToTray" xml:space="preserve">
+    <value>最小化したときにウィンドウを通知領域に隠す</value>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>電源イベントの通知を表示する</value>
+  </data>
+  <data name="General_StartMinimized" xml:space="preserve">
+    <value>通知領域に隠した状態で起動する</value>
+  </data>
+  <data name="General_StartWithWindows" xml:space="preserve">
+    <value>Windows へのサインイン時に起動する</value>
+  </data>
+  <data name="General_Theme" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="History_AllUps" xml:space="preserve">
+    <value>すべての UPS</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>表示中の停電: {0} 件</value>
+  </data>
+  <data name="History_Countdown" xml:space="preserve">
+    <value>シャットダウンのカウントダウン ({0})</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>継続時間</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>停電はまだ記録されていません。WinNUT-ng は、UPS がバッテリーで動作するたびに記録します。</value>
+  </data>
+  <data name="History_End" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="History_EndApproximate" xml:space="preserve">
+    <value>終了時刻はおおよそです (接続が失われたため)</value>
+  </data>
+  <data name="History_End_MonitoringStopped" xml:space="preserve">
+    <value>監視の停止</value>
+  </data>
+  <data name="History_End_Ongoing" xml:space="preserve">
+    <value>バッテリー動作中</value>
+  </data>
+  <data name="History_End_PowerRestored" xml:space="preserve">
+    <value>電源復旧</value>
+  </data>
+  <data name="History_End_Shutdown" xml:space="preserve">
+    <value>シャットダウンにより終了</value>
+  </data>
+  <data name="History_End_Unknown" xml:space="preserve">
+    <value>終了前に WinNUT-ng が停止</value>
+  </data>
+  <data name="History_Export_Tip" xml:space="preserve">
+    <value>表示されている停電を CSV ファイルとして保存します</value>
+  </data>
+  <data name="History_HideShorter" xml:space="preserve">
+    <value>{0} 未満の停電を非表示</value>
+  </data>
+  <data name="History_Last12Months_Title" xml:space="preserve">
+    <value>過去 12 か月間</value>
+  </data>
+  <data name="History_Last30Days_Title" xml:space="preserve">
+    <value>過去 30 日間</value>
+  </data>
+  <data name="History_LengthFilter" xml:space="preserve">
+    <value>短い停電を非表示</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>履歴を読み込めませんでした: {0}</value>
+  </data>
+  <data name="History_LowestCharge" xml:space="preserve">
+    <value>最低残量</value>
+  </data>
+  <data name="History_LowestRuntime" xml:space="preserve">
+    <value>最短残り時間</value>
+  </data>
+  <data name="History_NoOutages" xml:space="preserve">
+    <value>停電はありません。</value>
+  </data>
+  <data name="History_Ongoing" xml:space="preserve">
+    <value>継続中</value>
+  </data>
+  <data name="History_Outcome" xml:space="preserve">
+    <value>結果</value>
+  </data>
+  <data name="History_Refresh_Tip" xml:space="preserve">
+    <value>履歴を再読み込みします</value>
+  </data>
+  <data name="History_ShowAll" xml:space="preserve">
+    <value>すべての停電</value>
+  </data>
+  <data name="History_Shutdown_Executed" xml:space="preserve">
+    <value>電源操作を実行済み</value>
+  </data>
+  <data name="History_Shutdown_Failed" xml:space="preserve">
+    <value>電源操作に失敗</value>
+  </data>
+  <data name="History_Shutdown_Simulated" xml:space="preserve">
+    <value>テスト モード: シャットダウンは記録のみ</value>
+  </data>
+  <data name="History_Start" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="History_StartedBefore_Tip" xml:space="preserve">
+    <value>監視の開始時に UPS はすでにバッテリーで動作していたため、この停電は少なくともこの時間続いています。</value>
+  </data>
+  <data name="History_Summary" xml:space="preserve">
+    <value>停電: {0} 回。バッテリー動作は合計 {1}、最長は {2} でした。</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>停電の履歴</value>
+  </data>
+  <data name="History_Trigger_ChargeBelowThreshold" xml:space="preserve">
+    <value>残量のしきい値</value>
+  </data>
+  <data name="History_Trigger_ForcedShutdown" xml:space="preserve">
+    <value>FSD</value>
+  </data>
+  <data name="History_Trigger_LowBatteryFlag" xml:space="preserve">
+    <value>バッテリー残量低下</value>
+  </data>
+  <data name="History_Trigger_RuntimeBelowThreshold" xml:space="preserve">
+    <value>残り時間のしきい値</value>
+  </data>
+  <data name="History_Trigger_ServerLost" xml:space="preserve">
+    <value>サーバー応答なし</value>
+  </data>
+  <data name="History_Trigger_TimeOnBattery" xml:space="preserve">
+    <value>バッテリー動作時間</value>
+  </data>
+  <data name="History_Ups" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="History_UpsFilter" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Import_Confirm" xml:space="preserve">
+    <value>このウィンドウのすべての設定を「{0}」の設定で置き換えますか?
+
+保存するまで何も変更されません。</value>
+  </data>
+  <data name="Import_Failed" xml:space="preserve">
+    <value>ファイルを読み取れませんでした: {0}</value>
+  </data>
+  <data name="Import_HasSecrets" xml:space="preserve">
+    <value>このファイルには、パスフレーズで暗号化されたパスワードが含まれています。パスワードもインポートするには、パスフレーズを入力してください。</value>
+  </data>
+  <data name="Import_Newer" xml:space="preserve">
+    <value>このファイルは、このバージョンより新しい WinNUT-ng {0} でエクスポートされました。インポートするには、WinNUT-ng を更新してください。</value>
+  </data>
+  <data name="Import_NotSettings" xml:space="preserve">
+    <value>これは WinNUT-ng の設定ファイルではないか、ファイルが破損しています。</value>
+  </data>
+  <data name="Import_Prompt" xml:space="preserve">
+    <value>WinNUT-Client 2.x の設定が見つかりました ({0})。
+
+WinNUT-ng にインポートしますか? 資格情報も引き継がれます。</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>設定のインポート</value>
+  </data>
+  <data name="Import_WithoutSecrets" xml:space="preserve">
+    <value>パスワードをスキップ</value>
+  </data>
+  <data name="Language_Draft" xml:space="preserve">
+    <value>{0} (機械翻訳、未校閲)</value>
+  </data>
+  <data name="Language_Name" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Windows の既定</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>最終更新: {0}</value>
+  </data>
+  <data name="Limits_Own" xml:space="preserve">
+    <value>「シャットダウン」ページの既定値ではなく、この UPS 独自のシャットダウンしきい値を使用する</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>デバッグ (すべて)</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>エラーのみ</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>警告とエラー</value>
+  </data>
+  <data name="Logging_Help" xml:space="preserve">
+    <value>ログ ファイルは 14 日間保存されます。ファイルへのログ記録の変更は、再起動後に有効になります。</value>
+  </data>
+  <data name="Logging_Level" xml:space="preserve">
+    <value>詳細レベル</value>
+  </data>
+  <data name="Logging_ToFile" xml:space="preserve">
+    <value>ログ ファイルに書き込む</value>
+  </data>
+  <data name="Note_EstimatedFromVoltage" xml:space="preserve">
+    <value>バッテリー電圧からの推定値</value>
+  </data>
+  <data name="Passphrase_Help" xml:space="preserve">
+    <value>{0} 文字以上で入力してください。パスワードをインポートするときに必要になります。忘れた場合は復元できません。</value>
+  </data>
+  <data name="Passphrase_Label" xml:space="preserve">
+    <value>パスフレーズ</value>
+  </data>
+  <data name="Passphrase_Mismatch" xml:space="preserve">
+    <value>2 つのパスフレーズが一致しません。</value>
+  </data>
+  <data name="Passphrase_Repeat" xml:space="preserve">
+    <value>確認入力</value>
+  </data>
+  <data name="Passphrase_TooShort" xml:space="preserve">
+    <value>パスフレーズは {0} 文字以上にする必要があります。</value>
+  </data>
+  <data name="Passphrase_Wrong" xml:space="preserve">
+    <value>パスフレーズが正しくありません。</value>
+  </data>
+  <data name="PowerAction_Hibernate" xml:space="preserve">
+    <value>休止状態</value>
+  </data>
+  <data name="PowerAction_Shutdown" xml:space="preserve">
+    <value>シャットダウン</value>
+  </data>
+  <data name="PowerAction_Sleep" xml:space="preserve">
+    <value>スリープ</value>
+  </data>
+  <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>定格 VA × 負荷からの推定値</value>
+  </data>
+  <data name="PowerMethod_NominalInputTimesLoad" xml:space="preserve">
+    <value>定格入力 × 負荷からの推定値</value>
+  </data>
+  <data name="PowerMethod_NominalRealPowerTimesLoad" xml:space="preserve">
+    <value>定格ワット数 × 負荷からの推定値</value>
+  </data>
+  <data name="PowerMethod_OutputCurrentTimesVoltage" xml:space="preserve">
+    <value>出力電流 × 電圧からの推定値</value>
+  </data>
+  <data name="PowerMethod_OutputRealPower" xml:space="preserve">
+    <value>実測値 (output.realpower)</value>
+  </data>
+  <data name="PowerMethod_Unavailable" xml:space="preserve">
+    <value>報告なし</value>
+  </data>
+  <data name="PowerMethod_UpsRealPower" xml:space="preserve">
+    <value>実測値 (ups.realpower)</value>
+  </data>
+  <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>指定した定格 VA × 負荷からの推定値</value>
+  </data>
+  <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
+    <value>指定した定格ワット数 × 負荷からの推定値</value>
+  </data>
+  <data name="Power_Action" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Power_AllowExtension" xml:space="preserve">
+    <value>1 回だけ延期できる時間</value>
+  </data>
+  <data name="Power_ChargeFloor" xml:space="preserve">
+    <value>バッテリー残量が次の値以下</value>
+  </data>
+  <data name="Power_Countdown" xml:space="preserve">
+    <value>カウントダウンの時間</value>
+  </data>
+  <data name="Power_Defaults_Help" xml:space="preserve">
+    <value>これらは、このコンピューターに給電しているすべての UPS に適用される既定のしきい値です。UPS ごとのしきい値は「UPS」ページで設定できます。</value>
+  </data>
+  <data name="Power_ForceClose" xml:space="preserve">
+    <value>アプリの終了を待たずに閉じる</value>
+  </data>
+  <data name="Power_HibernateUnavailable" xml:space="preserve">
+    <value>このコンピューターでは、休止状態がオフになっているか、サポートされていません。その時が来たら、WinNUT-ng は代わりにシャットダウンします。管理者は powercfg /hibernate on で休止状態をオンにできます。</value>
+  </data>
+  <data name="Power_Immediate" xml:space="preserve">
+    <value>カウントダウンなしで直ちに実行する</value>
+  </data>
+  <data name="Power_LimitOff_Help" xml:space="preserve">
+    <value>しきい値を無効にするには、0 に設定します。</value>
+  </data>
+  <data name="Power_LowBatteryFlag" xml:space="preserve">
+    <value>UPS 自体がバッテリー残量低下を報告している</value>
+  </data>
+  <data name="Power_OnBatteryLimit" xml:space="preserve">
+    <value>UPS がバッテリーで動作している時間</value>
+  </data>
+  <data name="Power_Redundancy" xml:space="preserve">
+    <value>シャットダウンの条件</value>
+  </data>
+  <data name="Power_Redundancy_Help" xml:space="preserve">
+    <value>このコンピューターに複数の UPS から給電している場合にのみ関係します。冗長電源装置をそれぞれ別の UPS に接続しているコンピューターでは、2 番目のオプションを選択してください。その場合、1 台の UPS がしきい値に達し、かつ他のどの UPS も給電を続けられなくなったときにのみシャットダウンします。接続できない UPS は 30 秒後にシャットダウンを保留しなくなります。また、FSD はその UPS 自身にのみ適用されます。</value>
+  </data>
+  <data name="Power_RespectFsd" xml:space="preserve">
+    <value>NUT サーバーが強制シャットダウン (FSD) を指示した</value>
+  </data>
+  <data name="Power_RespectFsd_Help" xml:space="preserve">
+    <value>電源を切る直前に NUT プライマリから送信されます。オフにする必要があることが分かっている場合を除き、オンのままにしてください。WinNUT-ng の起動時に、商用電源で動作中であるにもかかわらず FSD フラグがすでに設定されている場合は、以前の残りとして無視されます。</value>
+  </data>
+  <data name="Power_RuntimeFloor" xml:space="preserve">
+    <value>残り稼働時間が次の値以下</value>
+  </data>
+  <data name="Power_ServerLost" xml:space="preserve">
+    <value>サーバーの無応答が次の時間続いたらシャットダウン</value>
+  </data>
+  <data name="Power_ServerLost_Help" xml:space="preserve">
+    <value>NUT サーバーが応答しなくなったとき、またはデータが古くなったときに、UPS がバッテリーで動作していた場合にのみ適用されます。upsmon の DEADTIME に相当します。0 にすると無効になります。</value>
+  </data>
+  <data name="Power_SleepUnavailable" xml:space="preserve">
+    <value>このコンピューターはスリープ状態にできません。その時が来たら、WinNUT-ng は代わりにシャットダウンします。</value>
+  </data>
+  <data name="Power_TestMode" xml:space="preserve">
+    <value>テスト モード: カウントダウンは行うが、実際にはシャットダウンしない</value>
+  </data>
+  <data name="Power_TestMode_Help" xml:space="preserve">
+    <value>UPS の電源プラグを抜くなどして、しきい値を安全に確認するために使用します。</value>
+  </data>
+  <data name="Power_TrustEstimates" xml:space="preserve">
+    <value>WinNUT-ng が推定した残量と残り時間でも実行する</value>
+  </data>
+  <data name="Power_TrustEstimates_Help" xml:space="preserve">
+    <value>UPS がこれらを報告しない場合に使用されます。バッテリー電圧からの推定値は大きくずれることがあるため、これがオンでない限り、推定値によってシャットダウンが開始されることはありません。</value>
+  </data>
+  <data name="Power_When_Help" xml:space="preserve">
+    <value>このコンピューターに給電している UPS がバッテリーで動作している間に、次のいずれかに該当したら実行します:</value>
+  </data>
+  <data name="RatedBattery_Help" xml:space="preserve">
+    <value>UPS が残量を報告しない場合の残量の推定と、バッテリー電圧ゲージの範囲に使用されます。</value>
+  </data>
+  <data name="RatedPower_Help" xml:space="preserve">
+    <value>UPS がこれらの値を誤って報告する場合、またはまったく報告しない場合にのみ必要です。UPS が報告する値を使用するには、フィールドを空のままにします。UPS 自身が測定したワット数が常に優先されます。</value>
+  </data>
+  <data name="Reason_AllDown" xml:space="preserve">
+    <value>このコンピューターに給電しているどの UPS も、これ以上給電を続けられません: {0}。</value>
+  </data>
+  <data name="Reason_Charge" xml:space="preserve">
+    <value>{0} はバッテリーで動作しており、残量が {1} % と、設定したしきい値 ({2} %) 以下になりました。</value>
+  </data>
+  <data name="Reason_Fsd" xml:space="preserve">
+    <value>NUT サーバーが {0} の強制シャットダウンを指示しました。</value>
+  </data>
+  <data name="Reason_LowBattery" xml:space="preserve">
+    <value>{0} がバッテリー残量低下を報告しています (残量 {1} %、残り {2})。</value>
+  </data>
+  <data name="Reason_Runtime" xml:space="preserve">
+    <value>{0} はバッテリーで動作しており、残り時間が {1} と、設定したしきい値 ({2}) 以下になりました。</value>
+  </data>
+  <data name="Reason_ServerLost" xml:space="preserve">
+    <value>{0} がバッテリーで動作している間に NUT サーバーが応答しなくなり、{1} 応答がありません。</value>
+  </data>
+  <data name="Reason_TimeOnBattery" xml:space="preserve">
+    <value>{0} は設定した時間 ({1}) バッテリーで動作しています。残量は {2} % です。</value>
+  </data>
+  <data name="Redundancy_All" xml:space="preserve">
+    <value>どの UPS もこのコンピューターに給電し続けられなくなったとき</value>
+  </data>
+  <data name="Redundancy_Any" xml:space="preserve">
+    <value>いずれかの UPS がしきい値に達したとき</value>
+  </data>
+  <data name="Registration_No" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="Registration_Yes" xml:space="preserve">
+    <value>はい (ログイン済み)</value>
+  </data>
+  <data name="Runtime_Remaining" xml:space="preserve">
+    <value>残り {0}</value>
+  </data>
+  <data name="Runtime_RemainingEstimated" xml:space="preserve">
+    <value>残り約 {0} (推定)</value>
+  </data>
+  <data name="Runtime_Unknown" xml:space="preserve">
+    <value>残り時間の報告なし</value>
+  </data>
+  <data name="Secret_Unreadable" xml:space="preserve">
+    <value>別の Windows ユーザーまたは別のコンピューターで保存されたため、ここでは読み取れません。もう一度入力してください。</value>
+  </data>
+  <data name="Section_ActionWhen" xml:space="preserve">
+    <value>タイミング</value>
+  </data>
+  <data name="Section_Appearance" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="Section_Countdown" xml:space="preserve">
+    <value>カウントダウン</value>
+  </data>
+  <data name="Section_Email" xml:space="preserve">
+    <value>メール</value>
+  </data>
+  <data name="Section_Gauges" xml:space="preserve">
+    <value>ゲージ</value>
+  </data>
+  <data name="Section_Logging" xml:space="preserve">
+    <value>ログ</value>
+  </data>
+  <data name="Section_Program" xml:space="preserve">
+    <value>プログラム</value>
+  </data>
+  <data name="Section_RatedPower" xml:space="preserve">
+    <value>定格電力とバッテリー</value>
+  </data>
+  <data name="Section_Redundancy" xml:space="preserve">
+    <value>複数の UPS</value>
+  </data>
+  <data name="Section_ServerLost" xml:space="preserve">
+    <value>サーバーとの通信が途絶えた場合</value>
+  </data>
+  <data name="Section_Startup" xml:space="preserve">
+    <value>起動とウィンドウ</value>
+  </data>
+  <data name="Section_Testing" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="Section_Tls" xml:space="preserve">
+    <value>セキュリティ</value>
+  </data>
+  <data name="Section_Transfer" xml:space="preserve">
+    <value>エクスポートとインポート</value>
+  </data>
+  <data name="Section_Updates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Section_Webhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Section_What" xml:space="preserve">
+    <value>実行する操作</value>
+  </data>
+  <data name="Section_When" xml:space="preserve">
+    <value>実行するタイミング</value>
+  </data>
+  <data name="Security_Plain" xml:space="preserve">
+    <value>暗号化なし</value>
+  </data>
+  <data name="Security_Tls" xml:space="preserve">
+    <value>暗号化 (TLS)</value>
+  </data>
+  <data name="Service_Connected" xml:space="preserve">
+    <value>WinNUT-ng サービスに接続しました ({0})。</value>
+  </data>
+  <data name="Service_Mode" xml:space="preserve">
+    <value>サービス モード: WinNUT-ng サービスが UPS を監視し、このコンピューターをシャットダウンします。このウィンドウには、サービスが把握している状態が表示されます。</value>
+  </data>
+  <data name="Service_NeedsAdmin" xml:space="preserve">
+    <value>サービスの設定を変更するには、管理者権限が必要です。</value>
+  </data>
+  <data name="Service_RequestFailed" xml:space="preserve">
+    <value>WinNUT-ng サービスはその操作を実行できませんでした: {0}</value>
+  </data>
+  <data name="Service_Unreachable" xml:space="preserve">
+    <value>WinNUT-ng サービスに接続できません。「サービス」(services.msc) でサービスを開始してください。サービスが実行されるまで、UPS は監視されません。</value>
+  </data>
+  <data name="Settings_Add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Settings_AddAction" xml:space="preserve">
+    <value>アクションの追加</value>
+  </data>
+  <data name="Settings_AddUps" xml:space="preserve">
+    <value>UPS の追加</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>設定のエクスポート…</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>設定のインポート…</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>言語を切り替えるには、WinNUT-ng を再起動してください。</value>
+  </data>
+  <data name="Settings_NoUps" xml:space="preserve">
+    <value>UPS が構成されていません。「追加」で設定してください。</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Settings_RemoveAction" xml:space="preserve">
+    <value>選択したアクションを削除</value>
+  </data>
+  <data name="Settings_RemoveUps" xml:space="preserve">
+    <value>選択した UPS を削除</value>
+  </data>
+  <data name="Settings_Tab_Actions" xml:space="preserve">
+    <value>アクション</value>
+  </data>
+  <data name="Settings_Tab_Connections" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="Settings_Tab_Display" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>全般</value>
+  </data>
+  <data name="Settings_Tab_Power" xml:space="preserve">
+    <value>シャットダウン</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>WinNUT-ng の設定</value>
+  </data>
+  <data name="Shutdown_Extend" xml:space="preserve">
+    <value>{0} 延期</value>
+  </data>
+  <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
+    <value>このコンピューターは休止状態になります</value>
+  </data>
+  <data name="Shutdown_Heading_Shutdown" xml:space="preserve">
+    <value>このコンピューターはシャットダウンされます</value>
+  </data>
+  <data name="Shutdown_Heading_Sleep" xml:space="preserve">
+    <value>このコンピューターはスリープ状態になります</value>
+  </data>
+  <data name="Shutdown_Now_Hibernate" xml:space="preserve">
+    <value>今すぐ休止状態にする</value>
+  </data>
+  <data name="Shutdown_Now_Shutdown" xml:space="preserve">
+    <value>今すぐシャットダウン</value>
+  </data>
+  <data name="Shutdown_Now_Sleep" xml:space="preserve">
+    <value>今すぐスリープ</value>
+  </data>
+  <data name="Shutdown_Preparing" xml:space="preserve">
+    <value>シャットダウン前のコマンドを実行しています… 完了すると、電源操作が実行されます。</value>
+  </data>
+  <data name="Shutdown_SaveWork" xml:space="preserve">
+    <value>作業内容を保存してください。商用電源が復旧すると、カウントダウンは自動的に停止します。</value>
+  </data>
+  <data name="Shutdown_SaveWork_Fsd" xml:space="preserve">
+    <value>作業内容を保存してください。強制シャットダウンは、商用電源が復旧しても実行されます。</value>
+  </data>
+  <data name="Shutdown_SaveWork_ServerLost" xml:space="preserve">
+    <value>作業内容を保存してください。サーバーが再び応答すると、カウントダウンは自動的に停止します。</value>
+  </data>
+  <data name="Shutdown_TestModeBanner" xml:space="preserve">
+    <value>テスト モードがオンです: カウントダウンが終了しても、実際には何も実行されません。</value>
+  </data>
+  <data name="Shutdown_TestModeDone" xml:space="preserve">
+    <value>テスト モード: カウントダウンが終了しました。実際の動作では、ここで操作が実行されます。</value>
+  </data>
+  <data name="State_Connecting" xml:space="preserve">
+    <value>接続しています…</value>
+  </data>
+  <data name="State_Disconnected" xml:space="preserve">
+    <value>切断済み</value>
+  </data>
+  <data name="State_Faulted" xml:space="preserve">
+    <value>接続に失敗しました</value>
+  </data>
+  <data name="State_Reconnecting" xml:space="preserve">
+    <value>再接続しています…</value>
+  </data>
+  <data name="Status_Bypass" xml:space="preserve">
+    <value>バイパス動作中</value>
+  </data>
+  <data name="Status_ForcedShutdown" xml:space="preserve">
+    <value>強制シャットダウン</value>
+  </data>
+  <data name="Status_LowBattery" xml:space="preserve">
+    <value>バッテリー残量低下</value>
+  </data>
+  <data name="Status_Off" xml:space="preserve">
+    <value>出力オフ</value>
+  </data>
+  <data name="Status_OnBattery" xml:space="preserve">
+    <value>バッテリー動作中</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>オンライン</value>
+  </data>
+  <data name="Status_Stale" xml:space="preserve">
+    <value>データが古い</value>
+  </data>
+  <data name="Status_Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="Test_CertificatePinned" xml:space="preserve">
+    <value>証明書を固定しました。保持するには保存してください。</value>
+  </data>
+  <data name="Test_CertificateSeen" xml:space="preserve">
+    <value>サーバーは SHA-256 {0} の証明書を提示しました。</value>
+  </data>
+  <data name="Test_Connected" xml:space="preserve">
+    <value>接続しました: {0}</value>
+  </data>
+  <data name="Test_LoginOk" xml:space="preserve">
+    <value>{0} としてログインしました。</value>
+  </data>
+  <data name="Test_Plain" xml:space="preserve">
+    <value>接続は暗号化されていません。</value>
+  </data>
+  <data name="Test_Running" xml:space="preserve">
+    <value>テストしています…</value>
+  </data>
+  <data name="Test_Tls" xml:space="preserve">
+    <value>TLS で暗号化されています (証明書の SHA-256: {0})。</value>
+  </data>
+  <data name="Test_UpsFound" xml:space="preserve">
+    <value>UPS「{0}」が見つかりました。</value>
+  </data>
+  <data name="Test_UpsMissing" xml:space="preserve">
+    <value>「{0}」という名前の UPS はありません。サーバーにある UPS: {1}</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Windows の設定に従う</value>
+  </data>
+  <data name="Transfer_FileFilter" xml:space="preserve">
+    <value>WinNUT-ng の設定</value>
+  </data>
+  <data name="Transfer_Help" xml:space="preserve">
+    <value>これらの設定を別のコンピューターにコピーしたり、バックアップとして保存したりできます。パスワードは、選択した場合にのみファイルに含まれ、パスフレーズで暗号化されます。</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>WinNUT-ng を開く</value>
+  </data>
+  <data name="Unit_Minutes" xml:space="preserve">
+    <value>分</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>WinNUT-ng {0} を利用できます。</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>更新を確認できませんでした: {0}</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>最新バージョン ({0}) を使用しています。</value>
+  </data>
+  <data name="Updates_CheckOnStartup" xml:space="preserve">
+    <value>WinNUT-ng の起動時に新しいバージョンを確認する</value>
+  </data>
+  <data name="Updates_Prereleases" xml:space="preserve">
+    <value>プレリリースを含める</value>
+  </data>
+  <data name="Validate_ActionNoEvents" xml:space="preserve">
+    <value>アクション「{0}」のイベントを 1 つ以上選択してください。</value>
+  </data>
+  <data name="Validate_BatteryVoltages" xml:space="preserve">
+    <value>「{0}」のバッテリー電圧は 0 より大きい値にし、放電時の電圧を満充電時の電圧より低くする必要があります。</value>
+  </data>
+  <data name="Validate_EmailFrom" xml:space="preserve">
+    <value>アクション「{0}」の有効な差出人アドレスを入力してください。</value>
+  </data>
+  <data name="Validate_EmailPassword" xml:space="preserve">
+    <value>アクション「{0}」のパスワードを入力するか、ユーザー名を空のままにしてください。</value>
+  </data>
+  <data name="Validate_EmailPort465" xml:space="preserve">
+    <value>ポート 465 はサポートされていません (アクション「{0}」)。ポート 587 と STARTTLS を使用してください。</value>
+  </data>
+  <data name="Validate_EmailServer" xml:space="preserve">
+    <value>アクション「{0}」のメール サーバーを入力してください。</value>
+  </data>
+  <data name="Validate_EmailTo" xml:space="preserve">
+    <value>アクション「{0}」の有効な宛先アドレスを入力してください。</value>
+  </data>
+  <data name="Validate_HostRequired" xml:space="preserve">
+    <value>すべての UPS にサーバーのアドレスが必要です。</value>
+  </data>
+  <data name="Validate_Number" xml:space="preserve">
+    <value>「{0}」の定格電力またはバッテリーの値が数値ではありません。修正するか、フィールドを空のままにしてください。</value>
+  </data>
+  <data name="Validate_PowerFactor" xml:space="preserve">
+    <value>「{0}」の力率は 0.1 から 1 の範囲で指定する必要があります。</value>
+  </data>
+  <data name="Validate_ProgramPath" xml:space="preserve">
+    <value>アクション「{0}」のプログラムのフル パスを入力してください。</value>
+  </data>
+  <data name="Validate_RatedPower" xml:space="preserve">
+    <value>「{0}」の定格電力は 0 より大きい値にする必要があります。</value>
+  </data>
+  <data name="Validate_UpsRequired" xml:space="preserve">
+    <value>すべての UPS に UPS 名が必要です (「検出」で一覧を表示できます)。</value>
+  </data>
+  <data name="Validate_WebhookHeaders" xml:space="preserve">
+    <value>アクション「{0}」の各ヘッダーは、1 行に 1 つずつ「名前: 値」の形式で指定する必要があります。</value>
+  </data>
+  <data name="Validate_WebhookUrl" xml:space="preserve">
+    <value>アクション「{0}」の URL を入力してください。</value>
+  </data>
+  <data name="Validate_WebhookUrlInvalid" xml:space="preserve">
+    <value>アクション「{0}」の URL は、http:// または https:// で始まる完全なアドレスにする必要があります。</value>
+  </data>
+  <data name="Variables_ClipboardBusy" xml:space="preserve">
+    <value>コピーできませんでした: 別のプログラムがクリップボードを使用しています。しばらくしてから、もう一度お試しください。
+
+{0}</value>
+  </data>
+  <data name="Variables_Copy_Tip" xml:space="preserve">
+    <value>選択した行 (選択がない場合はすべて) をタブ区切りのテキストとしてコピーします</value>
+  </data>
+  <data name="Variables_Count" xml:space="preserve">
+    <value>変数: {0}</value>
+  </data>
+  <data name="Variables_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Variables_Descriptions_Tip" xml:space="preserve">
+    <value>サーバーから説明を再読み込みします</value>
+  </data>
+  <data name="Variables_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Variables_Title" xml:space="preserve">
+    <value>変数 — {0}</value>
+  </data>
+  <data name="Variables_Value" xml:space="preserve">
+    <value>値</value>
+  </data>
+</root>

@@ -756,6 +756,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Import_WithoutSecrets" xml:space="preserve">
     <value>Без паролів</value>
   </data>
+  <data name="Language_Draft" xml:space="preserve">
+    <value>{0} (машинний переклад, ще не перевірено)</value>
+  </data>
   <data name="Language_Name" xml:space="preserve">
     <value>Українська</value>
   </data>

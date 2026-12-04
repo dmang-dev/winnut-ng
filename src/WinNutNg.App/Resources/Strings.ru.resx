@@ -756,6 +756,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Import_WithoutSecrets" xml:space="preserve">
     <value>Без паролей</value>
   </data>
+  <data name="Language_Draft" xml:space="preserve">
+    <value>{0} (машинный перевод, ещё не проверен)</value>
+  </data>
   <data name="Language_Name" xml:space="preserve">
     <value>Русский</value>
   </data>

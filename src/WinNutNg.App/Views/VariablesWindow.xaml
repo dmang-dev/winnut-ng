@@ -36,7 +36,7 @@
                 </Button>
             </StackPanel>
             <Grid>
-                <TextBox x:Name="FilterBox" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" Padding="30,5,8,5" />
+                <TextBox FlowDirection="LeftToRight" x:Name="FilterBox" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" Padding="30,5,8,5" />
                 <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" Margin="10,0,0,0" IsHitTestVisible="False" FontSize="14"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Left" />
             </Grid>
@@ -46,9 +46,9 @@
                   HeadersVisibility="Column" GridLinesVisibility="Horizontal" SelectionMode="Extended"
                   CanUserResizeRows="False" EnableRowVirtualization="True">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="{loc:Tr Variables_Name}" Binding="{Binding Name}" Width="240" FontFamily="Consolas" />
-                <DataGridTextColumn Header="{loc:Tr Variables_Value}" Binding="{Binding Value}" Width="200" />
-                <DataGridTextColumn Header="{loc:Tr Variables_Description}" Binding="{Binding Description}" Width="*" />
+                <DataGridTextColumn Header="{loc:Tr Variables_Name}" Binding="{Binding Name}" ElementStyle="{StaticResource LeftToRightCell}" Width="240" FontFamily="Consolas" />
+                <DataGridTextColumn Header="{loc:Tr Variables_Value}" Binding="{Binding Value}" ElementStyle="{StaticResource LeftToRightCell}" Width="200" />
+                <DataGridTextColumn Header="{loc:Tr Variables_Description}" Binding="{Binding Description}" ElementStyle="{StaticResource LeftToRightCell}" Width="*" />
             </DataGrid.Columns>
         </DataGrid>
 

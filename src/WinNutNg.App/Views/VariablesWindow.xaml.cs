@@ -44,7 +44,7 @@ public partial class VariablesWindow : Window
         catch (System.Runtime.InteropServices.ExternalException ex)
         {
             // Another program (often an RDP session) holds the clipboard: CLIPBRD_E_CANT_OPEN.
-            MessageBox.Show(this, Loc.Format("Variables_ClipboardBusy", ex.Message), Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dialog.Show(this, Loc.Format("Variables_ClipboardBusy", ex.Message), Title, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -66,7 +66,7 @@ public partial class VariablesWindow : Window
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            MessageBox.Show(this, ex.Message, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dialog.Show(this, ex.Message, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 }

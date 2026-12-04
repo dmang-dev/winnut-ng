@@ -117,17 +117,17 @@ WinNUT-ng ships 7 languages, as do upstream and Coco.Nut. The most among the oth
 
 **Right-to-left layout**, for Arabic and Hebrew:
 
-- `FlowDirection` set per window from the language.
-- Gauges, charts and the tray icon stay left-to-right.
-- Host names, addresses, UPS names and certificate hashes stay left-to-right inside sentences.
-- Western digits, as Windows uses by default for Arabic.
+- Done: `FlowDirection` for every window, context menu and tooltip from the language (`Loc.ApplyDirection`); message boxes with `RtlReading` (`Dialog.Show`).
+- Done: the gauges stay left-to-right (the tray icon is drawn with GDI and isn't mirrored; there are no charts). So do the UPS's details on the dashboard, the Variables columns, the History dates and UPS names, and the times in recent events (`LeftToRightCell`).
+- Done: host names, addresses, UPS names and certificate hashes stay left-to-right inside sentences (`Loc.Format` wraps left-to-right values in an embedding; `make_resx.py` does the same for terms such as SHA-256 in the Arabic and Hebrew text), and in the fields where they are typed.
+- Done: Western digits, as Windows uses by default for Arabic.
 
 **Languages:**
 
 | | Languages |
 |---|---|
 | Today (7) | en, de, fr, ru, uk, zh-Hans, zh-Hant |
-| New (18) | es, pt-BR, it, pl, ja, ko, cs, tr, nl, hu, sv, da, nb, th, vi, id, ar, he |
+| New (18), drafted | es, pt-BR, it, pl, ja, ko, cs, tr, nl, hu, sv, da, nb, th, vi, id, ar, he |
 
 The new ones cover Synology DSM's 21 languages (except pt-PT) plus Arabic, which has a volunteer (upstream #246), and the most-used languages in the [Steam survey](https://store.steampowered.com/hwsurvey/). They start as machine drafts, as the first six did, and the language picker marks a language "not reviewed yet" until a native speaker has gone through it on Weblate. Review order: German first (users criticised the 2.x translation), then es, pt-BR, ja and ar, whose communities asked or offered.
 

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Windows;
+using WinNutNg.App.Localization;
 using WinNutNg.App.ViewModels;
 using WinNutNg.Core.Actions;
 using WinNutNg.Core.Settings;
@@ -208,7 +209,7 @@ public partial class SettingsWindow : Window
             return;
         }
 
-        if (MessageBox.Show(this, Localization.Loc.Format("Import_Confirm", System.IO.Path.GetFileName(dialog.FileName)), Title,
+        if (Dialog.Show(this, Localization.Loc.Format("Import_Confirm", System.IO.Path.GetFileName(dialog.FileName)), Title,
                 MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK)
         {
             return;
@@ -260,7 +261,7 @@ public partial class SettingsWindow : Window
     }
 
     private void ShowProblem(string text) =>
-        MessageBox.Show(this, text, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+        Dialog.Show(this, text, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
 
     // A box bound on LostFocus must still count when a button is used without leaving it.
     private static void CommitFocusedText() =>

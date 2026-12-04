@@ -230,7 +230,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     ];
 
     public IReadOnlyList<Choice<string>> Languages { get; } =
-        [new(string.Empty, Loc.Get("Language_System")), .. Loc.AvailableLanguages.Select(l => new Choice<string>(l.Culture, l.Name))];
+        [new(string.Empty, Loc.Get("Language_System")), .. Loc.AvailableLanguages.Select(l => new Choice<string>(l.Culture, l.Reviewed ? l.Name : Loc.Format("Language_Draft", l.Name)))];
 
     public IReadOnlyList<Choice<LogLevel>> LogLevels { get; } =
     [

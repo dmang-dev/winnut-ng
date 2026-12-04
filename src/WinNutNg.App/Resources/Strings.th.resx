@@ -1,0 +1,1313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About_Credits" xml:space="preserve">
+    <value>พัฒนาต่อจาก WinNUT โดย Gawindx และ WinNUT-Client โดยผู้ร่วมพัฒนา NUTDotNet เป็นซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต GNU GPL v3 หรือใหม่กว่า</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>ตรวจสอบเครื่องสำรองไฟบนเซิร์ฟเวอร์ Network UPS Tools (NUT) และปิดคอมพิวเตอร์เครื่องนี้อย่างปลอดภัยก่อนที่แบตเตอรี่จะหมด</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>เกี่ยวกับ WinNUT-ng</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>เวอร์ชัน {0} · .NET {1}</value>
+  </data>
+  <data name="ActionEvent_BeforeShutdown" xml:space="preserve">
+    <value>ก่อนปิดเครื่องเพียงครู่</value>
+  </data>
+  <data name="ActionEvent_ConnectionLost" xml:space="preserve">
+    <value>การเชื่อมต่อขาดหาย</value>
+  </data>
+  <data name="ActionEvent_ConnectionRestored" xml:space="preserve">
+    <value>การเชื่อมต่อกลับมาแล้ว</value>
+  </data>
+  <data name="ActionEvent_ForcedShutdown" xml:space="preserve">
+    <value>บังคับปิดเครื่อง (FSD)</value>
+  </data>
+  <data name="ActionEvent_LowBattery" xml:space="preserve">
+    <value>แบตเตอรี่เหลือน้อย</value>
+  </data>
+  <data name="ActionEvent_OnBattery" xml:space="preserve">
+    <value>ไฟดับ (ใช้แบตเตอรี่)</value>
+  </data>
+  <data name="ActionEvent_OnLine" xml:space="preserve">
+    <value>ไฟกลับมาแล้ว</value>
+  </data>
+  <data name="ActionEvent_Overload" xml:space="preserve">
+    <value>โหลดเกิน</value>
+  </data>
+  <data name="ActionEvent_ReplaceBattery" xml:space="preserve">
+    <value>ต้องเปลี่ยนแบตเตอรี่</value>
+  </data>
+  <data name="ActionEvent_ShutdownCancelled" xml:space="preserve">
+    <value>ยกเลิกการปิดเครื่อง</value>
+  </data>
+  <data name="ActionEvent_ShutdownStarting" xml:space="preserve">
+    <value>เริ่มนับถอยหลังปิดเครื่อง</value>
+  </data>
+  <data name="ActionType_Email" xml:space="preserve">
+    <value>อีเมล</value>
+  </data>
+  <data name="ActionType_Program" xml:space="preserve">
+    <value>โปรแกรม</value>
+  </data>
+  <data name="ActionType_Webhook" xml:space="preserve">
+    <value>เว็บฮุก</value>
+  </data>
+  <data name="Action_About" xml:space="preserve">
+    <value>เกี่ยวกับ</value>
+  </data>
+  <data name="Action_AddUps" xml:space="preserve">
+    <value>เพิ่มเครื่องสำรองไฟ</value>
+  </data>
+  <data name="Action_Browse" xml:space="preserve">
+    <value>เรียกดู…</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
+  <data name="Action_CheckUpdates" xml:space="preserve">
+    <value>ตรวจหาการอัปเดต</value>
+  </data>
+  <data name="Action_Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Action_Connect" xml:space="preserve">
+    <value>เชื่อมต่อ</value>
+  </data>
+  <data name="Action_Continue" xml:space="preserve">
+    <value>ดำเนินการต่อ</value>
+  </data>
+  <data name="Action_Copy" xml:space="preserve">
+    <value>คัดลอก</value>
+  </data>
+  <data name="Action_Disconnect" xml:space="preserve">
+    <value>ตัดการเชื่อมต่อ</value>
+  </data>
+  <data name="Action_Discover" xml:space="preserve">
+    <value>ค้นหา</value>
+  </data>
+  <data name="Action_Discover_Tip" xml:space="preserve">
+    <value>ถามเซิร์ฟเวอร์ว่ามีเครื่องสำรองไฟใดบ้าง</value>
+  </data>
+  <data name="Action_Dismiss" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Action_Email_Help" xml:space="preserve">
+    <value>เว้นชื่อผู้ใช้ว่างไว้สำหรับรีเลย์ที่ไม่ต้องลงชื่อเข้าใช้ รหัสผ่านจะถูกจัดเก็บแบบเข้ารหัส ไม่รองรับพอร์ต 465 (TLS ตั้งแต่เริ่มต้น) ผู้ให้บริการอีเมลมีพอร์ต 587 พร้อม STARTTLS ให้ใช้เช่นกัน ไม่สามารถใช้เซิร์ฟเวอร์ที่มีใบรับรองแบบลงนามด้วยตนเองกับ STARTTLS ได้</value>
+  </data>
+  <data name="Action_Exit" xml:space="preserve">
+    <value>ออก</value>
+  </data>
+  <data name="Action_Export" xml:space="preserve">
+    <value>ส่งออก…</value>
+  </data>
+  <data name="Action_Failed" xml:space="preserve">
+    <value>การดำเนินการ “{0}” ล้มเหลว: {1}</value>
+  </data>
+  <data name="Action_History" xml:space="preserve">
+    <value>ประวัติไฟดับ</value>
+  </data>
+  <data name="Action_HttpWarning" xml:space="preserve">
+    <value>http:// จะส่งคำขอและโทเค็นใดๆ ในคำขอโดยไม่เข้ารหัส ใช้เฉพาะในเครือข่ายของคุณเองเท่านั้น</value>
+  </data>
+  <data name="Action_Import" xml:space="preserve">
+    <value>นำเข้า</value>
+  </data>
+  <data name="Action_More" xml:space="preserve">
+    <value>เพิ่มเติม</value>
+  </data>
+  <data name="Action_OpenLogs" xml:space="preserve">
+    <value>เปิดโฟลเดอร์บันทึก</value>
+  </data>
+  <data name="Action_Placeholders_Help" xml:space="preserve">
+    <value>ตัวยึดตำแหน่ง: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (วินาที), {time} (UTC), {detail}, {message} (ประโยคที่แสดงในรายการเหตุการณ์ล่าสุด) และ {test} ในเนื้อหา JSON ค่าเหล่านี้จะถูกเอสเคปให้โดยอัตโนมัติ</value>
+  </data>
+  <data name="Action_ProgramFilter" xml:space="preserve">
+    <value>โปรแกรมและสคริปต์</value>
+  </data>
+  <data name="Action_ProgramUntrusted" xml:space="preserve">
+    <value>บริการจะปฏิเสธการเรียกใช้โปรแกรมนี้: {0}</value>
+  </data>
+  <data name="Action_Program_Help" xml:space="preserve">
+    <value>ใช้พาธแบบเต็ม ไฟล์ .bat, .cmd และ .ps1 ก็ใช้ได้ โปรแกรมจะทำงานโดยไม่มีหน้าต่างและรับข้อมูลเหตุการณ์จากตัวแปรสภาพแวดล้อม: WINNUTNG_EVENT, WINNUTNG_UPS, WINNUTNG_UPS_ID, WINNUTNG_STATUS, WINNUTNG_CHARGE, WINNUTNG_RUNTIME, WINNUTNG_TIME, WINNUTNG_MESSAGE และ WINNUTNG_TEST</value>
+  </data>
+  <data name="Action_Program_ServiceHelp" xml:space="preserve">
+    <value>บริการ WinNUT-ng จะเรียกใช้โปรแกรมนี้ในฐานะ SYSTEM ในเบื้องหลัง ซึ่งไม่สามารถแสดงสิ่งใดบนหน้าจอได้ บริการจะปฏิเสธโปรแกรมที่ผู้อื่นนอกจากผู้ดูแลระบบเปลี่ยนแปลงได้ หรือโปรแกรมที่อยู่ในโฟลเดอร์ที่ผู้อื่นเปลี่ยนแปลงได้</value>
+  </data>
+  <data name="Action_Reconnect" xml:space="preserve">
+    <value>เชื่อมต่อใหม่</value>
+  </data>
+  <data name="Action_ReconnectAll" xml:space="preserve">
+    <value>เชื่อมต่อใหม่ทั้งหมด</value>
+  </data>
+  <data name="Action_Refused" xml:space="preserve">
+    <value>ไม่ได้เรียกใช้การดำเนินการ “{0}”: {1}</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="Action_Settings" xml:space="preserve">
+    <value>การตั้งค่า</value>
+  </data>
+  <data name="Action_Simulated" xml:space="preserve">
+    <value>โหมดทดสอบ: การดำเนินการ “{0}” จะทำงานในตอนนี้ แต่ไม่มีการดำเนินการใดๆ</value>
+  </data>
+  <data name="Action_Skipped" xml:space="preserve">
+    <value>ข้ามการดำเนินการ “{0}”: การทำงานครั้งก่อนยังไม่เสร็จ</value>
+  </data>
+  <data name="Action_StoredHint" xml:space="preserve">
+    <value>จัดเก็บแล้ว พิมพ์ค่าใหม่เพื่อแทนที่</value>
+  </data>
+  <data name="Action_Succeeded" xml:space="preserve">
+    <value>การดำเนินการ “{0}” ทำงานแล้ว</value>
+  </data>
+  <data name="Action_Test" xml:space="preserve">
+    <value>ทดสอบ</value>
+  </data>
+  <data name="Action_TestConnection" xml:space="preserve">
+    <value>ทดสอบการเชื่อมต่อ</value>
+  </data>
+  <data name="Action_Test_Help" xml:space="preserve">
+    <value>เรียกใช้การดำเนินการนี้ทันทีด้วยเหตุการณ์ทดสอบตามที่ตั้งค่าไว้ในหน้านี้ แม้ยังไม่ได้บันทึก</value>
+  </data>
+  <data name="Action_Testing" xml:space="preserve">
+    <value>กำลังเรียกใช้…</value>
+  </data>
+  <data name="Action_TrustCertificate" xml:space="preserve">
+    <value>เชื่อถือใบรับรองนี้</value>
+  </data>
+  <data name="Action_Variables" xml:space="preserve">
+    <value>ตัวแปร</value>
+  </data>
+  <data name="Action_Variables_Tip" xml:space="preserve">
+    <value>ค่าทั้งหมดที่เครื่องสำรองไฟรายงาน</value>
+  </data>
+  <data name="Action_ViewRelease" xml:space="preserve">
+    <value>ดูรุ่นที่เผยแพร่</value>
+  </data>
+  <data name="Actions_None" xml:space="preserve">
+    <value>ยังไม่มีการดำเนินการ การดำเนินการจะเรียกใช้โปรแกรม เรียกเว็บฮุก หรือส่งอีเมลเมื่อมีเหตุการณ์เกิดขึ้นกับเครื่องสำรองไฟ เช่น ไฟดับ ใช้ “เพิ่ม” เพื่อสร้างการดำเนินการ</value>
+  </data>
+  <data name="Activity_Empty" xml:space="preserve">
+    <value>ยังไม่มีเหตุการณ์ใดเกิดขึ้น</value>
+  </data>
+  <data name="Card_Activity" xml:space="preserve">
+    <value>เหตุการณ์ล่าสุด</value>
+  </data>
+  <data name="Card_Battery" xml:space="preserve">
+    <value>แบตเตอรี่</value>
+  </data>
+  <data name="Card_Device" xml:space="preserve">
+    <value>อุปกรณ์</value>
+  </data>
+  <data name="Chip_Alarm" xml:space="preserve">
+    <value>สัญญาณเตือน</value>
+  </data>
+  <data name="Chip_Boosting" xml:space="preserve">
+    <value>กำลังเพิ่มแรงดัน</value>
+  </data>
+  <data name="Chip_Calibrating" xml:space="preserve">
+    <value>กำลังปรับเทียบ</value>
+  </data>
+  <data name="Chip_Charging" xml:space="preserve">
+    <value>กำลังชาร์จ</value>
+  </data>
+  <data name="Chip_Discharging" xml:space="preserve">
+    <value>กำลังคายประจุ</value>
+  </data>
+  <data name="Chip_Eco" xml:space="preserve">
+    <value>โหมดประหยัด</value>
+  </data>
+  <data name="Chip_Overloaded" xml:space="preserve">
+    <value>โหลดเกิน</value>
+  </data>
+  <data name="Chip_ReplaceBattery" xml:space="preserve">
+    <value>เปลี่ยนแบตเตอรี่</value>
+  </data>
+  <data name="Chip_Testing" xml:space="preserve">
+    <value>ทดสอบตัวเอง</value>
+  </data>
+  <data name="Chip_Trimming" xml:space="preserve">
+    <value>กำลังลดแรงดัน</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>เกิดข้อผิดพลาด: {0}
+
+WinNUT-ng ยังคงทำงานและตรวจสอบต่อไป ดูรายละเอียดได้ในโฟลเดอร์บันทึก:
+{1}</value>
+  </data>
+  <data name="Device_Firmware" xml:space="preserve">
+    <value>เฟิร์มแวร์</value>
+  </data>
+  <data name="Device_Manufacturer" xml:space="preserve">
+    <value>ผู้ผลิต</value>
+  </data>
+  <data name="Device_Model" xml:space="preserve">
+    <value>รุ่น</value>
+  </data>
+  <data name="Device_PowerSource" xml:space="preserve">
+    <value>ค่ากำลังไฟ</value>
+  </data>
+  <data name="Device_Registered" xml:space="preserve">
+    <value>ไคลเอ็นต์ที่ลงทะเบียน</value>
+  </data>
+  <data name="Device_Security" xml:space="preserve">
+    <value>การเชื่อมต่อ</value>
+  </data>
+  <data name="Device_Serial" xml:space="preserve">
+    <value>หมายเลขซีเรียล</value>
+  </data>
+  <data name="Device_Server" xml:space="preserve">
+    <value>เครื่องสำรองไฟ</value>
+  </data>
+  <data name="Device_Version" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ NUT</value>
+  </data>
+  <data name="Discover_Found" xml:space="preserve">
+    <value>เซิร์ฟเวอร์มีเครื่องสำรองไฟดังนี้:
+{0}</value>
+  </data>
+  <data name="Discover_NeedsLogin" xml:space="preserve">
+    <value>เซิร์ฟเวอร์เริ่มส่งรายการเครื่องสำรองไฟแต่ส่งไม่จบ เซิร์ฟเวอร์บางตัว เช่น UniFi UPS Tower จะแสดงรายการหลังจากเข้าสู่ระบบแล้วเท่านั้น: ป้อนชื่อผู้ใช้และรหัสผ่าน แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="Discover_None" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ตอบกลับ แต่ไม่มีเครื่องสำรองไฟในรายการ</value>
+  </data>
+  <data name="Display_AutoScale" xml:space="preserve">
+    <value>ปรับสเกลมาตรวัดโดยอัตโนมัติ</value>
+  </data>
+  <data name="Display_AutoScale_Help" xml:space="preserve">
+    <value>ใช้แรงดันและความถี่ที่กำหนดซึ่งเครื่องสำรองไฟรายงาน เพื่อให้อ่านค่าได้ดีทั้งระบบ 120 V และ 230 V ปิดตัวเลือกนี้เพื่อกำหนดช่วงเอง</value>
+  </data>
+  <data name="Display_Max" xml:space="preserve">
+    <value>สูงสุด</value>
+  </data>
+  <data name="Display_Min" xml:space="preserve">
+    <value>ต่ำสุด</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} ชม. {1:00} นาที</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} นาที {1:00} วินาที</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} วินาที</value>
+  </data>
+  <data name="Email_Security_None" xml:space="preserve">
+    <value>ไม่มี (รีเลย์ในเครือข่ายของคุณ โดยปกติคือพอร์ต 25)</value>
+  </data>
+  <data name="Email_Security_StartTls" xml:space="preserve">
+    <value>STARTTLS (โดยปกติคือพอร์ต 587)</value>
+  </data>
+  <data name="Empty_Body" xml:space="preserve">
+    <value>เพิ่มเซิร์ฟเวอร์ NUT และเครื่องสำรองไฟที่คอมพิวเตอร์เครื่องนี้เสียบปลั๊กอยู่ WinNUT-ng จะเฝ้าดูเครื่องสำรองไฟและปิดเครื่องอย่างปลอดภัยก่อนที่แบตเตอรี่จะหมด</value>
+  </data>
+  <data name="Empty_Title" xml:space="preserve">
+    <value>ยังไม่ได้กำหนดค่าเครื่องสำรองไฟ</value>
+  </data>
+  <data name="Event_BeforeShutdown" xml:space="preserve">
+    <value>การนับถอยหลังสิ้นสุดแล้ว คอมพิวเตอร์เครื่องนี้กำลังปิดเครื่อง</value>
+  </data>
+  <data name="Event_ConnectFailed" xml:space="preserve">
+    <value>ไม่สามารถเชื่อมต่อได้: {0}</value>
+  </data>
+  <data name="Event_Connected" xml:space="preserve">
+    <value>เชื่อมต่อแล้ว ({0})</value>
+  </data>
+  <data name="Event_ConnectionLost" xml:space="preserve">
+    <value>การเชื่อมต่อขาดหาย: {0}</value>
+  </data>
+  <data name="Event_Disconnected" xml:space="preserve">
+    <value>ตัดการเชื่อมต่อแล้ว</value>
+  </data>
+  <data name="Event_ExecuteFailed" xml:space="preserve">
+    <value>การดำเนินการด้านพลังงานล้มเหลว: {0}</value>
+  </data>
+  <data name="Event_Executing_Hibernate" xml:space="preserve">
+    <value>คอมพิวเตอร์กำลังไฮเบอร์เนตในขณะนี้</value>
+  </data>
+  <data name="Event_Executing_Shutdown" xml:space="preserve">
+    <value>คอมพิวเตอร์กำลังปิดเครื่องในขณะนี้</value>
+  </data>
+  <data name="Event_Executing_Sleep" xml:space="preserve">
+    <value>คอมพิวเตอร์กำลังเข้าสู่โหมดสลีปในขณะนี้</value>
+  </data>
+  <data name="Event_ForcedShutdown" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ NUT สั่งบังคับปิดเครื่อง (FSD)</value>
+  </data>
+  <data name="Event_HibernateUnavailable" xml:space="preserve">
+    <value>คอมพิวเตอร์เครื่องนี้ไฮเบอร์เนตไม่ได้ จึงปิดเครื่องแทน</value>
+  </data>
+  <data name="Event_LowBattery" xml:space="preserve">
+    <value>แบตเตอรี่เหลือน้อย: เหลือ {0} % ({1})</value>
+  </data>
+  <data name="Event_OnBattery" xml:space="preserve">
+    <value>ไฟดับ: กำลังใช้แบตเตอรี่ ({0} %, {1})</value>
+  </data>
+  <data name="Event_OnLine" xml:space="preserve">
+    <value>ไฟกลับมาแล้ว กลับมาใช้ไฟหลักอีกครั้ง</value>
+  </data>
+  <data name="Event_Overload" xml:space="preserve">
+    <value>เครื่องสำรองไฟโหลดเกิน</value>
+  </data>
+  <data name="Event_Reconnected" xml:space="preserve">
+    <value>การเชื่อมต่อกลับมาแล้ว</value>
+  </data>
+  <data name="Event_ReplaceBattery" xml:space="preserve">
+    <value>เครื่องสำรองไฟรายงานว่าต้องเปลี่ยนแบตเตอรี่</value>
+  </data>
+  <data name="Event_SettingsSaved" xml:space="preserve">
+    <value>บันทึกการตั้งค่าแล้ว</value>
+  </data>
+  <data name="Event_ShutdownCancelled" xml:space="preserve">
+    <value>ไฟกลับมาแล้ว ยกเลิกการปิดเครื่องแล้ว</value>
+  </data>
+  <data name="Event_ShutdownCancelledAny" xml:space="preserve">
+    <value>ยกเลิกการปิดเครื่องแล้ว</value>
+  </data>
+  <data name="Event_ShutdownCancelledByUser" xml:space="preserve">
+    <value>ยกเลิกการปิดเครื่องแล้ว ขีดจำกัดที่คุณตั้งไว้เองจะปิดใช้งานสำหรับเครื่องสำรองไฟนี้จนกว่าไฟหลักจะกลับมา แต่แบตเตอรี่เหลือน้อยและ FSD ยังคงมีผล</value>
+  </data>
+  <data name="Event_ShutdownCancelledServerBack" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ NUT กลับมาตอบกลับแล้ว ยกเลิกการปิดเครื่องแล้ว</value>
+  </data>
+  <data name="Event_ShutdownCancelledServiceStopped" xml:space="preserve">
+    <value>ขาดการเชื่อมต่อกับบริการ WinNUT-ng ซึ่งเป็นผู้นับถอยหลัง ตรวจสอบว่าบริการกำลังทำงานอยู่</value>
+  </data>
+  <data name="Event_ShutdownEndedOnWake" xml:space="preserve">
+    <value>คอมพิวเตอร์กลับมาทำงานแล้ว การนับถอยหลังที่ทำไปแล้วสิ้นสุดลง หากเครื่องสำรองไฟยังต้องการให้ปิดเครื่อง การนับถอยหลังใหม่จะเริ่มขึ้น</value>
+  </data>
+  <data name="Event_ShutdownStarted" xml:space="preserve">
+    <value>ถึงเงื่อนไขการปิดเครื่องแล้ว เริ่มนับถอยหลัง</value>
+  </data>
+  <data name="Event_SleepUnavailable" xml:space="preserve">
+    <value>คอมพิวเตอร์เครื่องนี้เข้าสู่โหมดสลีปไม่ได้ จึงปิดเครื่องแทน</value>
+  </data>
+  <data name="Event_Test" xml:space="preserve">
+    <value>นี่คือการทดสอบจาก WinNUT-ng</value>
+  </data>
+  <data name="Event_TestModeExecuted_Hibernate" xml:space="preserve">
+    <value>โหมดทดสอบ: คอมพิวเตอร์จะไฮเบอร์เนตในตอนนี้ แต่ไม่มีการดำเนินการใดๆ</value>
+  </data>
+  <data name="Event_TestModeExecuted_Shutdown" xml:space="preserve">
+    <value>โหมดทดสอบ: คอมพิวเตอร์จะปิดเครื่องในตอนนี้ แต่ไม่มีการดำเนินการใดๆ</value>
+  </data>
+  <data name="Event_TestModeExecuted_Sleep" xml:space="preserve">
+    <value>โหมดทดสอบ: คอมพิวเตอร์จะเข้าสู่โหมดสลีปในตอนนี้ แต่ไม่มีการดำเนินการใดๆ</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>ไม่สามารถส่งออกการตั้งค่าได้: {0}</value>
+  </data>
+  <data name="Export_HasSecrets" xml:space="preserve">
+    <value>การตั้งค่าเหล่านี้มีรหัสผ่านหรือข้อมูลลับอื่นๆ เช่น URL ของเว็บฮุก</value>
+  </data>
+  <data name="Export_Include" xml:space="preserve">
+    <value>รวมไว้ โดยเข้ารหัสด้วยวลีรหัสผ่าน</value>
+  </data>
+  <data name="Export_LeaveOut" xml:space="preserve">
+    <value>ไม่รวมไว้ในไฟล์</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>ส่งออกการตั้งค่า</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared" xml:space="preserve">
+    <value>ยกเลิกหากเงื่อนไขหายไประหว่างรอ</value>
+  </data>
+  <data name="Field_ActionCancelIfCleared_Help" xml:space="preserve">
+    <value>เช่น เมื่อไฟกลับมาก่อนหมดเวลารอ การทำงานที่เริ่มไปแล้วจะไม่ถูกหยุด</value>
+  </data>
+  <data name="Field_ActionDelay" xml:space="preserve">
+    <value>รอก่อน</value>
+  </data>
+  <data name="Field_ActionEnabled" xml:space="preserve">
+    <value>เปิดใช้งาน</value>
+  </data>
+  <data name="Field_ActionName" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
+  <data name="Field_ActionRunInTestMode" xml:space="preserve">
+    <value>เรียกใช้ในโหมดทดสอบด้วย</value>
+  </data>
+  <data name="Field_ActionUps" xml:space="preserve">
+    <value>เฉพาะเครื่องสำรองไฟเหล่านี้:</value>
+  </data>
+  <data name="Field_ActionUps_Help" xml:space="preserve">
+    <value>หากไม่ได้เลือกไว้เลย จะนับเหตุการณ์จากเครื่องสำรองไฟทุกเครื่อง</value>
+  </data>
+  <data name="Field_AllowUntrusted" xml:space="preserve">
+    <value>ยอมรับใบรับรองใดก็ได้ (เข้ารหัส แต่ไม่ตรวจสอบเซิร์ฟเวอร์)</value>
+  </data>
+  <data name="Field_AutoReconnect" xml:space="preserve">
+    <value>เชื่อมต่อใหม่โดยอัตโนมัติเมื่อการเชื่อมต่อขาดหาย</value>
+  </data>
+  <data name="Field_BatteryVoltageEmpty" xml:space="preserve">
+    <value>แรงดันแบตเตอรี่เมื่อหมด (V)</value>
+  </data>
+  <data name="Field_BatteryVoltageFull" xml:space="preserve">
+    <value>แรงดันแบตเตอรี่เมื่อเต็ม (V)</value>
+  </data>
+  <data name="Field_CredentialsHelp" xml:space="preserve">
+    <value>ชื่อผู้ใช้และรหัสผ่านไม่จำเป็นสำหรับการเฝ้าดูเครื่องสำรองไฟ แต่จำเป็นสำหรับการลงทะเบียนเป็นไคลเอ็นต์ (ดูด้านล่าง) รหัสผ่านจะถูกจัดเก็บแบบเข้ารหัสสำหรับบัญชี Windows ของคุณเท่านั้น</value>
+  </data>
+  <data name="Field_DisplayName" xml:space="preserve">
+    <value>ชื่อที่แสดง</value>
+  </data>
+  <data name="Field_EmailBody" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="Field_EmailFrom" xml:space="preserve">
+    <value>จาก</value>
+  </data>
+  <data name="Field_EmailSecurity" xml:space="preserve">
+    <value>ความปลอดภัย</value>
+  </data>
+  <data name="Field_EmailServer" xml:space="preserve">
+    <value>เซิร์ฟเวอร์อีเมล</value>
+  </data>
+  <data name="Field_EmailSubject" xml:space="preserve">
+    <value>เรื่อง</value>
+  </data>
+  <data name="Field_EmailTo" xml:space="preserve">
+    <value>ถึง</value>
+  </data>
+  <data name="Field_EmailTo_Help" xml:space="preserve">
+    <value>คั่นที่อยู่หลายรายการด้วยเครื่องหมายจุลภาคหรืออัฒภาค</value>
+  </data>
+  <data name="Field_Host" xml:space="preserve">
+    <value>เซิร์ฟเวอร์</value>
+  </data>
+  <data name="Field_NominalVa" xml:space="preserve">
+    <value>กำลังไฟปรากฏพิกัด (VA)</value>
+  </data>
+  <data name="Field_NominalWatts" xml:space="preserve">
+    <value>กำลังไฟพิกัด (W)</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>รหัสผ่าน</value>
+  </data>
+  <data name="Field_PinnedCertificate" xml:space="preserve">
+    <value>ใบรับรองที่เชื่อถือ (ลายนิ้วมือ SHA-256)</value>
+  </data>
+  <data name="Field_PinnedCertificate_Help" xml:space="preserve">
+    <value>สำหรับใบรับรอง upsd ที่ลงนามด้วยตนเอง ใช้ “ทดสอบการเชื่อมต่อ” เพื่ออ่านใบรับรองจากเซิร์ฟเวอร์ แล้วใช้ “เชื่อถือใบรับรองนี้”</value>
+  </data>
+  <data name="Field_PollInterval" xml:space="preserve">
+    <value>รีเฟรชทุก</value>
+  </data>
+  <data name="Field_Port" xml:space="preserve">
+    <value>พอร์ต</value>
+  </data>
+  <data name="Field_PowerFactor" xml:space="preserve">
+    <value>ตัวประกอบกำลัง (W ÷ VA, 0.8 หากว่าง)</value>
+  </data>
+  <data name="Field_PowersThisComputer" xml:space="preserve">
+    <value>คอมพิวเตอร์เครื่องนี้ใช้ไฟจากเครื่องสำรองไฟนี้</value>
+  </data>
+  <data name="Field_PowersThisComputer_Help" xml:space="preserve">
+    <value>เฉพาะเครื่องสำรองไฟเหล่านี้เท่านั้นที่สั่งปิดคอมพิวเตอร์เครื่องนี้ได้ ปิดตัวเลือกนี้สำหรับเครื่องสำรองไฟที่คุณต้องการเพียงเฝ้าดู</value>
+  </data>
+  <data name="Field_ProgramArguments" xml:space="preserve">
+    <value>อาร์กิวเมนต์</value>
+  </data>
+  <data name="Field_ProgramFolder" xml:space="preserve">
+    <value>เริ่มใน</value>
+  </data>
+  <data name="Field_ProgramPath" xml:space="preserve">
+    <value>โปรแกรม</value>
+  </data>
+  <data name="Field_ProgramTimeLimit" xml:space="preserve">
+    <value>เวลาจำกัด</value>
+  </data>
+  <data name="Field_ProgramWaitForIt" xml:space="preserve">
+    <value>รอให้เสร็จก่อนปิดเครื่อง</value>
+  </data>
+  <data name="Field_ProgramWaitForIt_Help" xml:space="preserve">
+    <value>สำหรับ “ก่อนปิดเครื่องเพียงครู่” เท่านั้น: การปิดเครื่องจะรอจนกว่าโปรแกรมจะจบหรือหมดเวลาจำกัด (ไม่เกิน 10 นาที)</value>
+  </data>
+  <data name="Field_RegisterAsClient" xml:space="preserve">
+    <value>ลงทะเบียนกับเซิร์ฟเวอร์เป็นไคลเอ็นต์ที่ใช้ไฟ (LOGIN)</value>
+  </data>
+  <data name="Field_RegisterAsClient_Help" xml:space="preserve">
+    <value>ต้องใช้ชื่อผู้ใช้และรหัสผ่านจาก upsd.users จากนั้นเครื่องหลักของ NUT (primary) จะรอคอมพิวเตอร์เครื่องนี้ระหว่างการบังคับปิดเครื่อง</value>
+  </data>
+  <data name="Field_UpsName" xml:space="preserve">
+    <value>ชื่อเครื่องสำรองไฟ</value>
+  </data>
+  <data name="Field_UseTls" xml:space="preserve">
+    <value>เข้ารหัสการเชื่อมต่อ (STARTTLS)</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>ชื่อผู้ใช้</value>
+  </data>
+  <data name="Field_WebhookBody" xml:space="preserve">
+    <value>เนื้อหา</value>
+  </data>
+  <data name="Field_WebhookContentType" xml:space="preserve">
+    <value>ประเภทเนื้อหา</value>
+  </data>
+  <data name="Field_WebhookHeaders" xml:space="preserve">
+    <value>ส่วนหัว</value>
+  </data>
+  <data name="Field_WebhookHeaders_Help" xml:space="preserve">
+    <value>บรรทัดละหนึ่งรายการ ในรูปแบบ ชื่อ: ค่า URL และส่วนหัวจะถูกจัดเก็บแบบเข้ารหัส</value>
+  </data>
+  <data name="Field_WebhookMethod" xml:space="preserve">
+    <value>เมธอด</value>
+  </data>
+  <data name="Field_WebhookPreset" xml:space="preserve">
+    <value>เริ่มจาก</value>
+  </data>
+  <data name="Field_WebhookPreset_Help" xml:space="preserve">
+    <value>กรอกรูปแบบ URL เนื้อหา และส่วนหัวสำหรับบริการให้ จากนั้นแทนที่ส่วนของ URL ที่อยู่ในวงเล็บมุม</value>
+  </data>
+  <data name="Field_WebhookUrl" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Gauge_BatteryCharge" xml:space="preserve">
+    <value>ประจุแบตเตอรี่</value>
+  </data>
+  <data name="Gauge_BatteryVoltage" xml:space="preserve">
+    <value>แรงดันแบตเตอรี่</value>
+  </data>
+  <data name="Gauge_InputFrequency" xml:space="preserve">
+    <value>ความถี่ขาเข้า</value>
+  </data>
+  <data name="Gauge_InputVoltage" xml:space="preserve">
+    <value>แรงดันขาเข้า</value>
+  </data>
+  <data name="Gauge_Load" xml:space="preserve">
+    <value>โหลด</value>
+  </data>
+  <data name="Gauge_OutputVoltage" xml:space="preserve">
+    <value>แรงดันขาออก</value>
+  </data>
+  <data name="General_CloseToTray" xml:space="preserve">
+    <value>การปิดหน้าต่างจะให้ WinNUT-ng ทำงานต่อในพื้นที่แจ้งเตือน</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>ภาษา</value>
+  </data>
+  <data name="General_MinimizeToTray" xml:space="preserve">
+    <value>การย่อหน้าต่างจะซ่อนหน้าต่างไว้ในพื้นที่แจ้งเตือน</value>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>แสดงการแจ้งเตือนสำหรับเหตุการณ์ด้านพลังงาน</value>
+  </data>
+  <data name="General_StartMinimized" xml:space="preserve">
+    <value>เริ่มโดยซ่อนไว้ในพื้นที่แจ้งเตือน</value>
+  </data>
+  <data name="General_StartWithWindows" xml:space="preserve">
+    <value>เริ่มเมื่อฉันลงชื่อเข้าใช้ Windows</value>
+  </data>
+  <data name="General_Theme" xml:space="preserve">
+    <value>ธีม</value>
+  </data>
+  <data name="History_AllUps" xml:space="preserve">
+    <value>เครื่องสำรองไฟทั้งหมด</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>ไฟดับที่แสดง: {0}</value>
+  </data>
+  <data name="History_Countdown" xml:space="preserve">
+    <value>นับถอยหลังปิดเครื่อง ({0})</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>ระยะเวลา</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>ยังไม่มีการบันทึกไฟดับ WinNUT-ng จะบันทึกทุกครั้งที่เครื่องสำรองไฟทำงานด้วยแบตเตอรี่</value>
+  </data>
+  <data name="History_End" xml:space="preserve">
+    <value>สิ้นสุด</value>
+  </data>
+  <data name="History_EndApproximate" xml:space="preserve">
+    <value>เวลาสิ้นสุดโดยประมาณ (การเชื่อมต่อขาดหาย)</value>
+  </data>
+  <data name="History_End_MonitoringStopped" xml:space="preserve">
+    <value>หยุดการตรวจสอบแล้ว</value>
+  </data>
+  <data name="History_End_Ongoing" xml:space="preserve">
+    <value>ยังใช้แบตเตอรี่อยู่</value>
+  </data>
+  <data name="History_End_PowerRestored" xml:space="preserve">
+    <value>ไฟกลับมาแล้ว</value>
+  </data>
+  <data name="History_End_Shutdown" xml:space="preserve">
+    <value>สิ้นสุดด้วยการปิดเครื่อง</value>
+  </data>
+  <data name="History_End_Unknown" xml:space="preserve">
+    <value>WinNUT-ng หยุดทำงานก่อนสิ้นสุด</value>
+  </data>
+  <data name="History_Export_Tip" xml:space="preserve">
+    <value>บันทึกเหตุการณ์ไฟดับที่แสดงอยู่เป็นไฟล์ CSV</value>
+  </data>
+  <data name="History_HideShorter" xml:space="preserve">
+    <value>ซ่อนไฟดับที่สั้นกว่า {0}</value>
+  </data>
+  <data name="History_Last12Months_Title" xml:space="preserve">
+    <value>12 เดือนล่าสุด</value>
+  </data>
+  <data name="History_Last30Days_Title" xml:space="preserve">
+    <value>30 วันล่าสุด</value>
+  </data>
+  <data name="History_LengthFilter" xml:space="preserve">
+    <value>ซ่อนไฟดับช่วงสั้น</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>ไม่สามารถโหลดประวัติได้: {0}</value>
+  </data>
+  <data name="History_LowestCharge" xml:space="preserve">
+    <value>ประจุต่ำสุด</value>
+  </data>
+  <data name="History_LowestRuntime" xml:space="preserve">
+    <value>เวลาใช้งานต่ำสุด</value>
+  </data>
+  <data name="History_NoOutages" xml:space="preserve">
+    <value>ไม่มีไฟดับ</value>
+  </data>
+  <data name="History_Ongoing" xml:space="preserve">
+    <value>ยังไม่สิ้นสุด</value>
+  </data>
+  <data name="History_Outcome" xml:space="preserve">
+    <value>สิ่งที่เกิดขึ้น</value>
+  </data>
+  <data name="History_Refresh_Tip" xml:space="preserve">
+    <value>โหลดประวัติใหม่</value>
+  </data>
+  <data name="History_ShowAll" xml:space="preserve">
+    <value>ไฟดับทั้งหมด</value>
+  </data>
+  <data name="History_Shutdown_Executed" xml:space="preserve">
+    <value>ดำเนินการด้านพลังงานแล้ว</value>
+  </data>
+  <data name="History_Shutdown_Failed" xml:space="preserve">
+    <value>การดำเนินการด้านพลังงานล้มเหลว</value>
+  </data>
+  <data name="History_Shutdown_Simulated" xml:space="preserve">
+    <value>โหมดทดสอบ: บันทึกการปิดเครื่องไว้เท่านั้น</value>
+  </data>
+  <data name="History_Start" xml:space="preserve">
+    <value>เริ่ม</value>
+  </data>
+  <data name="History_StartedBefore_Tip" xml:space="preserve">
+    <value>เครื่องสำรองไฟใช้แบตเตอรี่อยู่แล้วเมื่อเริ่มการตรวจสอบ ไฟดับครั้งนี้จึงนานอย่างน้อยเท่านี้</value>
+  </data>
+  <data name="History_Summary" xml:space="preserve">
+    <value>ไฟดับ: {0} ครั้ง ใช้แบตเตอรี่รวม {1} ครั้งที่นานที่สุดกินเวลา {2}</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>ประวัติไฟดับ</value>
+  </data>
+  <data name="History_Trigger_ChargeBelowThreshold" xml:space="preserve">
+    <value>ขีดจำกัดประจุ</value>
+  </data>
+  <data name="History_Trigger_ForcedShutdown" xml:space="preserve">
+    <value>FSD</value>
+  </data>
+  <data name="History_Trigger_LowBatteryFlag" xml:space="preserve">
+    <value>แบตเตอรี่เหลือน้อย</value>
+  </data>
+  <data name="History_Trigger_RuntimeBelowThreshold" xml:space="preserve">
+    <value>ขีดจำกัดเวลาใช้งาน</value>
+  </data>
+  <data name="History_Trigger_ServerLost" xml:space="preserve">
+    <value>ขาดการติดต่อเซิร์ฟเวอร์</value>
+  </data>
+  <data name="History_Trigger_TimeOnBattery" xml:space="preserve">
+    <value>เวลาที่ใช้แบตเตอรี่</value>
+  </data>
+  <data name="History_Ups" xml:space="preserve">
+    <value>เครื่องสำรองไฟ</value>
+  </data>
+  <data name="History_UpsFilter" xml:space="preserve">
+    <value>เครื่องสำรองไฟ</value>
+  </data>
+  <data name="Import_Confirm" xml:space="preserve">
+    <value>แทนที่ทุกอย่างในหน้าต่างนี้ด้วยการตั้งค่าจาก “{0}” หรือไม่
+
+จะไม่มีการเปลี่ยนแปลงใดๆ จนกว่าคุณจะบันทึก</value>
+  </data>
+  <data name="Import_Failed" xml:space="preserve">
+    <value>ไม่สามารถอ่านไฟล์ได้: {0}</value>
+  </data>
+  <data name="Import_HasSecrets" xml:space="preserve">
+    <value>ไฟล์นี้มีรหัสผ่านที่เข้ารหัสด้วยวลีรหัสผ่าน ป้อนวลีรหัสผ่านเพื่อนำเข้ารหัสผ่านด้วย</value>
+  </data>
+  <data name="Import_Newer" xml:space="preserve">
+    <value>ไฟล์นี้ส่งออกโดย WinNUT-ng {0} ซึ่งใหม่กว่าเวอร์ชันนี้ อัปเดต WinNUT-ng เพื่อนำเข้าไฟล์นี้</value>
+  </data>
+  <data name="Import_NotSettings" xml:space="preserve">
+    <value>ไฟล์นี้ไม่ใช่ไฟล์การตั้งค่า WinNUT-ng หรือไฟล์เสียหาย</value>
+  </data>
+  <data name="Import_Prompt" xml:space="preserve">
+    <value>พบการตั้งค่าจาก WinNUT-Client 2.x ({0})
+
+นำเข้าการตั้งค่าเหล่านี้สู่ WinNUT-ng หรือไม่ ข้อมูลประจำตัวของคุณจะถูกนำมาด้วย</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>นำเข้าการตั้งค่า</value>
+  </data>
+  <data name="Import_WithoutSecrets" xml:space="preserve">
+    <value>ข้ามรหัสผ่าน</value>
+  </data>
+  <data name="Language_Draft" xml:space="preserve">
+    <value>{0} (แปลด้วยเครื่อง ยังไม่ได้ตรวจทาน)</value>
+  </data>
+  <data name="Language_Name" xml:space="preserve">
+    <value>ไทย</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>ค่าเริ่มต้นของ Windows</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>อัปเดตเมื่อ {0}</value>
+  </data>
+  <data name="Limits_Own" xml:space="preserve">
+    <value>ใช้ขีดจำกัดการปิดเครื่องของตัวเองแทนค่าเริ่มต้นในหน้า “การปิดเครื่อง”</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>ดีบัก (ทั้งหมด)</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>ข้อผิดพลาดเท่านั้น</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>ปกติ</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>คำเตือนและข้อผิดพลาด</value>
+  </data>
+  <data name="Logging_Help" xml:space="preserve">
+    <value>ไฟล์บันทึกจะถูกเก็บไว้ 14 วัน การเปลี่ยนแปลงการบันทึกลงไฟล์จะมีผลหลังจากเริ่มโปรแกรมใหม่</value>
+  </data>
+  <data name="Logging_Level" xml:space="preserve">
+    <value>รายละเอียด</value>
+  </data>
+  <data name="Logging_ToFile" xml:space="preserve">
+    <value>เขียนไฟล์บันทึก</value>
+  </data>
+  <data name="Note_EstimatedFromVoltage" xml:space="preserve">
+    <value>ประมาณจากแรงดันแบตเตอรี่</value>
+  </data>
+  <data name="Passphrase_Help" xml:space="preserve">
+    <value>อย่างน้อย {0} อักขระ คุณจะต้องใช้วลีนี้เพื่อนำเข้ารหัสผ่าน และไม่สามารถกู้คืนได้</value>
+  </data>
+  <data name="Passphrase_Label" xml:space="preserve">
+    <value>วลีรหัสผ่าน</value>
+  </data>
+  <data name="Passphrase_Mismatch" xml:space="preserve">
+    <value>วลีรหัสผ่านทั้งสองไม่ตรงกัน</value>
+  </data>
+  <data name="Passphrase_Repeat" xml:space="preserve">
+    <value>ป้อนซ้ำ</value>
+  </data>
+  <data name="Passphrase_TooShort" xml:space="preserve">
+    <value>วลีรหัสผ่านต้องมีอย่างน้อย {0} อักขระ</value>
+  </data>
+  <data name="Passphrase_Wrong" xml:space="preserve">
+    <value>วลีรหัสผ่านไม่ถูกต้อง</value>
+  </data>
+  <data name="PowerAction_Hibernate" xml:space="preserve">
+    <value>ไฮเบอร์เนต</value>
+  </data>
+  <data name="PowerAction_Shutdown" xml:space="preserve">
+    <value>ปิดเครื่อง</value>
+  </data>
+  <data name="PowerAction_Sleep" xml:space="preserve">
+    <value>สลีป</value>
+  </data>
+  <data name="PowerMethod_NominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>ประมาณจาก VA พิกัด × โหลด</value>
+  </data>
+  <data name="PowerMethod_NominalInputTimesLoad" xml:space="preserve">
+    <value>ประมาณจากอินพุตพิกัด × โหลด</value>
+  </data>
+  <data name="PowerMethod_NominalRealPowerTimesLoad" xml:space="preserve">
+    <value>ประมาณจากวัตต์พิกัด × โหลด</value>
+  </data>
+  <data name="PowerMethod_OutputCurrentTimesVoltage" xml:space="preserve">
+    <value>ประมาณจากกระแสขาออก × แรงดัน</value>
+  </data>
+  <data name="PowerMethod_OutputRealPower" xml:space="preserve">
+    <value>วัดค่าได้ (output.realpower)</value>
+  </data>
+  <data name="PowerMethod_Unavailable" xml:space="preserve">
+    <value>ไม่มีการรายงาน</value>
+  </data>
+  <data name="PowerMethod_UpsRealPower" xml:space="preserve">
+    <value>วัดค่าได้ (ups.realpower)</value>
+  </data>
+  <data name="PowerMethod_UserNominalApparentPowerTimesLoad" xml:space="preserve">
+    <value>ประมาณจาก VA พิกัดที่คุณกำหนด × โหลด</value>
+  </data>
+  <data name="PowerMethod_UserNominalRealPowerTimesLoad" xml:space="preserve">
+    <value>ประมาณจากวัตต์พิกัดที่คุณกำหนด × โหลด</value>
+  </data>
+  <data name="Power_Action" xml:space="preserve">
+    <value>การดำเนินการ</value>
+  </data>
+  <data name="Power_AllowExtension" xml:space="preserve">
+    <value>อนุญาตให้เลื่อนได้หนึ่งครั้งเป็นเวลา</value>
+  </data>
+  <data name="Power_ChargeFloor" xml:space="preserve">
+    <value>ประจุแบตเตอรี่เท่ากับหรือต่ำกว่า</value>
+  </data>
+  <data name="Power_Countdown" xml:space="preserve">
+    <value>นับถอยหลังเป็นเวลา</value>
+  </data>
+  <data name="Power_Defaults_Help" xml:space="preserve">
+    <value>นี่คือขีดจำกัดเริ่มต้นสำหรับเครื่องสำรองไฟทุกเครื่องที่จ่ายไฟให้คอมพิวเตอร์เครื่องนี้ เครื่องสำรองไฟแต่ละเครื่องสามารถมีขีดจำกัดของตัวเองได้ในหน้า “เครื่องสำรองไฟ”</value>
+  </data>
+  <data name="Power_ForceClose" xml:space="preserve">
+    <value>ปิดแอปพลิเคชันโดยไม่รอ</value>
+  </data>
+  <data name="Power_HibernateUnavailable" xml:space="preserve">
+    <value>ไฮเบอร์เนตถูกปิดอยู่หรือไม่รองรับบนคอมพิวเตอร์เครื่องนี้ เมื่อถึงเวลา WinNUT-ng จะปิดเครื่องแทน ผู้ดูแลระบบสามารถเปิดไฮเบอร์เนตได้ด้วยคำสั่ง powercfg /hibernate on</value>
+  </data>
+  <data name="Power_Immediate" xml:space="preserve">
+    <value>ดำเนินการทันทีโดยไม่นับถอยหลัง</value>
+  </data>
+  <data name="Power_LimitOff_Help" xml:space="preserve">
+    <value>ตั้งขีดจำกัดเป็น 0 เพื่อปิดใช้งาน</value>
+  </data>
+  <data name="Power_LowBatteryFlag" xml:space="preserve">
+    <value>เครื่องสำรองไฟรายงานเองว่าแบตเตอรี่เหลือน้อย</value>
+  </data>
+  <data name="Power_OnBatteryLimit" xml:space="preserve">
+    <value>เครื่องสำรองไฟใช้แบตเตอรี่มาเป็นเวลา</value>
+  </data>
+  <data name="Power_Redundancy" xml:space="preserve">
+    <value>ปิดเครื่องเมื่อ</value>
+  </data>
+  <data name="Power_Redundancy_Help" xml:space="preserve">
+    <value>มีผลเฉพาะเมื่อมีเครื่องสำรองไฟมากกว่าหนึ่งเครื่องจ่ายไฟให้คอมพิวเตอร์เครื่องนี้ สำหรับคอมพิวเตอร์ที่มีพาวเวอร์ซัพพลายสำรองซึ่งต่อกับเครื่องสำรองไฟแยกกัน ให้เลือกตัวเลือกที่สอง: คอมพิวเตอร์จะปิดเครื่องก็ต่อเมื่อเครื่องสำรองไฟเครื่องหนึ่งถึงขีดจำกัดแล้ว และไม่มีเครื่องอื่นจ่ายไฟให้ได้อีก เครื่องสำรองไฟที่ติดต่อไม่ได้จะหยุดหน่วงการปิดเครื่องหลังจาก 30 วินาที และ FSD จะมีผลเฉพาะกับเครื่องสำรองไฟของตัวเองเท่านั้น</value>
+  </data>
+  <data name="Power_RespectFsd" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ NUT สั่งบังคับปิดเครื่อง (FSD)</value>
+  </data>
+  <data name="Power_RespectFsd_Help" xml:space="preserve">
+    <value>เครื่องหลักของ NUT (primary) ส่งคำสั่งนี้เมื่อกำลังจะตัดไฟ ให้เปิดไว้ เว้นแต่คุณทราบว่าจำเป็นต้องปิด หากแฟล็ก FSD ถูกตั้งไว้อยู่แล้วขณะใช้ไฟหลักตอนที่ WinNUT-ng เริ่มทำงาน แฟล็กนั้นจะถือว่าค้างอยู่และถูกละเว้น</value>
+  </data>
+  <data name="Power_RuntimeFloor" xml:space="preserve">
+    <value>เวลาใช้งานที่เหลือเท่ากับหรือต่ำกว่า</value>
+  </data>
+  <data name="Power_ServerLost" xml:space="preserve">
+    <value>ปิดเครื่องเมื่อเซิร์ฟเวอร์เงียบเป็นเวลา</value>
+  </data>
+  <data name="Power_ServerLost_Help" xml:space="preserve">
+    <value>เฉพาะเมื่อเครื่องสำรองไฟใช้แบตเตอรี่อยู่ขณะที่เซิร์ฟเวอร์ NUT หยุดตอบกลับ หรือข้อมูลไม่เป็นปัจจุบัน คล้ายกับ DEADTIME ของ upsmon ค่า 0 คือปิดใช้งานตัวเลือกนี้</value>
+  </data>
+  <data name="Power_SleepUnavailable" xml:space="preserve">
+    <value>คอมพิวเตอร์เครื่องนี้เข้าสู่โหมดสลีปไม่ได้ เมื่อถึงเวลา WinNUT-ng จะปิดเครื่องแทน</value>
+  </data>
+  <data name="Power_TestMode" xml:space="preserve">
+    <value>โหมดทดสอบ: นับถอยหลังตามปกติ แต่ไม่ปิดเครื่องจริง</value>
+  </data>
+  <data name="Power_TestMode_Help" xml:space="preserve">
+    <value>ใช้ตัวเลือกนี้เพื่อตรวจสอบเกณฑ์ของคุณอย่างปลอดภัย เช่น ด้วยการถอดปลั๊กเครื่องสำรองไฟ</value>
+  </data>
+  <data name="Power_TrustEstimates" xml:space="preserve">
+    <value>ดำเนินการตามประจุและเวลาใช้งานที่ WinNUT-ng ประมาณไว้ด้วย</value>
+  </data>
+  <data name="Power_TrustEstimates_Help" xml:space="preserve">
+    <value>ใช้เมื่อเครื่องสำรองไฟไม่รายงานค่าเหล่านี้ ค่าประมาณจากแรงดันแบตเตอรี่อาจคลาดเคลื่อนมาก จึงจะไม่ทำให้เกิดการปิดเครื่องเว้นแต่จะเปิดตัวเลือกนี้</value>
+  </data>
+  <data name="Power_When_Help" xml:space="preserve">
+    <value>ขณะที่เครื่องสำรองไฟที่จ่ายไฟให้คอมพิวเตอร์เครื่องนี้ใช้แบตเตอรี่อยู่ ให้ดำเนินการเมื่อข้อใดข้อหนึ่งต่อไปนี้เป็นจริง:</value>
+  </data>
+  <data name="RatedBattery_Help" xml:space="preserve">
+    <value>ใช้ประมาณประจุเมื่อเครื่องสำรองไฟไม่รายงานค่านี้ และใช้เป็นช่วงของมาตรวัดแรงดันแบตเตอรี่</value>
+  </data>
+  <data name="RatedPower_Help" xml:space="preserve">
+    <value>จำเป็นเฉพาะเมื่อเครื่องสำรองไฟรายงานค่าเหล่านี้ผิดหรือไม่รายงานเลย เว้นช่องว่างไว้เพื่อใช้ค่าที่เครื่องสำรองไฟรายงาน ค่าวัตต์ที่เครื่องสำรองไฟวัดเองจะมาก่อนเสมอ</value>
+  </data>
+  <data name="Reason_AllDown" xml:space="preserve">
+    <value>ไม่มีเครื่องสำรองไฟใดที่จ่ายไฟให้คอมพิวเตอร์เครื่องนี้ได้อีกต่อไป: {0}</value>
+  </data>
+  <data name="Reason_Charge" xml:space="preserve">
+    <value>เครื่องสำรองไฟ {0} กำลังใช้แบตเตอรี่และมีประจุ {1} % ซึ่งเท่ากับหรือต่ำกว่าขีดจำกัด {2} % ที่คุณตั้งไว้</value>
+  </data>
+  <data name="Reason_Fsd" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ NUT สั่งบังคับปิดเครื่องสำหรับเครื่องสำรองไฟ {0}</value>
+  </data>
+  <data name="Reason_LowBattery" xml:space="preserve">
+    <value>เครื่องสำรองไฟ {0} รายงานว่าแบตเตอรี่เหลือน้อย ({1} %, เหลือ {2})</value>
+  </data>
+  <data name="Reason_Runtime" xml:space="preserve">
+    <value>เครื่องสำรองไฟ {0} กำลังใช้แบตเตอรี่และเหลือเวลา {1} ซึ่งเท่ากับหรือต่ำกว่าขีดจำกัด {2} ที่คุณตั้งไว้</value>
+  </data>
+  <data name="Reason_ServerLost" xml:space="preserve">
+    <value>เครื่องสำรองไฟ {0} กำลังใช้แบตเตอรี่อยู่เมื่อเซิร์ฟเวอร์ NUT หยุดตอบกลับ และเซิร์ฟเวอร์เงียบไปแล้วเป็นเวลา {1}</value>
+  </data>
+  <data name="Reason_TimeOnBattery" xml:space="preserve">
+    <value>เครื่องสำรองไฟ {0} ใช้แบตเตอรี่มาเป็นเวลา {1} ซึ่งเป็นขีดจำกัดที่คุณตั้งไว้ ประจุอยู่ที่ {2} %</value>
+  </data>
+  <data name="Redundancy_All" xml:space="preserve">
+    <value>ไม่มีเครื่องสำรองไฟใดจ่ายไฟให้คอมพิวเตอร์เครื่องนี้ได้อีกต่อไป</value>
+  </data>
+  <data name="Redundancy_Any" xml:space="preserve">
+    <value>เครื่องสำรองไฟเครื่องใดก็ตามถึงขีดจำกัด</value>
+  </data>
+  <data name="Registration_No" xml:space="preserve">
+    <value>ไม่</value>
+  </data>
+  <data name="Registration_Yes" xml:space="preserve">
+    <value>ใช่ (เข้าสู่ระบบแล้ว)</value>
+  </data>
+  <data name="Runtime_Remaining" xml:space="preserve">
+    <value>เหลือ {0}</value>
+  </data>
+  <data name="Runtime_RemainingEstimated" xml:space="preserve">
+    <value>เหลือประมาณ {0} (ค่าประมาณ)</value>
+  </data>
+  <data name="Runtime_Unknown" xml:space="preserve">
+    <value>ไม่มีการรายงานเวลาใช้งาน</value>
+  </data>
+  <data name="Secret_Unreadable" xml:space="preserve">
+    <value>ค่านี้ถูกบันทึกโดยผู้ใช้ Windows คนอื่นหรือบนคอมพิวเตอร์เครื่องอื่น จึงไม่สามารถอ่านได้ที่นี่ โปรดป้อนอีกครั้ง</value>
+  </data>
+  <data name="Section_ActionWhen" xml:space="preserve">
+    <value>เมื่อ</value>
+  </data>
+  <data name="Section_Appearance" xml:space="preserve">
+    <value>ลักษณะที่ปรากฏ</value>
+  </data>
+  <data name="Section_Countdown" xml:space="preserve">
+    <value>การนับถอยหลัง</value>
+  </data>
+  <data name="Section_Email" xml:space="preserve">
+    <value>อีเมล</value>
+  </data>
+  <data name="Section_Gauges" xml:space="preserve">
+    <value>มาตรวัด</value>
+  </data>
+  <data name="Section_Logging" xml:space="preserve">
+    <value>การบันทึก</value>
+  </data>
+  <data name="Section_Program" xml:space="preserve">
+    <value>โปรแกรม</value>
+  </data>
+  <data name="Section_RatedPower" xml:space="preserve">
+    <value>กำลังไฟพิกัดและแบตเตอรี่</value>
+  </data>
+  <data name="Section_Redundancy" xml:space="preserve">
+    <value>เครื่องสำรองไฟหลายเครื่อง</value>
+  </data>
+  <data name="Section_ServerLost" xml:space="preserve">
+    <value>หากขาดการติดต่อกับเซิร์ฟเวอร์</value>
+  </data>
+  <data name="Section_Startup" xml:space="preserve">
+    <value>การเริ่มต้นและหน้าต่าง</value>
+  </data>
+  <data name="Section_Testing" xml:space="preserve">
+    <value>การทดสอบ</value>
+  </data>
+  <data name="Section_Tls" xml:space="preserve">
+    <value>ความปลอดภัย</value>
+  </data>
+  <data name="Section_Transfer" xml:space="preserve">
+    <value>ส่งออกและนำเข้า</value>
+  </data>
+  <data name="Section_Updates" xml:space="preserve">
+    <value>การอัปเดต</value>
+  </data>
+  <data name="Section_Webhook" xml:space="preserve">
+    <value>เว็บฮุก</value>
+  </data>
+  <data name="Section_What" xml:space="preserve">
+    <value>สิ่งที่ต้องทำ</value>
+  </data>
+  <data name="Section_When" xml:space="preserve">
+    <value>เมื่อใดที่จะดำเนินการ</value>
+  </data>
+  <data name="Security_Plain" xml:space="preserve">
+    <value>ไม่เข้ารหัส</value>
+  </data>
+  <data name="Security_Tls" xml:space="preserve">
+    <value>เข้ารหัส (TLS)</value>
+  </data>
+  <data name="Service_Connected" xml:space="preserve">
+    <value>เชื่อมต่อกับบริการ WinNUT-ng แล้ว ({0})</value>
+  </data>
+  <data name="Service_Mode" xml:space="preserve">
+    <value>โหมดบริการ: บริการ WinNUT-ng จะตรวจสอบเครื่องสำรองไฟและปิดคอมพิวเตอร์เครื่องนี้ หน้าต่างนี้แสดงสิ่งที่บริการเห็น</value>
+  </data>
+  <data name="Service_NeedsAdmin" xml:space="preserve">
+    <value>การเปลี่ยนการตั้งค่าของบริการต้องใช้สิทธิ์ผู้ดูแลระบบ</value>
+  </data>
+  <data name="Service_RequestFailed" xml:space="preserve">
+    <value>บริการ WinNUT-ng ไม่สามารถดำเนินการนั้นได้: {0}</value>
+  </data>
+  <data name="Service_Unreachable" xml:space="preserve">
+    <value>ไม่สามารถติดต่อบริการ WinNUT-ng ได้ ให้เริ่มบริการนี้ใน “บริการ” (services.msc) ระหว่างที่บริการยังไม่ทำงาน จะไม่มีสิ่งใดเฝ้าดูเครื่องสำรองไฟ</value>
+  </data>
+  <data name="Settings_Add" xml:space="preserve">
+    <value>เพิ่ม</value>
+  </data>
+  <data name="Settings_AddAction" xml:space="preserve">
+    <value>เพิ่มการดำเนินการ</value>
+  </data>
+  <data name="Settings_AddUps" xml:space="preserve">
+    <value>เพิ่มเครื่องสำรองไฟ</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>ส่งออกการตั้งค่า…</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>นำเข้าการตั้งค่า…</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>เริ่ม WinNUT-ng ใหม่เพื่อเปลี่ยนภาษา</value>
+  </data>
+  <data name="Settings_NoUps" xml:space="preserve">
+    <value>ยังไม่ได้กำหนดค่าเครื่องสำรองไฟ ใช้ “เพิ่ม” เพื่อตั้งค่า</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>เอาออก</value>
+  </data>
+  <data name="Settings_RemoveAction" xml:space="preserve">
+    <value>เอาการดำเนินการที่เลือกออก</value>
+  </data>
+  <data name="Settings_RemoveUps" xml:space="preserve">
+    <value>เอาเครื่องสำรองไฟที่เลือกออก</value>
+  </data>
+  <data name="Settings_Tab_Actions" xml:space="preserve">
+    <value>การดำเนินการ</value>
+  </data>
+  <data name="Settings_Tab_Connections" xml:space="preserve">
+    <value>เครื่องสำรองไฟ</value>
+  </data>
+  <data name="Settings_Tab_Display" xml:space="preserve">
+    <value>การแสดงผล</value>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>ทั่วไป</value>
+  </data>
+  <data name="Settings_Tab_Power" xml:space="preserve">
+    <value>การปิดเครื่อง</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>การตั้งค่า WinNUT-ng</value>
+  </data>
+  <data name="Shutdown_Extend" xml:space="preserve">
+    <value>เลื่อนออกไป {0}</value>
+  </data>
+  <data name="Shutdown_Heading_Hibernate" xml:space="preserve">
+    <value>คอมพิวเตอร์เครื่องนี้จะไฮเบอร์เนต</value>
+  </data>
+  <data name="Shutdown_Heading_Shutdown" xml:space="preserve">
+    <value>คอมพิวเตอร์เครื่องนี้จะปิดเครื่อง</value>
+  </data>
+  <data name="Shutdown_Heading_Sleep" xml:space="preserve">
+    <value>คอมพิวเตอร์เครื่องนี้จะเข้าสู่โหมดสลีป</value>
+  </data>
+  <data name="Shutdown_Now_Hibernate" xml:space="preserve">
+    <value>ไฮเบอร์เนตทันที</value>
+  </data>
+  <data name="Shutdown_Now_Shutdown" xml:space="preserve">
+    <value>ปิดเครื่องทันที</value>
+  </data>
+  <data name="Shutdown_Now_Sleep" xml:space="preserve">
+    <value>สลีปทันที</value>
+  </data>
+  <data name="Shutdown_Preparing" xml:space="preserve">
+    <value>กำลังเรียกใช้คำสั่งก่อนปิดเครื่อง… การดำเนินการด้านพลังงานจะตามมาเมื่อคำสั่งเหล่านั้นเสร็จสิ้น</value>
+  </data>
+  <data name="Shutdown_SaveWork" xml:space="preserve">
+    <value>บันทึกงานของคุณ การนับถอยหลังจะหยุดเองหากไฟหลักกลับมา</value>
+  </data>
+  <data name="Shutdown_SaveWork_Fsd" xml:space="preserve">
+    <value>บันทึกงานของคุณ การบังคับปิดเครื่องจะดำเนินต่อไปแม้ไฟหลักจะกลับมา</value>
+  </data>
+  <data name="Shutdown_SaveWork_ServerLost" xml:space="preserve">
+    <value>บันทึกงานของคุณ การนับถอยหลังจะหยุดเองหากเซิร์ฟเวอร์กลับมาตอบกลับ</value>
+  </data>
+  <data name="Shutdown_TestModeBanner" xml:space="preserve">
+    <value>โหมดทดสอบเปิดอยู่: จะไม่มีอะไรเกิดขึ้นจริงเมื่อการนับถอยหลังสิ้นสุด</value>
+  </data>
+  <data name="Shutdown_TestModeDone" xml:space="preserve">
+    <value>โหมดทดสอบ: การนับถอยหลังเสร็จสิ้นแล้ว หากเป็นการทำงานจริง ระบบจะดำเนินการในตอนนี้</value>
+  </data>
+  <data name="State_Connecting" xml:space="preserve">
+    <value>กำลังเชื่อมต่อ…</value>
+  </data>
+  <data name="State_Disconnected" xml:space="preserve">
+    <value>ตัดการเชื่อมต่อแล้ว</value>
+  </data>
+  <data name="State_Faulted" xml:space="preserve">
+    <value>การเชื่อมต่อล้มเหลว</value>
+  </data>
+  <data name="State_Reconnecting" xml:space="preserve">
+    <value>กำลังเชื่อมต่อใหม่…</value>
+  </data>
+  <data name="Status_Bypass" xml:space="preserve">
+    <value>บายพาส</value>
+  </data>
+  <data name="Status_ForcedShutdown" xml:space="preserve">
+    <value>บังคับปิดเครื่อง</value>
+  </data>
+  <data name="Status_LowBattery" xml:space="preserve">
+    <value>แบตเตอรี่เหลือน้อย</value>
+  </data>
+  <data name="Status_Off" xml:space="preserve">
+    <value>ปิดเอาต์พุต</value>
+  </data>
+  <data name="Status_OnBattery" xml:space="preserve">
+    <value>ใช้แบตเตอรี่</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>ออนไลน์</value>
+  </data>
+  <data name="Status_Stale" xml:space="preserve">
+    <value>ข้อมูลไม่เป็นปัจจุบัน</value>
+  </data>
+  <data name="Status_Unknown" xml:space="preserve">
+    <value>ไม่ทราบ</value>
+  </data>
+  <data name="Test_CertificatePinned" xml:space="preserve">
+    <value>ปักหมุดใบรับรองแล้ว บันทึกเพื่อเก็บไว้</value>
+  </data>
+  <data name="Test_CertificateSeen" xml:space="preserve">
+    <value>เซิร์ฟเวอร์แสดงใบรับรอง SHA-256 {0}</value>
+  </data>
+  <data name="Test_Connected" xml:space="preserve">
+    <value>เชื่อมต่อแล้ว: {0}</value>
+  </data>
+  <data name="Test_LoginOk" xml:space="preserve">
+    <value>เข้าสู่ระบบในชื่อ {0} แล้ว</value>
+  </data>
+  <data name="Test_Plain" xml:space="preserve">
+    <value>การเชื่อมต่อไม่ได้เข้ารหัส</value>
+  </data>
+  <data name="Test_Running" xml:space="preserve">
+    <value>กำลังทดสอบ…</value>
+  </data>
+  <data name="Test_Tls" xml:space="preserve">
+    <value>เข้ารหัสด้วย TLS (ใบรับรอง SHA-256 {0})</value>
+  </data>
+  <data name="Test_UpsFound" xml:space="preserve">
+    <value>พบเครื่องสำรองไฟ “{0}”</value>
+  </data>
+  <data name="Test_UpsMissing" xml:space="preserve">
+    <value>ไม่มีเครื่องสำรองไฟชื่อ “{0}” เซิร์ฟเวอร์มี: {1}</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>มืด</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>สว่าง</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>ตาม Windows</value>
+  </data>
+  <data name="Transfer_FileFilter" xml:space="preserve">
+    <value>การตั้งค่า WinNUT-ng</value>
+  </data>
+  <data name="Transfer_Help" xml:space="preserve">
+    <value>คัดลอกการตั้งค่าเหล่านี้ไปยังคอมพิวเตอร์เครื่องอื่น หรือเก็บไว้เป็นข้อมูลสำรอง รหัสผ่านจะรวมอยู่ในไฟล์ก็ต่อเมื่อคุณเลือกเท่านั้น โดยเข้ารหัสด้วยวลีรหัสผ่าน</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>เปิด WinNUT-ng</value>
+  </data>
+  <data name="Unit_Minutes" xml:space="preserve">
+    <value>นาที</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>วินาที</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>WinNUT-ng {0} พร้อมใช้งานแล้ว</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>ไม่สามารถตรวจหาการอัปเดตได้: {0}</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>คุณมีเวอร์ชันล่าสุดแล้ว ({0})</value>
+  </data>
+  <data name="Updates_CheckOnStartup" xml:space="preserve">
+    <value>ตรวจหาเวอร์ชันใหม่เมื่อ WinNUT-ng เริ่มทำงาน</value>
+  </data>
+  <data name="Updates_Prereleases" xml:space="preserve">
+    <value>รวมรุ่นก่อนเผยแพร่</value>
+  </data>
+  <data name="Validate_ActionNoEvents" xml:space="preserve">
+    <value>เลือกเหตุการณ์อย่างน้อยหนึ่งรายการสำหรับการดำเนินการ “{0}”</value>
+  </data>
+  <data name="Validate_BatteryVoltages" xml:space="preserve">
+    <value>แรงดันแบตเตอรี่ของเครื่องสำรองไฟ “{0}” ต้องมากกว่า 0 และแรงดันเมื่อหมดต้องต่ำกว่าแรงดันเมื่อเต็ม</value>
+  </data>
+  <data name="Validate_EmailFrom" xml:space="preserve">
+    <value>ป้อนที่อยู่ผู้ส่งที่ถูกต้องสำหรับการดำเนินการ “{0}”</value>
+  </data>
+  <data name="Validate_EmailPassword" xml:space="preserve">
+    <value>ป้อนรหัสผ่านสำหรับการดำเนินการ “{0}” หรือเว้นชื่อผู้ใช้ว่างไว้</value>
+  </data>
+  <data name="Validate_EmailPort465" xml:space="preserve">
+    <value>ไม่รองรับพอร์ต 465 (การดำเนินการ “{0}”) ใช้พอร์ต 587 พร้อม STARTTLS</value>
+  </data>
+  <data name="Validate_EmailServer" xml:space="preserve">
+    <value>ป้อนเซิร์ฟเวอร์อีเมลสำหรับการดำเนินการ “{0}”</value>
+  </data>
+  <data name="Validate_EmailTo" xml:space="preserve">
+    <value>ป้อนที่อยู่ผู้รับที่ถูกต้องสำหรับการดำเนินการ “{0}”</value>
+  </data>
+  <data name="Validate_HostRequired" xml:space="preserve">
+    <value>เครื่องสำรองไฟทุกเครื่องต้องมีที่อยู่เซิร์ฟเวอร์</value>
+  </data>
+  <data name="Validate_Number" xml:space="preserve">
+    <value>ค่ากำลังไฟพิกัดหรือค่าแบตเตอรี่ของเครื่องสำรองไฟ “{0}” ไม่ใช่ตัวเลข แก้ไขค่า หรือเว้นช่องว่างไว้</value>
+  </data>
+  <data name="Validate_PowerFactor" xml:space="preserve">
+    <value>ตัวประกอบกำลังของเครื่องสำรองไฟ “{0}” ต้องอยู่ระหว่าง 0.1 ถึง 1</value>
+  </data>
+  <data name="Validate_ProgramPath" xml:space="preserve">
+    <value>ป้อนพาธแบบเต็มของโปรแกรมสำหรับการดำเนินการ “{0}”</value>
+  </data>
+  <data name="Validate_RatedPower" xml:space="preserve">
+    <value>กำลังไฟพิกัดของเครื่องสำรองไฟ “{0}” ต้องมากกว่า 0</value>
+  </data>
+  <data name="Validate_UpsRequired" xml:space="preserve">
+    <value>เครื่องสำรองไฟทุกเครื่องต้องมีชื่อเครื่องสำรองไฟ (ใช้ “ค้นหา” เพื่อแสดงรายการ)</value>
+  </data>
+  <data name="Validate_WebhookHeaders" xml:space="preserve">
+    <value>ส่วนหัวแต่ละรายการของการดำเนินการ “{0}” ต้องอยู่คนละบรรทัดในรูปแบบ ชื่อ: ค่า</value>
+  </data>
+  <data name="Validate_WebhookUrl" xml:space="preserve">
+    <value>ป้อน URL สำหรับการดำเนินการ “{0}”</value>
+  </data>
+  <data name="Validate_WebhookUrlInvalid" xml:space="preserve">
+    <value>URL สำหรับการดำเนินการ “{0}” ต้องเป็นที่อยู่แบบเต็มที่ขึ้นต้นด้วย http:// หรือ https://</value>
+  </data>
+  <data name="Variables_ClipboardBusy" xml:space="preserve">
+    <value>คัดลอกไม่ได้: โปรแกรมอื่นกำลังใช้คลิปบอร์ดอยู่ โปรดลองอีกครั้งในอีกสักครู่
+
+{0}</value>
+  </data>
+  <data name="Variables_Copy_Tip" xml:space="preserve">
+    <value>คัดลอกแถวที่เลือก (หรือทั้งหมด) เป็นข้อความที่คั่นด้วยแท็บ</value>
+  </data>
+  <data name="Variables_Count" xml:space="preserve">
+    <value>ตัวแปร: {0}</value>
+  </data>
+  <data name="Variables_Description" xml:space="preserve">
+    <value>คำอธิบาย</value>
+  </data>
+  <data name="Variables_Descriptions_Tip" xml:space="preserve">
+    <value>โหลดคำอธิบายจากเซิร์ฟเวอร์ใหม่</value>
+  </data>
+  <data name="Variables_Name" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
+  <data name="Variables_Title" xml:space="preserve">
+    <value>ตัวแปร — {0}</value>
+  </data>
+  <data name="Variables_Value" xml:space="preserve">
+    <value>ค่า</value>
+  </data>
+</root>
