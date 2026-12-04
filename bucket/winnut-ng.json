@@ -1,5 +1,5 @@
 {
-    "version": "3.0.0",
+    "version": "3.2.0",
     "description": "A Windows client for Network UPS Tools (NUT) that shuts the computer down safely before the UPS battery runs out.",
     "homepage": "https://github.com/dmang-dev/winnut-ng",
     "license": "GPL-3.0-or-later",
@@ -10,12 +10,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dmang-dev/winnut-ng/releases/download/v3.0.0/WinNUT-ng-3.0.0-x64-portable.zip",
-            "hash": "ade15240d5bc0687d65eb22a831e203e7f35cf05338df9b4d475fb0210fa8837"
+            "url": "https://github.com/dmang-dev/winnut-ng/releases/download/v3.2.0/WinNUT-ng-3.2.0-x64-portable.zip",
+            "hash": "b748db8ab19b576548edb62fbb0c34299d72d1800417775c0d4dc3d4498fedfd"
         },
         "arm64": {
-            "url": "https://github.com/dmang-dev/winnut-ng/releases/download/v3.0.0/WinNUT-ng-3.0.0-arm64-portable.zip",
-            "hash": "817d338c6494918ff50545b7272721b1264339bc4e53cc5e9bd1df944353ce6a"
+            "url": "https://github.com/dmang-dev/winnut-ng/releases/download/v3.2.0/WinNUT-ng-3.2.0-arm64-portable.zip",
+            "hash": "5c748f5c52052cadb1108ffb0fbd97b28df0e23e1f5f275b9937f845a755a069"
         }
     },
     "bin": "WinNUT-ng.exe",
