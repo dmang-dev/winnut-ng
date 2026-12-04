@@ -91,6 +91,7 @@ The design is in [docs/design-3.0.0.md](docs/design-3.0.0.md).
 ## 3.0.0: fixes only (planned)
 
 - Fixes for anything reported against rc.3.
+- Done: sleep or hibernate that isn't available, or that Windows refuses, falls back to shutting down, instead of leaving the computer on battery until the UPS cuts power.
 - Before the release: sleep and resume on a real computer, with two UPSes in "only when no UPS can carry this computer" mode, with Sleep as the action, and with a wake by timer while nobody is at the computer.
 - After the release: commit `bucket/winnut-ng.json` (Scoop) and push the Chocolatey package. Submit to WinGet once the project is old enough (see Distribution).
 

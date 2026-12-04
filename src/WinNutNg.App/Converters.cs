@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media;
 using WinNutNg.App.ViewModels;
+using WinNutNg.Core.Platform;
 
 namespace WinNutNg.App;
 
@@ -52,6 +53,19 @@ public sealed class VisibleWhenConverter : IValueConverter
 
         return truthy ? Visibility.Visible : Visibility.Collapsed;
     }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
+}
+
+/// <summary>For a <see cref="PowerAction"/>: a warning if this computer can't do it, else an empty string.</summary>
+public sealed class PowerActionWarningConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => value switch
+    {
+        PowerAction.Sleep when !PowerActions.IsAvailable(PowerAction.Sleep) => Localization.Loc.Get("Power_SleepUnavailable"),
+        PowerAction.Hibernate when !PowerActions.IsAvailable(PowerAction.Hibernate) => Localization.Loc.Get("Power_HibernateUnavailable"),
+        _ => string.Empty,
+    };
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
 }

@@ -258,10 +258,13 @@
                         <TextBlock Text="{loc:Tr Section_What}" Style="{StaticResource SectionHeader}" />
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{loc:Tr Power_Action}" Style="{StaticResource FieldLabel}" />
-                            <ComboBox MinWidth="200" DisplayMemberPath="Label" SelectedValuePath="Value"
+                            <ComboBox x:Name="PowerActionBox" MinWidth="200" DisplayMemberPath="Label" SelectedValuePath="Value"
                                       ItemsSource="{Binding DataContext.PowerActions, RelativeSource={RelativeSource AncestorType=Window}}"
                                       SelectedValue="{Binding Action}" />
                         </StackPanel>
+                        <TextBlock Text="{Binding SelectedValue, ElementName=PowerActionBox, Converter={StaticResource PowerActionWarning}}"
+                                   Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Visibility="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource VisibleWhen}}" />
                         <CheckBox Content="{loc:Tr Power_ForceClose}" IsChecked="{Binding ForceCloseApplications}" Margin="0,10,0,4" />
 
                         <TextBlock Text="{loc:Tr Section_Countdown}" Style="{StaticResource SectionHeader}" />

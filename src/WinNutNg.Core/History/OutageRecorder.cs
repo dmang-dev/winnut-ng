@@ -174,7 +174,7 @@ public sealed partial class OutageRecorder : IDisposable
             var shutdown = notice.Outcome switch
             {
                 PowerActionOutcome.Simulated => OutageShutdown.Simulated,
-                PowerActionOutcome.Executing => OutageShutdown.Executed,
+                PowerActionOutcome.Executing or PowerActionOutcome.ShuttingDownInstead => OutageShutdown.Executed,
                 _ => OutageShutdown.Failed,
             };
 

@@ -57,14 +57,17 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
 
     public bool IsTestMode => _settings.TestMode;
 
-    public string Heading => _settings.Action switch
+    /// <summary>What will happen: the chosen action, or a shutdown if this computer can't sleep or hibernate.</summary>
+    private PowerAction Action => PowerActions.Effective(_settings.Action);
+
+    public string Heading => Action switch
     {
         PowerAction.Hibernate => Loc.Get("Shutdown_Heading_Hibernate"),
         PowerAction.Sleep => Loc.Get("Shutdown_Heading_Sleep"),
         _ => Loc.Get("Shutdown_Heading_Shutdown"),
     };
 
-    public string ActNowText => _settings.Action switch
+    public string ActNowText => Action switch
     {
         PowerAction.Hibernate => Loc.Get("Shutdown_Now_Hibernate"),
         PowerAction.Sleep => Loc.Get("Shutdown_Now_Sleep"),

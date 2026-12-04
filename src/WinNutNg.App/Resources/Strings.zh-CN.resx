@@ -335,6 +335,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Event_ForcedShutdown" xml:space="preserve">
     <value>NUT 服务器下达了强制关机 (FSD) 命令。</value>
   </data>
+  <data name="Event_HibernateUnavailable" xml:space="preserve">
+    <value>此计算机无法进入休眠，因此改为关机。</value>
+  </data>
   <data name="Event_LowBattery" xml:space="preserve">
     <value>电池电量低：剩余 {0} %（{1}）。</value>
   </data>
@@ -376,6 +379,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>已达到关机条件，开始倒计时。</value>
+  </data>
+  <data name="Event_SleepUnavailable" xml:space="preserve">
+    <value>此计算机无法进入睡眠，因此改为关机。</value>
   </data>
   <data name="Event_Test" xml:space="preserve">
     <value>这是来自 WinNUT-ng 的测试。</value>
@@ -852,6 +858,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   <data name="Power_ForceClose" xml:space="preserve">
     <value>不等待应用程序，直接将其关闭</value>
   </data>
+  <data name="Power_HibernateUnavailable" xml:space="preserve">
+    <value>此计算机已关闭休眠或不支持休眠。到时 WinNUT-ng 将改为关机。管理员可以运行 powercfg /hibernate on 开启休眠。</value>
+  </data>
   <data name="Power_Immediate" xml:space="preserve">
     <value>立即执行，不倒计时</value>
   </data>
@@ -884,6 +893,9 @@ WinNUT-ng 仍在运行并持续监视。详细信息请查看日志文件夹：
   </data>
   <data name="Power_ServerLost_Help" xml:space="preserve">
     <value>仅当 UPS 在其 NUT 服务器停止响应或数据过期时正使用电池。类似 upsmon 的 DEADTIME。设为 0 即关闭。</value>
+  </data>
+  <data name="Power_SleepUnavailable" xml:space="preserve">
+    <value>此计算机无法进入睡眠。到时 WinNUT-ng 将改为关机。</value>
   </data>
   <data name="Power_TestMode" xml:space="preserve">
     <value>测试模式：执行倒计时，但不会真正关机</value>

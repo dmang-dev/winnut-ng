@@ -335,6 +335,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Event_ForcedShutdown" xml:space="preserve">
     <value>Сервер NUT приказал принудительно выключить питание (FSD).</value>
   </data>
+  <data name="Event_HibernateUnavailable" xml:space="preserve">
+    <value>Компьютер не смог перейти в режим гибернации, поэтому вместо этого завершает работу.</value>
+  </data>
   <data name="Event_LowBattery" xml:space="preserve">
     <value>Низкий заряд батареи: осталось {0} % ({1}).</value>
   </data>
@@ -376,6 +379,9 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Условие выключения выполнено, начат обратный отсчёт.</value>
+  </data>
+  <data name="Event_SleepUnavailable" xml:space="preserve">
+    <value>Компьютер не смог перейти в спящий режим, поэтому вместо этого завершает работу.</value>
   </data>
   <data name="Event_Test" xml:space="preserve">
     <value>Это тест от WinNUT-ng.</value>
@@ -852,6 +858,9 @@ WinNUT-ng продолжает работать и вести мониторин
   <data name="Power_ForceClose" xml:space="preserve">
     <value>Закрывать приложения, не дожидаясь их</value>
   </data>
+  <data name="Power_HibernateUnavailable" xml:space="preserve">
+    <value>Гибернация на этом компьютере отключена или не поддерживается. Когда придёт время, WinNUT-ng вместо этого завершит его работу. Администратор может включить гибернацию командой powercfg /hibernate on.</value>
+  </data>
   <data name="Power_Immediate" xml:space="preserve">
     <value>Выполнять сразу, без обратного отсчёта</value>
   </data>
@@ -884,6 +893,9 @@ WinNUT-ng продолжает работать и вести мониторин
   </data>
   <data name="Power_ServerLost_Help" xml:space="preserve">
     <value>Только если ИБП работал от батареи, когда его сервер NUT перестал отвечать или его данные устарели. Как DEADTIME в upsmon. 0 отключает эту функцию.</value>
+  </data>
+  <data name="Power_SleepUnavailable" xml:space="preserve">
+    <value>Этот компьютер не может переходить в спящий режим. Когда придёт время, WinNUT-ng вместо этого завершит его работу.</value>
   </data>
   <data name="Power_TestMode" xml:space="preserve">
     <value>Тестовый режим: выполнять обратный отсчёт, но не выключать компьютер</value>

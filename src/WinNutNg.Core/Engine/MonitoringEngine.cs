@@ -14,6 +14,9 @@ public sealed record MonitoringEngineOptions
     /// <summary>Carries out the power action. Defaults to <see cref="PowerActions.Execute"/>.</summary>
     public Action<PowerAction, bool>? ExecutePowerAction { get; init; }
 
+    /// <summary>Whether this computer can sleep or hibernate. Defaults to <see cref="PowerActions.IsAvailable"/>.</summary>
+    public Func<PowerAction, bool>? IsPowerActionAvailable { get; init; }
+
     /// <summary>Only log the power action, as in test mode (a debug build under the debugger).</summary>
     public bool SimulateOnly { get; init; }
 
@@ -484,10 +487,12 @@ public sealed partial class MonitoringEngine : IUpsEngine
             return;
         }
 
+        var available = (_options.IsPowerActionAvailable ?? PowerActions.IsAvailable)(power.Action);
         if (power.TestMode || _options.SimulateOnly)
         {
-            LogSimulated(_log, power.Action, pending.UpsTitle);
-            Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.Simulated));
+            var would = available ? power.Action : PowerAction.Shutdown;
+            LogSimulated(_log, would, pending.UpsTitle);
+            Report(new PowerActionNotice(pending, would, PowerActionOutcome.Simulated));
             return;
         }
 
@@ -508,20 +513,54 @@ public sealed partial class MonitoringEngine : IUpsEngine
         }
 
         // Only now, so history and the app never hear of an action that was then called off.
+        var execute = _options.ExecutePowerAction ?? PowerActions.Execute;
+        if (!available)
+        {
+            // Hibernation turned off, or no sleep state: running on until the battery is empty is worse than shutting down.
+            LogUnavailable(_log, power.Action);
+            ShutDownInstead(pending, power, execute, error: null);
+            return;
+        }
+
         LogExecuting(_log, power.Action, pending.UpsTitle, pending.Trigger);
         Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.Executing));
         try
         {
-            (_options.ExecutePowerAction ?? PowerActions.Execute)(power.Action, power.ForceCloseApplications);
+            execute(power.Action, power.ForceCloseApplications);
         }
 #pragma warning disable CA1031 // Last resort: report it; there is nothing else to do.
+        catch (Exception ex) when (power.Action != PowerAction.Shutdown)
+        {
+            LogFallingBack(_log, ex, power.Action);
+            ShutDownInstead(pending, power, execute, ex.Message);
+        }
         catch (Exception ex)
-#pragma warning restore CA1031
         {
             LogPowerActionFailed(_log, ex, power.Action);
             Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.Failed, ex.Message));
         }
     }
+
+    private void ShutDownInstead(PendingShutdown pending, PowerSettings power, Action<PowerAction, bool> execute, string? error)
+    {
+        Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.ShuttingDownInstead, error));
+        try
+        {
+            execute(PowerAction.Shutdown, power.ForceCloseApplications);
+        }
+        catch (Exception ex)
+        {
+            LogPowerActionFailed(_log, ex, PowerAction.Shutdown);
+            Report(new PowerActionNotice(pending, PowerAction.Shutdown, PowerActionOutcome.Failed, ex.Message));
+        }
+#pragma warning restore CA1031
+    }
+
+    [LoggerMessage(LogLevel.Critical, "This computer can't {Action}; shutting down instead")]
+    private static partial void LogUnavailable(ILogger logger, PowerAction action);
+
+    [LoggerMessage(LogLevel.Critical, "{Action} failed; shutting down instead")]
+    private static partial void LogFallingBack(ILogger logger, Exception ex, PowerAction action);
 
     [LoggerMessage(LogLevel.Information, "System is suspending; pausing monitors")]
     private static partial void LogSuspend(ILogger logger);

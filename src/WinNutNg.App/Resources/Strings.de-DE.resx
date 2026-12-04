@@ -335,6 +335,9 @@ WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokol
   <data name="Event_ForcedShutdown" xml:space="preserve">
     <value>Der NUT-Server hat ein erzwungenes Herunterfahren (FSD) angeordnet.</value>
   </data>
+  <data name="Event_HibernateUnavailable" xml:space="preserve">
+    <value>Dieser Computer konnte nicht in den Ruhezustand wechseln und wird stattdessen heruntergefahren.</value>
+  </data>
   <data name="Event_LowBattery" xml:space="preserve">
     <value>Akku schwach: noch {0} % ({1}).</value>
   </data>
@@ -376,6 +379,9 @@ WinNUT-ng läuft weiter und überwacht weiterhin. Details finden Sie im Protokol
   </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Bedingung zum Herunterfahren erreicht; Countdown gestartet.</value>
+  </data>
+  <data name="Event_SleepUnavailable" xml:space="preserve">
+    <value>Dieser Computer konnte nicht in den Energiesparmodus wechseln und wird stattdessen heruntergefahren.</value>
   </data>
   <data name="Event_Test" xml:space="preserve">
     <value>Dies ist ein Test von WinNUT-ng.</value>
@@ -852,6 +858,9 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   <data name="Power_ForceClose" xml:space="preserve">
     <value>Anwendungen schließen, ohne auf sie zu warten</value>
   </data>
+  <data name="Power_HibernateUnavailable" xml:space="preserve">
+    <value>Der Ruhezustand ist auf diesem Computer ausgeschaltet oder wird nicht unterstützt. Wenn es so weit ist, fährt WinNUT-ng ihn stattdessen herunter. Ein Administrator kann den Ruhezustand mit powercfg /hibernate on einschalten.</value>
+  </data>
   <data name="Power_Immediate" xml:space="preserve">
     <value>Sofort ausführen, ohne Countdown</value>
   </data>
@@ -884,6 +893,9 @@ Sollen sie in WinNUT-ng importiert werden? Ihre Anmeldedaten werden übernommen.
   </data>
   <data name="Power_ServerLost_Help" xml:space="preserve">
     <value>Nur wenn die USV im Akkubetrieb war, als ihr NUT-Server nicht mehr antwortete oder seine Daten veralteten. Wie DEADTIME bei upsmon. 0 schaltet dies aus.</value>
+  </data>
+  <data name="Power_SleepUnavailable" xml:space="preserve">
+    <value>Dieser Computer kann nicht in den Energiesparmodus wechseln. Wenn es so weit ist, fährt WinNUT-ng ihn stattdessen herunter.</value>
   </data>
   <data name="Power_TestMode" xml:space="preserve">
     <value>Testmodus: Countdown durchlaufen, aber nie wirklich herunterfahren</value>

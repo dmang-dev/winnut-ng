@@ -11,6 +11,7 @@
             <local:SeverityToBrushConverter x:Key="SeverityTint" Alpha="48" />
             <local:VisibleWhenConverter x:Key="VisibleWhen" />
             <local:NotConverter x:Key="Not" />
+            <local:PowerActionWarningConverter x:Key="PowerActionWarning" />
 
             <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 

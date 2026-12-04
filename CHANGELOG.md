@@ -4,6 +4,12 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+- With **Sleep** or **Hibernate** as the action, on a computer that can't do it (hibernation turned off, which is common, or no sleep state, as on many servers and virtual machines), nothing happened when the time came: WinNUT-ng reported the failure and the computer ran on battery until the UPS cut power. The same happened if Windows refused at that moment. WinNUT-ng now shuts the computer down instead, and says so. **Settings** warns when the chosen action isn't available on this computer, and the countdown window names what will actually happen. Test mode reports the shutdown it would fall back to.
+
+### Changed
+- The service pipe protocol is now version 5, for the shutdown in place of sleep or hibernate. As before, the app and the service must be the same version; the MSI upgrades both.
+
 ## [3.0.0-rc.3] - 2026-12-04
 
 ### Fixed

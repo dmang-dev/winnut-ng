@@ -464,6 +464,12 @@ public sealed partial class AppController : IAsyncDisposable
                 _shutdownWindow?.ViewModel.MarkExecuted();
                 Activity.Add(pending.UpsTitle, Loc.Format("Event_Executing", Loc.Get("PowerAction_" + notice.Action)), Severity.Critical);
                 break;
+            case PowerActionOutcome.ShuttingDownInstead:
+                _shutdownWindow?.ViewModel.MarkExecuted();
+                var instead = Loc.Get(notice.Action == PowerAction.Sleep ? "Event_SleepUnavailable" : "Event_HibernateUnavailable");
+                Activity.Add(pending.UpsTitle, notice.Error is { } why ? $"{instead} ({why})" : instead, Severity.Critical);
+                Notify(pending.UpsTitle, instead, important: true);
+                break;
             case PowerActionOutcome.Failed:
                 Activity.Add("WinNUT-ng", Loc.Format("Event_ExecuteFailed", notice.Error), Severity.Critical);
                 MessageBox.Show(Loc.Format("Event_ExecuteFailed", notice.Error), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Error);

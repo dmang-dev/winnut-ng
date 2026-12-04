@@ -335,6 +335,9 @@ WinNUT-ng continue de fonctionner et de surveiller. Les détails se trouvent dan
   <data name="Event_ForcedShutdown" xml:space="preserve">
     <value>Le serveur NUT a ordonné un arrêt forcé (FSD).</value>
   </data>
+  <data name="Event_HibernateUnavailable" xml:space="preserve">
+    <value>Cet ordinateur n'a pas pu passer en hibernation ; il s'arrête à la place.</value>
+  </data>
   <data name="Event_LowBattery" xml:space="preserve">
     <value>Batterie faible : {0} % restant ({1}).</value>
   </data>
@@ -376,6 +379,9 @@ WinNUT-ng continue de fonctionner et de surveiller. Les détails se trouvent dan
   </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Condition d'arrêt atteinte ; compte à rebours lancé.</value>
+  </data>
+  <data name="Event_SleepUnavailable" xml:space="preserve">
+    <value>Cet ordinateur n'a pas pu se mettre en veille ; il s'arrête à la place.</value>
   </data>
   <data name="Event_Test" xml:space="preserve">
     <value>Ceci est un test de WinNUT-ng.</value>
@@ -852,6 +858,9 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   <data name="Power_ForceClose" xml:space="preserve">
     <value>Fermer les applications sans les attendre</value>
   </data>
+  <data name="Power_HibernateUnavailable" xml:space="preserve">
+    <value>L'hibernation est désactivée ou non prise en charge sur cet ordinateur. Le moment venu, WinNUT-ng l'arrêtera à la place. Un administrateur peut activer l'hibernation avec powercfg /hibernate on.</value>
+  </data>
   <data name="Power_Immediate" xml:space="preserve">
     <value>Agir immédiatement, sans compte à rebours</value>
   </data>
@@ -884,6 +893,9 @@ Les importer dans WinNUT-ng ? Vos identifiants sont conservés.</value>
   </data>
   <data name="Power_ServerLost_Help" xml:space="preserve">
     <value>Seulement si l'onduleur était sur batterie quand son serveur NUT a cessé de répondre ou que ses données sont devenues périmées. Comme DEADTIME dans upsmon. 0 désactive cette option.</value>
+  </data>
+  <data name="Power_SleepUnavailable" xml:space="preserve">
+    <value>Cet ordinateur ne peut pas se mettre en veille. Le moment venu, WinNUT-ng l'arrêtera à la place.</value>
   </data>
   <data name="Power_TestMode" xml:space="preserve">
     <value>Mode test : effectuer le compte à rebours sans jamais arrêter réellement</value>

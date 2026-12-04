@@ -335,6 +335,9 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   <data name="Event_ForcedShutdown" xml:space="preserve">
     <value>The NUT server ordered a forced shutdown (FSD).</value>
   </data>
+  <data name="Event_HibernateUnavailable" xml:space="preserve">
+    <value>This computer couldn't hibernate, so it is shutting down instead.</value>
+  </data>
   <data name="Event_LowBattery" xml:space="preserve">
     <value>Battery low: {0} % left ({1}).</value>
   </data>
@@ -376,6 +379,9 @@ WinNUT-ng keeps running and monitoring. Details are in the log folder:
   </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Shutdown condition reached; countdown started.</value>
+  </data>
+  <data name="Event_SleepUnavailable" xml:space="preserve">
+    <value>This computer couldn't go to sleep, so it is shutting down instead.</value>
   </data>
   <data name="Event_Test" xml:space="preserve">
     <value>This is a test from WinNUT-ng.</value>
@@ -852,6 +858,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   <data name="Power_ForceClose" xml:space="preserve">
     <value>Close applications without waiting for them</value>
   </data>
+  <data name="Power_HibernateUnavailable" xml:space="preserve">
+    <value>Hibernation is turned off or not supported on this computer. When the time comes, WinNUT-ng shuts it down instead. An administrator can turn hibernation on with powercfg /hibernate on.</value>
+  </data>
   <data name="Power_Immediate" xml:space="preserve">
     <value>Act immediately, without a countdown</value>
   </data>
@@ -884,6 +893,9 @@ Import them into WinNUT-ng? Your credentials are carried over.</value>
   </data>
   <data name="Power_ServerLost_Help" xml:space="preserve">
     <value>Only if the UPS was on battery when its NUT server stopped answering, or its data went stale. Like upsmon's DEADTIME. 0 turns this off.</value>
+  </data>
+  <data name="Power_SleepUnavailable" xml:space="preserve">
+    <value>This computer can't go to sleep. When the time comes, WinNUT-ng shuts it down instead.</value>
   </data>
   <data name="Power_TestMode" xml:space="preserve">
     <value>Test mode: go through the countdown but never actually shut down</value>

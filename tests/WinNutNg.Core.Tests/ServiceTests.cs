@@ -250,6 +250,71 @@ public sealed class ServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task A_computer_that_cant_hibernate_shuts_down_instead()
+    {
+        var engine = new MonitoringEngine([Profile()], new PowerSettings { CountdownSeconds = 1, Action = PowerAction.Hibernate },
+            options: EngineOptions() with { IsPowerActionAvailable = a => a != PowerAction.Hibernate });
+        _cleanup.Add(engine);
+        var notices = new ConcurrentQueue<PowerActionNotice>();
+        engine.PowerActionReported += (_, n) => notices.Enqueue(n);
+        engine.Start();
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
+
+        await Until(() => !_executed.IsEmpty, "the power action");
+
+        Assert.Equal((PowerAction.Shutdown, true), _executed.Single());
+        var notice = Assert.Single(notices);
+        Assert.Equal((PowerAction.Hibernate, PowerActionOutcome.ShuttingDownInstead, null), (notice.Action, notice.Outcome, notice.Error));
+    }
+
+    [Fact]
+    public async Task A_computer_that_fails_to_sleep_shuts_down_instead()
+    {
+        var tried = new ConcurrentQueue<PowerAction>();
+        var engine = new MonitoringEngine([Profile()], new PowerSettings { CountdownSeconds = 1, Action = PowerAction.Sleep },
+            options: EngineOptions() with
+            {
+                IsPowerActionAvailable = _ => true,
+                ExecutePowerAction = (action, _) =>
+                {
+                    tried.Enqueue(action);
+                    if (action == PowerAction.Sleep)
+                    {
+                        throw new System.ComponentModel.Win32Exception(50); // ERROR_NOT_SUPPORTED
+                    }
+                },
+            });
+        _cleanup.Add(engine);
+        var notices = new ConcurrentQueue<PowerActionNotice>();
+        engine.PowerActionReported += (_, n) => notices.Enqueue(n);
+        engine.Start();
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
+
+        await Until(() => tried.Count == 2, "a shutdown after the failed sleep");
+
+        Assert.Equal([PowerAction.Sleep, PowerAction.Shutdown], tried);
+        Assert.Equal([PowerActionOutcome.Executing, PowerActionOutcome.ShuttingDownInstead], notices.Select(n => n.Outcome));
+        Assert.NotNull(notices.Last().Error);
+    }
+
+    [Fact]
+    public async Task Test_mode_says_a_computer_that_cant_hibernate_would_shut_down()
+    {
+        var engine = new MonitoringEngine([Profile()], new PowerSettings { CountdownSeconds = 1, Action = PowerAction.Hibernate, TestMode = true },
+            options: EngineOptions() with { IsPowerActionAvailable = a => a != PowerAction.Hibernate });
+        _cleanup.Add(engine);
+        var notices = new ConcurrentQueue<PowerActionNotice>();
+        engine.PowerActionReported += (_, n) => notices.Enqueue(n);
+        engine.Start();
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
+
+        await Until(() => !notices.IsEmpty, "the simulated action");
+
+        Assert.Equal((PowerAction.Shutdown, PowerActionOutcome.Simulated), (notices.Single().Action, notices.Single().Outcome));
+        Assert.Empty(_executed);
+    }
+
+    [Fact]
     public async Task Engine_apply_replaces_the_ups_list()
     {
         var engine = new MonitoringEngine([Profile()], new PowerSettings(), options: EngineOptions());

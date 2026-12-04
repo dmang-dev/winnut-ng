@@ -78,6 +78,7 @@ The shutdown logic, in short:
 - **If the server is lost** (off by default): when the UPS was on battery and its server stops answering, or its data goes stale, for the time you set, WinNUT-ng starts a countdown. It is cancelled if the server answers again.
 - The countdown window stays on top. **Postpone** adds the configured extension once. **Shut down now** (or **Sleep now** / **Hibernate now**) skips the rest of the countdown.
 - If the computer goes to sleep during a countdown, the countdown pauses and goes on with the time it had left, but at least 30 seconds after waking (except for an FSD), so fresh readings can call it off. If the action was sleep or hibernate and the computer wakes while a UPS still calls for it, a new countdown starts.
+- If this computer can't sleep or hibernate (hibernation is often turned off; `powercfg /a` lists what it can do), or Windows refuses when the time comes, WinNUT-ng shuts it down instead. **Settings** warns about this when you pick the action.
 - **Cancel** appears for the limits you set yourself (charge, runtime, time on battery, server lost). After you cancel, those limits stay quiet for that UPS until mains power returns. The UPS's low-battery flag and FSD still apply, and they can't be cancelled.
 
 ### Rated power and battery

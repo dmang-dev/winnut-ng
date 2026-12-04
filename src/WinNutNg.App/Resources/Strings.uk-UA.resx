@@ -335,6 +335,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Event_ForcedShutdown" xml:space="preserve">
     <value>Сервер NUT наказав примусове вимкнення (FSD).</value>
   </data>
+  <data name="Event_HibernateUnavailable" xml:space="preserve">
+    <value>Комп'ютер не зміг перейти в режим гібернації, тому натомість вимикається.</value>
+  </data>
   <data name="Event_LowBattery" xml:space="preserve">
     <value>Низький заряд батареї: залишилось {0} % ({1}).</value>
   </data>
@@ -376,6 +379,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   </data>
   <data name="Event_ShutdownStarted" xml:space="preserve">
     <value>Умову вимкнення досягнуто; відлік розпочато.</value>
+  </data>
+  <data name="Event_SleepUnavailable" xml:space="preserve">
+    <value>Комп'ютер не зміг перейти в режим сну, тому натомість вимикається.</value>
   </data>
   <data name="Event_Test" xml:space="preserve">
     <value>Це тест від WinNUT-ng.</value>
@@ -852,6 +858,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   <data name="Power_ForceClose" xml:space="preserve">
     <value>Закривати програми, не чекаючи на них</value>
   </data>
+  <data name="Power_HibernateUnavailable" xml:space="preserve">
+    <value>Гібернацію на цьому комп'ютері вимкнено або вона не підтримується. Коли настане час, WinNUT-ng натомість вимкне його. Адміністратор може ввімкнути гібернацію командою powercfg /hibernate on.</value>
+  </data>
   <data name="Power_Immediate" xml:space="preserve">
     <value>Діяти негайно, без відліку</value>
   </data>
@@ -884,6 +893,9 @@ WinNUT-ng продовжує працювати й стежити. Подроб�
   </data>
   <data name="Power_ServerLost_Help" xml:space="preserve">
     <value>Лише якщо ДБЖ працював від батареї, коли його сервер NUT перестав відповідати або його дані застаріли. Як DEADTIME в upsmon. 0 вимикає цю функцію.</value>
+  </data>
+  <data name="Power_SleepUnavailable" xml:space="preserve">
+    <value>Цей комп'ютер не може переходити в режим сну. Коли настане час, WinNUT-ng натомість вимкне його.</value>
   </data>
   <data name="Power_TestMode" xml:space="preserve">
     <value>Тестовий режим: виконати відлік, але нічого не вимикати</value>

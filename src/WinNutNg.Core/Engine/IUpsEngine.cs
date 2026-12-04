@@ -38,6 +38,12 @@ public enum PowerActionOutcome
 
     /// <summary>Carrying out the action failed; <see cref="PowerActionNotice.Error"/> says why.</summary>
     Failed,
+
+    /// <summary>
+    /// <see cref="PowerActionNotice.Action"/> (sleep or hibernate) isn't available on this computer, or failed (then
+    /// <see cref="PowerActionNotice.Error"/> says why), so the computer is shutting down instead.
+    /// </summary>
+    ShuttingDownInstead,
 }
 
 public sealed record PowerActionNotice(PendingShutdown Pending, PowerAction Action, PowerActionOutcome Outcome, string? Error = null);
