@@ -256,6 +256,10 @@ $env:WINNUTNG_HOME = "$env:TEMP\winnut-ng-test"; dotnet run --project src/WinNut
 
 ## Translations
 
+[![Translation status](https://hosted.weblate.org/widget/winnut-ng/svg-badge.svg)](https://hosted.weblate.org/engage/winnut-ng/)
+
+To translate WinNUT-ng, or to fix a translation, use [Hosted Weblate](https://hosted.weblate.org/engage/winnut-ng/), which hosts WinNUT-ng's translations for free as a libre project. Weblate sends the changes here as pull requests. The rest of this section is for editing the files directly.
+
 UI text is in `src/WinNutNg.App/Translations/strings.<culture>.json`, where `strings.en.json` is English. The app embeds these files and reads them as they are; there is nothing to generate. To add or fix a string:
 
 1. Edit the JSON files. Every language needs the same keys and the same `{0}` placeholders. A string a translation lacks or leaves empty is shown in English. Write whole sentences: a string never has another translated string inserted into it, and counts are written as "Outages: {0}" so that they need no plural.
@@ -266,7 +270,7 @@ To add a language, copy `strings.en.json` to `strings.<culture>.json`, translate
 
 New translations start as machine drafts, and the language picker marks them "machine translation, not reviewed yet". Once a native speaker has gone through one, add its culture to `reviewed` in `Translations/languages.json`.
 
-The files are in Weblate's "JSON file" format, ready for a Weblate component (file mask `src/WinNutNg.App/Translations/strings.*.json`, base file `strings.en.json`); `tools/weblate_context.py` uploads the comments from `context.json`. Until a Weblate project exists, send translations as pull requests.
+The files are in Weblate's "JSON file" format (component `app`: file mask `src/WinNutNg.App/Translations/strings.*.json`, base file `strings.en.json`). Weblate can't read comments from them, so after changing `context.json`, run `tools/weblate_context.py` to copy the comments to Weblate.
 
 To check that longer text fits, set `"language": "qps-ploc"` in a test `settings.json` (see [Trying it without a UPS](#trying-it-without-a-ups)) and run a Debug build. It shows every string accented, 40 % longer and in brackets, so text that is cut off or not translated stands out.
 
