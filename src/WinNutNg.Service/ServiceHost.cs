@@ -2,6 +2,7 @@ using System.IO.Pipes;
 using Microsoft.Extensions.Logging;
 using WinNutNg.Core.Actions;
 using WinNutNg.Core.Engine;
+using WinNutNg.Core.Integrations;
 using WinNutNg.Core.Logging;
 using WinNutNg.Core.Remote;
 using WinNutNg.Core.Settings;
@@ -50,6 +51,7 @@ public sealed partial class ServiceHost : IAsyncDisposable
     private MonitoringEngine? _engine;
     private EngineServer? _server;
     private AutoUpdater? _autoUpdater;
+    private IntegrationHost? _integrations;
 
     public ServiceHost(ServiceHostOptions? options = null)
     {
@@ -117,6 +119,10 @@ public sealed partial class ServiceHost : IAsyncDisposable
         // they keep retrying, and a UPS nobody has heard from can't trigger a shutdown.
         _engine.Start();
 
+        // MQTT and Prometheus, so they report with nobody logged on. Starting them only connects in the background.
+        _integrations = new IntegrationHost(_engine, _options.Version, _loggers);
+        _integrations.ApplyAsync(_settings.Integrations).GetAwaiter().GetResult();
+
         if (_options.AutoUpdate)
         {
             _autoUpdater = new AutoUpdater(() => _settings.AutoUpdate, _engine, _server, _options.Version, DataDirectory,
@@ -152,7 +158,12 @@ public sealed partial class ServiceHost : IAsyncDisposable
             ActionSecrets.Mask(action);
         }
 
-        return new ServiceSettings { Ups = copy.Ups, Power = copy.Power, Logging = copy.Logging, Actions = copy.Actions, AutoUpdate = copy.AutoUpdate };
+        IntegrationSecrets.Mask(copy.Integrations);
+        return new ServiceSettings
+        {
+            Ups = copy.Ups, Power = copy.Power, Logging = copy.Logging, Actions = copy.Actions, AutoUpdate = copy.AutoUpdate,
+            Integrations = copy.Integrations,
+        };
     }
 
     private async Task ApplySettingsAsync(ServiceSettings incoming, IReadOnlyDictionary<Guid, string> passwords,
@@ -186,18 +197,25 @@ public sealed partial class ServiceHost : IAsyncDisposable
                 ActionSecrets.Merge(action, current.Actions.FirstOrDefault(a => a.Id == action.Id), secrets);
             }
 
+            if (incoming.Integrations is { } integrations)
+            {
+                IntegrationSecrets.Merge(integrations, current.Integrations, secrets);
+            }
+
             var updated = SettingsStore.Clone(current);
             updated.Ups = incoming.Ups ?? [];
             updated.Power = incoming.Power ?? new PowerSettings();
             updated.Logging = incoming.Logging ?? new LoggingSettings();
             updated.Actions = incoming.Actions ?? [];
             updated.AutoUpdate = incoming.AutoUpdate ?? current.AutoUpdate;
+            updated.Integrations = incoming.Integrations ?? current.Integrations;
             updated.Normalize();
             _store.Save(updated);
             _settings = updated;
             LogSettingsChanged(_log, updated.Ups.Count);
 
             await _engine!.ApplyAsync(updated.Ups, updated.Power, updated.Actions).ConfigureAwait(false);
+            await _integrations!.ApplyAsync(updated.Integrations).ConfigureAwait(false);
         }
         finally
         {
@@ -245,6 +263,12 @@ public sealed partial class ServiceHost : IAsyncDisposable
         if (_server is not null)
         {
             await _server.DisposeAsync().ConfigureAwait(false);
+        }
+
+        // Before the engine: "offline" goes out cleanly.
+        if (_integrations is not null)
+        {
+            await _integrations.DisposeAsync().ConfigureAwait(false);
         }
 
         if (_engine is not null)

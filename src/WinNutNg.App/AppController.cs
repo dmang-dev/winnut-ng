@@ -13,6 +13,7 @@ using WinNutNg.App.ViewModels;
 using WinNutNg.App.Views;
 using WinNutNg.Core.Actions;
 using WinNutNg.Core.Engine;
+using WinNutNg.Core.Integrations;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
 using WinNutNg.Core.Remote;
@@ -112,6 +113,25 @@ public sealed partial class AppController : IAsyncDisposable
 
     public AppSettings Settings { get; private set; }
 
+    /// <summary>Tray mode's MQTT and Prometheus; null in service mode and in the demo.</summary>
+    private IntegrationHost? _integrations;
+
+    /// <summary>Starts, restarts or stops MQTT and Prometheus as the settings say, and tells of a port that's taken.</summary>
+    private async Task ApplyIntegrationsAsync()
+    {
+        if (_integrations is null)
+        {
+            return;
+        }
+
+        var before = _integrations.MetricsProblem;
+        await _integrations.ApplyAsync(Settings.Integrations);
+        if (_integrations.MetricsProblem is { } problem && problem != before)
+        {
+            Activity.Add("WinNUT-ng", Loc.Format("Metrics_PortTaken", Settings.Integrations.Metrics.Port, problem));
+        }
+    }
+
     /// <summary>The WinNUT-ng service does the monitoring; this app only shows it.</summary>
     public bool IsServiceMode => _engine is EngineClient;
 
@@ -142,6 +162,12 @@ public sealed partial class AppController : IAsyncDisposable
         {
             local.Start();
             _sleep = SleepNotifications.Follow(() => OnSuspending(local), () => OnResumed(local), _log);
+            if (!IsDemo)
+            {
+                // Tray mode: MQTT and Prometheus run here, while this app runs. In service mode the service runs them.
+                _integrations = new IntegrationHost(local, Version, _loggers);
+                _ = ApplyIntegrationsAsync();
+            }
         }
         else if (_engine is EngineClient client)
         {
@@ -682,6 +708,7 @@ public sealed partial class AppController : IAsyncDisposable
         working.Logging = remote.Logging;
         working.Actions = remote.Actions;
         working.AutoUpdate = remote.AutoUpdate ?? new AutoUpdateSettings();
+        working.Integrations = remote.Integrations ?? new IntegrationSettings();
         if (working.Ups.Count == 0 && _userUps.Count > 0)
         {
             // A new service: start from the UPSes this user set up in tray mode. Their passwords are encrypted for this
@@ -735,14 +762,16 @@ public sealed partial class AppController : IAsyncDisposable
             profile.ProtectedPassword = null;
         }
 
-        // The same for webhook URLs and other action secrets.
+        // The same for webhook URLs and other action secrets, and the MQTT password.
         var secrets = ActionSecrets.TakeForService(saved.Actions);
+        IntegrationSecrets.TakeForService(saved.Integrations, secrets);
 
         try
         {
             await client.SetSettingsAsync(new ServiceSettings
                 {
                     Ups = saved.Ups, Power = saved.Power, Logging = saved.Logging, Actions = saved.Actions, AutoUpdate = saved.AutoUpdate,
+                    Integrations = saved.Integrations,
                 },
                 passwords, secrets);
         }
@@ -931,6 +960,7 @@ public sealed partial class AppController : IAsyncDisposable
         {
             // Raises Reconfigured, which rebuilds the view models.
             await local.ApplyAsync(Settings.Ups, Settings.Power, Settings.Actions);
+            await ApplyIntegrationsAsync();
         }
 
         Activity.Add("WinNUT-ng", Loc.Get("Event_SettingsSaved"));
@@ -1144,6 +1174,14 @@ public sealed partial class AppController : IAsyncDisposable
     {
         _sleep?.Dispose();
         _sleep = null;
+
+        // Before the engine, so MQTT says "offline" cleanly.
+        if (_integrations is not null)
+        {
+            await _integrations.DisposeAsync();
+            _integrations = null;
+        }
+
         await _engine.DisposeAsync();
         _tray?.Dispose();
         _tray = null;

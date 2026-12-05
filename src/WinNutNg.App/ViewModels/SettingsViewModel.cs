@@ -75,6 +75,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             Updates = Working.Updates,
             AutoUpdate = Working.AutoUpdate,
             Actions = [.. Actions.Select(a => a.Model)],
+            Integrations = Working.Integrations,
         });
         copy.Power.Defaults = DefaultLimits.Clone();
         var upsIds = copy.Ups.Select(p => p.Id).ToHashSet();
@@ -113,7 +114,9 @@ public sealed partial class SettingsViewModel : ObservableObject
         Working.Updates = imported.Updates;
         Working.AutoUpdate = imported.AutoUpdate;
         Working.Actions = imported.Actions;
+        Working.Integrations = imported.Integrations;
         DefaultLimits = imported.Power.Defaults;
+        MqttTestResult = null;
         TestResult = null;
         TestSucceeded = null;
         UntrustedCertificate = null;
@@ -126,7 +129,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public bool IsServiceMode { get; }
 
-    /// <summary>The tab shown: 0 Connections, 1 Power, 2 Actions, 3 Display, 4 General.</summary>
+    /// <summary>The tab shown: 0 Connections, 1 Power, 2 Actions, 3 Integrations, 4 Display, 5 General.</summary>
     [ObservableProperty]
     private int _selectedTab;
 
@@ -445,7 +448,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             }
         }
 
-        return null;
+        return ValidateIntegrations();
     }
 
     public AppSettings Build()

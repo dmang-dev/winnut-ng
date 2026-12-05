@@ -31,6 +31,9 @@ public sealed class AppSettings
     /// <summary>Programs, webhooks and emails to run on UPS events.</summary>
     public List<EventAction> Actions { get; set; } = [];
 
+    /// <summary>MQTT and Prometheus. In service mode, the service's.</summary>
+    public IntegrationSettings Integrations { get; set; } = new();
+
     /// <summary>Clamps values to sane ranges after loading or editing.</summary>
     public AppSettings Normalize()
     {
@@ -43,6 +46,7 @@ public sealed class AppSettings
         AutoUpdate ??= new();
         AutoUpdate.Hour = Math.Clamp(AutoUpdate.Hour, 0, 23);
         Actions ??= [];
+        Integrations = (Integrations ?? new()).Normalize();
         foreach (var action in Actions)
         {
             action.Normalize();

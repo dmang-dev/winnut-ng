@@ -101,6 +101,11 @@ public static class SettingsTransfer
             }
         }
 
+        if (settings.Integrations.Mqtt.Password is { Length: > 0 } mqtt)
+        {
+            secrets[Integrations.IntegrationSecrets.MqttPasswordKey] = mqtt;
+        }
+
         return secrets;
     }
 
@@ -126,6 +131,11 @@ public static class SettingsTransfer
                     keys.Add(secret.Key(action.Id));
                 }
             }
+        }
+
+        if (settings.Integrations.Mqtt.ProtectedPassword is Remote.ServiceProtocol.StoredPasswordMarker)
+        {
+            keys.Add(Integrations.IntegrationSecrets.MqttPasswordKey);
         }
 
         return keys;
@@ -158,6 +168,11 @@ public static class SettingsTransfer
                 }
             }
         }
+
+        if (secrets.TryGetValue(Integrations.IntegrationSecrets.MqttPasswordKey, out var mqtt))
+        {
+            settings.Integrations.Mqtt.ProtectedPassword = protect(mqtt);
+        }
     }
 
     /// <summary>Removes every secret, encrypted or marked, from the settings.</summary>
@@ -176,6 +191,8 @@ public static class SettingsTransfer
                 secret.Set(null);
             }
         }
+
+        settings.Integrations.Mqtt.ProtectedPassword = null;
     }
 
     /// <summary>The export file's text: a copy of <paramref name="settings"/> without secrets, and <paramref name="secrets"/>.</summary>

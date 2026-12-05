@@ -129,6 +129,9 @@ public sealed class ServiceSettings
 
     /// <summary>Null from an app that doesn't know it, which leaves the service's as they are.</summary>
     public AutoUpdateSettings? AutoUpdate { get; set; }
+
+    /// <summary>MQTT and Prometheus. Null from an app that doesn't know them, which leaves the service's as they are.</summary>
+    public IntegrationSettings? Integrations { get; set; }
 }
 
 /// <summary>

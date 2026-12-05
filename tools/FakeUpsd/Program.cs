@@ -2,6 +2,9 @@
 //
 //   dotnet run --project tools/FakeUpsd -- [--port 3493] [--user mon --password secret] [--tls]
 //                                           [--outage-after 20] [--restore-after 60] [--drain 2] [--script file]
+//                                           [--mqtt 1883]
+//
+// --mqtt also runs a small MQTT broker on that port and prints what WinNUT-ng publishes to it.
 //
 // While running, type: [ups|rack] ol | ob | lb | fsd | charge <n> | load <n> | stale | fresh, or drop | quit.
 // Without a UPS name a command goes to "ups". A script holds the same commands, each after the seconds since start at
@@ -17,6 +20,7 @@ var outageAfter = -1;
 var restoreAfter = -1;
 var drainPerSecond = 2.0;
 string? scriptPath = null;
+var mqttPort = -1;
 
 for (var i = 0; i < args.Length; i++)
 {
@@ -30,6 +34,7 @@ for (var i = 0; i < args.Length; i++)
         case "--restore-after": restoreAfter = int.Parse(args[++i], CultureInfo.InvariantCulture); break;
         case "--drain": drainPerSecond = double.Parse(args[++i], CultureInfo.InvariantCulture); break;
         case "--script": scriptPath = args[++i]; break;
+        case "--mqtt": mqttPort = int.Parse(args[++i], CultureInfo.InvariantCulture); break;
         default:
             Console.Error.WriteLine($"Unknown argument {args[i]}");
             return 2;
@@ -113,6 +118,17 @@ if (tls)
 }
 
 Console.WriteLine("Commands: [ups|rack] ol | ob | lb | fsd | charge <n> | load <n> | stale | fresh, or drop | quit");
+
+await using var broker = mqttPort < 0 ? null : new FakeMqttBroker(mqttPort)
+{
+    OnPublish = m => Console.WriteLine($"[mqtt] {m.Topic}{(m.Retain ? " (retained)" : string.Empty)}: "
+        + (m.Payload.Length > 160 ? m.Payload[..160] + "…" : m.Payload)),
+};
+if (broker is not null)
+{
+    broker.Start();
+    Console.WriteLine($"MQTT broker listening on 127.0.0.1:{broker.Port}");
+}
 
 var random = new Random(42);
 var started = DateTime.UtcNow;

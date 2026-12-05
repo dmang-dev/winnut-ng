@@ -20,6 +20,7 @@ public partial class SettingsWindow : Window
         vm.PropertyChanged += OnViewModelChanged;
         SyncPasswordBox();
         SyncEmailPasswordBox();
+        SyncMqttPasswordBox();
     }
 
     public event EventHandler<AppSettings>? Saved;
@@ -49,6 +50,21 @@ public partial class SettingsWindow : Window
             ? StoredPasswordPlaceholder
             : _vm.SelectedAction?.EmailPassword ?? string.Empty;
         _syncingPassword = false;
+    }
+
+    private void SyncMqttPasswordBox()
+    {
+        _syncingPassword = true;
+        MqttPasswordInput.Password = _vm.MqttPasswordStored ? StoredPasswordPlaceholder : _vm.MqttPassword ?? string.Empty;
+        _syncingPassword = false;
+    }
+
+    private void OnMqttPasswordChanged(object sender, RoutedEventArgs e)
+    {
+        if (!_syncingPassword && MqttPasswordInput.Password != StoredPasswordPlaceholder)
+        {
+            _vm.MqttPassword = MqttPasswordInput.Password;
+        }
     }
 
     private void OnEmailPasswordChanged(object sender, RoutedEventArgs e)
@@ -262,6 +278,7 @@ public partial class SettingsWindow : Window
         _vm.Load(file.Settings!);
         SyncPasswordBox();
         SyncEmailPasswordBox();
+        SyncMqttPasswordBox();
         ValidationText.Text = string.Empty;
     }
 

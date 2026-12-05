@@ -28,6 +28,7 @@ What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes 
 | Settings | `user.config` (2.3) or the registry (2.2 and older) | `settings.json`, written atomically. Passwords are encrypted with DPAPI for your Windows account. 2.x settings are imported on first run. Export and import to move settings to another computer, with the passwords left out or encrypted with a passphrase. See [Moving settings to another computer](#moving-settings-to-another-computer). |
 | Connection | Synchronous, can freeze the UI | Asynchronous, with timeouts and automatic reconnect (exponential backoff) |
 | NUT `LOGIN` | – | Optional, so the NUT primary waits for this computer before it cuts power |
+| MQTT and Prometheus | – | Publish each UPS and this computer's shutdown state to MQTT, with Home Assistant discovery, and serve Prometheus metrics named as nut_exporter names them. See [MQTT and Prometheus](#mqtt-and-prometheus). |
 | Variables | List | Searchable list with descriptions from the server. Copy or export as CSV/TSV. |
 | Logs | Single file | One file per day, deleted after a set number of days |
 | Languages | en, de, fr, ru, uk, zh-CN, zh-TW | 25: English, Arabic, Chinese (Simplified and Traditional), Czech, Danish, Dutch, French, German, Hebrew, Hungarian, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil), Russian, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese. Arabic and Hebrew read right to left. Languages a native speaker hasn't reviewed yet are marked as machine translations. |
@@ -180,6 +181,22 @@ The NUT server runs a command, or changes a value, only for a user in `upsd.user
 
 **In service mode** every user can list the commands and the changeable variables. Running a command or changing a value with the service's stored login needs administrator rights; anyone can when they type a login.
 
+### MQTT and Prometheus
+
+**Settings → Integrations** reports the UPSes, and what this computer is doing about the power, to other systems. Both are off by default. In tray mode they run while WinNUT-ng runs; in service mode the service runs them, so they go on reporting with nobody logged on.
+
+**MQTT.** WinNUT-ng publishes to a broker (MQTT 3.1.1, optionally over TLS and with a login; the password is encrypted like the UPS passwords). All messages are retained, so a new subscriber gets the latest at once. With the default prefix and a computer named DESKTOP:
+
+| Topic | Payload |
+|---|---|
+| `winnut-ng/desktop/status` | `online`, or `offline` when WinNUT-ng stops or drops off (the broker's last will) |
+| `winnut-ng/desktop/computer` | This computer's shutdown state, as JSON: `state` (`idle`, `countdown`, `shutting_down`, or `simulated` in test mode), `action`, `ups`, `trigger`, `seconds_left`, `deadline` |
+| `winnut-ng/desktop/ups/<ups>` | One UPS's values, as JSON: `connected`, `status`, `on_battery`, `low_battery`, `charge`, `runtime` (seconds), `load`, `power` (W), the voltages and frequency, and the times left on battery in seconds (`computer_time_left`, `server_time_left`). Unknown values are `null`. |
+
+A UPS's values go out at most every 10 seconds (adjustable), but a change of power, connection or shutdown state goes out at once. With **Home Assistant discovery** on, a device appears for this computer (shutdown state and time) and one for each UPS, with a sensor for each value it reports; renaming a UPS keeps its entities, and removing it removes them. **Test connection** tries the broker with the settings as they are on the page.
+
+**Prometheus.** `http://localhost:9199/metrics` serves the values in the Prometheus text format. They carry the names [nut_exporter](https://github.com/DRuggeri/nut_exporter) uses, on its port and also at its path `/ups_metrics`, so its scrape jobs and Grafana dashboards work as they are: every numeric NUT variable as `network_ups_tools_<variable>` (`network_ups_tools_battery_charge`), `network_ups_tools_ups_status{flag="OB"}` and `network_ups_tools_device_info`, each labelled with `ups`, `server` and `name`. WinNUT-ng adds its own: `winnutng_shutdown_state{state}`, `winnutng_shutdown_seconds_left`, `winnutng_ups_connected`, `winnutng_ups_power_watts{method="measured"|"estimated"}`, `winnutng_ups_on_battery_seconds`, and the times left. It listens on this computer only unless **Let other computers read them** is on; then Windows Firewall must also allow the port.
+
 ### Credentials and `LOGIN`
 
 Read-only monitoring usually works without a username. To have the NUT primary wait for this computer during a forced shutdown, add a user in `upsd.users` with `upsmon secondary`, enter it in WinNUT-ng, and turn on **Register with the server as a powered client (LOGIN)**.
@@ -328,6 +345,7 @@ Other options:
 - `--user mon --password secret` requires credentials.
 - `--tls` serves STARTTLS with a throwaway certificate whose fingerprint is printed at startup.
 - `--script file` runs commands at set times, for a repeatable drill. Each line is the seconds since start, then a command, such as `30 rack ob`; `#` starts a comment.
+- `--mqtt 1883` also runs a small MQTT broker on that port and prints every message WinNUT-ng publishes to it: point **Settings → Integrations** at `127.0.0.1` to watch.
 
 To keep your own settings out of the way while testing:
 

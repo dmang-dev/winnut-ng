@@ -593,6 +593,104 @@
                 </Grid>
             </TabItem>
 
+            <!-- Integrations -->
+            <TabItem Header="{loc:Tr Settings_Tab_Integrations}" AutomationProperties.AutomationId="IntegrationsTab">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,4,12,0" MaxWidth="640" HorizontalAlignment="Left">
+                        <TextBlock Text="{loc:Tr Integrations_Help}" Style="{StaticResource Help}" Margin="0,0,0,4" />
+
+                        <TextBlock Text="{loc:Tr Section_Mqtt}" Style="{StaticResource SectionHeader}" />
+                        <CheckBox x:Name="MqttBox" Content="{loc:Tr Mqtt_Enabled}" IsChecked="{Binding MqttEnabled}" />
+                        <TextBlock Text="{loc:Tr Mqtt_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
+                        <StackPanel Margin="28,4,0,0" IsEnabled="{Binding IsChecked, ElementName=MqttBox}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" MinWidth="140" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                    <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                    <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="{loc:Tr Mqtt_Broker}" Style="{StaticResource FieldLabel}" />
+                                <DockPanel Grid.Column="1">
+                                    <TextBox FlowDirection="LeftToRight" DockPanel.Dock="Right" Width="90" Margin="8,0,0,0" ToolTip="{loc:Tr Field_Port}"
+                                             AutomationProperties.Name="{loc:Tr Field_Port}" Text="{Binding MqttPort, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock DockPanel.Dock="Right" Text="{loc:Tr Field_Port}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                                    <TextBox FlowDirection="LeftToRight" AutomationProperties.Name="{loc:Tr Mqtt_Broker}"
+                                             Text="{Binding MqttHost, UpdateSourceTrigger=PropertyChanged}" />
+                                </DockPanel>
+
+                                <TextBlock Grid.Row="2" Text="{loc:Tr Field_Username}" Style="{StaticResource FieldLabel}" />
+                                <TextBox FlowDirection="LeftToRight" Grid.Row="2" Grid.Column="1" AutomationProperties.Name="{loc:Tr Field_Username}"
+                                         Text="{Binding Mqtt.Username, UpdateSourceTrigger=PropertyChanged}" />
+
+                                <TextBlock Grid.Row="4" Text="{loc:Tr Field_Password}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,6,12,0" />
+                                <StackPanel Grid.Row="4" Grid.Column="1">
+                                    <PasswordBox FlowDirection="LeftToRight" x:Name="MqttPasswordInput" PasswordChanged="OnMqttPasswordChanged"
+                                                 AutomationProperties.Name="{loc:Tr Field_Password}" />
+                                    <TextBlock Text="{loc:Tr Secret_Unreadable}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                               Visibility="{Binding MqttPasswordUnreadable, Converter={StaticResource VisibleWhen}}" />
+                                </StackPanel>
+
+                                <TextBlock Grid.Row="6" Text="{loc:Tr Mqtt_TopicPrefix}" Style="{StaticResource FieldLabel}" />
+                                <TextBox FlowDirection="LeftToRight" Grid.Row="6" Grid.Column="1" AutomationProperties.Name="{loc:Tr Mqtt_TopicPrefix}"
+                                         Text="{Binding MqttTopicPrefix, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <TextBlock Text="{Binding MqttTopicPreview}" Style="{StaticResource Help}" />
+
+                            <CheckBox Content="{loc:Tr Mqtt_UseTls}" IsChecked="{Binding MqttUseTls}" Margin="0,8,0,0" />
+                            <CheckBox Content="{loc:Tr Field_AllowUntrusted}" IsChecked="{Binding Mqtt.AllowUntrustedCertificate}" Margin="28,4,0,0"
+                                      IsEnabled="{Binding MqttUseTls}" />
+
+                            <CheckBox x:Name="DiscoveryBox" Content="{loc:Tr Mqtt_HomeAssistant}" IsChecked="{Binding Mqtt.HomeAssistantDiscovery}" Margin="0,8,0,0" />
+                            <WrapPanel Margin="28,4,0,0" IsEnabled="{Binding IsChecked, ElementName=DiscoveryBox}">
+                                <TextBlock Text="{loc:Tr Mqtt_DiscoveryPrefix}" Style="{StaticResource FieldLabel}" />
+                                <TextBox FlowDirection="LeftToRight" MinWidth="160" AutomationProperties.Name="{loc:Tr Mqtt_DiscoveryPrefix}"
+                                         Text="{Binding Mqtt.DiscoveryPrefix, UpdateSourceTrigger=PropertyChanged}" />
+                            </WrapPanel>
+
+                            <WrapPanel Margin="0,10,0,0">
+                                <TextBlock Text="{loc:Tr Mqtt_Interval}" Style="{StaticResource FieldLabel}" />
+                                <TextBox Style="{StaticResource Num}" AutomationProperties.Name="{loc:Tr Mqtt_Interval}"
+                                         Text="{Binding Mqtt.IntervalSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="{loc:Tr Unit_Seconds}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                            </WrapPanel>
+                            <TextBlock Text="{loc:Tr Mqtt_Interval_Help}" Style="{StaticResource Help}" />
+
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,6">
+                                <Button AutomationProperties.Name="{loc:Tr Action_TestConnection}" Padding="14,6" Command="{Binding TestMqttCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE703;" Margin="0,0,8,0" />
+                                        <TextBlock Text="{loc:Tr Action_TestConnection}" />
+                                    </StackPanel>
+                                </Button>
+                                <ProgressBar IsIndeterminate="True" Width="80" Margin="12,0,0,0" VerticalAlignment="Center"
+                                             Visibility="{Binding IsTestingMqtt, Converter={StaticResource VisibleWhen}}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding MqttTestResult}" TextWrapping="Wrap"
+                                       Visibility="{Binding MqttTestResult, Converter={StaticResource VisibleWhen}}" />
+                        </StackPanel>
+
+                        <TextBlock Text="{loc:Tr Section_Metrics}" Style="{StaticResource SectionHeader}" />
+                        <CheckBox x:Name="MetricsBox" Content="{loc:Tr Metrics_Enabled}" IsChecked="{Binding Metrics.Enabled}" />
+                        <StackPanel Margin="28,4,0,0" IsEnabled="{Binding IsChecked, ElementName=MetricsBox}">
+                            <WrapPanel>
+                                <TextBlock Text="{loc:Tr Field_Port}" Style="{StaticResource FieldLabel}" />
+                                <TextBox FlowDirection="LeftToRight" Width="90" AutomationProperties.Name="{loc:Tr Metrics_Port}"
+                                         Text="{Binding MetricsPort, UpdateSourceTrigger=PropertyChanged}" />
+                            </WrapPanel>
+                            <TextBlock Text="{Binding MetricsAddress}" Style="{StaticResource Help}" />
+                            <CheckBox Content="{loc:Tr Metrics_AllowRemote}" IsChecked="{Binding Metrics.AllowRemote}" Margin="0,6,0,0" />
+                            <TextBlock Text="{loc:Tr Metrics_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
             <!-- Display -->
             <TabItem Header="{loc:Tr Settings_Tab_Display}">
                 <StackPanel DataContext="{Binding Display}" Margin="0,4,12,0" MaxWidth="640" HorizontalAlignment="Left">

@@ -666,6 +666,44 @@ public sealed class ServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task The_service_publishes_to_mqtt_with_a_password_it_keeps_to_itself()
+    {
+        await using var broker = new FakeMqttBroker { Username = "ha", Password = "s3cret" }.Start();
+        var host = StartHost(admin: true);
+        var client = await ConnectAsync();
+        var settings = await client.GetSettingsAsync();
+        Assert.False(settings.Integrations?.Mqtt.Enabled);
+
+        settings.Integrations = new IntegrationSettings
+        {
+            Mqtt = new MqttSettings { Enabled = true, Host = "127.0.0.1", Port = broker.Port, Username = "ha" },
+        };
+        await client.SetSettingsAsync(settings, new Dictionary<Guid, string>(),
+            new Dictionary<string, string> { [Integrations.IntegrationSecrets.MqttPasswordKey] = "s3cret" });
+
+        // Encrypted for the machine, used, and never handed back.
+        Assert.StartsWith("m:", host.Settings.Integrations.Mqtt.ProtectedPassword, StringComparison.Ordinal);
+        await Until(() => broker.Retained.Keys.Any(k => k.Contains("/ups/", StringComparison.Ordinal)), "the service to publish");
+        Assert.Equal("s3cret", broker.Connects.Last().Password);
+        var again = await client.GetSettingsAsync();
+        Assert.Equal(ServiceProtocol.StoredPasswordMarker, again.Integrations!.Mqtt.ProtectedPassword);
+
+        // Saved again without retyping it: the password stays. An older app (no section) leaves it all alone.
+        again.Integrations.Mqtt.IntervalSeconds = 30;
+        await client.SetSettingsAsync(again, new Dictionary<Guid, string>());
+        Assert.Equal(30, host.Settings.Integrations.Mqtt.IntervalSeconds);
+        Assert.StartsWith("m:", host.Settings.Integrations.Mqtt.ProtectedPassword, StringComparison.Ordinal);
+        again.Integrations = null;
+        await client.SetSettingsAsync(again, new Dictionary<Guid, string>());
+        Assert.True(host.Settings.Integrations.Mqtt.Enabled);
+
+        // Stopping the service says "offline".
+        await host.DisposeAsync();
+        _cleanup.Remove(host);
+        Assert.Contains(broker.Retained, pair => pair.Key.EndsWith("/status", StringComparison.Ordinal) && pair.Value == "offline");
+    }
+
+    [Fact]
     public async Task Apps_are_told_when_the_service_installs_an_update()
     {
         var host = StartHost();
