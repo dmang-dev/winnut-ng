@@ -1,9 +1,9 @@
 using System.Net.Security;
 using System.Security.Authentication;
-using WinNutNg.Nut;
+using NutSharp;
 using WinNutNg.Testing;
 
-namespace WinNutNg.Nut.Tests;
+namespace NutSharp.Tests;
 
 public sealed class NutClientTests : IAsyncLifetime
 {

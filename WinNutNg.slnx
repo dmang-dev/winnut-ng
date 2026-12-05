@@ -2,12 +2,12 @@
   <Folder Name="/src/">
     <Project Path="src/WinNutNg.App/WinNutNg.App.csproj" />
     <Project Path="src/WinNutNg.Core/WinNutNg.Core.csproj" />
-    <Project Path="src/WinNutNg.Nut/WinNutNg.Nut.csproj" />
+    <Project Path="src/NutSharp/NutSharp.csproj" />
     <Project Path="src/WinNutNg.Service/WinNutNg.Service.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/WinNutNg.Core.Tests/WinNutNg.Core.Tests.csproj" />
-    <Project Path="tests/WinNutNg.Nut.Tests/WinNutNg.Nut.Tests.csproj" />
+    <Project Path="tests/NutSharp.Tests/NutSharp.Tests.csproj" />
     <Project Path="tests/WinNutNg.Testing/WinNutNg.Testing.csproj" />
   </Folder>
   <Folder Name="/tools/">

@@ -4,7 +4,7 @@ using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
 using WinNutNg.Core.Settings;
 using WinNutNg.Core.Shutdown;
-using WinNutNg.Nut;
+using NutSharp;
 
 namespace WinNutNg.Core.Integrations;
 

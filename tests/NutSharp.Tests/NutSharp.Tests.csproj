@@ -14,7 +14,7 @@
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />
-    <ProjectReference Include="..\..\src\WinNutNg.Nut\WinNutNg.Nut.csproj" />
+    <ProjectReference Include="..\..\src\NutSharp\NutSharp.csproj" />
     <ProjectReference Include="..\WinNutNg.Testing\WinNutNg.Testing.csproj" />
   </ItemGroup>
 </Project>

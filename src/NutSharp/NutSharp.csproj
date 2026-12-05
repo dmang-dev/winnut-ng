@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <RootNamespace>NutSharp</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- The NuGet package. Versioned on its own (semantic versioning), not with the app. -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <PackageId>NutSharp</PackageId>
+    <Title>NutSharp</Title>
+    <Description>Async .NET client for the Network UPS Tools (NUT) upsd network protocol: list and read UPS variables, log in, set variables, run instant commands with tracking, and STARTTLS with certificate pinning. No dependencies, no Windows-only code.</Description>
+    <Authors>WinNUT-ng contributors</Authors>
+    <Product>NutSharp</Product>
+    <Copyright>Copyright © 2026 WinNUT-ng contributors. GPL-3.0-or-later.</Copyright>
+    <PackageTags>nut;network-ups-tools;upsd;ups;power;battery;client;async</PackageTags>
+    <PackageProjectUrl>https://github.com/dmang-dev/winnut-ng/tree/main/src/NutSharp</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>https://github.com/dmang-dev/winnut-ng/blob/main/src/NutSharp/README.md#versions</PackageReleaseNotes>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <!-- Checks the API across target frameworks now, and against the last release once it is set as the baseline. -->
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NutSharp.Tests" />
+    <!-- LineReader, for the service pipe. -->
+    <InternalsVisibleTo Include="WinNutNg.Core" />
+  </ItemGroup>
+</Project>

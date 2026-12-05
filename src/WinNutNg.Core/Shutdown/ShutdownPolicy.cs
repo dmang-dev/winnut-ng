@@ -1,6 +1,6 @@
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Settings;
-using WinNutNg.Nut;
+using NutSharp;
 
 namespace WinNutNg.Core.Shutdown;
 

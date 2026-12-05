@@ -6,7 +6,7 @@ using WinNutNg.Core.Engine;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Remote;
 using WinNutNg.Core.Settings;
-using WinNutNg.Nut;
+using NutSharp;
 using WinNutNg.Service;
 using WinNutNg.Testing;
 

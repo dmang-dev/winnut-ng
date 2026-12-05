@@ -357,7 +357,7 @@ $env:WINNUTNG_HOME = "$env:TEMP\winnut-ng-test"; dotnet run --project src/WinNut
 
 | Path | Contents |
 |---|---|
-| `src/WinNutNg.Nut` | Async NUT protocol client (`net10.0`, no Windows dependencies): commands, quoting, error codes, STARTTLS |
+| `src/NutSharp` | Async NUT protocol client, also packaged on its own as [NutSharp](src/NutSharp/README.md) (`net8.0` and `net10.0`, no dependencies, no Windows-only code): commands, quoting, error codes, STARTTLS |
 | `src/WinNutNg.Core` | Monitoring loop and reconnect, snapshots and power estimates, event detection, shutdown policy and countdown, the engine that runs them, the service pipe (server and client), settings, 2.x import, power actions |
 | `src/WinNutNg.Service` | The Windows service host: machine-wide settings, the locked-down data folder, and the pipe the apps connect to. Runs inside `WinNUT-ng.exe --service`. |
 | `src/WinNutNg.App` | WPF app (MVVM with CommunityToolkit.Mvvm): windows, gauges, tray icon, notifications, localisation |

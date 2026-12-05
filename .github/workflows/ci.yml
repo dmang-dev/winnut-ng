@@ -37,6 +37,14 @@ jobs:
           name: test-results
           path: TestResults
 
+      # The protocol library's NuGet package. Built on every run; publishing it to nuget.org is done by hand.
+      - run: dotnet pack src/NutSharp -c Release --no-build -o artifacts/nuget
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nutsharp
+          path: artifacts/nuget
+
   package:
     name: Package (${{ matrix.rid }})
     needs: build

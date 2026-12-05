@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 using WinNutNg.Core.Engine;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Settings;
-using WinNutNg.Nut;
+using NutSharp;
 
 namespace WinNutNg.Core.Control;
 

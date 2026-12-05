@@ -5,7 +5,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\WinNutNg.Nut\WinNutNg.Nut.csproj" />
+    <ProjectReference Include="..\NutSharp\NutSharp.csproj" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" />
     <InternalsVisibleTo Include="WinNutNg.Core.Tests" />

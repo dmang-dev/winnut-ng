@@ -176,7 +176,7 @@ public sealed class UpsMonitorTests : IAsyncLifetime
         await Until(() => !_monitor.Latest!.ForcedShutdownAtStart, "flag cleared");
 
         _ups.Set("ups.status", "OL FSD");   // set again while we watch: real
-        await Until(() => _monitor.Latest!.Status.Has(WinNutNg.Nut.UpsStatusCodes.ForcedShutdown), "FSD again");
+        await Until(() => _monitor.Latest!.Status.Has(NutSharp.UpsStatusCodes.ForcedShutdown), "FSD again");
         Assert.False(_monitor.Latest!.ForcedShutdownAtStart);
     }
 

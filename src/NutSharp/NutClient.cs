@@ -4,7 +4,7 @@ using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
-namespace WinNutNg.Nut;
+namespace NutSharp;
 
 /// <summary>
 /// One connection to a NUT server (upsd). Thread-safe: commands from several callers are sent one at a time.
@@ -38,15 +38,25 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
         (_stream, _reader, _writer) = CreateStreams(tcp.GetStream());
     }
 
+    /// <summary>The options this client connected with.</summary>
     public NutClientOptions Options { get; }
 
+    /// <summary>False once the client is disposed, a command has timed out or failed on the wire, or the server closed the connection.</summary>
     public bool IsConnected => !_disposed && !_faulted && _tcp.Connected;
 
+    /// <summary>Whether STARTTLS succeeded on this connection.</summary>
     public bool IsEncrypted { get; private set; }
 
     /// <summary>SHA-256 thumbprint of the server certificate after STARTTLS, for display or pinning.</summary>
     public string? ServerCertificateSha256 { get; private set; }
 
+    /// <summary>
+    /// Connects to upsd and, when <see cref="NutClientOptions.Tls"/> asks for it, starts TLS and checks the certificate.
+    /// </summary>
+    /// <exception cref="TimeoutException">The server did not accept the connection within <see cref="NutClientOptions.ConnectTimeout"/>.</exception>
+    /// <exception cref="System.Net.Sockets.SocketException">The connection was refused or the host could not be found.</exception>
+    /// <exception cref="NutException">STARTTLS was required and the server refused it.</exception>
+    /// <exception cref="System.Security.Authentication.AuthenticationException">The certificate was not accepted.</exception>
     public static async Task<NutClient> ConnectAsync(NutClientOptions options, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(options);
@@ -101,6 +111,7 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
     public async Task<string> GetProtocolVersionAsync(CancellationToken cancellationToken = default) =>
         (await SendAsync("NETVER", isList: false, cancellationToken).ConfigureAwait(false)).Line;
 
+    /// <summary><c>LIST UPS</c>: the UPSes this server knows, with their descriptions.</summary>
     public async Task<IReadOnlyList<UpsDevice>> ListUpsAsync(CancellationToken cancellationToken = default)
     {
         var reply = await SendAsync("LIST UPS", isList: true, cancellationToken).ConfigureAwait(false);
@@ -110,12 +121,15 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
             .ToList();
     }
 
+    /// <summary><c>LIST VAR</c>: every variable of the UPS and its value, such as <c>battery.charge</c> = <c>100</c>.</summary>
     public Task<IReadOnlyDictionary<string, string>> ListVariablesAsync(string ups, CancellationToken cancellationToken = default) =>
         ListNameValuesAsync("LIST VAR", "VAR", ups, cancellationToken);
 
+    /// <summary><c>LIST RW</c>: the variables that can be set, and their values.</summary>
     public Task<IReadOnlyDictionary<string, string>> ListWritableVariablesAsync(string ups, CancellationToken cancellationToken = default) =>
         ListNameValuesAsync("LIST RW", "RW", ups, cancellationToken);
 
+    /// <summary><c>LIST CMD</c>: the instant commands the UPS supports, such as <c>test.battery.start</c>.</summary>
     public async Task<IReadOnlyList<UpsCommand>> ListCommandsAsync(string ups, CancellationToken cancellationToken = default)
     {
         var reply = await SendAsync(NutTokenizer.BuildCommand("LIST CMD", ups), isList: true, cancellationToken).ConfigureAwait(false);
@@ -129,18 +143,23 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
         return reply.Items.Where(t => t.Count >= 3 && t[0] == "CLIENT").Select(t => t[2]).ToList();
     }
 
+    /// <summary><c>GET VAR</c>: one variable's value.</summary>
     public async Task<string> GetVariableAsync(string ups, string variable, CancellationToken cancellationToken = default) =>
         (await ExpectAsync(NutTokenizer.BuildCommand("GET VAR", ups, variable), "VAR", 4, cancellationToken).ConfigureAwait(false))[3];
 
+    /// <summary><c>GET DESC</c>: what a variable means, in English.</summary>
     public async Task<string> GetVariableDescriptionAsync(string ups, string variable, CancellationToken cancellationToken = default) =>
         (await ExpectAsync(NutTokenizer.BuildCommand("GET DESC", ups, variable), "DESC", 4, cancellationToken).ConfigureAwait(false))[3];
 
+    /// <summary><c>GET CMDDESC</c>: what an instant command does, in English.</summary>
     public async Task<string> GetCommandDescriptionAsync(string ups, string command, CancellationToken cancellationToken = default) =>
         (await ExpectAsync(NutTokenizer.BuildCommand("GET CMDDESC", ups, command), "CMDDESC", 4, cancellationToken).ConfigureAwait(false))[3];
 
+    /// <summary><c>GET UPSDESC</c>: the description set in <c>ups.conf</c>.</summary>
     public async Task<string> GetUpsDescriptionAsync(string ups, CancellationToken cancellationToken = default) =>
         (await ExpectAsync(NutTokenizer.BuildCommand("GET UPSDESC", ups), "UPSDESC", 3, cancellationToken).ConfigureAwait(false))[2];
 
+    /// <summary><c>GET NUMLOGINS</c>: how many clients have sent <c>LOGIN</c> for this UPS.</summary>
     public async Task<int> GetNumLoginsAsync(string ups, CancellationToken cancellationToken = default)
     {
         var command = NutTokenizer.BuildCommand("GET NUMLOGINS", ups);
@@ -242,6 +261,7 @@ public sealed class NutClient : IAsyncDisposable, IDisposable
     private static string? TrackingId(IReadOnlyList<string> tokens) =>
         tokens.Count >= 3 && tokens[1] == "TRACKING" ? tokens[2] : null;
 
+    /// <summary><c>LOGOUT</c>: asks the server to close the connection. Dispose the client afterwards.</summary>
     public Task LogoutAsync(CancellationToken cancellationToken = default) =>
         ExpectAsync("LOGOUT", "OK", 1, cancellationToken);
 

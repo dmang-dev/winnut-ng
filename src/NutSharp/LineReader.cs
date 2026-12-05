@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace WinNutNg.Nut;
+namespace NutSharp;
 
 /// <summary>
 /// Reads <c>\n</c>-terminated lines like <see cref="TextReader.ReadLineAsync(CancellationToken)"/>, but gives up on a

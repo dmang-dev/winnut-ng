@@ -1,7 +1,7 @@
 using System.Net.Sockets;
 using System.Security.Authentication;
 using WinNutNg.Core.Settings;
-using WinNutNg.Nut;
+using NutSharp;
 
 namespace WinNutNg.Core.Monitoring;
 

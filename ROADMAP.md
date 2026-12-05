@@ -226,7 +226,7 @@ What the Linux tools (Eneru, nutalert, nutwatch) offer, from the Windows side: t
 - **MQTT:** publish each UPS's state, the main values and the PC's shutdown state (idle, counting down, shutting down) to a broker, with Home Assistant discovery so the sensors appear on their own. TLS and a login, the password kept like the NUT ones.
 - **Prometheus:** an optional `/metrics` endpoint with the same values, on localhost only unless the user opens it to the network.
 - **Both work in service mode**, so they keep reporting with nobody logged on. Both off by default.
-- **The protocol library as a NuGet package:** `WinNutNg.Nut` under a neutral name, with a stable, semantically versioned API. See [PLAN.md, Relationship with upstream](PLAN.md#relationship-with-upstream-and-coconut). The name, and whether to contact upstream and Coco.Nut first, are still to decide.
+- **The protocol library as a NuGet package:** `WinNutNg.Nut` under a neutral name, with a stable, semantically versioned API. See [PLAN.md, Relationship with upstream](PLAN.md#relationship-with-upstream-and-coconut). Whether to contact upstream and Coco.Nut first is still to decide.
 
 Done:
 - **MQTT:** a publish-only MQTT 3.1.1 client of our own (no new dependency): login, TLS (optionally accepting an untrusted certificate), keep-alive, and a retained last will on `…/status`. Retained JSON per UPS and for the computer; values throttled to an interval, while power, connection and shutdown changes go at once. Reconnects with backoff, logging a failure once. Home Assistant discovery by profile id, announced only for values the UPS reports; a renamed UPS's old topic and a removed UPS's entities are cleared.
@@ -235,10 +235,12 @@ Done:
 - **Settings → Integrations**, with a test of the broker connection and where the topics and the endpoint are.
 - **Translations** of the new strings into all 24 languages.
 - Tried in the app against FakeUpsd's new broker: discovery, values, an outage and a low-battery countdown going out at once, the simulated action and back to idle, the last will when the app was killed, and the metrics endpoint.
+- **NutSharp:** the protocol library is now `src/NutSharp` (namespace, assembly and package `NutSharp`), version 1.0.0 on its own, for .NET 8 and 10, with XML documentation for the whole public API, a package readme with examples, Source Link and a symbols package. CI packs it on every run (the `nutsharp` artifact). The readme's examples were compiled against the packed package for .NET 8 and run against FakeUpsd.
 
 To do:
 - Try it with a real Home Assistant and Prometheus, and in service mode on an installed service.
-- The protocol library: the name, and the questions above.
+- Publish NutSharp 1.0.0 to nuget.org (needs an API key, and the go-ahead), then set it as the package validation baseline (`PackageValidationBaselineVersion`) so a breaking change fails the build.
+- Whether to tell upstream and Coco.Nut about the library.
 
 ## 3.7.0: power policy for complex setups
 

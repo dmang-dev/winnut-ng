@@ -1,4 +1,4 @@
-namespace WinNutNg.Nut;
+namespace NutSharp;
 
 /// <summary>A UPS as listed by <c>LIST UPS</c>.</summary>
 public sealed record UpsDevice(string Name, string Description);

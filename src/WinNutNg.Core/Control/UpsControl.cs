@@ -3,7 +3,7 @@ using System.Security.Authentication;
 using System.Text.RegularExpressions;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Settings;
-using WinNutNg.Nut;
+using NutSharp;
 
 namespace WinNutNg.Core.Control;
 

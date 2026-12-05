@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
-using WinNutNg.Nut;
+using NutSharp;
 
 namespace WinNutNg.Core.Discovery;
 

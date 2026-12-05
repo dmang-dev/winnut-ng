@@ -195,7 +195,7 @@ The releases after 3.0.0 (languages and right-to-left, updates from inside the a
 
 **Recommendation:** stay a separate project (not a GitHub fork, since no code is shared), but share the protocol layer.
 
-- **Make `WinNutNg.Nut` a NuGet package under a neutral name.**
+- **Make `WinNutNg.Nut` a NuGet package under a neutral name.** Done in 3.6 as `NutSharp` (`src/NutSharp`); not published yet.
   - It has no dependencies and no Windows-only code.
   - Its protocol coverage is the most complete of the three C# clients: STARTTLS with pinning, SET VAR, INSTCMD, LIST RW/CLIENT, and protection against line breaks in arguments.
   - Coco.Nut's PLAN.md designs its `INutClient` to be swapped for a library later.
@@ -281,7 +281,7 @@ Use **Hosted Weblate (Libre plan)**, which is free for public, libre-licensed pr
 
 1. The service-mode design above: LocalSystem service, ProgramData settings, named-pipe app. Agreed and shipped in beta.1.
 2. Whether 3.0.0-alpha.3 should also include the shutdown-after-time-on-battery trigger, or stay a fixes-only release.
-3. The name and timing of the protocol library package, and whether to contact upstream and Coco.Nut.
+3. The timing of the protocol library package (named NutSharp), and whether to contact upstream and Coco.Nut.
 4. The fail-safe default: off (safer against false shutdowns) or on (safer against a dead server). Proposed: off.
 5. Translations:
    - Whether to set up Hosted Weblate.

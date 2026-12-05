@@ -1,4 +1,4 @@
-using WinNutNg.Nut;
+using NutSharp;
 
 namespace WinNutNg.Core.Monitoring;
 

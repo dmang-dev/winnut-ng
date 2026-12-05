@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 using Microsoft.Extensions.Logging;
 using WinNutNg.Core.Actions;
 using WinNutNg.Core.Platform;
-using WinNutNg.Nut;
+using NutSharp;
 
 namespace WinNutNg.Core.Settings;
 

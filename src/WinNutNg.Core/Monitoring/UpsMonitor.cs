@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using WinNutNg.Core.Settings;
-using WinNutNg.Nut;
+using NutSharp;
 
 namespace WinNutNg.Core.Monitoring;
 

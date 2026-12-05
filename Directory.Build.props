@@ -16,5 +16,7 @@
     <RepositoryUrl>https://github.com/dmang-dev/winnut-ng</RepositoryUrl>
     <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
     <Deterministic>true</Deterministic>
+    <!-- Source paths in the PDBs as /_/…, for Source Link, on CI builds. -->
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
   </PropertyGroup>
 </Project>

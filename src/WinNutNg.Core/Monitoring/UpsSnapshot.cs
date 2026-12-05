@@ -1,4 +1,4 @@
-using WinNutNg.Nut;
+using NutSharp;
 using WinNutNg.Core.Settings;
 using static WinNutNg.Core.Monitoring.PowerEstimator;
 

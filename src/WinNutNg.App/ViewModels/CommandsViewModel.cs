@@ -83,7 +83,7 @@ public sealed partial class CommandsViewModel(UpsViewModel ups, IUpsEngine engin
             }
         }
         catch (Exception ex) when (ex is IOException or TimeoutException or System.Net.Sockets.SocketException
-                                       or System.Security.Authentication.AuthenticationException or WinNutNg.Nut.NutException
+                                       or System.Security.Authentication.AuthenticationException or NutSharp.NutException
                                        or InvalidOperationException or ServiceRequestException)
         {
             LoadError = Loc.Format("Commands_LoadFailed", ex is InvalidOperationException or ServiceRequestException

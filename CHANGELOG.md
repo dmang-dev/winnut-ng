@@ -14,6 +14,7 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 - **MQTT:** each UPS's values and this computer's shutdown state (idle, countdown, shutting down) go to an MQTT broker, retained, with a last will that says when WinNUT-ng is gone. Home Assistant discovery adds a device for the computer and one per UPS. TLS and a login, with the password encrypted like the UPS passwords. **Settings → Integrations**.
 - **Prometheus:** an optional `/metrics` endpoint, on this computer only unless opened to the network, with the metric names, port and path of nut_exporter, so its dashboards work, plus WinNUT-ng's own (shutdown state, connection, watts, times left).
 - MQTT and Prometheus run in the service in service mode, so they report with nobody logged on. FakeUpsd's `--mqtt` runs a small broker that prints what arrives.
+- **NutSharp:** the NUT protocol library is now its own NuGet package, `NutSharp` (for .NET 8 and 10, GPL-3.0-or-later), versioned on its own. For developers: the project, assembly and namespace moved from `WinNutNg.Nut` to `NutSharp`. It isn't on nuget.org yet.
 - **The NUT server's time left** (upstream #244): a per-UPS setting for when the server shuts itself down on battery, as many NAS boxes do. On battery, the main window and the tray tooltip show about how long this computer and the server have left, and Settings warns when this computer's limits could let the server go first.
 
 ## [3.3.0-rc.1] - 2026-12-04

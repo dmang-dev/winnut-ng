@@ -5,7 +5,7 @@ using WinNutNg.App.Services;
 using WinNutNg.App.ViewModels;
 using WinNutNg.Core.Control;
 using WinNutNg.Core.Engine;
-using WinNutNg.Nut;
+using NutSharp;
 
 namespace WinNutNg.App.Views;
 

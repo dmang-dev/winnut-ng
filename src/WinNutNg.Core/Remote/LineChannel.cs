@@ -1,7 +1,7 @@
 using System.IO.Pipes;
 using System.Text;
 using System.Threading.Channels;
-using WinNutNg.Nut;
+using NutSharp;
 
 namespace WinNutNg.Core.Remote;
 

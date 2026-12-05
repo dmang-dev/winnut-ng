@@ -12,6 +12,8 @@
     <ApplicationIcon>Assets\WinNutNg.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- NutSharp's XML docs are for the package, not for next to the exe. -->
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
     <SatelliteResourceLanguages>en;ar;cs;da;de;es;fr;he;hu;id;it;ja;ko;nb;nl;pl;pt-BR;ru;sv;th;tr;uk;vi;zh-Hans;zh-Hant</SatelliteResourceLanguages>
     <!-- WPF0001: Fluent ThemeMode API is still experimental. CA1515: XAML needs public types. WFO0003: DPI mode comes from app.manifest for WPF. CA1822: bound members stay instance members. -->
     <NoWarn>$(NoWarn);WPF0001;CA1515;WFO0003;CA1822</NoWarn>

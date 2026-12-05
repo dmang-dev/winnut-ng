@@ -125,7 +125,7 @@ public sealed partial class VariablesViewModel : ObservableObject
             WritableCount = _writable.Count;
         }
         catch (Exception ex) when (ex is InvalidOperationException or IOException or TimeoutException or System.Net.Sockets.SocketException
-                                       or System.Security.Authentication.AuthenticationException or WinNutNg.Nut.NutException
+                                       or System.Security.Authentication.AuthenticationException or NutSharp.NutException
                                        or WinNutNg.Core.Remote.ServiceRequestException)
         {
             // Changing values is extra; the list still shows them.

@@ -7,7 +7,7 @@ using WinNutNg.Core.Engine;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Settings;
 using WinNutNg.Core.Shutdown;
-using WinNutNg.Nut;
+using NutSharp;
 
 namespace WinNutNg.App.ViewModels;
 

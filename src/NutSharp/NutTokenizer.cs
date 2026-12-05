@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace WinNutNg.Nut;
+namespace NutSharp;
 
 /// <summary>
 /// Splits and builds lines of the NUT network protocol. Arguments are separated by spaces; an argument may be

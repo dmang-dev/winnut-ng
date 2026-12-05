@@ -1,6 +1,6 @@
-using WinNutNg.Nut;
+using NutSharp;
 
-namespace WinNutNg.Nut.Tests;
+namespace NutSharp.Tests;
 
 public class NutTokenizerTests
 {
