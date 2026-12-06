@@ -195,6 +195,21 @@
                                 <TextBlock Text="{loc:Tr Field_ServerShutdown_Help}" Style="{StaticResource Help}" />
                                 <TextBlock Text="{Binding ServerOrderWarning}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
                                            Visibility="{Binding ServerOrderWarning, Converter={StaticResource VisibleWhen}}" />
+
+                                <CheckBox IsChecked="{Binding ReturnAfterShutdown}" Margin="0,12,0,0">
+                                    <TextBlock Text="{loc:Tr Field_ReturnAfterShutdown}" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <TextBlock Text="{loc:Tr Field_ReturnAfterShutdown_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
+                                <StackPanel Margin="28,0,0,0" Visibility="{Binding ReturnAfterShutdown, Converter={StaticResource VisibleWhen}}">
+                                    <WrapPanel Margin="0,4,0,0">
+                                        <TextBlock Text="{loc:Tr Field_ReturnDelay}" Style="{StaticResource FieldLabel}" />
+                                        <TextBox Style="{StaticResource Num}" Text="{Binding ReturnDelaySeconds, UpdateSourceTrigger=PropertyChanged}"
+                                                 AutomationProperties.Name="{loc:Tr Field_ReturnDelay}" />
+                                        <TextBlock Text="{loc:Tr Unit_Seconds}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                    </WrapPanel>
+                                    <TextBlock Text="{loc:Tr Field_ReturnDelay_Help}" Style="{StaticResource Help}" />
+                                    <TextBlock Text="{loc:Tr Field_ReturnAfterShutdown_Warning}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                </StackPanel>
                             </StackPanel>
                             <CheckBox Content="{loc:Tr Field_AutoReconnect}" IsChecked="{Binding AutoReconnect}" />
                             <CheckBox Content="{loc:Tr Field_RegisterAsClient}" IsChecked="{Binding RegisterAsClient}" />
@@ -460,6 +475,7 @@
                                         <MenuItem Header="{loc:Tr ActionType_Program}" Tag="Program" Click="OnAddActionType" />
                                         <MenuItem Header="{loc:Tr ActionType_Webhook}" Tag="Webhook" Click="OnAddActionType" />
                                         <MenuItem Header="{loc:Tr ActionType_Email}" Tag="Email" Click="OnAddActionType" />
+                                        <MenuItem Header="{loc:Tr ActionType_WakeOnLan}" Tag="WakeOnLan" Click="OnAddActionType" />
                                     </ContextMenu>
                                 </Button.ContextMenu>
                             </Button>
@@ -689,6 +705,35 @@
                                 <TextBlock Text="{loc:Tr Action_Placeholders_Help}" Style="{StaticResource Help}" Margin="0,6,0,0" />
                             </StackPanel>
 
+                            <!-- Wake-on-LAN -->
+                            <StackPanel Visibility="{Binding IsWakeOnLan, Converter={StaticResource VisibleWhen}}">
+                                <TextBlock Text="{loc:Tr Section_WakeOnLan}" Style="{StaticResource SectionHeader}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" MinWidth="140" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="{loc:Tr Field_WakeMacs}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,6,12,0" />
+                                    <TextBox FlowDirection="LeftToRight" Grid.Column="1" Text="{Binding MacAddresses, UpdateSourceTrigger=LostFocus}"
+                                             AcceptsReturn="True" TextWrapping="NoWrap" MinHeight="56" MaxHeight="140" VerticalScrollBarVisibility="Auto"
+                                             FontFamily="Consolas" AutomationProperties.Name="{loc:Tr Field_WakeMacs}" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{loc:Tr Field_WakeMacs_Help}" Style="{StaticResource Help}" />
+                                    <TextBlock Grid.Row="3" Text="{loc:Tr Field_WakeAddress}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox FlowDirection="LeftToRight" Grid.Row="3" Grid.Column="1" Text="{Binding WakeAddress, UpdateSourceTrigger=PropertyChanged}"
+                                             AutomationProperties.Name="{loc:Tr Field_WakeAddress}" />
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{loc:Tr Field_WakeAddress_Help}" Style="{StaticResource Help}" />
+                                    <TextBlock Grid.Row="6" Text="{loc:Tr Field_Port}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox FlowDirection="LeftToRight" Grid.Row="6" Grid.Column="1" Style="{StaticResource Num}" HorizontalAlignment="Left"
+                                             Text="{Binding WakePort, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{loc:Tr Field_Port}" />
+                                </Grid>
+                                <TextBlock Text="{loc:Tr Action_WakeOnLan_Help}" Style="{StaticResource Help}" Margin="0,8,0,0" />
+                            </StackPanel>
+
                             <!-- Test -->
                             <StackPanel Orientation="Horizontal" Margin="0,16,0,8">
                                 <Button AutomationProperties.Name="{loc:Tr Action_Test}" Padding="14,6" Command="{Binding TestCommand}" ToolTip="{loc:Tr Action_Test_Help}">
@@ -901,6 +946,8 @@
                             <Button Content="{loc:Tr Action_OpenLogs}" Margin="12,0,0,0" Click="OnOpenLogs" />
                         </StackPanel>
                         <TextBlock Text="{loc:Tr Logging_Help}" Style="{StaticResource Help}" />
+                        <CheckBox Content="{loc:Tr Logging_EventLog}" IsChecked="{Binding Logging.WriteEventLog}" Margin="0,8,0,0" />
+                        <TextBlock Text="{loc:Tr Logging_EventLog_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
 
                         <TextBlock Text="{loc:Tr Section_Updates}" Style="{StaticResource SectionHeader}" />
                         <CheckBox Content="{loc:Tr Updates_CheckOnStartup}" IsChecked="{Binding Updates.CheckOnStartup}" />

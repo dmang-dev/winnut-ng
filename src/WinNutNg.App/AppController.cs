@@ -276,6 +276,8 @@ public sealed partial class AppController : IAsyncDisposable
             UpsEventKind.BatteryTestResult => (Loc.Format("Event_BatteryTestResult", e.Detail),
                 UpsEventDetector.IsPass(e.Detail) ? Severity.Success : Severity.Caution),
             UpsEventKind.BatteryAgeReached => (EventText.BatteryAge(e.Detail), Severity.Caution),
+            UpsEventKind.PowerReturnRequested => (EventText.Describe(e), Severity.Caution),
+            UpsEventKind.PowerReturnNotRequested => (EventText.Describe(e), Severity.Critical),
 
             // The countdown has its own window and Activity lines.
             _ => null,

@@ -33,6 +33,9 @@ public static class EventSentences
             UpsEventKind.BatteryTestNotStarted => $"The scheduled battery test couldn't start: {e.Detail}",
             UpsEventKind.BatteryTestResult => $"Battery test finished: {e.Detail}",
             UpsEventKind.BatteryAgeReached => $"The battery dates from {e.Detail}: it has reached the age set for replacing it.",
+            UpsEventKind.PowerReturnRequested =>
+                $"The UPS was asked to turn its output off in {e.Detail} s and on again when mains returns, so this computer starts again.",
+            UpsEventKind.PowerReturnNotRequested => $"The UPS couldn't be asked to turn on again when mains returns: {e.Detail}",
             _ => e.Kind.ToString(),
         };
     }

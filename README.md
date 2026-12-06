@@ -22,7 +22,9 @@ What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes 
 | Shutdown triggers | Charge or runtime below a limit, forced shutdown (FSD) | The same, plus the UPS's own low-battery flag, a time-on-battery limit, and an optional fail-safe for when the server is lost during an outage. Each UPS can have its own limits and its own action. With several UPSes, shut down when any of them triggers, only when none can carry the computer (redundant power supplies), or when one of your named groups of UPSes can't. |
 | Windows service | – | Optional. The service monitors and shuts down even when nobody is logged on; the app in each session shows its data and countdown. See [Service mode](#service-mode). |
 | Test mode | – | The whole countdown runs but nothing is shut down. Use it to check your limits safely. |
-| Event actions | – | Run a program, call a webhook (ntfy, Discord, Slack, Home Assistant, Gotify…) or send an email on a power failure, low battery and other events, optionally after a delay, and run a command just before shutting down. See [Event actions](#event-actions). |
+| Event actions | – | Run a program, call a webhook (ntfy, Discord, Slack, Home Assistant, Gotify…), send an email or wake computers with Wake-on-LAN on a power failure, low battery and other events, optionally after a delay, and run a command just before shutting down. See [Event actions](#event-actions). |
+| After an outage | – | Optionally asks the UPS to turn its output off and on again once mains is back, so a computer that shut down on battery starts again. See [Starting again when the power returns](#starting-again-when-the-power-returns). |
+| Windows Event Log | – | Power, connection and shutdown events, and failed actions, also go to the Application log for monitoring tools. See [Windows Event Log](#windows-event-log). |
 | Watts and charge | Hard-coded power factor and 12 V batteries | Measured watts when the UPS reports them, else estimated from its rated values. You can enter a UPS's rated watts, VA, power factor and battery voltages yourself when it reports them wrongly or not at all. See [Rated power and battery](#rated-power-and-battery). |
 | History | – | A chart of charge, runtime, load and input voltage per UPS over the last day, week or month, with outages marked; an event log kept for a year; every outage with its length, lowest charge and runtime, and what happened to the computer; the energy each UPS delivered per day and month, with its cost; and each battery's age, a reminder to replace it, its tests and how fast it drains compared with earlier outages. The event log, outages and energy export to CSV. See [History](#history). |
 | Settings | `user.config` (2.3) or the registry (2.2 and older) | `settings.json`, written atomically. Passwords are encrypted with DPAPI for your Windows account. 2.x settings are imported on first run. Export and import to move settings to another computer, with the passwords left out or encrypted with a passphrase. See [Moving settings to another computer](#moving-settings-to-another-computer). |
@@ -110,6 +112,17 @@ The shutdown logic, in short:
 
 **When the NUT server shuts down first.** Many NAS boxes that act as the NUT server shut themselves down after a fixed time on battery, and cut the UPS's power when they do. Enter that time under **Settings → UPSes → The NUT server shuts down after … minutes**. While the UPS is on battery, the Battery card then shows about how long this computer and the server have left, and so does the tray tooltip ("PC 2:10 · server 3:40"). Settings warns when this computer could still be running when the server goes: when it has no time-on-battery limit (charge and runtime limits may come late on a fresh battery), or when that limit plus the countdown and postponement leaves less than a minute to spare, and says which limit would do. This computer's time left counts the first limit it will reach plus the countdown; the low-battery flag and FSD can't be foreseen.
 
+### Starting again when the power returns
+
+A computer that shuts down while its UPS still powers it never loses power, so the BIOS or UEFI setting "restore on AC power loss" never fires, and the computer stays off after the outage. To fix that, turn on **Start this computer again when the power returns** on the **UPSes** page, under **This computer is powered by this UPS**. As the last step before shutting down or hibernating for a power problem, WinNUT-ng then asks the UPS to turn its output off after a delay and back on once mains is back (NUT's `shutdown.return`):
+
+- It needs a login on the **UPSes** page with `instcmds = shutdown.return` in `upsd.users`, and `actions = SET` to set the delay (`ups.delay.shutdown`). Where the UPS doesn't let the delay be changed, WinNUT-ng goes ahead only if the UPS's own delay is at least as long as yours.
+- The delay (2 minutes by default, 30 s to 15 minutes) must be long enough for this computer to finish shutting down or hibernating.
+- The BIOS or UEFI must be set to power on when power is restored ("Restore on AC power loss: Power On", or "Last state" for a computer that was on).
+- **Everything else on that UPS loses power too** once the delay is over, even if mains returned in the meantime. Don't use it on a UPS that powers equipment that must stay on.
+- Every UPS that powers this computer and has the option on is asked, since any one of them would keep the computer powered. Scheduled shutdowns and sleep don't ask.
+- Whether each UPS agreed appears in Activity and the log, and as the events **UPS asked to restart this computer** and **UPS couldn't be asked to restart this computer**, which event actions can follow. If a UPS refuses, the computer still shuts down. In test mode, WinNUT-ng only logs that it would ask.
+
 ### Rated power and battery
 
 Many UPSes don't measure their output power, so WinNUT-ng estimates it from the load and the rated power. When the UPS reports no rated power, or a wrong one, enter it under **Settings → UPSes → Rated power and battery**:
@@ -121,9 +134,9 @@ Many UPSes don't measure their output power, so WinNUT-ng estimates it from the 
 
 ### Event actions
 
-**Settings → Actions** adds actions that run when something happens to a UPS: a power failure, power restored, low battery, battery needs replacing, overload, forced shutdown (FSD), connection lost or restored, the shutdown countdown starting or being cancelled, a battery test's result or a scheduled test that couldn't start, and **Just before shutting down**. Each action can be limited to some UPSes, wait first (and be called off if the condition clears in the meantime, for example when power returns), and be turned off. **Test** runs the action now with a test event, as it is on the page, even before you save.
+**Settings → Actions** adds actions that run when something happens to a UPS: a power failure, power restored, low battery, battery needs replacing, overload, forced shutdown (FSD), connection lost or restored, the shutdown countdown starting or being cancelled, a battery test's result or a scheduled test that couldn't start, the battery reaching its replacement age, whether the UPS will [start this computer again](#starting-again-when-the-power-returns), and **Just before shutting down**. Each action can be limited to some UPSes, wait first (and be called off if the condition clears in the meantime, for example when power returns), and be turned off. **Test** runs the action now with a test event, as it is on the page, even before you save.
 
-Test mode doesn't run programs unless you tick **Run it in test mode too**; webhooks and emails run in test mode by default, since they only inform. In test mode, an action that doesn't run is listed in Activity as what would have run.
+Test mode doesn't run programs unless you tick **Run it in test mode too**; webhooks and emails run in test mode by default, since they only inform. Wake-on-LAN doesn't, since it starts real computers. In test mode, an action that doesn't run is listed in Activity as what would have run.
 
 An action's success or failure appears in Activity and the log. A failed action never stops or delays a shutdown, except a **Just before shutting down** program with **Wait for it to finish**, which the shutdown waits for up to its time limit (at most 10 minutes).
 
@@ -131,7 +144,7 @@ An action's success or failure appears in Activity and the log. A failed action 
 
 | Variable | Value |
 |---|---|
-| `WINNUTNG_EVENT` | `OnBattery`, `OnLine`, `LowBattery`, `ReplaceBattery`, `Overload`, `ForcedShutdown`, `ConnectionLost`, `ConnectionRestored`, `ShutdownStarting`, `ShutdownCancelled`, `BeforeShutdown`, `BatteryTestResult`, `BatteryTestNotStarted` or `Test` |
+| `WINNUTNG_EVENT` | `OnBattery`, `OnLine`, `LowBattery`, `ReplaceBattery`, `Overload`, `ForcedShutdown`, `ConnectionLost`, `ConnectionRestored`, `ShutdownStarting`, `ShutdownCancelled`, `BeforeShutdown`, `BatteryTestResult`, `BatteryTestNotStarted`, `BatteryAgeReached`, `PowerReturnRequested`, `PowerReturnNotRequested` or `Test` |
 | `WINNUTNG_UPS`, `WINNUTNG_UPS_ID` | The UPS's display name, and `ups@host:port` |
 | `WINNUTNG_STATUS` | The raw `ups.status`, such as `OB DISCHRG` |
 | `WINNUTNG_CHARGE`, `WINNUTNG_RUNTIME` | Battery charge in %, runtime in seconds (empty if not reported) |
@@ -145,6 +158,8 @@ An action's success or failure appears in Activity and the log. A failed action 
 **Email.** Sent through your mail server on port 587 with STARTTLS, or a relay on your network on port 25 without encryption. Leave the username empty for a relay that doesn't need a sign-in; the password is stored encrypted. The subject and message use the same placeholders. Limits of the built-in mail client:
 - Port 465 (TLS from the first byte) isn't supported. Mail providers also offer port 587 with STARTTLS.
 - With STARTTLS the server's certificate must be trusted by Windows, so a relay with a self-signed certificate has to use **None** on port 25.
+
+**Wake-on-LAN.** Sends a magic packet to wake other computers, for example a server that WinNUT-ng's action or its own UPS shut down, once **Power restored** has lasted a few minutes (a new Wake-on-LAN action starts as that, after 5 minutes, and a power failure in the meantime calls it off). Enter one or more MAC addresses, in any common form (`AA:BB:CC:DD:EE:FF`, `aa-bb-cc-dd-ee-ff`, `aabb.ccdd.eeff`). Leave **Send to** empty to broadcast on every network this computer is on, or enter a broadcast address, host name or IP address, for example a subnet's broadcast address that a router forwards. Each packet goes out three times on UDP port 9 (or the port you set); nothing confirms that a computer woke up. The computer to wake must have Wake-on-LAN turned on in its BIOS or UEFI and network adapter.
 
 **In service mode** the service runs the actions, so they also run when nobody is logged on:
 - Programs run as **SYSTEM** in the background (session 0): they can't show anything on screen, and they reach the network as the computer account.
@@ -271,6 +286,18 @@ msiexec /i WinNUT-ng-<version>-x64.msi SERVICE=1
 ```
 
 To remove the service later, run the MSI again (or **Change** in Installed apps), choose **Change**, and turn the feature off. The app then goes back to tray mode, using the settings it had before.
+
+### Windows Event Log
+
+WinNUT-ng also writes power, connection and shutdown events, the power action, and event actions that failed or were refused, to the Windows **Application** log under the source **WinNUT-ng**, in English, for monitoring tools that read the event log. Turn it off under **Settings → General → Logging**. The event ID says what happened:
+
+| Event IDs | What |
+|---|---|
+| 1000–1099 | A UPS event: 1000 `OnBattery`, 1001 `OnLine`, 1002 `LowBattery`, 1003 `ReplaceBattery`, 1004 `Overload`, 1005 `ForcedShutdown`, 1006 `ConnectionLost`, 1007 `ConnectionRestored`, 1008 `ShutdownStarting`, 1009 `ShutdownCancelled`, 1010 `BeforeShutdown`, 1012 battery test started, 1013 `BatteryTestNotStarted`, 1014 `BatteryTestResult`, 1015 `BatteryAgeReached`, 1016 `PowerReturnRequested`, 1017 `PowerReturnNotRequested` |
+| 2000–2099 | The power action: 2000 waiting for pre-shutdown programs, 2001 test mode (it would have run), 2002 running now, 2003 failed, 2004 shutting down instead of sleeping or hibernating |
+| 3000–3099 | An event action that failed (3001) or was refused (3002) |
+
+Power failures, shutdowns and connection losses are warnings; low battery, overload, FSD, failures and a UPS that can't restart the computer are errors. The installer registers the source, which needs administrator rights, so a portable copy (or one run with `WINNUTNG_HOME`) writes to its log files only. In service mode the service writes the entries.
 
 ### Files
 

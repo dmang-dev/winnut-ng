@@ -89,9 +89,10 @@ public static class EventPresentation
     public static Severity SeverityOf(UpsEventKind kind, string? detail) => kind switch
     {
         UpsEventKind.OnBattery or UpsEventKind.ReplaceBattery or UpsEventKind.ConnectionLost
-            or UpsEventKind.BatteryTestNotStarted or UpsEventKind.BeforeShutdown or UpsEventKind.BatteryAgeReached => Severity.Caution,
+            or UpsEventKind.BatteryTestNotStarted or UpsEventKind.BeforeShutdown or UpsEventKind.BatteryAgeReached
+            or UpsEventKind.PowerReturnRequested => Severity.Caution,
         UpsEventKind.LowBattery or UpsEventKind.Overload or UpsEventKind.ForcedShutdown
-            or UpsEventKind.ShutdownStarting => Severity.Critical,
+            or UpsEventKind.ShutdownStarting or UpsEventKind.PowerReturnNotRequested => Severity.Critical,
         UpsEventKind.OnLine or UpsEventKind.ConnectionRestored => Severity.Success,
         UpsEventKind.BatteryTestResult => UpsEventDetector.IsPass(detail) ? Severity.Success : Severity.Caution,
         _ => Severity.Neutral,
@@ -113,7 +114,8 @@ public static class EventPresentation
         return record.Event switch
         {
             UpsEventKind.ConnectionLost or UpsEventKind.ConnectionRestored => EventGroup.Connection,
-            UpsEventKind.ShutdownStarting or UpsEventKind.ShutdownCancelled or UpsEventKind.BeforeShutdown => EventGroup.Shutdown,
+            UpsEventKind.ShutdownStarting or UpsEventKind.ShutdownCancelled or UpsEventKind.BeforeShutdown
+                or UpsEventKind.PowerReturnRequested or UpsEventKind.PowerReturnNotRequested => EventGroup.Shutdown,
             UpsEventKind.BatteryTestStarted or UpsEventKind.BatteryTestNotStarted or UpsEventKind.BatteryTestResult => EventGroup.BatteryTests,
             _ => EventGroup.Power,
         };

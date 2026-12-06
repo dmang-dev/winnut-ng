@@ -612,12 +612,25 @@ public sealed partial class MonitoringEngine : IUpsEngine
         }
 
         var available = (_options.IsPowerActionAvailable ?? PowerActions.IsAvailable)(action);
+        var final = available ? action : PowerAction.Shutdown;
+        var returning = PowerReturn.Suits(pending, final) ? PowerReturn.Upses(Monitors().Select(m => m.Profile)) : [];
         if (power.TestMode || _options.SimulateOnly)
         {
-            var would = available ? action : PowerAction.Shutdown;
-            LogSimulated(_log, would, pending.UpsTitle);
-            Report(new PowerActionNotice(pending, would, PowerActionOutcome.Simulated));
+            foreach (var profile in returning)
+            {
+                LogPowerReturnSimulated(_log, profile.Title, profile.ReturnDelaySeconds);
+            }
+
+            LogSimulated(_log, final, pending.UpsTitle);
+            Report(new PowerActionNotice(pending, final, PowerActionOutcome.Simulated));
             return;
+        }
+
+        // While the network is still up and the monitors connected. A UPS that can't be asked is reported, and the power
+        // action goes ahead regardless.
+        if (returning.Count > 0)
+        {
+            await RequestPowerReturnAsync(returning).ConfigureAwait(false);
         }
 
         // Close our sessions cleanly first so upsd sees this client leave, but never let that delay the shutdown much.
@@ -664,6 +677,52 @@ public sealed partial class MonitoringEngine : IUpsEngine
             Report(new PowerActionNotice(pending, action, PowerActionOutcome.Failed, ex.Message));
         }
     }
+
+    /// <summary>Asks each UPS to turn its output off and on again when mains returns, all at once, within a time limit.</summary>
+    private async Task RequestPowerReturnAsync(IReadOnlyList<UpsProfile> upses)
+    {
+        using var limit = new CancellationTokenSource(PowerReturn.TimeLimit, _time);
+        await Task.WhenAll(upses.Select(async profile =>
+        {
+            var latest = Find(profile.Id)?.Latest;
+            PowerReturnResult result;
+            try
+            {
+                result = await PowerReturn.RequestAsync(profile, latest?.Variables, _time, limit.Token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                result = new(false, null, "the NUT server didn't answer in time.");
+            }
+#pragma warning disable CA1031 // Nothing may stop the power action.
+            catch (Exception ex)
+#pragma warning restore CA1031
+            {
+                result = new(false, null, ex.Message);
+            }
+
+            if (result.Requested)
+            {
+                LogPowerReturnRequested(_log, profile.Title, result.DelaySeconds ?? profile.ReturnDelaySeconds);
+                Raise(UpsEventKind.PowerReturnRequested, profile.Id, profile.Title, latest,
+                    (result.DelaySeconds ?? profile.ReturnDelaySeconds).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            }
+            else
+            {
+                LogPowerReturnFailed(_log, profile.Title, result.Problem);
+                Raise(UpsEventKind.PowerReturnNotRequested, profile.Id, profile.Title, latest, result.Problem);
+            }
+        })).ConfigureAwait(false);
+    }
+
+    [LoggerMessage(LogLevel.Warning, "{Ups}: asked the UPS to turn its output off in {Seconds} s and on again when mains returns")]
+    private static partial void LogPowerReturnRequested(ILogger logger, string ups, int seconds);
+
+    [LoggerMessage(LogLevel.Error, "{Ups}: couldn't ask the UPS to turn on again when mains returns: {Problem}")]
+    private static partial void LogPowerReturnFailed(ILogger logger, string ups, string? problem);
+
+    [LoggerMessage(LogLevel.Warning, "Test mode: would ask {Ups} to turn its output off in {Seconds} s and on again when mains returns")]
+    private static partial void LogPowerReturnSimulated(ILogger logger, string ups, int seconds);
 
     private void ShutDownInstead(PendingShutdown pending, PowerAction action, PowerSettings power, Action<PowerAction, bool> execute,
         string? error)

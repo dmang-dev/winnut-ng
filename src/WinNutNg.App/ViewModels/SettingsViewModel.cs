@@ -290,7 +290,9 @@ public sealed partial class SettingsViewModel : ObservableObject
         {
             Type = type,
             Name = EventActionViewModel.TypeLabel(type) + " " + (Actions.Count(a => a.Model.Type == type) + 1),
-            Events = [UpsEventKind.OnBattery],
+            // A wake-up is for when the power is back for good: five minutes on mains, called off if it fails again.
+            Events = [type == EventActionType.WakeOnLan ? UpsEventKind.OnLine : UpsEventKind.OnBattery],
+            DelaySeconds = type == EventActionType.WakeOnLan ? 300 : 0,
             RunInTestMode = EventAction.DefaultRunInTestMode(type),
         };
         var vm = new EventActionViewModel(action, IsServiceMode, _testAction);
@@ -645,6 +647,13 @@ public sealed partial class SettingsViewModel : ObservableObject
                 SelectedTab = 0;
                 return problem;
             }
+
+            if (p.ValidateReturn() is { } returnProblem)
+            {
+                SelectedProfile = p;
+                SelectedTab = 0;
+                return returnProblem;
+            }
         }
 
         foreach (var a in Actions)
@@ -927,6 +936,26 @@ public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> d
         get => Model.BatteryReplaceYears;
         set => Set(Model.BatteryReplaceYears, value, (m, v) => m.BatteryReplaceYears = v);
     }
+
+    public bool ReturnAfterShutdown
+    {
+        get => Model.ReturnAfterShutdown;
+        set => Set(Model.ReturnAfterShutdown, value, (m, v) => m.ReturnAfterShutdown = v);
+    }
+
+    public int ReturnDelaySeconds
+    {
+        get => Model.ReturnDelaySeconds;
+        set => Set(Model.ReturnDelaySeconds, value, (m, v) => m.ReturnDelaySeconds = v);
+    }
+
+    /// <summary>Why the return-after-shutdown settings can't be saved, or null.</summary>
+    public string? ValidateReturn() =>
+        !Model.ReturnAfterShutdown || !Model.PowersThisComputer ? null
+        : string.IsNullOrWhiteSpace(Model.Username) ? Loc.Format("Validate_ReturnNeedsLogin", Title)
+        : Model.ReturnDelaySeconds is < UpsProfile.MinimumReturnDelaySeconds or > UpsProfile.MaximumReturnDelaySeconds
+            ? Loc.Format("Validate_ReturnDelay", Title, UpsProfile.MinimumReturnDelaySeconds, UpsProfile.MaximumReturnDelaySeconds)
+            : null;
 
     public int ServerShutdownMinutes
     {

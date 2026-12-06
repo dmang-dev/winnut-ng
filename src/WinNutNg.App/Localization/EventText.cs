@@ -37,6 +37,8 @@ public static class EventText
             UpsEventKind.BatteryTestNotStarted => Loc.Format("Event_BatteryTestNotStarted", e.Detail),
             UpsEventKind.BatteryTestResult => Loc.Format("Event_BatteryTestResult", e.Detail),
             UpsEventKind.BatteryAgeReached => BatteryAge(e.Detail),
+            UpsEventKind.PowerReturnRequested => Loc.Format("Event_PowerReturnRequested", e.Detail),
+            UpsEventKind.PowerReturnNotRequested => Loc.Format("Event_PowerReturnNotRequested", e.Detail),
             _ => EventSentencesFallback(e),
         };
     }

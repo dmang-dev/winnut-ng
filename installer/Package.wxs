@@ -78,6 +78,14 @@
                      Type="string" Value="&quot;[INSTALLFOLDER]WinNUT-ng.exe&quot; --autostart" KeyPath="yes" />
     </Component>
 
+    <!-- The source the app and the service write power, connection and shutdown events under, in the Application log.
+         Registering needs an administrator; writing doesn't. The message file is .NET Framework's, part of Windows, which
+         prints each entry's text as it is (on ARM64 Windows, Framework64 holds the ARM64 build). -->
+    <Component Id="EventLogSource" Directory="INSTALLFOLDER" Guid="E418D0F9-8CA3-4BA7-A5AA-4FBD548808F2">
+      <util:EventSource Log="Application" Name="WinNUT-ng" KeyPath="yes"
+                        EventMessageFile="%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319\EventLogMessages.dll" />
+    </Component>
+
     <Feature Id="Main" Title="WinNUT-ng" Description="The app: shows your UPS, warns you and counts down before a shutdown."
              Level="1" AllowAbsent="no" Display="expand">
       <!-- Everything dotnet publish produced (the exe plus satellite resource folders). -->
@@ -85,6 +93,7 @@
         <Exclude Files="$(PublishDir)**\*.pdb" />
       </Files>
       <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="EventLogSource" />
 
       <!-- Off unless chosen, or SERVICE=1 on the msiexec command line. -->
       <Feature Id="Service" Title="Windows service"

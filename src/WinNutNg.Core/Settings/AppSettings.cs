@@ -71,6 +71,7 @@ public sealed class AppSettings
             ups.BatteryTestHour = Math.Clamp(ups.BatteryTestHour, 0, 23);
             ups.ServerShutdownMinutes = Math.Clamp(ups.ServerShutdownMinutes, 0, 1_440);
             ups.BatteryReplaceYears = Math.Clamp(ups.BatteryReplaceYears, 0, 20);
+            ups.ReturnDelaySeconds = Math.Clamp(ups.ReturnDelaySeconds, UpsProfile.MinimumReturnDelaySeconds, UpsProfile.MaximumReturnDelaySeconds);
             ups.Host = (ups.Host ?? string.Empty).Trim();
             ups.UpsName = (ups.UpsName ?? string.Empty).Trim();
             ups.Limits?.Normalize();
@@ -172,6 +173,23 @@ public sealed class UpsProfile
 
     /// <summary>The battery's age, in years, at which WinNUT-ng reminds you to replace it, or 0 for no reminder.</summary>
     public int BatteryReplaceYears { get; set; }
+
+    /// <summary>
+    /// As the last step before this computer shuts down or hibernates because of this UPS's power, ask the UPS to turn its
+    /// output off after <see cref="ReturnDelaySeconds"/> and on again when mains returns (<c>shutdown.return</c>), so the
+    /// computer's "restore on AC power" starts it again. Cuts everything plugged into the UPS. Needs the stored login
+    /// to be allowed the command (and <c>SET</c>, for the delay).
+    /// </summary>
+    public bool ReturnAfterShutdown { get; set; }
+
+    /// <summary>How long the UPS waits before turning its output off (<c>ups.delay.shutdown</c>).</summary>
+    public int ReturnDelaySeconds { get; set; } = DefaultReturnDelaySeconds;
+
+    public const int DefaultReturnDelaySeconds = 120;
+
+    public const int MinimumReturnDelaySeconds = 30;
+
+    public const int MaximumReturnDelaySeconds = 900;
 
     [JsonIgnore]
     public string Title => string.IsNullOrWhiteSpace(DisplayName) ? $"{UpsName}@{Host}" : DisplayName;
@@ -560,6 +578,12 @@ public sealed class LoggingSettings
     public LogLevel MinimumLevel { get; set; } = LogLevel.Information;
 
     public int RetainDays { get; set; } = 14;
+
+    /// <summary>
+    /// Also write power, connection and shutdown events to the Windows Application log (source WinNUT-ng), where the
+    /// installer has registered the source.
+    /// </summary>
+    public bool WriteEventLog { get; set; } = true;
 }
 
 public sealed class UpdateSettings

@@ -47,6 +47,15 @@ public enum UpsEventKind
     /// date, yyyy-MM-dd. Raised once, then every 30 days until the date changes.
     /// </summary>
     BatteryAgeReached,
+
+    /// <summary>
+    /// Just before this computer shut down or hibernated, the UPS was asked to turn its output off and on again when mains
+    /// returns (<c>shutdown.return</c>); <see cref="Engine.UpsEvent.Detail"/> has the delay in seconds.
+    /// </summary>
+    PowerReturnRequested,
+
+    /// <summary>The UPS was meant to be asked that, but couldn't be; <see cref="Engine.UpsEvent.Detail"/> says why.</summary>
+    PowerReturnNotRequested,
 }
 
 /// <summary>Turns consecutive snapshots into the power events worth telling the user about.</summary>

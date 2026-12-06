@@ -45,7 +45,7 @@ public sealed partial class ActionDispatcher : IDisposable
 
     /// <summary>
     /// The runner for the real thing: programs (checked as SYSTEM needs when <paramref name="requireTrustedPrograms"/>),
-    /// webhooks and email.
+    /// webhooks, email and Wake-on-LAN.
     /// </summary>
     public static ActionRunner DefaultRunner(bool requireTrustedPrograms, HttpClient? http = null, TimeProvider? time = null) =>
         (action, context, ct) => action.Type switch
@@ -53,6 +53,7 @@ public sealed partial class ActionDispatcher : IDisposable
             EventActionType.Program => ProgramRunner.RunAsync(action.Program, context, requireTrustedPrograms, ct),
             EventActionType.Webhook => WebhookSender.SendAsync(action.Webhook, context, http ?? SharedHttp, time, ct),
             EventActionType.Email => EmailSender.SendAsync(action.Email, context, time, ct),
+            EventActionType.WakeOnLan => WakeOnLanSender.SendAsync(action.WakeOnLan, ct),
             _ => Task.FromResult(new ActionResult(ActionOutcome.Failed, $"{action.Type} actions aren't supported yet.")),
         };
 
@@ -184,6 +185,9 @@ public sealed partial class ActionDispatcher : IDisposable
         : e.Kind switch
         {
             UpsEventKind.OnLine => [UpsEventKind.OnBattery, UpsEventKind.LowBattery],
+
+            // Power gone again before a "power is back" run's delay is up: mains isn't back for good yet.
+            UpsEventKind.OnBattery => [UpsEventKind.OnLine],
             UpsEventKind.ConnectionRestored => [UpsEventKind.ConnectionLost],
             UpsEventKind.ShutdownCancelled => [UpsEventKind.ShutdownStarting],
             _ => [],

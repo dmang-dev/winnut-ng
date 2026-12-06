@@ -9,6 +9,7 @@ using WinNutNg.Core.Logging;
 using WinNutNg.App.Services;
 using WinNutNg.Core.Demo;
 using WinNutNg.Core.Engine;
+using WinNutNg.Core.Platform;
 using WinNutNg.Core.Remote;
 using WinNutNg.Core.Settings;
 
@@ -24,6 +25,7 @@ public partial class App : Application
     private ILogger? _log;
     private AppController? _controller;
     private DemoServer? _demo;
+    private WindowsEventLog? _eventLog;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -129,6 +131,13 @@ public partial class App : Application
                 DescribeEvent = EventText.Describe,
             }, settings.Actions);
         _controller = new AppController(store, settings, _loggers, engine);
+
+        // In service mode the service writes the event log. Not for the demo, nor for a copy run with its own data folder
+        // (development and tests).
+        if (engine is MonitoringEngine && !demo && !settingsOnly && !AppPaths.IsOverridden)
+        {
+            _eventLog = WindowsEventLog.Attach(engine, () => _controller?.Settings.Logging.WriteEventLog == true, _log);
+        }
         if (settingsOnly)
         {
             _ = _controller.RunSettingsOnlyAsync();
@@ -175,6 +184,7 @@ public partial class App : Application
             LogExiting(_log);
         }
 
+        _eventLog?.Dispose();
         _loggers?.Dispose();
         _instance?.Dispose();
         _demo?.DisposeAsync().AsTask().Wait(TimeSpan.FromSeconds(2));

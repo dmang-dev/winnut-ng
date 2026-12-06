@@ -34,7 +34,7 @@ public sealed partial class EventActionViewModel : ObservableObject
         UpsEventKind.OnBattery, UpsEventKind.OnLine, UpsEventKind.LowBattery, UpsEventKind.ReplaceBattery, UpsEventKind.Overload,
         UpsEventKind.ForcedShutdown, UpsEventKind.ConnectionLost, UpsEventKind.ConnectionRestored, UpsEventKind.ShutdownStarting,
         UpsEventKind.ShutdownCancelled, UpsEventKind.BeforeShutdown, UpsEventKind.BatteryTestResult, UpsEventKind.BatteryTestNotStarted,
-        UpsEventKind.BatteryAgeReached,
+        UpsEventKind.BatteryAgeReached, UpsEventKind.PowerReturnRequested, UpsEventKind.PowerReturnNotRequested,
     ];
 
     private readonly bool _serviceMode;
@@ -64,6 +64,8 @@ public sealed partial class EventActionViewModel : ObservableObject
     public bool IsWebhook => Model.Type == EventActionType.Webhook;
 
     public bool IsEmail => Model.Type == EventActionType.Email;
+
+    public bool IsWakeOnLan => Model.Type == EventActionType.WakeOnLan;
 
     public bool IsServiceMode => _serviceMode;
 
@@ -316,6 +318,25 @@ public sealed partial class EventActionViewModel : ObservableObject
 
     #endregion
 
+    #region Wake-on-LAN
+
+    /// <summary>One per line as shown; commas, semicolons and spaces also separate them when typed.</summary>
+    public string MacAddresses
+    {
+        get => string.Join(Environment.NewLine, Model.WakeOnLan.MacAddresses);
+        set
+        {
+            Model.WakeOnLan.MacAddresses = [.. value.Split([',', ';', ' ', '\n', '\r', '\t'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)];
+            OnPropertyChanged();
+        }
+    }
+
+    public string WakeAddress { get => Model.WakeOnLan.Address; set => Set(Model.WakeOnLan.Address, value, v => Model.WakeOnLan.Address = v); }
+
+    public int WakePort { get => Model.WakeOnLan.Port; set => Set(Model.WakeOnLan.Port, value, v => Model.WakeOnLan.Port = v); }
+
+    #endregion
+
     #region Test
 
     [ObservableProperty]
@@ -432,6 +453,18 @@ public sealed partial class EventActionViewModel : ObservableObject
                 if (mail.UserName.Length > 0 && !EmailPasswordStored && string.IsNullOrEmpty(mail.Password))
                 {
                     return Loc.Format("Validate_EmailPassword", Title);
+                }
+
+                break;
+            case EventActionType.WakeOnLan:
+                if (model.WakeOnLan.MacAddresses.Count == 0 || model.WakeOnLan.MacAddresses.Any(m => WakeOnLanSender.NormalizeMac(m) is null))
+                {
+                    return Loc.Format("Validate_WakeMac", Title);
+                }
+
+                if (model.WakeOnLan.Address.Any(char.IsWhiteSpace))
+                {
+                    return Loc.Format("Validate_WakeAddress", Title);
                 }
 
                 break;

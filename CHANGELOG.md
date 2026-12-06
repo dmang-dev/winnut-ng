@@ -10,7 +10,13 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 - **Battery health:** a new **Battery** tab in History shows each battery's age (from a date you enter, or the one the UPS reports), when to replace it, its last test, and how fast the charge fell in a recent outage compared with an earlier one at a similar load.
 - **Battery reminder:** **Settings → UPSes → Remind me to replace it** after 2 to 10 years. The reminder appears in Recent events and as a notification, every 30 days until a new date is entered, and actions can run on it.
 - **Outage records** keep the charge at both ends and the average load, and the outage CSV has them.
+- **Start again after an outage:** **Settings → UPSes → Start this computer again when the power returns**. Before shutting down or hibernating for a power problem, WinNUT-ng asks each UPS that powers this computer to turn its output off after a delay (2 minutes by default) and on again once mains is back (`shutdown.return`), so a computer with "restore on AC power loss" starts again. The UPS's answer appears in Activity, and actions can run on it. Test mode only logs it (upstream discussion #95).
+- **Wake-on-LAN action:** wakes other computers by MAC address, by broadcast on every local network or to an address you enter. A new one runs 5 minutes after the power is restored.
+- **Windows Event Log:** power, connection and shutdown events, the power action and failed actions also go to the Application log under the source WinNUT-ng, with event IDs by kind. The installer registers the source; **Settings → General → Logging** turns it off.
 - **Translations** of the new strings into all 24 languages.
+
+### Changed
+- A waiting **Power restored** action is called off when the power fails again before its wait is over, if it is set to be called off.
 
 ## [3.7.0-rc.1] - 2026-12-06
 

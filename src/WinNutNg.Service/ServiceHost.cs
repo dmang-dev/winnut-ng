@@ -4,6 +4,7 @@ using WinNutNg.Core.Actions;
 using WinNutNg.Core.Engine;
 using WinNutNg.Core.Integrations;
 using WinNutNg.Core.Logging;
+using WinNutNg.Core.Platform;
 using WinNutNg.Core.Remote;
 using WinNutNg.Core.Settings;
 
@@ -27,6 +28,12 @@ public sealed class ServiceHostOptions
 
     /// <summary>Install new versions when <see cref="AutoUpdateSettings"/> says so. Only the installed service does.</summary>
     public bool AutoUpdate { get; init; }
+
+    /// <summary>
+    /// Copy events to the Windows event log when <see cref="LoggingSettings.WriteEventLog"/> says so. Only the installed
+    /// service does, so tests and the console host leave the real log alone.
+    /// </summary>
+    public bool WriteEventLog { get; init; }
 
     /// <summary>Use these loggers instead of writing log files.</summary>
     public ILoggerFactory? Loggers { get; init; }
@@ -52,6 +59,7 @@ public sealed partial class ServiceHost : IAsyncDisposable
     private EngineServer? _server;
     private AutoUpdater? _autoUpdater;
     private IntegrationHost? _integrations;
+    private WindowsEventLog? _eventLog;
 
     public ServiceHost(ServiceHostOptions? options = null)
     {
@@ -111,6 +119,11 @@ public sealed partial class ServiceHost : IAsyncDisposable
             ExportSecrets = ExportSecrets,
             IsAdministrator = _options.IsAdministrator,
         }, _loggers.CreateLogger<EngineServer>());
+
+        if (_options.WriteEventLog)
+        {
+            _eventLog = WindowsEventLog.Attach(_engine, () => _settings.Logging.WriteEventLog, _log);
+        }
 
         // Listen first: if another copy already serves the pipe, fail before monitoring twice.
         _server.Start();
@@ -276,6 +289,7 @@ public sealed partial class ServiceHost : IAsyncDisposable
             await _engine.DisposeAsync().ConfigureAwait(false);
         }
 
+        _eventLog?.Dispose();
         _applying.Dispose();
         if (_ownsLoggers)
         {

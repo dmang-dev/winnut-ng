@@ -105,6 +105,7 @@ public sealed class ActionDispatcherTests : IDisposable
     [InlineData(UpsEventKind.LowBattery, UpsEventKind.LowBattery, true)]
     [InlineData(UpsEventKind.ConnectionLost, UpsEventKind.ConnectionRestored, false)]
     [InlineData(UpsEventKind.ShutdownStarting, UpsEventKind.ShutdownCancelled, false)]
+    [InlineData(UpsEventKind.OnLine, UpsEventKind.OnBattery, false)]
     public async Task Waiting_run_is_called_off_when_the_event_clears(UpsEventKind kind, UpsEventKind clearedBy, bool flagGone)
     {
         _sut.SetActions([Action(kind, delay: 60)]);

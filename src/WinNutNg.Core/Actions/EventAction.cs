@@ -7,10 +7,13 @@ public enum EventActionType
     Program,
     Webhook,
     Email,
+
+    /// <summary>Wake other computers with a Wake-on-LAN magic packet.</summary>
+    WakeOnLan,
 }
 
 /// <summary>
-/// Something to do when a UPS event happens: run a program, call a webhook or send an email. Part of the settings; in
+/// Something to do when a UPS event happens: run a program, call a webhook, send an email or wake other computers. Part of the settings; in
 /// service mode it lives in the machine settings, so only an administrator can change it.
 /// </summary>
 public sealed class EventAction
@@ -44,6 +47,8 @@ public sealed class EventAction
 
     public EmailActionSettings Email { get; set; } = new();
 
+    public WakeOnLanActionSettings WakeOnLan { get; set; } = new();
+
     /// <summary>
     /// The encrypted fields, by name, so the service and the app can pass them around without knowing each type: the
     /// service shows them as "(stored)" and takes new ones in plain text, keyed <c>{Id}:{name}</c>.
@@ -55,8 +60,11 @@ public sealed class EventAction
         new("email.password", () => Email.ProtectedPassword, v => Email.ProtectedPassword = v),
     ];
 
-    /// <summary>The default for <see cref="RunInTestMode"/>: a program changes this computer, a message only informs.</summary>
-    public static bool DefaultRunInTestMode(EventActionType type) => type != EventActionType.Program;
+    /// <summary>
+    /// The default for <see cref="RunInTestMode"/>: a message only informs, while a program changes this computer and a
+    /// wake-up starts another one.
+    /// </summary>
+    public static bool DefaultRunInTestMode(EventActionType type) => type is EventActionType.Webhook or EventActionType.Email;
 
     public string Title => string.IsNullOrWhiteSpace(Name) ? Type.ToString() : Name;
 
@@ -72,6 +80,8 @@ public sealed class EventAction
         Webhook.Normalize();
         Email ??= new();
         Email.Normalize();
+        WakeOnLan ??= new();
+        WakeOnLan.Normalize();
     }
 }
 
@@ -174,6 +184,33 @@ public sealed class EmailActionSettings
             .Distinct(StringComparer.OrdinalIgnoreCase)];
         Subject ??= string.Empty;
         Body ??= string.Empty;
+    }
+}
+
+public sealed class WakeOnLanActionSettings
+{
+    public const int DefaultPort = 9;
+
+    /// <summary>The MAC addresses of the computers to wake, as <c>AA:BB:CC:DD:EE:FF</c>.</summary>
+    public List<string> MacAddresses { get; set; } = [];
+
+    /// <summary>
+    /// Where to send the packets: a broadcast address such as <c>192.168.1.255</c>, or a host behind a router that
+    /// forwards them. Empty sends to the broadcast address of every network this computer is on.
+    /// </summary>
+    public string Address { get; set; } = string.Empty;
+
+    /// <summary>UDP port: 9 (discard) is usual, 7 (echo) for some network cards.</summary>
+    public int Port { get; set; } = DefaultPort;
+
+    internal void Normalize()
+    {
+        // Kept as typed when they can't be read, so Settings can say which one is wrong.
+        MacAddresses = [.. (MacAddresses ?? []).SelectMany(m => (m ?? string.Empty).Split([',', ';', ' ', '\n', '\r'], StringSplitOptions.RemoveEmptyEntries))
+            .Select(m => WakeOnLanSender.NormalizeMac(m) ?? m.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)];
+        Address = (Address ?? string.Empty).Trim();
+        Port = Port is > 0 and <= 65535 ? Port : DefaultPort;
     }
 }
 

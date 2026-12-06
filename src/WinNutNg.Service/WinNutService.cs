@@ -30,6 +30,7 @@ public sealed class WinNutService : ServiceBase
         {
             Version = _version,
             AutoUpdate = true,
+            WriteEventLog = true,
             Engine = new WinNutNg.Core.Engine.MonitoringEngineOptions { DescribeEvent = _describeEvent },
         });
         _host.Start();
