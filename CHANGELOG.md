@@ -4,6 +4,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.7.0-rc.1] - 2026-12-06
+
 ### Added
 - **Groups of UPSes:** a third choice under **Shutdown → Several UPSes**, for setups like "shut down when both A and B, or C, can no longer carry the computer". UPSes in a named group back each other up; a UPS in no group is a group of its own; the computer shuts down as soon as one group can't carry it.
 - **An action per UPS:** a UPS that powers this computer can hibernate, sleep or shut down instead of the default. When several UPSes start the shutdown together, the most thorough action wins.
@@ -289,7 +291,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.6.0...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.7.0-rc.1...HEAD
+[3.7.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.6.0...v3.7.0-rc.1
 [3.6.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.5.0...v3.6.0
 [3.6.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.5.0...v3.6.0-rc.1
 [3.5.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.4.0...v3.5.0

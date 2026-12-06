@@ -19,7 +19,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.4.0 | UPS control | Released |
 | 3.5.0 | History chart and event log | Released |
 | 3.6.0 | MQTT, Prometheus and the protocol library | Released |
-| 3.7.0 | Power policy for complex setups | In progress |
+| 3.7.0 | Power policy for complex setups | rc.1 in testing |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
