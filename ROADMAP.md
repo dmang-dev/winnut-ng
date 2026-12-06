@@ -20,8 +20,9 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.5.0 | History chart and event log | Released |
 | 3.6.0 | MQTT, Prometheus and the protocol library | Released |
 | 3.7.0 | Power policy for complex setups | rc.1 in testing |
-| 3.8.0 | Battery health and energy use | In progress |
+| 3.8.0 | Battery health and energy use | Built, not released |
 | 3.9.0 | Coming back after an outage | Planned |
+| 3.10.0 | Other machines, VMs and more ways to be told | Planned |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
@@ -275,6 +276,23 @@ What happens once the power returns, which today is left to the user.
 - **Wake other computers:** a Wake-on-LAN event action, for example to wake a NAS or a second PC once mains has been back for a set time.
 - **Windows Event Log:** power, connection and shutdown events also go to the Application log under the source WinNUT-ng, so monitoring tools that read the Event Log see them. The installer registers the source.
 - **Translations** of the new strings into all 24 languages.
+
+## 3.10.0: other machines, VMs and more ways to be told
+
+What RESEARCH.md found that users ask for and WinNUT-ng still can't do: reaching the other machines on the same UPS, looking after Hyper-V guests, and the notification services people use.
+
+- **Remote command over SSH** (upstream #92: shutting down a UniFi NVR before the PC): a fourth action type next to program, webhook and email. Host, port, user, a private key or password (encrypted like the other action secrets), and the command, with `{ups}`, `{event}` and the other placeholders. The server's host key is shown and pinned the first time, as the NUT certificate is, and a changed key stops the action. Presets for a Linux or NAS host (`sudo poweroff`), Windows with OpenSSH (`shutdown /s /t 0`) and Synology. A time limit, and the output in the event log. With SSH.NET (MIT), so it works the same as SYSTEM in service mode, where `ssh.exe` would need keys in SYSTEM's profile. Runs before this computer's own countdown ends, so a NAS or second PC gets its share of the battery.
+- **Hyper-V guests** (discussion #161: the goal was to shut down a Hyper-V server): when this computer starts shutting down, first save or shut down its running VMs, per VM or all, with a time limit, through WMI (`rootirtualization2`). Hyper-V already applies each VM's own "automatic stop action" during Windows shutdown; this starts it earlier, while there is battery to spare, shows progress in the countdown, and falls back to Hyper-V's own handling when the time is up. Service mode only, since it needs an administrator. This isn't the "hypervisor awareness" of upstream #76 (choosing the NUT server by the VM's host), which stays out of scope.
+- **More webhook presets:** Telegram (`sendMessage` with a bot token and chat id), Pushover (application token and user key, with the priority raised for low battery and shutdown) and Microsoft Teams (a Workflows webhook with an Adaptive Card; Office 365 connectors are retired). Tokens are kept as secrets, like the other presets' URLs.
+- **Status for scripts:** `WinNUT-ng.exe --status [--json]` prints each UPS's state from the running app or service over the pipe, as `--import` already prints to the console, with an exit code a script can test: 0 on mains, 1 on battery, 2 low battery or a shutdown under way, 3 no connection. The same JSON at `/status.json` on the Prometheus listener, when it is on.
+- **Chart zoom:** drag to zoom into a stretch of the History chart, double-click to go back, as the Rust client has.
+- **Translations** of the new strings into all 24 languages.
+
+Looked at and left out for now:
+
+- **Running a local NUT server for a USB UPS.** Official NUT for Windows has no installer or GUI, and 2.8.5's `winhid` backend no longer needs Zadig, so WinNUT-ng could install and manage `upsd` and the driver, as the Electron client does. It is a large piece of work (drivers, `ups.conf`, upsd's own users and updates) and `winhid` can't yet send commands. Worth reconsidering once `winhid` is complete and if users ask; direct USB without NUT stays out of scope.
+- **Importing WinNUT 1.x ini files** (upstream #121): gawindx's 2.0 already reads them, and WinNUT-ng imports 2.x settings.
+- **SNMP traps** (PowerPanel Business): no requests from users; MQTT, Prometheus and webhooks cover monitoring systems.
 
 ## After 3.7.0: real-world tests and what else is open
 

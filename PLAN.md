@@ -274,7 +274,7 @@ Use **Hosted Weblate (Libre plan)**, which is free for public, libre-licensed pr
 
 - **Code signing:** decided against (see above).
 - **Linux or macOS:** WinNUT-ng is a Windows client. The protocol library stays cross-platform.
-- **Hypervisor awareness (#76)** and **direct USB access without NUT** (UPS-Hub has it experimentally): out of scope for a NUT client.
+- **Hypervisor awareness (#76)**, choosing the NUT server by the VM's host, and **direct USB access without NUT** (UPS-Hub has it experimentally): out of scope for a NUT client. Saving or shutting down this computer's own Hyper-V guests before it shuts down is a different thing, planned for 3.10.0.
 - **Replacing our protocol library with Coco.Nut's:** we would lose STARTTLS, SET VAR and INSTCMD.
 
 ## Open decisions
