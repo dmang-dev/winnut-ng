@@ -20,6 +20,8 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.5.0 | History chart and event log | Released |
 | 3.6.0 | MQTT, Prometheus and the protocol library | Released |
 | 3.7.0 | Power policy for complex setups | rc.1 in testing |
+| 3.8.0 | Battery health and energy use | Planned |
+| 3.9.0 | Coming back after an outage | Planned |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
@@ -243,6 +245,26 @@ Done:
 - **Settings:** the group editor under Several UPSes, the per-UPS action under This computer is powered by this UPS, and the schedules at the bottom of the Shutdown page, with the next run shown. Event log and Recent events name a schedule's countdown as WinNUT-ng's own.
 - **Translations** of the new strings into all 24 languages.
 - Tried in the app against FakeUpsd, in test mode: a schedule starting its restart countdown on time, a low battery on both UPSes of a group taking over from it with Shut down winning over the other UPS's Hibernate, removing the group in Settings, and one UPS then starting a countdown alone. The development machine can't hibernate, so its per-UPS Hibernate fell back to Shut down, as it should; the hibernate path itself is covered by tests.
+
+## 3.8.0: battery health and energy use
+
+Users keep a history to see how often the power fails and to notice the battery ageing (upstream #245), and the commercial tools (PowerChute, PowerPanel) track battery replacement and energy use. WinNUT-ng already records the readings; this release reads them for the battery and the power drawn.
+
+- **Battery age:** the battery's date from the UPS (`battery.date`, else `battery.mfr.date`), or a date typed in when the UPS reports none or the battery was changed. A reminder when it reaches a replacement age you set per UPS, besides the UPS's own replace-battery flag, which already raises an event.
+- **Battery tests on record:** every test result (the scheduled test from 3.4, one started from Commands, and `ups.test.result` changes the UPS reports by itself), with the date, in the History window and the event log.
+- **How the battery holds up:** for each outage, the load and how fast the charge fell, compared with earlier outages at a similar load. Shown as a trend, not a verdict, since short outages and estimated values say little; values the UPS doesn't report are left out, never guessed.
+- **Energy:** the history also records watts (measured, or estimated from load and rated power, and marked as estimated). The History window shows kWh per day and month, with an optional price per kWh, and the CSV export includes it.
+- **Energy for Home Assistant and Prometheus:** a kWh total per UPS, as an MQTT sensor that Home Assistant's Energy dashboard accepts, and as a Prometheus counter.
+- **Translations** of the new strings into all 24 languages.
+
+## 3.9.0: coming back after an outage
+
+What happens once the power returns, which today is left to the user.
+
+- **Start again when the power returns** (upstream discussion #95): the PC was shut down but its UPS kept it powered, so "restore on AC power" in the firmware never fires. Optionally, as the last step before shutting down, ask the UPS to cut its output after a delay and turn it on again when mains returns (`shutdown.return`, with `ups.delay.shutdown`), so the computer starts. Off by default, per UPS, with a clear warning that it cuts everything on that UPS, and only with a login allowed to send the command. Normally the NUT primary does this; the setting is for setups where nothing else does.
+- **Wake other computers:** a Wake-on-LAN event action, for example to wake a NAS or a second PC once mains has been back for a set time.
+- **Windows Event Log:** power, connection and shutdown events also go to the Application log under the source WinNUT-ng, so monitoring tools that read the Event Log see them. The installer registers the source.
+- **Translations** of the new strings into all 24 languages.
 
 ## After 3.7.0: real-world tests and what else is open
 
