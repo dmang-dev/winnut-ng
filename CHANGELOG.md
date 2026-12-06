@@ -4,18 +4,53 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-05
+
+WinNUT-ng now reports to MQTT, with Home Assistant discovery, and to Prometheus. It is the same as 3.6.0-rc.1; the details are in that entry below.
+
+- **MQTT:** each UPS's values and this computer's shutdown state, with a device per UPS and one for the computer in Home Assistant.
+- **Prometheus:** a `/metrics` endpoint with nut_exporter's metric names, so its dashboards work.
+- Both run in the service in service mode, and both are off until you turn them on in **Settings → Integrations**.
+
+## [3.6.0-rc.1] - 2026-12-05
+
+### Added
+- **MQTT:** each UPS's values and this computer's shutdown state (idle, countdown, shutting down) go to an MQTT broker, retained, with a last will that says when WinNUT-ng is gone. Home Assistant discovery adds a device for the computer and one per UPS. TLS and a login, with the password encrypted like the UPS passwords. **Settings → Integrations**.
+- **Prometheus:** an optional `/metrics` endpoint, on this computer only unless opened to the network, with the metric names, port and path of nut_exporter, so its dashboards work, plus WinNUT-ng's own (shutdown state, connection, watts, times left).
+- MQTT and Prometheus run in the service in service mode, so they report with nobody logged on. FakeUpsd's `--mqtt` runs a small broker that prints what arrives.
+- **NutSharp:** the NUT protocol library is now its own NuGet package, `NutSharp` (for .NET 8 and 10, GPL-3.0-or-later), versioned on its own. For developers: the project, assembly and namespace moved from `WinNutNg.Nut` to `NutSharp`. It isn't on nuget.org yet.
+
+## [3.5.0] - 2026-12-05
+
+WinNUT-ng now keeps a history chart and an event log, and shows how long the NUT server has left on battery. It is the same as 3.5.0-rc.1; the details are in that entry below.
+
+- **History:** charge, runtime, load and input voltage over the last day, week or month, with outages shaded.
+- **Event log:** kept for a year, filterable and exportable to CSV.
+- **The NUT server's time left** beside this computer's, with a warning in Settings when this computer could go second.
+
+## [3.5.0-rc.1] - 2026-12-05
+
+### Added
+- **History window:** a **History** button opens a chart of charge, runtime, load and input voltage per UPS over the last 24 hours, 7 days or 30 days, with the time on battery shaded and a count of outages and time on battery. Readings are recorded every minute (every 10 seconds on battery) and kept for 35 days, up to 100 MB.
+- **Event log:** power, connection and shutdown events and what event actions did are kept across restarts for a year, filterable by UPS, period, type and text, and exportable to CSV. **Show all** beside Recent events opens it. The outage history is the window's third tab.
+- **The NUT server's time left** (upstream #244): a per-UPS setting for when the server shuts itself down on battery, as many NAS boxes do. On battery, the main window and the tray tooltip show about how long this computer and the server have left, and Settings warns when this computer's limits could let the server go first.
+
+## [3.4.0] - 2026-12-05
+
+WinNUT-ng can now control the UPS: run its commands, change its settings and test the battery on a schedule. 3.3.0 had a release candidate but no stable release, so 3.4.0 also brings its easier setup: the first-run setup with the search for NUT servers, demo mode, and settings imports for many computers (see 3.3.0-rc.1 below). It is the same as 3.4.0-rc.1.
+
+- **Commands:** battery tests, the beeper, calibration and the rest of what the UPS offers, with the risky ones asking first.
+- **Changing values** the UPS lets clients change, checked against what it accepts.
+- **A scheduled battery test** every week, two weeks, month or three months.
+- **Setup, demo mode and settings imports** from 3.3.0-rc.1.
+
+## [3.4.0-rc.1] - 2026-12-05
+
 ### Added
 - **Commands:** a new window lists what the UPS can do, the common commands first: battery tests, the beeper, calibration. Commands that turn off the power or run the battery down are marked and ask first. With NUT 2.8.0 or later it shows whether the UPS carried the command out, not just whether the server passed it on.
 - **Changing values:** variables the UPS lets clients change have a pencil button in Variables. The dialog offers the values the UPS accepts, or its range or length, and checks the new value before sending it.
 - **Logins for commands:** when the UPS has no login, or the server refuses it, WinNUT-ng asks for one and names the `upsd.users` line it needs (`instcmds = …` or `actions = SET`). A login typed in is kept only until WinNUT-ng closes. In service mode, using the service's stored login needs administrator rights.
 - **Scheduled battery test:** every week, two weeks, month or three months at an hour you pick, only while the UPS is on mains with at least 90 % charge and no shutdown is pending. The result appears in Recent events, and actions can send it.
-- **History window:** a **History** button opens a chart of charge, runtime, load and input voltage per UPS over the last 24 hours, 7 days or 30 days, with the time on battery shaded and a count of outages and time on battery. Readings are recorded every minute (every 10 seconds on battery) and kept for 35 days, up to 100 MB.
-- **Event log:** power, connection and shutdown events and what event actions did are kept across restarts for a year, filterable by UPS, period, type and text, and exportable to CSV. **Show all** beside Recent events opens it. The outage history is the window's third tab.
-- **MQTT:** each UPS's values and this computer's shutdown state (idle, countdown, shutting down) go to an MQTT broker, retained, with a last will that says when WinNUT-ng is gone. Home Assistant discovery adds a device for the computer and one per UPS. TLS and a login, with the password encrypted like the UPS passwords. **Settings → Integrations**.
-- **Prometheus:** an optional `/metrics` endpoint, on this computer only unless opened to the network, with the metric names, port and path of nut_exporter, so its dashboards work, plus WinNUT-ng's own (shutdown state, connection, watts, times left).
-- MQTT and Prometheus run in the service in service mode, so they report with nobody logged on. FakeUpsd's `--mqtt` runs a small broker that prints what arrives.
-- **NutSharp:** the NUT protocol library is now its own NuGet package, `NutSharp` (for .NET 8 and 10, GPL-3.0-or-later), versioned on its own. For developers: the project, assembly and namespace moved from `WinNutNg.Nut` to `NutSharp`. It isn't on nuget.org yet.
-- **The NUT server's time left** (upstream #244): a per-UPS setting for when the server shuts itself down on battery, as many NAS boxes do. On battery, the main window and the tray tooltip show about how long this computer and the server have left, and Settings warns when this computer's limits could let the server go first.
 
 ## [3.3.0-rc.1] - 2026-12-04
 
@@ -248,7 +283,13 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.3.0-rc.1...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.6.0...HEAD
+[3.6.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.5.0...v3.6.0
+[3.6.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.5.0...v3.6.0-rc.1
+[3.5.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.4.0...v3.5.0
+[3.5.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.4.0...v3.5.0-rc.1
+[3.4.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0...v3.4.0
+[3.4.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.3.0-rc.1...v3.4.0-rc.1
 [3.3.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0...v3.3.0-rc.1
 [3.2.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.0.0...v3.2.0
 [3.2.0-rc.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.2.0-rc.2...v3.2.0-rc.3

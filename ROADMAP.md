@@ -15,11 +15,11 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.0.0 | Stable release, the same as rc.4 | Released |
 | 3.1.0 | 25 languages, with right-to-left layout | Released in 3.2.0 |
 | 3.2.0 | Updates from inside the app | Released |
-| 3.3.0 | Easier setup and deployment | rc.1 in testing |
-| 3.4.0 | UPS control | In progress |
-| 3.5.0 | History chart and event log | In progress |
-| 3.6.0 | MQTT, Prometheus and the protocol library | In progress |
-| 3.7.0 | Power policy for complex setups | Planned |
+| 3.3.0 | Easier setup and deployment | Released in 3.4.0 |
+| 3.4.0 | UPS control | Released |
+| 3.5.0 | History chart and event log | Released |
+| 3.6.0 | MQTT, Prometheus and the protocol library | Released |
+| 3.7.0 | Power policy for complex setups | In progress |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
@@ -157,7 +157,7 @@ Done:
 
 Released without a real test of the service's automatic install, which moved to [after 3.7.0](#after-370-real-world-tests-and-what-else-is-open).
 
-## 3.3.0: easier setup and deployment
+## 3.3.0: easier setup and deployment (released in 3.4.0)
 
 New users arriving from WinGet, Scoop and Chocolatey meet the setup problems that fill the upstream tracker (#79–#83, #96, #73, #194, #239, discussion #213).
 
@@ -174,10 +174,7 @@ Done:
 
 - **Translations** of the new strings into all 24 languages. The Synology menu names in the other languages are best guesses, since DSM's own translations weren't at hand.
 
-To do:
-- Try `--machine` and the MSI import on an elevated install, then 3.3.0.
-
-## 3.4.0: UPS control
+## 3.4.0: UPS control (released)
 
 The protocol library already supports both; this adds the UI. The Rust client has INSTCMD.
 
@@ -197,10 +194,7 @@ Done:
 - **Translations** of the new strings into all 24 languages.
 - Tried in the app against FakeUpsd: the login prompt and a wrong password, a quick test and its result in Recent events, declining `load.off`, a choice and an out-of-range number in the edit dialog, and the setting.
 
-To do:
-- Try the commands and the scheduled test against a real UPS, and in service mode.
-
-## 3.5.0: history chart and event log
+## 3.5.0: history chart and event log (released)
 
 The Rust and Electron clients have charts.
 
@@ -216,10 +210,7 @@ Done:
 - **Translations** of the new strings into all 24 languages.
 - Tried in the app with a seeded week (three outages and a gap) and against FakeUpsd: the chart, the hover, the filters, and both times left on battery.
 
-To do:
-- Try it in service mode, and let it record a few real outages.
-
-## 3.6.0: MQTT, Prometheus and the protocol library
+## 3.6.0: MQTT, Prometheus and the protocol library (released)
 
 What the Linux tools (Eneru, nutalert, nutwatch) offer, from the Windows side: the PC's own view, including its shutdown state, which the NUT server doesn't know.
 
@@ -236,11 +227,6 @@ Done:
 - **Translations** of the new strings into all 24 languages.
 - Tried in the app against FakeUpsd's new broker: discovery, values, an outage and a low-battery countdown going out at once, the simulated action and back to idle, the last will when the app was killed, and the metrics endpoint.
 - **NutSharp:** the protocol library is now `src/NutSharp` (namespace, assembly and package `NutSharp`), version 1.0.0 on its own, for .NET 8 and 10, with XML documentation for the whole public API, a package readme with examples, Source Link and a symbols package. CI packs it on every run (the `nutsharp` artifact). The readme's examples were compiled against the packed package for .NET 8 and run against FakeUpsd. A manual **Publish NutSharp** workflow tests, packs and pushes it, refusing a version that doesn't match the project file.
-
-To do:
-- Try it with a real Home Assistant and Prometheus, and in service mode on an installed service.
-- Publish NutSharp 1.0.0 to nuget.org with the **Publish NutSharp** workflow (needs the `NUGET_API_KEY` secret), then set it as the package validation baseline (`PackageValidationBaselineVersion`) so a breaking change fails the build.
-- Whether to tell upstream and Coco.Nut about the library.
 
 ## 3.7.0: power policy for complex setups
 
@@ -264,6 +250,15 @@ What earlier releases left open. Reports from users can bring any of it forward.
 - The service's log (`%ProgramData%\WinNUT-ng\logs`) for that install, which needs an administrator to read.
 - WinNUT-ng closing and starting again in another user's session too.
 - Holding back while a UPS is on battery, and trying again within the two hours.
+
+**Real-world tests of 3.3 to 3.6.** Released after tests in the app against FakeUpsd and a real upsd 2.8.5; still to see:
+
+- `--machine` and the MSI's `SETTINGSFILE` import on an elevated install (3.3).
+- The commands and the scheduled battery test against a real UPS, and in service mode (3.4).
+- The chart and event log in service mode, with a few real outages recorded (3.5).
+- MQTT into a real Home Assistant and `/metrics` into a real Prometheus, from an installed service (3.6).
+
+**NutSharp on nuget.org** (from 3.6.0). Publish 1.0.0 with the **Publish NutSharp** workflow (needs the `NUGET_API_KEY` secret), then set it as the package validation baseline (`PackageValidationBaselineVersion`) so a breaking change fails the build. Whether to tell upstream and Coco.Nut about it is still open.
 
 **Weblate's approval** (from 3.1.0). The project runs on a Libre trial that ends 2026-12-17; the Libre plan asks for three months of active development, which WinNUT-ng reaches about March 2027. Apply again then, or move to another plan or host if the trial lapses first.
 
