@@ -37,7 +37,7 @@ jobs:
           name: test-results
           path: TestResults
 
-      # The protocol library's NuGet package. Built on every run; publishing it to nuget.org is done by hand.
+      # The protocol library's NuGet package, built on every run. The Publish NutSharp workflow puts it on nuget.org.
       - run: dotnet pack src/NutSharp -c Release --no-build -o artifacts/nuget
 
       - uses: actions/upload-artifact@v7

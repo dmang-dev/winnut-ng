@@ -1,0 +1,75 @@
+name: Publish NutSharp
+
+# Publishes the protocol library (src/NutSharp) to nuget.org. Only run by hand, from the Actions tab.
+# Needs a NUGET_API_KEY secret: a nuget.org API key with "Push" for the NutSharp package (or "Push new packages"
+# for the first release). It can be a repository secret, or a secret of the nuget environment below, which can
+# also require a reviewer before the job starts.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to publish. Must match <Version> in src/NutSharp/NutSharp.csproj; a guard against publishing the wrong one.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-nutsharp
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  publish:
+    name: Test, pack and push
+    runs-on: windows-latest
+    environment: nuget
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Check the version
+        shell: pwsh
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          $version = (dotnet msbuild src/NutSharp/NutSharp.csproj -getProperty:Version).Trim()
+          if ($version -ne $env:REQUESTED.Trim()) {
+            Write-Error "NutSharp.csproj is at version '$version', not '$env:REQUESTED'. Nothing was published."
+            exit 1
+          }
+          "NutSharp $version"
+
+      - run: dotnet build tests/NutSharp.Tests -c Release
+      - run: dotnet test tests/NutSharp.Tests -c Release --no-build
+
+      - run: dotnet pack src/NutSharp -c Release -o artifacts/nuget
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nutsharp-${{ inputs.version }}
+          path: artifacts/nuget
+
+      # The .snupkg next to the .nupkg goes to the symbol server with it. No --skip-duplicate: publishing a version
+      # that is already there fails, rather than looking like it worked.
+      - name: Push to nuget.org
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          if (-not $env:NUGET_API_KEY) {
+            Write-Error "The NUGET_API_KEY secret isn't set. Nothing was published."
+            exit 1
+          }
+          $package = "artifacts/nuget/NutSharp.$($env:REQUESTED.Trim()).nupkg"
+          dotnet nuget push $package --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

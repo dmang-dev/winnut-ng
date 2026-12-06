@@ -235,11 +235,11 @@ Done:
 - **Settings → Integrations**, with a test of the broker connection and where the topics and the endpoint are.
 - **Translations** of the new strings into all 24 languages.
 - Tried in the app against FakeUpsd's new broker: discovery, values, an outage and a low-battery countdown going out at once, the simulated action and back to idle, the last will when the app was killed, and the metrics endpoint.
-- **NutSharp:** the protocol library is now `src/NutSharp` (namespace, assembly and package `NutSharp`), version 1.0.0 on its own, for .NET 8 and 10, with XML documentation for the whole public API, a package readme with examples, Source Link and a symbols package. CI packs it on every run (the `nutsharp` artifact). The readme's examples were compiled against the packed package for .NET 8 and run against FakeUpsd.
+- **NutSharp:** the protocol library is now `src/NutSharp` (namespace, assembly and package `NutSharp`), version 1.0.0 on its own, for .NET 8 and 10, with XML documentation for the whole public API, a package readme with examples, Source Link and a symbols package. CI packs it on every run (the `nutsharp` artifact). The readme's examples were compiled against the packed package for .NET 8 and run against FakeUpsd. A manual **Publish NutSharp** workflow tests, packs and pushes it, refusing a version that doesn't match the project file.
 
 To do:
 - Try it with a real Home Assistant and Prometheus, and in service mode on an installed service.
-- Publish NutSharp 1.0.0 to nuget.org (needs an API key, and the go-ahead), then set it as the package validation baseline (`PackageValidationBaselineVersion`) so a breaking change fails the build.
+- Publish NutSharp 1.0.0 to nuget.org with the **Publish NutSharp** workflow (needs the `NUGET_API_KEY` secret), then set it as the package validation baseline (`PackageValidationBaselineVersion`) so a breaking change fails the build.
 - Whether to tell upstream and Coco.Nut about the library.
 
 ## 3.7.0: power policy for complex setups

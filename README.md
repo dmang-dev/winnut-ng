@@ -313,6 +313,14 @@ dotnet build installer -c Release -p:Platform=x64
 
 The MSI ends up in `installer/bin/x64/Release/`. CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) builds and tests every push. For a `v*` tag it also produces x64 and ARM64 MSIs and portable zips, and attaches them to a draft GitHub release.
 
+### Publishing NutSharp
+
+The protocol library is published to nuget.org on its own, with its own version, by the manual **Publish NutSharp** workflow ([.github/workflows/publish-nutsharp.yml](.github/workflows/publish-nutsharp.yml)):
+
+1. Raise `<Version>` in [src/NutSharp/NutSharp.csproj](src/NutSharp/NutSharp.csproj) as semantic versioning asks (a breaking API change raises the major version), and add the version to the [package readme](src/NutSharp/README.md#versions).
+2. Once, the first time: create an API key on nuget.org with **Push new packages and package versions** for `NutSharp`, and save it as the `NUGET_API_KEY` secret (Settings → Secrets and variables → Actions, or as a secret of the `nuget` environment, which can also require a reviewer).
+3. **Actions → Publish NutSharp → Run workflow**, and type the version. It refuses a version that doesn't match the project file, tests the library, packs it, and pushes the package and its symbols. The packages are also kept as a workflow artifact.
+
 ## Trying it without a UPS
 
 ### Demo mode
