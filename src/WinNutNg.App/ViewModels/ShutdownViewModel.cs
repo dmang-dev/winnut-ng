@@ -30,7 +30,7 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ExtendText), nameof(CanCancel), nameof(SaveWorkText))]
+    [NotifyPropertyChangedFor(nameof(ExtendText), nameof(CanCancel), nameof(SaveWorkText), nameof(Heading), nameof(ActNowText))]
     [NotifyCanExecuteChangedFor(nameof(ExtendCommand), nameof(CancelCommand))]
     private PendingShutdown _pending;
 
@@ -57,13 +57,17 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
 
     public bool IsTestMode => _settings.TestMode;
 
-    /// <summary>What will happen: the chosen action, or a shutdown if this computer can't sleep or hibernate.</summary>
-    private PowerAction Action => PowerActions.Effective(_settings.Action);
+    /// <summary>
+    /// What will happen: the countdown's own action (a UPS's or a schedule's), else the default; a shutdown if this
+    /// computer can't sleep or hibernate.
+    /// </summary>
+    private PowerAction Action => PowerActions.Effective(Pending.ActionOr(_settings.Action));
 
     public string Heading => Action switch
     {
         PowerAction.Hibernate => Loc.Get("Shutdown_Heading_Hibernate"),
         PowerAction.Sleep => Loc.Get("Shutdown_Heading_Sleep"),
+        PowerAction.Restart => Loc.Get("Shutdown_Heading_Restart"),
         _ => Loc.Get("Shutdown_Heading_Shutdown"),
     };
 
@@ -71,6 +75,7 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
     {
         PowerAction.Hibernate => Loc.Get("Shutdown_Now_Hibernate"),
         PowerAction.Sleep => Loc.Get("Shutdown_Now_Sleep"),
+        PowerAction.Restart => Loc.Get("Shutdown_Now_Restart"),
         _ => Loc.Get("Shutdown_Now_Shutdown"),
     };
 
@@ -86,6 +91,7 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
     {
         ShutdownTrigger.ForcedShutdown => "Shutdown_SaveWork_Fsd",
         ShutdownTrigger.ServerLost => "Shutdown_SaveWork_ServerLost",
+        ShutdownTrigger.Scheduled => "Shutdown_SaveWork_Scheduled",
         _ => "Shutdown_SaveWork",
     });
 
@@ -151,6 +157,11 @@ public sealed partial class ShutdownViewModel : ObservableObject, IDisposable
         var limits = ups is null ? _settings.Defaults : _settings.LimitsFor(ups.Profile);
         var charge = ups?.ChargeText ?? "—";
         var runtime = ups?.Snapshot?.BatteryRuntime is { } r ? UpsViewModel.FormatDuration(r) : "—";
+        if (Pending.IsScheduled)
+        {
+            return Loc.Get("Reason_Scheduled");
+        }
+
         if (Pending.Upses.Count > 1)
         {
             return Loc.Format("Reason_AllDown", Pending.UpsTitle);

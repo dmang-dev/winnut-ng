@@ -62,6 +62,11 @@ public sealed class AppSettings
             ups.Host = (ups.Host ?? string.Empty).Trim();
             ups.UpsName = (ups.UpsName ?? string.Empty).Trim();
             ups.Limits?.Normalize();
+            if (ups.Action is { } own && !PowerSettings.IsPowerEventAction(own))
+            {
+                ups.Action = null;
+            }
+
             if (ups.Power?.Normalize().IsEmpty == true)
             {
                 ups.Power = null;
@@ -71,6 +76,7 @@ public sealed class AppSettings
         Power.Defaults = Power.Defaults.Normalize();
         Power.CountdownSeconds = Math.Clamp(Power.CountdownSeconds, 0, 3_600);
         Power.ExtensionSeconds = Math.Clamp(Power.ExtensionSeconds, 0, 3_600);
+        Power.NormalizeGroupsAndSchedules(Ups.Select(u => u.Id));
         General.Language = GeneralSettings.CurrentLanguageName(General.Language);
         return this;
     }
@@ -127,6 +133,9 @@ public sealed class UpsProfile
 
     /// <summary>This UPS's own shutdown limits, or null to use <see cref="PowerSettings.Defaults"/>.</summary>
     public ShutdownLimits? Limits { get; set; }
+
+    /// <summary>What to do when this UPS starts a shutdown, or null for <see cref="PowerSettings.Action"/>.</summary>
+    public PowerAction? Action { get; set; }
 
     /// <summary>Rated power and battery voltages the user entered, for a UPS that reports them wrongly or not at all.</summary>
     public PowerOverrides? Power { get; set; }
@@ -215,6 +224,15 @@ public sealed class PowerSettings
     public PowerRedundancy Redundancy { get; set; }
 
     /// <summary>
+    /// For <see cref="PowerRedundancy.Groups"/>: UPSes that stand in for each other. The computer shuts down when any
+    /// group has no UPS left that can carry it. A UPS in no group is a group of its own.
+    /// </summary>
+    public List<UpsGroup> Groups { get; set; } = [];
+
+    /// <summary>Shutdowns and restarts at set times, with the countdown and the pre-shutdown programs a power event gets.</summary>
+    public List<PowerSchedule> Schedules { get; set; } = [];
+
+    /// <summary>
     /// The default limits, for every UPS without <see cref="UpsProfile.Limits"/> of its own. They stay flat in this class
     /// so that a settings file from beta.2 and older keeps its meaning both ways.
     /// </summary>
@@ -249,6 +267,98 @@ public sealed class PowerSettings
     {
         ArgumentNullException.ThrowIfNull(profile);
         return profile.Limits ?? Defaults;
+    }
+
+    /// <summary>What <paramref name="profile"/> does when it starts a shutdown: its own action, or the default.</summary>
+    public PowerAction ActionFor(UpsProfile profile)
+    {
+        ArgumentNullException.ThrowIfNull(profile);
+        return profile.Action ?? Action;
+    }
+
+    /// <summary>
+    /// What a countdown for several UPSes at once does: the most thorough of their actions (shut down, then hibernate,
+    /// then sleep), since a UPS that wants the computer off shouldn't be overruled by one that would let it sleep.
+    /// </summary>
+    public PowerAction ActionFor(IEnumerable<UpsProfile> profiles)
+    {
+        ArgumentNullException.ThrowIfNull(profiles);
+        var actions = profiles.Select(ActionFor).ToList();
+        return actions.Count == 0 ? Action
+            : actions.Contains(PowerAction.Shutdown) ? PowerAction.Shutdown
+            : actions.Contains(PowerAction.Hibernate) ? PowerAction.Hibernate
+            : PowerAction.Sleep;
+    }
+
+    /// <summary>The actions a power event may take. A restart is only for schedules: it would come back on battery.</summary>
+    public static bool IsPowerEventAction(PowerAction action) =>
+        action is PowerAction.Shutdown or PowerAction.Hibernate or PowerAction.Sleep;
+
+    /// <summary>
+    /// Drops what can't be right: a restart as the power action, groups members that aren't UPSes any more or are
+    /// already in an earlier group, empty groups, and schedules without a day.
+    /// </summary>
+    public void NormalizeGroupsAndSchedules(IEnumerable<Guid> upses)
+    {
+        ArgumentNullException.ThrowIfNull(upses);
+        if (!IsPowerEventAction(Action))
+        {
+            Action = PowerAction.Shutdown;
+        }
+
+        var known = upses.ToHashSet();
+        var placed = new HashSet<Guid>();
+        Groups = [.. (Groups ?? []).Where(g => g is not null).Select(g =>
+        {
+            g.Name = (g.Name ?? string.Empty).Trim();
+            g.Upses = [.. (g.Upses ?? []).Where(id => known.Contains(id) && placed.Add(id))];
+            return g;
+        }).Where(g => g.Upses.Count > 0)];
+
+        Schedules = [.. (Schedules ?? []).Where(s => s is not null).Select(s => s.Normalize()).Where(s => s.Days.Count > 0)];
+    }
+
+    /// <summary>The group <paramref name="profileId"/> is in, if any.</summary>
+    public UpsGroup? GroupOf(Guid profileId) => Groups.FirstOrDefault(g => g.Upses.Contains(profileId));
+}
+
+/// <summary>UPSes that can each carry this computer alone (redundant power supplies on different UPSes, say).</summary>
+public sealed class UpsGroup
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+
+    public string Name { get; set; } = string.Empty;
+
+    public List<Guid> Upses { get; set; } = [];
+}
+
+/// <summary>A shutdown, restart, sleep or hibernation at a set time on chosen days.</summary>
+public sealed class PowerSchedule
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+
+    public bool Enabled { get; set; } = true;
+
+    public PowerAction Action { get; set; } = PowerAction.Shutdown;
+
+    /// <summary>The days it runs on, in local time.</summary>
+    public List<DayOfWeek> Days { get; set; } = [DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday];
+
+    /// <summary>The time of day, local time, when the countdown starts.</summary>
+    public int Hour { get; set; } = 23;
+
+    public int Minute { get; set; }
+
+    /// <summary>How long the countdown runs, so whoever is at the computer can postpone or cancel it.</summary>
+    public int CountdownMinutes { get; set; } = 5;
+
+    public PowerSchedule Normalize()
+    {
+        Hour = Math.Clamp(Hour, 0, 23);
+        Minute = Math.Clamp(Minute, 0, 59);
+        CountdownMinutes = Math.Clamp(CountdownMinutes, 1, 60);
+        Days = [.. (Days ?? []).Where(Enum.IsDefined).Distinct().Order()];
+        return this;
     }
 }
 
@@ -306,6 +416,12 @@ public enum PowerRedundancy
     /// Redundant power supplies: shut down only when at least one UPS has triggered and none can still carry the computer.
     /// </summary>
     All,
+
+    /// <summary>
+    /// <see cref="PowerSettings.Groups"/>: shut down when any group has a UPS that triggered and none that can still carry
+    /// the computer. A UPS in no group counts on its own, as in <see cref="Any"/>.
+    /// </summary>
+    Groups,
 }
 
 /// <summary>When a UPS that powers this computer should start a shutdown. See <see cref="Shutdown.ShutdownPolicy"/>.</summary>

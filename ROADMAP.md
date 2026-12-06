@@ -236,6 +236,14 @@ Done:
 
 Already covered, so no release needed: product information that vanished after a driver restart (upstream #117), since every poll reads the full variable list again.
 
+Done:
+- **Groups:** a third redundancy mode, `Groups`. The coordinator now treats all three modes as groups: Any is a group per UPS, All one group of every UPS, Groups the named ones plus a group for each ungrouped UPS. A group carries the computer while one of its UPSes is fresh and not down. A countdown starts once a group with a UPS that reached its limits can't carry it, unless a UPS in that group is unknown and still in its 30-second grace. It is cancelled once every group behind it can carry the computer again; it only becomes uncancellable (FSD, low-battery flag) through the UPSes of a group that can't. Settings keeps a UPS in one group at most and drops empty groups and unknown UPSes.
+- **An action per UPS:** `UpsProfile.Action`, null for the default. A countdown carries the action it will take, the most thorough of its UPSes' (shut down, then hibernate, then sleep), and the countdown window, the integrations and the power action use it.
+- **Schedules:** `PowerSchedule` (days, local time, action, countdown 1 to 60 minutes), checked every 15 seconds and started within two minutes of its time, at most once a day per schedule, kept in `schedules.json` so a restart it caused can't start it again; times that a change to summer time skips are skipped. A scheduled countdown can be postponed and cancelled, isn't cancelled by mains power and doesn't quiet any UPS when cancelled. A power event's countdown supersedes it, without a "cancelled" event or actions. Restart (`shutdown /r`, recorded as planned) is a new action, for schedules only.
+- **Settings:** the group editor under Several UPSes, the per-UPS action under This computer is powered by this UPS, and the schedules at the bottom of the Shutdown page, with the next run shown. Event log and Recent events name a schedule's countdown as WinNUT-ng's own.
+- **Translations** of the new strings into all 24 languages.
+- Tried in the app against FakeUpsd, in test mode: a schedule starting its restart countdown on time, a low battery on both UPSes of a group taking over from it with Shut down winning over the other UPS's Hibernate, removing the group in Settings, and one UPS then starting a countdown alone. The development machine can't hibernate, so its per-UPS Hibernate fell back to Shut down, as it should; the hibernate path itself is covered by tests.
+
 ## After 3.7.0: real-world tests and what else is open
 
 What earlier releases left open. Reports from users can bring any of it forward.
@@ -251,12 +259,13 @@ What earlier releases left open. Reports from users can bring any of it forward.
 - WinNUT-ng closing and starting again in another user's session too.
 - Holding back while a UPS is on battery, and trying again within the two hours.
 
-**Real-world tests of 3.3 to 3.6.** Released after tests in the app against FakeUpsd and a real upsd 2.8.5; still to see:
+**Real-world tests of 3.3 to 3.7.** Released after tests in the app against FakeUpsd and a real upsd 2.8.5; still to see:
 
 - `--machine` and the MSI's `SETTINGSFILE` import on an elevated install (3.3).
 - The commands and the scheduled battery test against a real UPS, and in service mode (3.4).
 - The chart and event log in service mode, with a few real outages recorded (3.5).
 - MQTT into a real Home Assistant and `/metrics` into a real Prometheus, from an installed service (3.6).
+- A scheduled restart that really restarts, and a UPS's own Hibernate on a computer that can hibernate, from an installed service (3.7).
 
 **NutSharp on nuget.org** (from 3.6.0). Publish 1.0.0 with the **Publish NutSharp** workflow (needs the `NUGET_API_KEY` secret), then set it as the package validation baseline (`PackageValidationBaselineVersion`) so a breaking change fails the build. Whether to tell upstream and Coco.Nut about it is still open.
 

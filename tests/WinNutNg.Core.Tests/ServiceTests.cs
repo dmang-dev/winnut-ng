@@ -269,6 +269,22 @@ public sealed class ServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task A_ups_with_its_own_action_hibernates_while_the_default_is_to_shut_down()
+    {
+        var profile = Profile();
+        profile.Action = PowerAction.Hibernate;
+        var engine = new MonitoringEngine([profile], new PowerSettings { CountdownSeconds = 1, Action = PowerAction.Shutdown },
+            options: EngineOptions() with { IsPowerActionAvailable = _ => true });
+        _cleanup.Add(engine);
+        engine.Start();
+        _ups.Set("ups.status", "OB DISCHRG LB").Set("battery.charge", "8");
+
+        await Until(() => !_executed.IsEmpty, "the power action");
+
+        Assert.Equal((PowerAction.Hibernate, true), _executed.Single());
+    }
+
+    [Fact]
     public async Task A_computer_that_fails_to_sleep_shuts_down_instead()
     {
         var tried = new ConcurrentQueue<PowerAction>();

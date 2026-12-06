@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using WinNutNg.Core.Monitoring;
+using WinNutNg.Core.Platform;
 using WinNutNg.Core.Settings;
 
 namespace WinNutNg.Core.Shutdown;
@@ -14,17 +15,27 @@ public sealed record PendingShutdown(
     DateTimeOffset StartedAt,
     DateTimeOffset Deadline,
     bool CanExtend,
-    IReadOnlyList<Guid>? ProfileIds = null)
+    IReadOnlyList<Guid>? ProfileIds = null,
+    PowerAction? Action = null,
+    Guid? ScheduleId = null)
 {
     /// <summary>Whether the user may call this countdown off (see <see cref="ShutdownPolicy.CanBeCancelledByUser"/>).</summary>
     public bool CanCancel => ShutdownPolicy.CanBeCancelledByUser(Trigger);
 
     /// <summary>
-    /// Every UPS behind the countdown: in <see cref="PowerRedundancy.All"/> mode, all that are down; otherwise the one
-    /// in <see cref="ProfileId"/>.
+    /// Every UPS behind the countdown: with <see cref="PowerRedundancy.All"/> or <see cref="PowerRedundancy.Groups"/>,
+    /// all that are down in the groups that lost their power; otherwise the one in <see cref="ProfileId"/>. For a
+    /// <see cref="ShutdownTrigger.Scheduled"/> countdown, <see cref="Guid.Empty"/>.
     /// </summary>
     [JsonIgnore]
     public IReadOnlyList<Guid> Upses => ProfileIds is { Count: > 0 } ids ? ids : [ProfileId];
+
+    /// <summary>Started by a <see cref="PowerSchedule"/>, not by a UPS.</summary>
+    [JsonIgnore]
+    public bool IsScheduled => Trigger == ShutdownTrigger.Scheduled;
+
+    /// <summary>What happens when it runs out: <see cref="Action"/>, or (from a service older than 3.7) the default.</summary>
+    public PowerAction ActionOr(PowerAction fallback) => Action ?? fallback;
 }
 
 public enum ShutdownCancelReason
@@ -46,6 +57,9 @@ public enum ShutdownCancelReason
     /// That countdown is over, and the next readings decide afresh. Nothing was cancelled.
     /// </summary>
     Resumed,
+
+    /// <summary>A power event took over a <see cref="ShutdownTrigger.Scheduled"/> countdown, and starts its own.</summary>
+    Superseded,
 }
 
 public sealed record ShutdownCancellation(PendingShutdown Pending, ShutdownCancelReason Reason);
@@ -60,11 +74,18 @@ public sealed record ShutdownCancellation(PendingShutdown Pending, ShutdownCance
 /// on mains. FSD and the UPS's low-battery flag still do.
 /// </para>
 /// <para>
-/// In <see cref="PowerRedundancy.All"/> mode each UPS is <em>down</em> once it triggers, and stays down until
-/// <see cref="ShutdownPolicy.ShouldCancel"/> says it recovered (or, for <see cref="ShutdownTrigger.ServerLost"/>, until
-/// it answers); <em>healthy</em> while it has fresh data and isn't down; and <em>unknown</em> otherwise. A countdown
-/// starts when at least one UPS is down (and not cancelled by the user), none is healthy, and none became unknown less
-/// than <see cref="UnknownGrace"/> ago. It is cancelled as soon as one is healthy. An FSD counts only for its own UPS.
+/// In <see cref="PowerRedundancy.All"/> and <see cref="PowerRedundancy.Groups"/> mode each UPS is <em>down</em> once
+/// it triggers, and stays down until <see cref="ShutdownPolicy.ShouldCancel"/> says it recovered (or, for
+/// <see cref="ShutdownTrigger.ServerLost"/>, until it answers); <em>healthy</em> while it has fresh data and isn't down;
+/// and <em>unknown</em> otherwise. The UPSes form groups: all of them in one (All), or the configured groups with every
+/// other UPS on its own (Groups). A group has <em>lost its power</em> when none of its UPSes is healthy. A countdown
+/// starts when a group has lost its power with at least one UPS down (and not cancelled by the user), and none of its
+/// UPSes became unknown less than <see cref="UnknownGrace"/> ago. It is cancelled as soon as every group behind it has a
+/// healthy UPS again. An FSD counts only for its own UPS.
+/// </para>
+/// <para>
+/// A <see cref="ShutdownTrigger.Scheduled"/> countdown (<see cref="StartScheduled"/>) has no UPS: power coming back
+/// doesn't cancel it, and a UPS that triggers during it takes over, with its own countdown and action.
 /// </para>
 /// </remarks>
 public sealed partial class ShutdownCoordinator : IDisposable
@@ -151,7 +172,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
 
         var settings = _settings();
         var limits = settings.LimitsFor(profile);
-        if (settings.Redundancy == PowerRedundancy.All)
+        if (UsesTracks(settings))
         {
             EvaluateAll(profile, snapshot, settings, limits, beforeAnnounce);
             return;
@@ -196,11 +217,12 @@ public sealed partial class ShutdownCoordinator : IDisposable
                 }
             }
 
-            if (_pending is null)
+            if (_pending is null || SupersedableLocked)
             {
                 var trigger = ShutdownPolicy.Evaluate(snapshot, limits);
                 if (trigger != ShutdownTrigger.None && !IsSuppressedLocked(profile.Id, trigger))
                 {
+                    cancelled = SupersedeLocked() ?? cancelled;
                     started = StartLocked(profile, trigger, settings);
                 }
             }
@@ -238,7 +260,7 @@ public sealed partial class ShutdownCoordinator : IDisposable
                 ArmServerLostLocked(profile, lastSnapshot, limits);
             }
 
-            if (settings.Redundancy == PowerRedundancy.All)
+            if (UsesTracks(settings))
             {
                 TrackLocked(profile).MakeUnknown(_time.GetUtcNow());
                 outcome = DecideAllLocked(settings, ShutdownCancelReason.PowerRestored);
@@ -344,19 +366,22 @@ public sealed partial class ShutdownCoordinator : IDisposable
             }
 
             ClearPendingLocked();
-            foreach (var id in pending.Upses)
+            if (!pending.IsScheduled)
             {
-                _cancelledByUser.Add(id);
-            }
-
-            // In all mode, also a UPS that went down after the countdown started and so isn't named in it: the user
-            // cancelled the shutdown, so it mustn't start the next one.
-            foreach (var track in _tracks.Values)
-            {
-                if (track.Down is { } down && ShutdownPolicy.CanBeCancelledByUser(down))
+                foreach (var id in pending.Upses)
                 {
-                    _cancelledByUser.Add(track.Profile.Id);
-                    track.Suppressed = true;
+                    _cancelledByUser.Add(id);
+                }
+
+                // In all and groups mode, also a UPS that went down after the countdown started and so isn't named in
+                // it: the user cancelled the shutdown, so it mustn't start the next one.
+                foreach (var track in _tracks.Values)
+                {
+                    if (track.Down is { } down && ShutdownPolicy.CanBeCancelledByUser(down))
+                    {
+                        _cancelledByUser.Add(track.Profile.Id);
+                        track.Suppressed = true;
+                    }
                 }
             }
 
@@ -509,57 +534,152 @@ public sealed partial class ShutdownCoordinator : IDisposable
         }
     }
 
-    /// <summary>Starts, upgrades or cancels the countdown from the state of every UPS (all mode).</summary>
+    /// <summary>
+    /// Starts, upgrades or cancels the countdown from the state of every UPS, group by group (all and groups mode).
+    /// </summary>
     private Outcome DecideAllLocked(PowerSettings settings, ShutdownCancelReason reason)
     {
         var now = _time.GetUtcNow();
-        var healthy = _tracks.Values.Any(t => t.Fresh && t.Down is null);
-        var active = _tracks.Values.Where(t => t.Down is not null && !t.Suppressed).ToList();
-        var strongest = active.FirstOrDefault(t => !ShutdownPolicy.CanBeCancelledByUser(t.Down!.Value)) ?? active.FirstOrDefault();
+        var groups = GroupsLocked(settings);
+        var lost = groups.Where(g => !IsCarrying(g)).ToList();
+        ShutdownCancellation? cancelled = null;
 
         if (_pending is { } pending)
         {
-            if (healthy)
+            if (pending.IsScheduled)
             {
-                ClearPendingLocked();
-                return new Outcome(Cancelled: new ShutdownCancellation(pending, reason));
-            }
-
-            if (pending.CanCancel && !_executed && strongest?.Down is { } stronger && !ShutdownPolicy.CanBeCancelledByUser(stronger))
-            {
-                // FSD or low battery arrived on one of them during a countdown the user could cancel.
-                var profiles = active.Select(t => t.Profile).ToList();
-                _pending = pending with
+                if (_executed)
                 {
-                    ProfileId = strongest.Profile.Id,
-                    UpsTitle = JoinTitles(profiles),
-                    Trigger = stronger,
-                    ProfileIds = [.. profiles.Select(p => p.Id)],
-                };
-                return new Outcome(Upgraded: _pending);
+                    return default;
+                }
+
+                // Not ours to cancel: a group that lost its power takes it over below.
+            }
+            else
+            {
+                // The groups behind the countdown. If none of its UPSes is watched any more (a settings change), any
+                // group that can carry the computer will do, as in all mode before groups.
+                var mine = groups.Where(g => g.Any(t => pending.Upses.Contains(t.Profile.Id))).ToList();
+                if (mine.Count > 0 ? mine.All(IsCarrying) : groups.Count > 0 && lost.Count == 0)
+                {
+                    ClearPendingLocked();
+                    cancelled = new ShutdownCancellation(pending, reason);
+                }
+                else
+                {
+                    var down = lost.SelectMany(Active).ToList();
+                    var strongest = down.FirstOrDefault(t => !ShutdownPolicy.CanBeCancelledByUser(t.Down!.Value));
+                    if (pending.CanCancel && !_executed && strongest?.Down is { } stronger)
+                    {
+                        // FSD or low battery arrived on one of them during a countdown the user could cancel.
+                        var profiles = down.Select(t => t.Profile).ToList();
+                        _pending = pending with
+                        {
+                            ProfileId = strongest.Profile.Id,
+                            UpsTitle = JoinTitles(profiles),
+                            Trigger = stronger,
+                            ProfileIds = [.. profiles.Select(p => p.Id)],
+                            Action = settings.ActionFor(profiles),
+                        };
+                        return new Outcome(Upgraded: _pending);
+                    }
+
+                    return default;
+                }
+            }
+        }
+
+        // A UPS that has only just become unknown may be a healthy one that is a little slower to answer: a group waits
+        // for its own.
+        var ready = new List<List<UpsTrack>>();
+        DateTimeOffset? waitUntil = null;
+        foreach (var group in lost.Where(g => Active(g).Any()))
+        {
+            var wait = group
+                .Where(t => !t.Fresh && t.Down is null && t.UnknownSince + UnknownGrace > now)
+                .Select(t => (DateTimeOffset?)(t.UnknownSince + UnknownGrace))
+                .Max();
+            if (wait is { } until)
+            {
+                waitUntil = waitUntil is { } earlier && earlier < until ? earlier : until;
+            }
+            else
+            {
+                ready.Add(group);
+            }
+        }
+
+        if (ready.Count == 0)
+        {
+            if (waitUntil is { } until)
+            {
+                _graceTimer?.Dispose();
+                _graceTimer = _time.CreateTimer(_ => OnGraceOver(), null, until - now, Timeout.InfiniteTimeSpan);
             }
 
-            return default;
+            return new Outcome(Cancelled: cancelled);
         }
 
-        if (strongest is null || healthy)
+        var active = ready.SelectMany(Active).ToList();
+        var first = active.FirstOrDefault(t => !ShutdownPolicy.CanBeCancelledByUser(t.Down!.Value)) ?? active[0];
+        cancelled = SupersedeLocked() ?? cancelled;
+        return new Outcome(
+            Started: StartLocked(first.Profile, first.Down!.Value, settings, [.. active.Select(t => t.Profile)]),
+            Cancelled: cancelled);
+    }
+
+    /// <summary>Whether a group still has a UPS that can carry the computer.</summary>
+    private static bool IsCarrying(List<UpsTrack> group) => group.Any(t => t.Fresh && t.Down is null);
+
+    /// <summary>The UPSes of a group that are down by a trigger the user hasn't cancelled.</summary>
+    private static IEnumerable<UpsTrack> Active(List<UpsTrack> group) => group.Where(t => t.Down is not null && !t.Suppressed);
+
+    /// <summary>
+    /// The groups: in all mode one with every UPS; in groups mode the configured ones (with the UPSes that are watched),
+    /// and every other UPS on its own.
+    /// </summary>
+    private List<List<UpsTrack>> GroupsLocked(PowerSettings settings)
+    {
+        if (settings.Redundancy == PowerRedundancy.All)
         {
-            return default;
+            return [[.. _tracks.Values]];
         }
 
-        // A UPS that has only just become unknown may be a healthy one that is a little slower to answer.
-        var waitUntil = _tracks.Values
-            .Where(t => !t.Fresh && t.Down is null && t.UnknownSince + UnknownGrace > now)
-            .Select(t => (DateTimeOffset?)(t.UnknownSince + UnknownGrace))
-            .Max();
-        if (waitUntil is { } until)
+        var groups = new List<List<UpsTrack>>();
+        var placed = new HashSet<Guid>();
+        foreach (var group in settings.Groups)
         {
-            _graceTimer?.Dispose();
-            _graceTimer = _time.CreateTimer(_ => OnGraceOver(), null, until - now, Timeout.InfiniteTimeSpan);
-            return default;
+            var members = group.Upses
+                .Where(id => placed.Add(id))
+                .Select(id => _tracks.GetValueOrDefault(id))
+                .OfType<UpsTrack>()
+                .ToList();
+            if (members.Count > 0)
+            {
+                groups.Add(members);
+            }
         }
 
-        return new Outcome(Started: StartLocked(strongest.Profile, strongest.Down!.Value, settings, [.. active.Select(t => t.Profile)]));
+        groups.AddRange(_tracks.Values.Where(t => !placed.Contains(t.Profile.Id)).Select(t => new List<UpsTrack> { t }));
+        return groups;
+    }
+
+    private static bool UsesTracks(PowerSettings settings) => settings.Redundancy != PowerRedundancy.Any;
+
+    /// <summary>A scheduled countdown that hasn't run out: a power event takes it over.</summary>
+    private bool SupersedableLocked => _pending is { IsScheduled: true } && !_executed;
+
+    /// <summary>Ends a scheduled countdown that a power event takes over; null if there is none.</summary>
+    private ShutdownCancellation? SupersedeLocked()
+    {
+        if (!SupersedableLocked)
+        {
+            return null;
+        }
+
+        var scheduled = _pending!;
+        ClearPendingLocked();
+        return new ShutdownCancellation(scheduled, ShutdownCancelReason.Superseded);
     }
 
     private void OnGraceOver()
@@ -568,13 +688,45 @@ public sealed partial class ShutdownCoordinator : IDisposable
         lock (_sync)
         {
             var settings = _settings();
-            if (settings.Redundancy == PowerRedundancy.All)
+            if (UsesTracks(settings))
             {
                 outcome = DecideAllLocked(settings, ShutdownCancelReason.PowerRestored);
             }
         }
 
         Publish(outcome);
+    }
+
+    /// <summary>
+    /// Starts the countdown of a schedule that came due. Returns false, and does nothing, while another countdown runs.
+    /// </summary>
+    public bool StartScheduled(PowerSchedule schedule)
+    {
+        ArgumentNullException.ThrowIfNull(schedule);
+        PendingShutdown started;
+        lock (_sync)
+        {
+            if (_pending is not null)
+            {
+                return false;
+            }
+
+            var settings = _settings();
+            var now = _time.GetUtcNow();
+            _pending = started = new PendingShutdown(
+                Guid.Empty,
+                string.Empty,
+                ShutdownTrigger.Scheduled,
+                now,
+                now + TimeSpan.FromMinutes(schedule.CountdownMinutes),
+                CanExtend: settings.AllowExtension && settings.ExtensionSeconds > 0,
+                Action: schedule.Action,
+                ScheduleId: schedule.Id);
+            _executed = false;
+        }
+
+        Announce(started);
+        return true;
     }
 
     private UpsTrack TrackLocked(UpsProfile profile)
@@ -690,7 +842,8 @@ public sealed partial class ShutdownCoordinator : IDisposable
             now,
             now + delay,
             CanExtend: !settings.Immediate && settings.AllowExtension && settings.ExtensionSeconds > 0,
-            all is null ? null : [.. all.Select(p => p.Id)]);
+            all is null ? null : [.. all.Select(p => p.Id)],
+            Action: all is null ? settings.ActionFor(profile) : settings.ActionFor(all));
         _executed = false;
         return _pending;
     }
@@ -742,7 +895,6 @@ public sealed partial class ShutdownCoordinator : IDisposable
 
     private void OnServerLost(UpsProfile profile)
     {
-        PendingShutdown? started = null;
         Outcome outcome = default;
         lock (_sync)
         {
@@ -753,21 +905,17 @@ public sealed partial class ShutdownCoordinator : IDisposable
 
             timer.Dispose();
             var settings = _settings();
-            if (settings.Redundancy == PowerRedundancy.All)
+            if (UsesTracks(settings))
             {
                 var track = TrackLocked(profile);
                 track.MarkDown(ShutdownTrigger.ServerLost, IsSuppressedLocked(profile.Id, ShutdownTrigger.ServerLost));
                 outcome = DecideAllLocked(settings, ShutdownCancelReason.PowerRestored);
             }
-            else if (_pending is null && !IsSuppressedLocked(profile.Id, ShutdownTrigger.ServerLost))
+            else if ((_pending is null || SupersedableLocked) && !IsSuppressedLocked(profile.Id, ShutdownTrigger.ServerLost))
             {
-                started = StartLocked(profile, ShutdownTrigger.ServerLost, settings);
+                var superseded = SupersedeLocked();
+                outcome = new Outcome(Started: StartLocked(profile, ShutdownTrigger.ServerLost, settings), Cancelled: superseded);
             }
-        }
-
-        if (started is not null)
-        {
-            Announce(started);
         }
 
         Publish(outcome);

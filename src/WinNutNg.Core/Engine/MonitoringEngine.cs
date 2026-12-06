@@ -61,6 +61,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private readonly Dictionary<Guid, MonitorState> _lastStates = [];
     private List<UpsMonitor> _monitors = [];
     private readonly BatteryTestScheduler _batteryTests;
+    private readonly PowerScheduler _schedules;
     private PowerSettings _power;
     private readonly Lock _sleepSync = new();
     private volatile bool _suspended;
@@ -120,9 +121,11 @@ public sealed partial class MonitoringEngine : IUpsEngine
         _coordinator.CountdownCancelled += (_, c) =>
         {
             CountdownCancelled?.Invoke(this, c);
-            if (c.Reason == ShutdownCancelReason.Resumed)
+            if (c.Reason is ShutdownCancelReason.Resumed or ShutdownCancelReason.Superseded)
             {
-                return; // The power action ran: "shutdown cancelled" actions and history don't apply.
+                // Resumed: the power action ran. Superseded: a power event's countdown takes over at once. Either way
+                // "shutdown cancelled" actions and history don't apply.
+                return;
             }
 
             Raise(UpsEventKind.ShutdownCancelled, c.Pending.ProfileId, c.Pending.UpsTitle, Find(c.Pending.ProfileId)?.Latest,
@@ -154,6 +157,14 @@ public sealed partial class MonitoringEngine : IUpsEngine
             _options.HistoryDirectory is { } directory ? Path.Combine(directory, BatteryTestScheduler.FileName) : null,
             _loggers.CreateLogger<BatteryTestScheduler>());
         _batteryTests.Start();
+
+        _schedules = new PowerScheduler(
+            () => Power.Schedules,
+            _coordinator.StartScheduled,
+            _time,
+            _options.HistoryDirectory is { } scheduleDirectory ? Path.Combine(scheduleDirectory, PowerScheduler.FileName) : null,
+            _loggers.CreateLogger<PowerScheduler>());
+        _schedules.Start();
     }
 
     [LoggerMessage(LogLevel.Information, "{Ups}: scheduled battery test: {Outcome} {Problem} {Detail}")]
@@ -402,6 +413,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
         }
 
         _batteryTests.Dispose();
+        _schedules.Dispose();
         _actions.Dispose();
         await StopAllAsync(monitors).ConfigureAwait(false);
         _coordinator.Dispose();
@@ -557,6 +569,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
         // sleeps and wakes first: then this countdown is over, and the readings after waking decide.
         var wakes = Volatile.Read(ref _wakes);
         var power = Power;
+        var action = pending.ActionOr(power.Action);
         var before = Raise(UpsEventKind.BeforeShutdown, pending.ProfileId, pending.UpsTitle, Find(pending.ProfileId)?.Latest,
             pending.Trigger.ToString());
 
@@ -566,21 +579,21 @@ public sealed partial class MonitoringEngine : IUpsEngine
         if (count > 0)
         {
             LogPreShutdown(_log, count);
-            Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.Preparing));
+            Report(new PowerActionNotice(pending, action, PowerActionOutcome.Preparing));
             await done.ConfigureAwait(false);
             power = Power;
         }
 
         if (Volatile.Read(ref _wakes) != wakes)
         {
-            LogCalledOff(_log, power.Action, pending.UpsTitle);
+            LogCalledOff(_log, action, pending.UpsTitle);
             return;
         }
 
-        var available = (_options.IsPowerActionAvailable ?? PowerActions.IsAvailable)(power.Action);
+        var available = (_options.IsPowerActionAvailable ?? PowerActions.IsAvailable)(action);
         if (power.TestMode || _options.SimulateOnly)
         {
-            var would = available ? power.Action : PowerAction.Shutdown;
+            var would = available ? action : PowerAction.Shutdown;
             LogSimulated(_log, would, pending.UpsTitle);
             Report(new PowerActionNotice(pending, would, PowerActionOutcome.Simulated));
             return;
@@ -593,7 +606,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
             .ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
         if (Volatile.Read(ref _wakes) != wakes)
         {
-            LogCalledOff(_log, power.Action, pending.UpsTitle);
+            LogCalledOff(_log, action, pending.UpsTitle);
             if (!_suspended)
             {
                 Start(); // The stop above may have come after waking restarted them.
@@ -607,33 +620,34 @@ public sealed partial class MonitoringEngine : IUpsEngine
         if (!available)
         {
             // Hibernation turned off, or no sleep state: running on until the battery is empty is worse than shutting down.
-            LogUnavailable(_log, power.Action);
-            ShutDownInstead(pending, power, execute, error: null);
+            LogUnavailable(_log, action);
+            ShutDownInstead(pending, action, power, execute, error: null);
             return;
         }
 
-        LogExecuting(_log, power.Action, pending.UpsTitle, pending.Trigger);
-        Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.Executing));
+        LogExecuting(_log, action, pending.UpsTitle, pending.Trigger);
+        Report(new PowerActionNotice(pending, action, PowerActionOutcome.Executing));
         try
         {
-            execute(power.Action, power.ForceCloseApplications);
+            execute(action, power.ForceCloseApplications);
         }
 #pragma warning disable CA1031 // Last resort: report it; there is nothing else to do.
-        catch (Exception ex) when (power.Action != PowerAction.Shutdown)
+        catch (Exception ex) when (action is PowerAction.Sleep or PowerAction.Hibernate)
         {
-            LogFallingBack(_log, ex, power.Action);
-            ShutDownInstead(pending, power, execute, ex.Message);
+            LogFallingBack(_log, ex, action);
+            ShutDownInstead(pending, action, power, execute, ex.Message);
         }
         catch (Exception ex)
         {
-            LogPowerActionFailed(_log, ex, power.Action);
-            Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.Failed, ex.Message));
+            LogPowerActionFailed(_log, ex, action);
+            Report(new PowerActionNotice(pending, action, PowerActionOutcome.Failed, ex.Message));
         }
     }
 
-    private void ShutDownInstead(PendingShutdown pending, PowerSettings power, Action<PowerAction, bool> execute, string? error)
+    private void ShutDownInstead(PendingShutdown pending, PowerAction action, PowerSettings power, Action<PowerAction, bool> execute,
+        string? error)
     {
-        Report(new PowerActionNotice(pending, power.Action, PowerActionOutcome.ShuttingDownInstead, error));
+        Report(new PowerActionNotice(pending, action, PowerActionOutcome.ShuttingDownInstead, error));
         try
         {
             execute(PowerAction.Shutdown, power.ForceCloseApplications);

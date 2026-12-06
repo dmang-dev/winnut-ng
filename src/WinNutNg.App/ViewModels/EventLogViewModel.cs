@@ -26,7 +26,8 @@ public sealed class EventRow
 
     public string TimeText => Time.ToString("g", CultureInfo.CurrentCulture);
 
-    public string Ups => Record.Ups;
+    /// <summary>The UPS, or the app itself for what isn't about one (a schedule's countdown).</summary>
+    public string Ups => Record.Ups.Length == 0 ? "WinNUT-ng" : Record.Ups;
 
     public string Message { get; }
 

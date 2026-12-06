@@ -114,7 +114,7 @@ public static class MqttPayloads
         {
             w.WriteString("state", IntegrationState.StateName(computer.State));
             w.WriteString("action", IntegrationState.ActionName(computer.Action));
-            WriteText(w, "ups", pending?.UpsTitle);
+            WriteText(w, "ups", pending is { IsScheduled: false } ? pending.UpsTitle : null);
             WriteText(w, "trigger", pending is null ? null : IntegrationState.TriggerName(pending.Trigger));
             WriteNumber(w, "seconds_left", computer.TimeLeft is { } left ? Math.Round(left.TotalSeconds) : null);
             WriteText(w, "deadline", computer.State == ComputerState.Countdown && pending is not null ? Iso(pending.Deadline) : null);

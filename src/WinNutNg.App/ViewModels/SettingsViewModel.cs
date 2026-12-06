@@ -55,7 +55,129 @@ public sealed partial class SettingsViewModel : ObservableObject
 
         SelectedProfile = Profiles.FirstOrDefault();
         SelectedAction = Actions.FirstOrDefault();
+
+        // The groups and schedules edit the lists in Working.Power in place.
+        Groups.Clear();
+        foreach (var group in Working.Power.Groups)
+        {
+            Groups.Add(new UpsGroupViewModel(group, ClaimUps));
+        }
+
+        RefreshGroupMembers();
+        Schedules.Clear();
+        foreach (var schedule in Working.Power.Schedules)
+        {
+            Schedules.Add(new PowerScheduleViewModel(schedule));
+        }
     }
+
+    #region Groups and schedules
+
+    /// <summary>The setting on the Shutdown page; a property here so the group editor shows and hides with it.</summary>
+    public PowerRedundancy Redundancy
+    {
+        get => Working.Power.Redundancy;
+        set
+        {
+            if (Working.Power.Redundancy == value)
+            {
+                return;
+            }
+
+            Working.Power.Redundancy = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ShowGroups));
+        }
+    }
+
+    public bool ShowGroups => Redundancy == PowerRedundancy.Groups;
+
+    public ObservableCollection<UpsGroupViewModel> Groups { get; } = [];
+
+    public ObservableCollection<PowerScheduleViewModel> Schedules { get; } = [];
+
+    [RelayCommand]
+    private void AddGroup()
+    {
+        var group = new UpsGroup { Name = Loc.Format("Group_DefaultName", Groups.Count + 1) };
+        Working.Power.Groups.Add(group);
+        var vm = new UpsGroupViewModel(group, ClaimUps);
+        vm.Refresh(Profiles);
+        Groups.Add(vm);
+    }
+
+    [RelayCommand]
+    private void RemoveGroup(UpsGroupViewModel? group)
+    {
+        if (group is not null && Groups.Remove(group))
+        {
+            Working.Power.Groups.Remove(group.Model);
+        }
+    }
+
+    [RelayCommand]
+    private void AddSchedule()
+    {
+        var schedule = new PowerSchedule();
+        Working.Power.Schedules.Add(schedule);
+        Schedules.Add(new PowerScheduleViewModel(schedule));
+    }
+
+    [RelayCommand]
+    private void RemoveSchedule(PowerScheduleViewModel? schedule)
+    {
+        if (schedule is not null && Schedules.Remove(schedule))
+        {
+            Working.Power.Schedules.Remove(schedule.Model);
+        }
+    }
+
+    /// <summary>A UPS ticked in <paramref name="owner"/> leaves every other group.</summary>
+    private void ClaimUps(UpsGroupViewModel owner, Guid id)
+    {
+        foreach (var other in Groups.Where(g => g != owner))
+        {
+            if (other.Model.Upses.Remove(id))
+            {
+                other.NotifyMembers();
+            }
+        }
+    }
+
+    /// <summary>The UPSes are edited on another tab: names and "powers this computer" may have changed.</summary>
+    private void RefreshGroupMembers()
+    {
+        foreach (var group in Groups)
+        {
+            group.Refresh(Profiles);
+        }
+    }
+
+    private string? ValidatePowerPolicy()
+    {
+        if (ShowGroups)
+        {
+            var upsIds = Profiles.Select(p => p.Model.Id).ToHashSet();
+            if (Groups.FirstOrDefault(g => !g.Model.Upses.Any(upsIds.Contains)) is { } empty)
+            {
+                SelectedTab = PowerTab;
+                return Loc.Format("Validate_GroupEmpty", empty.Name);
+            }
+        }
+
+        foreach (var schedule in Schedules)
+        {
+            if (schedule.Validate() is { } problem)
+            {
+                SelectedTab = PowerTab;
+                return problem;
+            }
+        }
+
+        return null;
+    }
+
+    #endregion
 
     private static Task<EncryptedSecrets?> ExportLocalSecrets(AppSettings settings, string passphrase) =>
         Task.Run(() => SettingsTransfer.CollectSecrets(settings) is { Count: > 0 } secrets
@@ -133,10 +255,19 @@ public sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     private int _selectedTab;
 
+    public const int PowerTab = 1;
+
     public const int ActionsTab = 2;
 
     // The countdown and the default limits are on another tab; coming back shows the warning as they are now.
-    partial void OnSelectedTabChanged(int value) => SelectedProfile?.RefreshServerOrder();
+    partial void OnSelectedTabChanged(int value)
+    {
+        SelectedProfile?.RefreshServerOrder();
+        if (value == PowerTab)
+        {
+            RefreshGroupMembers();
+        }
+    }
 
     partial void OnSelectedProfileChanged(UpsProfileViewModel? value) => value?.RefreshServerOrder();
 
@@ -248,6 +379,25 @@ public sealed partial class SettingsViewModel : ObservableObject
     [
         new(PowerRedundancy.Any, Loc.Get("Redundancy_Any")),
         new(PowerRedundancy.All, Loc.Get("Redundancy_All")),
+        new(PowerRedundancy.Groups, Loc.Get("Redundancy_Groups")),
+    ];
+
+    /// <summary>A schedule can also restart the computer.</summary>
+    public IReadOnlyList<Choice<PowerAction>> ScheduleActions { get; } =
+    [
+        new(PowerAction.Shutdown, Loc.Get("PowerAction_Shutdown")),
+        new(PowerAction.Restart, Loc.Get("PowerAction_Restart")),
+        new(PowerAction.Hibernate, Loc.Get("PowerAction_Hibernate")),
+        new(PowerAction.Sleep, Loc.Get("PowerAction_Sleep")),
+    ];
+
+    /// <summary>A UPS's own action; -1 for the default on the Shutdown page (a null value wouldn't select in WPF).</summary>
+    public IReadOnlyList<Choice<int>> UpsActions { get; } =
+    [
+        new(UpsProfileViewModel.DefaultAction, Loc.Get("UpsAction_Default")),
+        new((int)PowerAction.Shutdown, Loc.Get("PowerAction_Shutdown")),
+        new((int)PowerAction.Hibernate, Loc.Get("PowerAction_Hibernate")),
+        new((int)PowerAction.Sleep, Loc.Get("PowerAction_Sleep")),
     ];
 
     public IReadOnlyList<Choice<AppTheme>> Themes { get; } =
@@ -448,7 +598,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             }
         }
 
-        return ValidateIntegrations();
+        return ValidatePowerPolicy() ?? ValidateIntegrations();
     }
 
     public AppSettings Build()
@@ -677,6 +827,15 @@ public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> d
             Set(Model.PowersThisComputer, value, (m, v) => m.PowersThisComputer = v);
             RefreshServerOrder();
         }
+    }
+
+    public const int DefaultAction = -1;
+
+    /// <summary>What this computer does when this UPS starts the shutdown, or <see cref="DefaultAction"/>.</summary>
+    public int Action
+    {
+        get => Model.Action is { } action ? (int)action : DefaultAction;
+        set => Set(Model.Action, value < 0 ? (PowerAction?)null : (PowerAction)value, (m, v) => m.Action = v);
     }
 
     public bool RegisterAsClient

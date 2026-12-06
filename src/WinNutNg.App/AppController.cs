@@ -468,9 +468,12 @@ public sealed partial class AppController : IAsyncDisposable
 
     #region Shutdown
 
+    /// <summary>Who a countdown is about: its UPSes, or the app itself for a schedule.</summary>
+    private static string SourceOf(PendingShutdown pending) => pending.IsScheduled ? "WinNUT-ng" : pending.UpsTitle;
+
     private void OnCountdownStarted(PendingShutdown pending)
     {
-        Activity.Add(pending.UpsTitle, Loc.Get("Event_ShutdownStarted"), Severity.Critical);
+        Activity.Add(SourceOf(pending), Loc.Get(pending.IsScheduled ? "Event_ScheduleStarted" : "Event_ShutdownStarted"), Severity.Critical);
         var power = _engine.Power;
         if (power.Immediate)
         {
@@ -482,27 +485,36 @@ public sealed partial class AppController : IAsyncDisposable
         _shutdownWindow = new ShutdownWindow(vm);
         _shutdownWindow.Show();
         _shutdownWindow.Activate();
-        Notify(pending.UpsTitle, vm.Reason, important: true);
+        Notify(SourceOf(pending), vm.Reason, important: true);
     }
 
     private void OnCountdownCancelled(ShutdownCancellation cancellation)
     {
+        var pending = cancellation.Pending;
+        if (cancellation.Reason == ShutdownCancelReason.Superseded)
+        {
+            // A power event's countdown replaces the scheduled one; its own start follows at once.
+            _shutdownWindow?.ForceClose();
+            _shutdownWindow = null;
+            return;
+        }
+
         var message = Loc.Get(cancellation.Reason switch
         {
+            ShutdownCancelReason.User when pending.IsScheduled => "Event_ScheduleCancelledByUser",
             ShutdownCancelReason.User => "Event_ShutdownCancelledByUser",
             ShutdownCancelReason.ServerReachable => "Event_ShutdownCancelledServerBack",
             ShutdownCancelReason.ServiceStopped => "Event_ShutdownCancelledServiceStopped",
             ShutdownCancelReason.Resumed => "Event_ShutdownEndedOnWake",
             _ => "Event_ShutdownCancelled",
         });
-        var pending = cancellation.Pending;
-        Activity.Add(pending.UpsTitle, message, cancellation.Reason switch
+        Activity.Add(SourceOf(pending), message, cancellation.Reason switch
         {
             ShutdownCancelReason.User or ShutdownCancelReason.ServiceStopped => Severity.Caution,
             ShutdownCancelReason.Resumed => Severity.Neutral,
             _ => Severity.Success,
         });
-        Notify(pending.UpsTitle, message, important: false);
+        Notify(SourceOf(pending), message, important: false);
         _shutdownWindow?.ForceClose();
         _shutdownWindow = null;
     }
@@ -514,23 +526,23 @@ public sealed partial class AppController : IAsyncDisposable
         {
             case PowerActionOutcome.Preparing:
                 _shutdownWindow?.ViewModel.MarkPreparing();
-                Activity.Add(pending.UpsTitle, Loc.Get("Shutdown_Preparing"), Severity.Caution);
+                Activity.Add(SourceOf(pending), Loc.Get("Shutdown_Preparing"), Severity.Caution);
                 break;
             case PowerActionOutcome.Simulated:
                 _shutdownWindow?.ViewModel.MarkExecuted();
                 var simulated = Loc.Get("Event_TestModeExecuted_" + notice.Action);
-                Activity.Add(pending.UpsTitle, simulated, Severity.Caution);
-                Notify(pending.UpsTitle, simulated, important: true);
+                Activity.Add(SourceOf(pending), simulated, Severity.Caution);
+                Notify(SourceOf(pending), simulated, important: true);
                 break;
             case PowerActionOutcome.Executing:
                 _shutdownWindow?.ViewModel.MarkExecuted();
-                Activity.Add(pending.UpsTitle, Loc.Get("Event_Executing_" + notice.Action), Severity.Critical);
+                Activity.Add(SourceOf(pending), Loc.Get("Event_Executing_" + notice.Action), Severity.Critical);
                 break;
             case PowerActionOutcome.ShuttingDownInstead:
                 _shutdownWindow?.ViewModel.MarkExecuted();
                 var instead = Loc.Get(notice.Action == PowerAction.Sleep ? "Event_SleepUnavailable" : "Event_HibernateUnavailable");
-                Activity.Add(pending.UpsTitle, notice.Error is { } why ? $"{instead} ({why})" : instead, Severity.Critical);
-                Notify(pending.UpsTitle, instead, important: true);
+                Activity.Add(SourceOf(pending), notice.Error is { } why ? $"{instead} ({why})" : instead, Severity.Critical);
+                Notify(SourceOf(pending), instead, important: true);
                 break;
             case PowerActionOutcome.Failed:
                 Activity.Add("WinNUT-ng", Loc.Format("Event_ExecuteFailed", notice.Error), Severity.Critical);

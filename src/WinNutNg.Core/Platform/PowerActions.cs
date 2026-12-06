@@ -8,6 +8,9 @@ public enum PowerAction
     Shutdown,
     Sleep,
     Hibernate,
+
+    /// <summary>Only for schedules (<see cref="Settings.PowerSchedule"/>).</summary>
+    Restart,
 }
 
 /// <summary>What this computer's firmware and Windows offer, from <c>GetPwrCapabilities</c> (as <c>powercfg /a</c> shows).</summary>
@@ -52,10 +55,26 @@ public static unsafe partial class PowerActions
     /// <summary>What actually happens for <paramref name="action"/> here: itself, or a shutdown if it isn't available.</summary>
     public static PowerAction Effective(PowerAction action) => IsAvailable(action) ? action : PowerAction.Shutdown;
 
+    /// <summary>
+    /// Carries out <paramref name="action"/>. A shutdown is recorded in Windows as unplanned, for a power failure; a
+    /// restart (which only a schedule asks for) as planned.
+    /// </summary>
     public static void Execute(PowerAction action, bool forceCloseApplications)
     {
         switch (action)
         {
+            case PowerAction.Restart:
+                using (Process.Start(new ProcessStartInfo
+                {
+                    FileName = Path.Combine(Environment.SystemDirectory, "shutdown.exe"),
+                    Arguments = forceCloseApplications ? "/r /f /t 0 /d p:0:0" : "/r /t 0 /d p:0:0",
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                }))
+                {
+                }
+
+                break;
             case PowerAction.Shutdown:
                 using (Process.Start(new ProcessStartInfo
                 {

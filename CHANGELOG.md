@@ -4,6 +4,12 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- **Groups of UPSes:** a third choice under **Shutdown → Several UPSes**, for setups like "shut down when both A and B, or C, can no longer carry the computer". UPSes in a named group back each other up; a UPS in no group is a group of its own; the computer shuts down as soon as one group can't carry it.
+- **An action per UPS:** a UPS that powers this computer can hibernate, sleep or shut down instead of the default. When several UPSes start the shutdown together, the most thorough action wins.
+- **Scheduled shutdown and restart:** shut down, restart, hibernate or sleep at set times on chosen days, with the countdown window, Postpone, Cancel and the pre-shutdown actions. A schedule missed while the computer was off doesn't run late, and a power event during a scheduled countdown takes over from it. Restart is new, and only for schedules.
+- **Translations** of the new strings into all 24 languages.
+
 ## [3.6.0] - 2026-12-06
 
 WinNUT-ng now reports to MQTT, with Home Assistant discovery, and to Prometheus. It is the same as 3.6.0-rc.1; the details are in that entry below.

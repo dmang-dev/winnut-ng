@@ -68,7 +68,7 @@ public sealed record IntegrationState(IReadOnlyList<UpsReport> Upses, ComputerRe
             ShutdownForecast.ServerTimeLeft(u.Profile, u.Snapshot, now))).ToList();
 
         var state = ComputerState.Idle;
-        var action = power.Action;
+        var action = pending?.ActionOr(power.Action) ?? power.Action;
         if (pending is not null)
         {
             state = ComputerState.Countdown;
@@ -138,6 +138,7 @@ public sealed record IntegrationState(IReadOnlyList<UpsReport> Upses, ComputerRe
     {
         PowerAction.Sleep => "sleep",
         PowerAction.Hibernate => "hibernate",
+        PowerAction.Restart => "restart",
         _ => "shutdown",
     };
 
@@ -149,6 +150,7 @@ public sealed record IntegrationState(IReadOnlyList<UpsReport> Upses, ComputerRe
         ShutdownTrigger.RuntimeBelowThreshold => "runtime",
         ShutdownTrigger.TimeOnBattery => "time_on_battery",
         ShutdownTrigger.ServerLost => "server_lost",
+        ShutdownTrigger.Scheduled => "scheduled",
         _ => "none",
     };
 }

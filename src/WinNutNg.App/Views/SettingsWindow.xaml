@@ -180,6 +180,13 @@
                                 <ContentControl Focusable="False" Margin="0,8,0,0" Content="{Binding Limits}" ContentTemplate="{StaticResource LimitsTemplate}"
                                                 Visibility="{Binding HasOwnLimits, Converter={StaticResource VisibleWhen}}" />
                                 <WrapPanel Margin="0,10,0,0">
+                                    <TextBlock Text="{loc:Tr Field_UpsAction}" Style="{StaticResource FieldLabel}" />
+                                    <ComboBox MinWidth="220" ItemsSource="{Binding DataContext.UpsActions, RelativeSource={RelativeSource AncestorType=Window}}"
+                                              DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Action}"
+                                              AutomationProperties.Name="{loc:Tr Field_UpsAction}" />
+                                </WrapPanel>
+                                <TextBlock Text="{loc:Tr Field_UpsAction_Help}" Style="{StaticResource Help}" />
+                                <WrapPanel Margin="0,10,0,0">
                                     <TextBlock Text="{loc:Tr Field_ServerShutdown}" Style="{StaticResource FieldLabel}" />
                                     <TextBox Style="{StaticResource Num}" Text="{Binding ServerShutdownMinutes, UpdateSourceTrigger=PropertyChanged}"
                                              AutomationProperties.Name="{loc:Tr Field_ServerShutdown}" />
@@ -281,9 +288,51 @@
                             <TextBlock Text="{loc:Tr Power_Redundancy}" Style="{StaticResource FieldLabel}" />
                             <ComboBox MinWidth="320" DisplayMemberPath="Label" SelectedValuePath="Value"
                                       ItemsSource="{Binding DataContext.RedundancyChoices, RelativeSource={RelativeSource AncestorType=Window}}"
-                                      SelectedValue="{Binding Redundancy}" />
+                                      SelectedValue="{Binding DataContext.Redundancy, RelativeSource={RelativeSource AncestorType=Window}}"
+                                      AutomationProperties.Name="{loc:Tr Power_Redundancy}" />
                         </StackPanel>
                         <TextBlock Text="{loc:Tr Power_Redundancy_Help}" Style="{StaticResource Help}" Margin="0,6,0,0" />
+                        <StackPanel Margin="0,10,0,0" Visibility="{Binding DataContext.ShowGroups, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource VisibleWhen}}">
+                            <TextBlock Text="{loc:Tr Groups_Help}" Style="{StaticResource Help}" Margin="0,0,0,8" />
+                            <ItemsControl ItemsSource="{Binding DataContext.Groups, RelativeSource={RelativeSource AncestorType=Window}}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource Card}" Padding="12,8" Margin="0,0,0,8">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <Button DockPanel.Dock="Right" Margin="8,0,0,0" Command="{Binding DataContext.RemoveGroupCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"
+                                                            AutomationProperties.Name="{loc:Tr Groups_Remove}" ToolTip="{loc:Tr Groups_Remove}">
+                                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" />
+                                                    </Button>
+                                                    <TextBlock Text="{loc:Tr Groups_Name}" Style="{StaticResource FieldLabel}" />
+                                                    <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{loc:Tr Groups_Name}" />
+                                                </DockPanel>
+                                                <ItemsControl ItemsSource="{Binding Members}" Focusable="False" Margin="0,8,0,0">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <WrapPanel />
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox Content="{Binding Title}" IsChecked="{Binding IsMember}" Margin="0,0,16,0" />
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                                <TextBlock Text="{loc:Tr Groups_NoUps}" Style="{StaticResource Help}"
+                                                           Visibility="{Binding HasNoCandidates, Converter={StaticResource VisibleWhen}}" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button HorizontalAlignment="Left" Command="{Binding DataContext.AddGroupCommand, RelativeSource={RelativeSource AncestorType=Window}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" Margin="0,0,6,0" />
+                                    <TextBlock Text="{loc:Tr Groups_Add}" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
 
                         <TextBlock Text="{loc:Tr Section_What}" Style="{StaticResource SectionHeader}" />
                         <StackPanel Orientation="Horizontal">
@@ -312,6 +361,61 @@
                                 <TextBlock Text="{loc:Tr Unit_Seconds}" VerticalAlignment="Center" Margin="8,0,0,0" />
                             </StackPanel>
                         </StackPanel>
+
+                        <TextBlock Text="{loc:Tr Section_Schedules}" Style="{StaticResource SectionHeader}" />
+                        <TextBlock Text="{loc:Tr Schedules_Help}" Style="{StaticResource Help}" Margin="0,0,0,8" />
+                        <ItemsControl ItemsSource="{Binding DataContext.Schedules, RelativeSource={RelativeSource AncestorType=Window}}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}" Padding="12,8" Margin="0,0,0,8">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <Button DockPanel.Dock="Right" Margin="8,0,0,0" Command="{Binding DataContext.RemoveScheduleCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"
+                                                        AutomationProperties.Name="{loc:Tr Schedules_Remove}" ToolTip="{loc:Tr Schedules_Remove}">
+                                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" />
+                                                </Button>
+                                                <WrapPanel>
+                                                    <CheckBox IsChecked="{Binding Enabled}" VerticalAlignment="Center" Margin="0,0,4,0"
+                                                              AutomationProperties.Name="{loc:Tr Schedule_Enabled}" ToolTip="{loc:Tr Schedule_Enabled}" />
+                                                    <ComboBox MinWidth="140" ItemsSource="{Binding DataContext.ScheduleActions, RelativeSource={RelativeSource AncestorType=Window}}" DisplayMemberPath="Label"
+                                                              SelectedValuePath="Value" SelectedValue="{Binding Action}" AutomationProperties.Name="{loc:Tr Power_Action}" />
+                                                    <TextBlock Text="{loc:Tr Schedule_At}" VerticalAlignment="Center" Margin="8,0" />
+                                                    <TextBox Width="90" Text="{Binding TimeText, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center"
+                                                             AutomationProperties.Name="{loc:Tr Schedule_Time}" />
+                                                </WrapPanel>
+                                            </DockPanel>
+                                            <ItemsControl ItemsSource="{Binding Days}" Focusable="False" Margin="0,8,0,0">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <WrapPanel />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <CheckBox Content="{Binding Label}" IsChecked="{Binding IsChecked}" MinWidth="0" Margin="0,0,16,0"
+                                                                  AutomationProperties.Name="{Binding Name}" ToolTip="{Binding Name}" />
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <WrapPanel Margin="0,8,0,0">
+                                                <TextBlock Text="{loc:Tr Schedule_Countdown}" Style="{StaticResource FieldLabel}" />
+                                                <TextBox Style="{StaticResource Num}" Text="{Binding CountdownMinutes, UpdateSourceTrigger=PropertyChanged}"
+                                                         AutomationProperties.Name="{loc:Tr Schedule_Countdown}" />
+                                                <TextBlock Text="{loc:Tr Unit_Minutes}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                            </WrapPanel>
+                                            <TextBlock Text="{Binding NextText}" Style="{StaticResource Help}" Margin="0,6,0,0"
+                                                       Visibility="{Binding NextText, Converter={StaticResource VisibleWhen}}" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button HorizontalAlignment="Left" Command="{Binding DataContext.AddScheduleCommand, RelativeSource={RelativeSource AncestorType=Window}}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" Margin="0,0,6,0" />
+                                <TextBlock Text="{loc:Tr Schedules_Add}" />
+                            </StackPanel>
+                        </Button>
 
                         <TextBlock Text="{loc:Tr Section_Testing}" Style="{StaticResource SectionHeader}" />
                         <CheckBox Content="{loc:Tr Power_TestMode}" IsChecked="{Binding TestMode}" />

@@ -17,6 +17,9 @@ public enum ShutdownTrigger
 
     /// <summary>The UPS was on battery when its server stopped answering, and it stayed silent too long.</summary>
     ServerLost,
+
+    /// <summary>A <see cref="PowerSchedule"/> came due. No UPS is behind it, and a power event takes it over.</summary>
+    Scheduled,
 }
 
 /// <summary>Decides from one snapshot whether this computer must shut down. Pure, so it is easy to test.</summary>
@@ -107,5 +110,6 @@ public static class ShutdownPolicy
         is ShutdownTrigger.ChargeBelowThreshold
         or ShutdownTrigger.RuntimeBelowThreshold
         or ShutdownTrigger.TimeOnBattery
-        or ShutdownTrigger.ServerLost;
+        or ShutdownTrigger.ServerLost
+        or ShutdownTrigger.Scheduled;
 }

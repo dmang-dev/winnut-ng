@@ -54,6 +54,7 @@ public static class EventPresentation
 
         return e.Kind switch
         {
+            UpsEventKind.ShutdownStarting when e.Detail == nameof(ShutdownTrigger.Scheduled) => (Loc.Get("Event_ScheduleStarted"), Severity.Critical),
             UpsEventKind.ShutdownStarting => (
                 Enum.TryParse<ShutdownTrigger>(e.Detail, out var trigger) && trigger != ShutdownTrigger.None
                     ? WithinSentence(Loc.Get("Event_ShutdownStarted"), Loc.Get($"History_Trigger_{trigger}"))
@@ -62,6 +63,8 @@ public static class EventPresentation
             UpsEventKind.ShutdownCancelled => Enum.TryParse<ShutdownCancelReason>(e.Detail, out var reason)
                 ? (Loc.Get(reason switch
                 {
+                    // A schedule's countdown is the only one without a UPS.
+                    ShutdownCancelReason.User when e.ProfileId == Guid.Empty => "Event_ScheduleCancelledByUser",
                     ShutdownCancelReason.User => "Event_ShutdownCancelledByUser",
                     ShutdownCancelReason.ServerReachable => "Event_ShutdownCancelledServerBack",
                     ShutdownCancelReason.ServiceStopped => "Event_ShutdownCancelledServiceStopped",
