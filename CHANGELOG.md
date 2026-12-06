@@ -4,6 +4,14 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- **Energy:** a new **Energy** tab in History shows the kWh each UPS delivered per day and per month, from its watts (measured, or estimated from the load and rated power and marked so), with the cost when a price per kWh is set under **Settings → Display**. The days are kept for two years and export to CSV.
+- **Energy for Home Assistant and Prometheus:** an MQTT **Energy** sensor that Home Assistant's Energy dashboard accepts, and the counter `winnutng_ups_energy_joules_total`.
+- **Battery health:** a new **Battery** tab in History shows each battery's age (from a date you enter, or the one the UPS reports), when to replace it, its last test, and how fast the charge fell in a recent outage compared with an earlier one at a similar load.
+- **Battery reminder:** **Settings → UPSes → Remind me to replace it** after 2 to 10 years. The reminder appears in Recent events and as a notification, every 30 days until a new date is entered, and actions can run on it.
+- **Outage records** keep the charge at both ends and the average load, and the outage CSV has them.
+- **Translations** of the new strings into all 24 languages.
+
 ## [3.7.0-rc.1] - 2026-12-06
 
 ### Added

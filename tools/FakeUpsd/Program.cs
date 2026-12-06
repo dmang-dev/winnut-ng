@@ -76,6 +76,11 @@ var office = server.AddUps("ups", "Office UPS").WithTypicalVariables();
 var rack = server.AddUps("rack", "Network rack").WithTypicalVariables("Eaton 5P 1550i");
 rack.Set("ups.mfr", "EATON").Set("device.mfr", "EATON").Set("ups.serial", "G355K31234");
 
+// Battery dates and watts for the Battery and Energy tabs: the office UPS has an old battery and only a load (so its
+// watts are estimated), the rack reports when its battery was made and measures its watts.
+office.Set("battery.date", "2021/11/02", "Battery change date");
+rack.Set("battery.mfr.date", "2024/03/10", "Battery manufacturing date").Set("ups.realpower", "310", "Current value of real power (W)");
+
 // Commands and settings to try the Commands window and changing values with.
 foreach (var ups in new[] { office, rack })
 {

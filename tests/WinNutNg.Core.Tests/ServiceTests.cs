@@ -575,6 +575,13 @@ public sealed class ServiceTests : IAsyncLifetime
         Assert.Contains(series.Samples, s => s.OnBattery);
         Assert.Equal(TimeSpan.FromMinutes(1), series.Resolution);
         Assert.Empty((await client.GetSamplesAsync(Guid.NewGuid(), DateTimeOffset.UtcNow.AddHours(-1), DateTimeOffset.UtcNow, 100)).Samples);
+
+        // Energy is counted from the watts between readings, and read over the pipe; the total stays in the service.
+        _ups.Set("ups.realpower", "360");
+        var today = DateOnly.FromDateTime(DateTime.Today).AddDays(-1);
+        await Until(() => client.GetEnergyAsync(today).GetAwaiter().GetResult() is [{ WattHours: > 0 }, ..], "energy over the pipe");
+        Assert.Equal(id, (await client.GetEnergyAsync(today))[0].ProfileId);
+        Assert.Null(client.EnergyTotal(id));
     }
 
     [Fact]

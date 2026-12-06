@@ -20,7 +20,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.5.0 | History chart and event log | Released |
 | 3.6.0 | MQTT, Prometheus and the protocol library | Released |
 | 3.7.0 | Power policy for complex setups | rc.1 in testing |
-| 3.8.0 | Battery health and energy use | Planned |
+| 3.8.0 | Battery health and energy use | In progress |
 | 3.9.0 | Coming back after an outage | Planned |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
 
@@ -256,6 +256,16 @@ Users keep a history to see how often the power fails and to notice the battery 
 - **Energy:** the history also records watts (measured, or estimated from load and rated power, and marked as estimated). The History window shows kWh per day and month, with an optional price per kWh, and the CSV export includes it.
 - **Energy for Home Assistant and Prometheus:** a kWh total per UPS, as an MQTT sensor that Home Assistant's Energy dashboard accepts, and as a Prometheus counter.
 - **Translations** of the new strings into all 24 languages.
+
+Done:
+- **Energy:** `EnergyMeter` adds up each UPS's watts between fresh readings at most two minutes apart (the average of the two, times the time between), never across a gap, a stale reading or a lost connection. Per local day, kept for two years in `energy.json`, saved every five minutes and on stop, with a total that only grows. A day is marked estimated when any of its watts came from the load and rated power. The engine serves the days over the service pipe (`energy`), open to every local user like the samples.
+- **History → Energy:** kWh per day (31) or month (24), per UPS or all together, with a bar per row, totals for 30 days and 12 months, the cost from **Settings → Display → Price per kWh** and its currency, and a CSV export of every day.
+- **MQTT and Prometheus:** `energy` (kWh) in each UPS's JSON and a Home Assistant sensor with `device_class: energy` and `state_class: total_increasing`; `winnutng_ups_energy_joules_total`, typed as a counter (metrics ending in `_total` now are).
+- **Battery age:** `UpsProfile.BatteryDate` (entered) wins over `battery.date`, then `battery.mfr.date`, read as ISO, with slashes, or APC's month first; placeholders, dates before 1990 and future ones are ignored. `BatteryReplaceYears` (0 for none, up to 20; Settings offers 2 to 10) raises the new event `BatteryAgeReached` once the battery is that old, then every 30 days while its date stays the same, kept in `battery-reminders.json`. Shown in Recent events, as a notification and in the event log, and actions can run on it.
+- **Outages:** each record keeps the first and last charge the UPS reported on battery (not an estimate) with their times, and the average load; the CSV has them and the charge fall per minute. An outage tells something when it lasts at least 3 minutes, starts from at least 80 %, loses at least 3 points and has at least 5 % load; the latest one is compared with the earliest one at a similar load (within 5 points or a quarter) at least 30 days before it.
+- **History → Battery:** per UPS the age and its source, the replacement date or how overdue it is, the UPS's own replace flag, the last test and the comparison; below, every battery test of the last year.
+- **Translations** of the new strings into all 24 languages.
+- **Tried in the app** with FakeUpsd (one UPS reporting `battery.date`, one `battery.mfr.date` and real watts), in German: the Energy tab with seeded days, estimated rows and the cost; the replacement event in Recent events; a real 4-minute outage compared with one 60 days earlier (1.5 against 3.0 % a minute at 22 % load, flagged); the new Settings fields. The replacement list now has its own row, since it wrapped under the date.
 
 ## 3.9.0: coming back after an outage
 

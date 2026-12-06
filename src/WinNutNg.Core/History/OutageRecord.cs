@@ -67,6 +67,21 @@ public sealed record OutageRecord
     /// <summary>Lowest runtime seen, in seconds.</summary>
     public double? LowestRuntimeSeconds { get; init; }
 
+    /// <summary>The first charge the UPS reported on battery, in percent (an estimated charge doesn't count).</summary>
+    public double? StartCharge { get; init; }
+
+    public DateTimeOffset? StartChargeTime { get; init; }
+
+    /// <summary>The last charge the UPS reported on battery.</summary>
+    public double? EndCharge { get; init; }
+
+    public DateTimeOffset? EndChargeTime { get; init; }
+
+    /// <summary>The average load on battery, in percent, over <see cref="LoadReadings"/> readings.</summary>
+    public double? AverageLoad { get; init; }
+
+    public int LoadReadings { get; init; }
+
     /// <summary>What started a shutdown countdown, if one started.</summary>
     public ShutdownTrigger? Countdown { get; init; }
 
@@ -81,4 +96,12 @@ public sealed record OutageRecord
 
     [JsonIgnore]
     public TimeSpan? Duration => End is { } end ? end - Start : null;
+
+    /// <summary>How many points of charge were lost per minute on battery, from readings at least a minute apart.</summary>
+    [JsonIgnore]
+    public double? ChargeFallPerMinute =>
+        StartCharge is { } first && EndCharge is { } last && StartChargeTime is { } from && EndChargeTime is { } to
+        && to - from >= TimeSpan.FromMinutes(1)
+            ? (first - last) / (to - from).TotalMinutes
+            : null;
 }

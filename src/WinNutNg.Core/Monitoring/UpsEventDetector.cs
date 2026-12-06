@@ -41,6 +41,12 @@ public enum UpsEventKind
 
     /// <summary>A battery test ended, however it was started; <see cref="Engine.UpsEvent.Detail"/> has the UPS's result.</summary>
     BatteryTestResult,
+
+    /// <summary>
+    /// The battery reached the replacement age set for the UPS; <see cref="Engine.UpsEvent.Detail"/> has the battery's
+    /// date, yyyy-MM-dd. Raised once, then every 30 days until the date changes.
+    /// </summary>
+    BatteryAgeReached,
 }
 
 /// <summary>Turns consecutive snapshots into the power events worth telling the user about.</summary>

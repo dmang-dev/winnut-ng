@@ -102,7 +102,7 @@ public sealed partial class OutageRecorder : IDisposable
                 return;
             }
 
-            var updated = WithLows(open, snapshot);
+            var updated = WithReading(open, snapshot);
             if (updated != open)
             {
                 _open[id] = updated;
@@ -139,7 +139,7 @@ public sealed partial class OutageRecorder : IDisposable
                         EndedBy = OutageEnd.Ongoing,
                         Updated = start,
                     };
-                    _open[e.ProfileId] = e.Snapshot is { } s ? WithLows(record, s) : record;
+                    _open[e.ProfileId] = e.Snapshot is { } s ? WithReading(record, s) : record;
                     _gapDuringOutage.Remove(e.ProfileId);
                     LogOutageStarted(_log, e.UpsTitle);
                     Checkpoint(force: true);
@@ -228,15 +228,35 @@ public sealed partial class OutageRecorder : IDisposable
         }
     }
 
-    private static OutageRecord WithLows(OutageRecord record, UpsSnapshot snapshot)
+    /// <summary>The record with a reading on battery added: the lowest values, the charge at both ends, the average load.</summary>
+    private static OutageRecord WithReading(OutageRecord record, UpsSnapshot snapshot)
     {
+        if (!snapshot.IsOnBattery)
+        {
+            return record;
+        }
+
         var charge = snapshot.BatteryCharge is { } c && (record.LowestCharge is null || c < record.LowestCharge) ? c : record.LowestCharge;
         var runtime = snapshot.BatteryRuntime?.TotalSeconds is { } r && (record.LowestRuntimeSeconds is null || r < record.LowestRuntimeSeconds)
             ? r
             : record.LowestRuntimeSeconds;
-        return charge == record.LowestCharge && runtime == record.LowestRuntimeSeconds
-            ? record
-            : record with { LowestCharge = charge, LowestRuntimeSeconds = runtime, Updated = snapshot.Timestamp };
+        var updated = record with { LowestCharge = charge, LowestRuntimeSeconds = runtime };
+
+        // The charge as the UPS reports it; one estimated from the battery voltage says too little about the battery.
+        if (snapshot.BatteryCharge is { } reported && !snapshot.BatteryChargeEstimated)
+        {
+            updated = updated.StartCharge is null
+                ? updated with { StartCharge = reported, StartChargeTime = snapshot.Timestamp, EndCharge = reported, EndChargeTime = snapshot.Timestamp }
+                : updated with { EndCharge = reported, EndChargeTime = snapshot.Timestamp };
+        }
+
+        if (snapshot.Load is { } load && double.IsFinite(load))
+        {
+            var n = updated.LoadReadings + 1;
+            updated = updated with { AverageLoad = (updated.AverageLoad ?? 0) + ((load - (updated.AverageLoad ?? 0)) / n), LoadReadings = n };
+        }
+
+        return updated == record ? record : updated with { Updated = snapshot.Timestamp };
     }
 
     private void Close(Guid id, OutageEnd endedBy, DateTimeOffset end)

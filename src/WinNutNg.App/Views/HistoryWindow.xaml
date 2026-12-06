@@ -246,5 +246,170 @@
                 </DockPanel>
             </Grid>
         </TabItem>
+
+        <!-- Energy -->
+        <TabItem Header="{loc:Tr Tab_Energy}" x:Name="EnergyTab" d:DataContext="{d:DesignInstance vm:EnergyViewModel}">
+            <Grid Margin="8,12,8,4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Margin="0,0,0,10">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button AutomationProperties.Name="{loc:Tr Action_Export}" Click="OnExportEnergy" Margin="8,0,0,0" ToolTip="{loc:Tr Energy_Export_Tip}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE74E;" Margin="0,0,6,0" />
+                                <TextBlock Text="{loc:Tr Action_Export}" />
+                            </StackPanel>
+                        </Button>
+                        <Button AutomationProperties.Name="{loc:Tr History_Refresh_Tip}" Command="{Binding LoadCommand}" Margin="6,0,0,0" ToolTip="{loc:Tr History_Refresh_Tip}">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" />
+                        </Button>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox ItemsSource="{Binding Upses}" SelectedItem="{Binding SelectedUps}" DisplayMemberPath="Title" MinWidth="160"
+                                  AutomationProperties.Name="{loc:Tr History_UpsFilter}" />
+                        <ComboBox ItemsSource="{Binding Periods}" SelectedItem="{Binding SelectedPeriod}" DisplayMemberPath="Title" MinWidth="140" Margin="8,0,0,0"
+                                  AutomationProperties.Name="{loc:Tr Energy_Period}" />
+                    </StackPanel>
+                </DockPanel>
+
+                <Grid Grid.Row="1" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource Card}" Margin="0,0,6,0">
+                        <StackPanel>
+                            <TextBlock Text="{loc:Tr History_Last30Days_Title}" Style="{StaticResource CardTitle}" />
+                            <TextBlock Text="{Binding Last30DaysText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Card}" Margin="6,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{loc:Tr History_Last12Months_Title}" Style="{StaticResource CardTitle}" />
+                            <TextBlock Text="{Binding Last12MonthsText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <DataGrid Grid.Row="2" ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True"
+                          HeadersVisibility="Column" GridLinesVisibility="Horizontal" SelectionMode="Extended"
+                          CanUserResizeRows="False" AutomationProperties.Name="{loc:Tr Tab_Energy}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{loc:Tr Energy_When}" Binding="{Binding Label}" SortMemberPath="Start" Width="220" MinWidth="160" />
+                        <DataGridTextColumn Header="{loc:Tr Energy_Kwh}" Binding="{Binding KwhText}" SortMemberPath="Kwh" Width="Auto" MinWidth="110" />
+                        <DataGridTextColumn x:Name="CostColumn" Header="{loc:Tr Energy_CostColumn}" Binding="{Binding CostText}" SortMemberPath="Kwh" Width="Auto" MinWidth="100" />
+                        <DataGridTemplateColumn Width="*" MinWidth="120">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ProgressBar Maximum="1" Value="{Binding Fraction, Mode=OneWay}" Height="8" Margin="4,0,8,0" VerticalAlignment="Center"
+                                                 IsTabStop="False" AutomationProperties.Name="{Binding KwhText}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Grid.Row="2" Text="{loc:Tr Energy_Empty}" Style="{StaticResource Caption}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextWrapping="Wrap" MaxWidth="460" TextAlignment="Center" IsHitTestVisible="False"
+                           Visibility="{Binding IsEmpty, Converter={StaticResource VisibleWhen}}" />
+
+                <DockPanel Grid.Row="3" Margin="0,8,0,0">
+                    <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="100" VerticalAlignment="Center"
+                                 Visibility="{Binding IsLoading, Converter={StaticResource VisibleWhen}}" />
+                    <TextBlock Text="{Binding Error}" Foreground="{StaticResource CriticalBrush}" TextWrapping="Wrap"
+                               Visibility="{Binding Error, Converter={StaticResource VisibleWhen}}" />
+                    <StackPanel Visibility="{Binding Error, Converter={StaticResource VisibleWhen}, ConverterParameter=Invert}">
+                        <TextBlock Text="{loc:Tr Energy_EstimatedNote}" Style="{StaticResource Caption}" TextWrapping="Wrap"
+                                   Visibility="{Binding AnyEstimated, Converter={StaticResource VisibleWhen}}" />
+                        <TextBlock Text="{loc:Tr Energy_Note}" Style="{StaticResource Caption}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </TabItem>
+
+        <!-- Battery -->
+        <TabItem Header="{loc:Tr Tab_Battery}" x:Name="BatteryTab" d:DataContext="{d:DesignInstance vm:BatteryViewModel}">
+            <Grid Margin="8,12,8,4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" MaxHeight="360" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Margin="0,0,0,10">
+                    <Button DockPanel.Dock="Right" AutomationProperties.Name="{loc:Tr History_Refresh_Tip}" Command="{Binding LoadCommand}" ToolTip="{loc:Tr History_Refresh_Tip}">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" />
+                    </Button>
+                    <TextBlock Text="{loc:Tr Battery_Help}" Style="{StaticResource Caption}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" />
+                </DockPanel>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Cards}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:BatteryCard}">
+                                <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource CardTitle}" />
+                                        <TextBlock Text="{Binding AgeText}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding ReplaceText}" TextWrapping="Wrap" Margin="0,2,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Due}" Value="True">
+                                                            <Setter Property="Foreground" Value="{StaticResource CautionBrush}" />
+                                                            <Setter Property="FontWeight" Value="SemiBold" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding TestText}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                        <TextBlock Text="{Binding TrendText}" TextWrapping="Wrap" Margin="0,2,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding TrendWorse}" Value="True">
+                                                            <Setter Property="Foreground" Value="{StaticResource CautionBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <TextBlock Grid.Row="2" Text="{loc:Tr Battery_Tests}" Style="{StaticResource SectionHeader}" Margin="0,8,0,6" />
+                <DataGrid Grid.Row="3" ItemsSource="{Binding Tests}" AutoGenerateColumns="False" IsReadOnly="True"
+                          HeadersVisibility="Column" GridLinesVisibility="Horizontal" SelectionMode="Extended"
+                          CanUserResizeRows="False" AutomationProperties.Name="{loc:Tr Battery_Tests}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{loc:Tr Events_Time}" Binding="{Binding TimeText}" ElementStyle="{StaticResource LeftToRightCell}" SortMemberPath="Time" Width="150" MinWidth="130" />
+                        <DataGridTextColumn Header="{loc:Tr History_Ups}" Binding="{Binding Ups}" ElementStyle="{StaticResource LeftToRightCell}" Width="150" MinWidth="100" />
+                        <DataGridTextColumn Header="{loc:Tr Battery_Result}" Binding="{Binding Result}" Width="*" MinWidth="160" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Grid.Row="3" Text="{loc:Tr Battery_NoTests}" Style="{StaticResource Caption}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextWrapping="Wrap" MaxWidth="460" TextAlignment="Center" IsHitTestVisible="False"
+                           Visibility="{Binding NoTests, Converter={StaticResource VisibleWhen}}" />
+
+                <DockPanel Grid.Row="4" Margin="0,8,0,0">
+                    <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="100" VerticalAlignment="Center"
+                                 Visibility="{Binding IsLoading, Converter={StaticResource VisibleWhen}}" />
+                    <TextBlock Text="{Binding Error}" Foreground="{StaticResource CriticalBrush}" TextWrapping="Wrap"
+                               Visibility="{Binding Error, Converter={StaticResource VisibleWhen}}" />
+                </DockPanel>
+            </Grid>
+        </TabItem>
     </TabControl>
 </Window>

@@ -55,6 +55,8 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private readonly OutageRecorder? _recorder;
     private readonly SampleRecorder? _samples;
     private readonly EventJournal? _journal;
+    private readonly EnergyMeter? _energy;
+    private readonly BatteryReminder _batteryReminder;
     private readonly ActionDispatcher _actions;
     /// <summary>The last fresh reading of each UPS, for <see cref="UpsEventDetector"/>.</summary>
     private readonly Dictionary<Guid, UpsSnapshot> _lastSnapshots = [];
@@ -83,7 +85,12 @@ public sealed partial class MonitoringEngine : IUpsEngine
             _recorder = new OutageRecorder(new HistoryStore(historyDirectory), _time, _loggers.CreateLogger<OutageRecorder>());
             _samples = new SampleRecorder(new SampleStore(historyDirectory), _time, _loggers.CreateLogger<SampleRecorder>());
             _journal = new EventJournal(historyDirectory, _time, _loggers.CreateLogger<EventJournal>());
+            _energy = new EnergyMeter(_time, Path.Combine(historyDirectory, EnergyMeter.FileName), _loggers.CreateLogger<EnergyMeter>());
         }
+
+        _batteryReminder = new BatteryReminder(_time,
+            _options.HistoryDirectory is { } reminderDirectory ? Path.Combine(reminderDirectory, BatteryReminder.FileName) : null,
+            _loggers.CreateLogger<BatteryReminder>());
 
         _actions = new ActionDispatcher(
             () => Power.TestMode || _options.SimulateOnly,
@@ -397,6 +404,11 @@ public sealed partial class MonitoringEngine : IUpsEngine
         CancellationToken cancellationToken = default) =>
         Task.FromResult(_samples?.Read(profileId, since, until, maxPoints) ?? SampleSeries.Empty);
 
+    public Task<IReadOnlyList<EnergyDay>> GetEnergyAsync(DateOnly since, CancellationToken cancellationToken = default) =>
+        Task.FromResult(_energy?.Read(since) ?? []);
+
+    public double? EnergyTotal(Guid profileId) => _energy?.Total(profileId);
+
     public async ValueTask DisposeAsync()
     {
         List<UpsMonitor> monitors;
@@ -418,6 +430,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
         await StopAllAsync(monitors).ConfigureAwait(false);
         _coordinator.Dispose();
         _recorder?.Dispose();
+        _energy?.Dispose();
     }
 
     private List<UpsMonitor> Build(IEnumerable<UpsProfile> profiles)
@@ -486,6 +499,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
             var info = UpsInfo.Of(monitor, snapshot);
             _recorder?.OnUpsChanged(info);
             _samples?.OnUpsChanged(info);
+            _energy?.OnUpsChanged(info);
             UpsChanged?.Invoke(this, info);
 
             foreach (var kind in UpsEventDetector.Detect(previous, snapshot))
@@ -501,6 +515,12 @@ public sealed partial class MonitoringEngine : IUpsEngine
             if (UpsEventDetector.DetectTestResult(previous, snapshot) is { } testResult)
             {
                 Raise(UpsEventKind.BatteryTestResult, monitor.Profile.Id, monitor.Profile.Title, snapshot, testResult);
+            }
+
+            if (!snapshot.IsStale && _batteryReminder.Check(monitor.Profile, snapshot.Variables) is { } due)
+            {
+                Raise(UpsEventKind.BatteryAgeReached, monitor.Profile.Id, monitor.Profile.Title, snapshot,
+                    due.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture));
             }
         });
     }
@@ -530,6 +550,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
         var info = UpsInfo.Of(monitor) with { State = state };
         _recorder?.OnUpsChanged(info);
+        _energy?.OnUpsChanged(info);
         UpsChanged?.Invoke(this, info);
 
         if (state == MonitorState.Reconnecting && before == MonitorState.Connected)

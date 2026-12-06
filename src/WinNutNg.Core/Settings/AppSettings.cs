@@ -40,6 +40,17 @@ public sealed class AppSettings
         Ups ??= [];
         Power ??= new();
         Display ??= new();
+        if (Display.EnergyPrice is not { } price || !double.IsFinite(price) || price < 0)
+        {
+            Display.EnergyPrice = null;
+        }
+
+        Display.EnergyCurrency = (Display.EnergyCurrency ?? string.Empty).Trim();
+        if (Display.EnergyCurrency.Length > 8)
+        {
+            Display.EnergyCurrency = Display.EnergyCurrency[..8];
+        }
+
         General ??= new();
         Logging ??= new();
         Updates ??= new();
@@ -59,6 +70,7 @@ public sealed class AppSettings
             ups.BatteryTestDays = Math.Clamp(ups.BatteryTestDays, 0, 365);
             ups.BatteryTestHour = Math.Clamp(ups.BatteryTestHour, 0, 23);
             ups.ServerShutdownMinutes = Math.Clamp(ups.ServerShutdownMinutes, 0, 1_440);
+            ups.BatteryReplaceYears = Math.Clamp(ups.BatteryReplaceYears, 0, 20);
             ups.Host = (ups.Host ?? string.Empty).Trim();
             ups.UpsName = (ups.UpsName ?? string.Empty).Trim();
             ups.Limits?.Normalize();
@@ -151,6 +163,15 @@ public sealed class UpsProfile
     /// beside this computer's time left, and Settings warns when this computer might go second.
     /// </summary>
     public int ServerShutdownMinutes { get; set; }
+
+    /// <summary>
+    /// When the battery was installed, as the user entered it; null to use the date the UPS reports (<c>battery.date</c>,
+    /// else <c>battery.mfr.date</c>).
+    /// </summary>
+    public DateOnly? BatteryDate { get; set; }
+
+    /// <summary>The battery's age, in years, at which WinNUT-ng reminds you to replace it, or 0 for no reminder.</summary>
+    public int BatteryReplaceYears { get; set; }
 
     [JsonIgnore]
     public string Title => string.IsNullOrWhiteSpace(DisplayName) ? $"{UpsName}@{Host}" : DisplayName;
@@ -480,6 +501,12 @@ public sealed class DisplaySettings
     public int BatteryVoltageMin { get; set; } = 6;
 
     public int BatteryVoltageMax { get; set; } = 18;
+
+    /// <summary>The price of a kWh, for the energy table in History; null to show no cost.</summary>
+    public double? EnergyPrice { get; set; }
+
+    /// <summary>The currency the price is in, as shown after the cost, such as "€" or "USD".</summary>
+    public string EnergyCurrency { get; set; } = string.Empty;
 }
 
 public enum AppTheme

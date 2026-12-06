@@ -311,6 +311,9 @@ public sealed partial class EngineServer : IAsyncDisposable
             case ServiceProtocol.Ops.Samples:
                 var sr = Require<SamplesRequest>(request);
                 return await _engine.GetSamplesAsync(sr.Id, sr.Since, sr.Until, sr.MaxPoints).ConfigureAwait(false);
+            case ServiceProtocol.Ops.Energy:
+                // Open to every local user, like the chart samples.
+                return await _engine.GetEnergyAsync(Require<EnergyRequest>(request).Since).ConfigureAwait(false);
             case ServiceProtocol.Ops.Commands:
                 // Open to every local user, like the UPS data: listing needs no login.
                 return await _engine.ListCommandsAsync(Require<ProfileRequest>(request).Id).ConfigureAwait(false);

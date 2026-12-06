@@ -38,6 +38,9 @@ public static class PowerEstimator
 {
     public const double PowerFactor = 0.8;
 
+    /// <summary>Whether the watts were reported by the UPS rather than worked out from the load and rated values.</summary>
+    public static bool IsMeasured(this PowerMethod method) => method is PowerMethod.OutputRealPower or PowerMethod.UpsRealPower;
+
     /// <summary>
     /// Output power: measured if the UPS reports it, else from the rated values (the user's before the UPS's) and the
     /// load, else from output current and voltage.

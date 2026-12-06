@@ -196,6 +196,15 @@ public sealed partial class EngineClient : IUpsEngine
         return reply.Read<SampleSeries>() ?? SampleSeries.Empty;
     }
 
+    public async Task<IReadOnlyList<EnergyDay>> GetEnergyAsync(DateOnly since, CancellationToken cancellationToken = default)
+    {
+        var reply = await RequestAsync(ServiceProtocol.Ops.Energy, new EnergyRequest(since), cancellationToken).ConfigureAwait(false);
+        return reply.Read<List<EnergyDay>>() ?? [];
+    }
+
+    /// <summary>Not over the pipe: the service's own MQTT and Prometheus read it there.</summary>
+    public double? EnergyTotal(Guid profileId) => null;
+
     /// <summary>The service's settings, with stored passwords shown as <see cref="ServiceProtocol.StoredPasswordMarker"/>. Administrators only.</summary>
     public async Task<ServiceSettings> GetSettingsAsync(CancellationToken cancellationToken = default) =>
         (await RequestAsync(ServiceProtocol.Ops.GetSettings, cancellationToken: cancellationToken).ConfigureAwait(false)).Read<ServiceSettings>()

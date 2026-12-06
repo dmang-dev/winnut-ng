@@ -214,6 +214,19 @@
                             </WrapPanel>
                             <TextBlock Text="{loc:Tr Field_BatteryTest_Help}" Style="{StaticResource Help}" />
 
+                            <WrapPanel Margin="0,8,0,0">
+                                <TextBlock Text="{loc:Tr Field_BatteryDate}" Style="{StaticResource FieldLabel}" />
+                                <DatePicker MinWidth="170" SelectedDate="{Binding BatteryDate}" DisplayDateEnd="{x:Static sys:DateTime.Today}"
+                                            AutomationProperties.Name="{loc:Tr Field_BatteryDate}" />
+                            </WrapPanel>
+                            <WrapPanel Margin="0,8,0,0">
+                                <TextBlock Text="{loc:Tr Field_BatteryReplace}" Style="{StaticResource FieldLabel}" />
+                                <ComboBox MinWidth="150" ItemsSource="{Binding DataContext.BatteryReplaceChoices, RelativeSource={RelativeSource AncestorType=Window}}"
+                                          DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding BatteryReplaceYears}"
+                                          AutomationProperties.Name="{loc:Tr Field_BatteryReplace}" />
+                            </WrapPanel>
+                            <TextBlock Text="{loc:Tr Field_BatteryDate_Help}" Style="{StaticResource Help}" />
+
                             <Expander Header="{loc:Tr Section_RatedPower}" IsExpanded="{Binding HasPowerOverrides, Mode=OneTime}" Margin="0,12,0,0">
                                 <StackPanel Margin="0,8,0,0">
                                     <TextBlock Text="{loc:Tr RatedPower_Help}" Style="{StaticResource Help}" Margin="0,0,0,8" />
@@ -836,6 +849,17 @@
                         <TextBox Grid.Row="4" Grid.Column="2" Text="{Binding BatteryVoltageMax}" />
                         <TextBlock Grid.Row="4" Grid.Column="3" Text="V" VerticalAlignment="Center" />
                     </Grid>
+
+                    <TextBlock Text="{loc:Tr Section_Energy}" Style="{StaticResource SectionHeader}" />
+                    <WrapPanel DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
+                        <TextBlock Text="{loc:Tr Field_EnergyPrice}" Style="{StaticResource FieldLabel}" />
+                        <TextBox Style="{StaticResource Num}" Text="{Binding EnergyPriceText, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{loc:Tr Field_EnergyPrice}" />
+                        <TextBlock Text="{loc:Tr Field_EnergyCurrency}" VerticalAlignment="Center" Margin="16,0,8,0" />
+                        <TextBox MinWidth="70" MaxLength="8" Text="{Binding EnergyCurrency, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{loc:Tr Field_EnergyCurrency}" />
+                    </WrapPanel>
+                    <TextBlock Text="{loc:Tr Field_EnergyPrice_Help}" Style="{StaticResource Help}" />
                 </StackPanel>
             </TabItem>
 

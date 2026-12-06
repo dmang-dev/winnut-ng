@@ -233,6 +233,12 @@ public sealed class HistoryTests : IDisposable
             Shutdown = OutageShutdown.Simulated,
             EndedBy = OutageEnd.PowerRestored,
             Notes = OutageNotes.StartedBeforeMonitoring | OutageNotes.EndApproximate,
+            StartCharge = 98,
+            StartChargeTime = start,
+            EndCharge = 80,
+            EndChargeTime = start.AddSeconds(90),
+            AverageLoad = 33.333,
+            LoadReadings = 9,
         };
         var ongoing = new OutageRecord { Ups = "Lab", Start = start, EndedBy = OutageEnd.Ongoing };
 
@@ -240,8 +246,8 @@ public sealed class HistoryTests : IDisposable
 
         Assert.Equal(OutageCsv.Header, lines[0]);
         Assert.Equal("\"Office, rack 2\",ups@nas:3493,2026-12-01T14:00:00+02:00,2026-12-01T14:01:35+02:00,95,61.5,1235,"
-            + "ChargeBelowThreshold,Simulated,PowerRestored,\"StartedBeforeMonitoring, EndApproximate\"", lines[1]);
-        Assert.Equal("Lab,,2026-12-01T14:00:00+02:00,,,,,,,Ongoing,", lines[2]);
+            + "ChargeBelowThreshold,Simulated,PowerRestored,\"StartedBeforeMonitoring, EndApproximate\",98,80,33.3,12", lines[1]);
+        Assert.Equal("Lab,,2026-12-01T14:00:00+02:00,,,,,,,Ongoing,,,,,", lines[2]);
         Assert.Equal(string.Empty, lines[3]);
     }
 

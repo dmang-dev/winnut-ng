@@ -26,13 +26,15 @@ public enum ComputerState
 /// <param name="Slug">For topics and ids: lower case letters, digits, '-' and '_', unique among the UPSes.</param>
 /// <param name="ComputerLeft">About how long until this computer's power action (see <see cref="ShutdownForecast"/>).</param>
 /// <param name="ServerLeft">About how long until the NUT server shuts itself down.</param>
+/// <param name="EnergyWattHours">Everything the UPS delivered since WinNUT-ng started counting (see <see cref="History.EnergyMeter"/>).</param>
 public sealed record UpsReport(
     UpsProfile Profile,
     string Slug,
     MonitorState State,
     UpsSnapshot? Snapshot,
     TimeSpan? ComputerLeft,
-    TimeSpan? ServerLeft)
+    TimeSpan? ServerLeft,
+    double? EnergyWattHours = null)
 {
     public string Name => string.IsNullOrWhiteSpace(Profile.DisplayName) ? Profile.UpsName : Profile.DisplayName;
 
@@ -65,7 +67,8 @@ public sealed record IntegrationState(IReadOnlyList<UpsReport> Upses, ComputerRe
             u.State,
             u.Snapshot,
             ShutdownForecast.ComputerTimeLeft(u.Profile, u.Snapshot, power, pending, now),
-            ShutdownForecast.ServerTimeLeft(u.Profile, u.Snapshot, now))).ToList();
+            ShutdownForecast.ServerTimeLeft(u.Profile, u.Snapshot, now),
+            engine.EnergyTotal(u.Profile.Id))).ToList();
 
         var state = ComputerState.Idle;
         var action = pending?.ActionOr(power.Action) ?? power.Action;

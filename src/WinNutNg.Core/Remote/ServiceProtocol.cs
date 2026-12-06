@@ -72,6 +72,7 @@ public static class ServiceProtocol
         public const string History = "history";
         public const string Events = "events";
         public const string Samples = "samples";
+        public const string Energy = "energy";
         public const string GetSettings = "getSettings";
         public const string SetSettings = "setSettings";
         public const string TestAction = "testAction";
@@ -159,6 +160,8 @@ internal sealed record DescriptionsRequest(Guid Id, List<string> Names);
 internal sealed record HistoryRequest(DateTimeOffset? Since, DateTimeOffset? Until);
 
 internal sealed record SamplesRequest(Guid Id, DateTimeOffset Since, DateTimeOffset Until, int MaxPoints);
+
+internal sealed record EnergyRequest(DateOnly Since);
 
 /// <summary>An instant command, or with <see cref="Variable"/> a change. Without a login, the service uses its own (administrators only).</summary>
 internal sealed record ControlRequest(Guid Id, string? Command, string? Variable, string? Value, WinNutNg.Core.Control.ControlLogin? Login);

@@ -32,6 +32,7 @@ public static class EventSentences
             UpsEventKind.BatteryTestStarted => "The scheduled battery test started.",
             UpsEventKind.BatteryTestNotStarted => $"The scheduled battery test couldn't start: {e.Detail}",
             UpsEventKind.BatteryTestResult => $"Battery test finished: {e.Detail}",
+            UpsEventKind.BatteryAgeReached => $"The battery dates from {e.Detail}: it has reached the age set for replacing it.",
             _ => e.Kind.ToString(),
         };
     }

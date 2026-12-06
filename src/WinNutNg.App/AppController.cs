@@ -275,6 +275,7 @@ public sealed partial class AppController : IAsyncDisposable
             UpsEventKind.BatteryTestNotStarted => (Loc.Format("Event_BatteryTestNotStarted", e.Detail), Severity.Caution),
             UpsEventKind.BatteryTestResult => (Loc.Format("Event_BatteryTestResult", e.Detail),
                 UpsEventDetector.IsPass(e.Detail) ? Severity.Success : Severity.Caution),
+            UpsEventKind.BatteryAgeReached => (EventText.BatteryAge(e.Detail), Severity.Caution),
 
             // The countdown has its own window and Activity lines.
             _ => null,
@@ -875,7 +876,7 @@ public sealed partial class AppController : IAsyncDisposable
         }
 
         _historyWindow = new HistoryWindow(new ChartViewModel(_engine, Main.Selected?.Profile.Id), new EventLogViewModel(_engine),
-            new HistoryViewModel(_engine), tab)
+            new HistoryViewModel(_engine), new EnergyViewModel(_engine, Settings.Display), new BatteryViewModel(_engine), tab)
         {
             Owner = _mainWindow is { IsVisible: true } ? _mainWindow : null,
         };

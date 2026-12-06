@@ -36,9 +36,16 @@ public static class EventText
             UpsEventKind.BatteryTestStarted => Loc.Get("Event_BatteryTestStarted"),
             UpsEventKind.BatteryTestNotStarted => Loc.Format("Event_BatteryTestNotStarted", e.Detail),
             UpsEventKind.BatteryTestResult => Loc.Format("Event_BatteryTestResult", e.Detail),
+            UpsEventKind.BatteryAgeReached => BatteryAge(e.Detail),
             _ => EventSentencesFallback(e),
         };
     }
+
+    /// <summary>"The battery dates from …" with the event's yyyy-MM-dd date in the user's format.</summary>
+    public static string BatteryAge(string? detail) => Loc.Format("Event_BatteryAgeReached",
+        DateOnly.TryParseExact(detail, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+            ? date.ToString("d", CultureInfo.CurrentCulture)
+            : detail);
 
     private static string EventSentencesFallback(UpsEvent e) => Core.Actions.EventSentences.English(e);
 }

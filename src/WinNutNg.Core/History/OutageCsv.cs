@@ -10,7 +10,8 @@ namespace WinNutNg.Core.History;
 public static class OutageCsv
 {
     public const string Header =
-        "ups,ups_id,start,end,duration_s,lowest_charge_pct,lowest_runtime_s,countdown,shutdown,ended_by,notes";
+        "ups,ups_id,start,end,duration_s,lowest_charge_pct,lowest_runtime_s,countdown,shutdown,ended_by,notes,"
+        + "start_charge_pct,end_charge_pct,average_load_pct,charge_fall_pct_per_min";
 
     public static string Write(IEnumerable<OutageRecord> records, TimeZoneInfo? zone = null)
     {
@@ -30,7 +31,11 @@ public static class OutageCsv
                 r.Countdown is { } c and not Shutdown.ShutdownTrigger.None ? c.ToString() : string.Empty,
                 r.Shutdown == OutageShutdown.None ? string.Empty : r.Shutdown.ToString(),
                 r.EndedBy.ToString(),
-                r.Notes == OutageNotes.None ? string.Empty : Quote(r.Notes.ToString())).Append("\r\n");
+                r.Notes == OutageNotes.None ? string.Empty : Quote(r.Notes.ToString()),
+                Number(r.StartCharge),
+                Number(r.EndCharge),
+                Number(r.AverageLoad is { } load ? Math.Round(load, 1) : null),
+                Number(r.ChargeFallPerMinute is { } fall ? Math.Round(fall, 3) : null)).Append("\r\n");
         }
 
         return sb.ToString();

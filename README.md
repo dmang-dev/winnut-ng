@@ -24,7 +24,7 @@ What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes 
 | Test mode | – | The whole countdown runs but nothing is shut down. Use it to check your limits safely. |
 | Event actions | – | Run a program, call a webhook (ntfy, Discord, Slack, Home Assistant, Gotify…) or send an email on a power failure, low battery and other events, optionally after a delay, and run a command just before shutting down. See [Event actions](#event-actions). |
 | Watts and charge | Hard-coded power factor and 12 V batteries | Measured watts when the UPS reports them, else estimated from its rated values. You can enter a UPS's rated watts, VA, power factor and battery voltages yourself when it reports them wrongly or not at all. See [Rated power and battery](#rated-power-and-battery). |
-| History | – | A chart of charge, runtime, load and input voltage per UPS over the last day, week or month, with outages marked; an event log kept for a year; and every outage with its length, lowest charge and runtime, and what happened to the computer. The event log and outages export to CSV. See [History](#history). |
+| History | – | A chart of charge, runtime, load and input voltage per UPS over the last day, week or month, with outages marked; an event log kept for a year; every outage with its length, lowest charge and runtime, and what happened to the computer; the energy each UPS delivered per day and month, with its cost; and each battery's age, a reminder to replace it, its tests and how fast it drains compared with earlier outages. The event log, outages and energy export to CSV. See [History](#history). |
 | Settings | `user.config` (2.3) or the registry (2.2 and older) | `settings.json`, written atomically. Passwords are encrypted with DPAPI for your Windows account. 2.x settings are imported on first run. Export and import to move settings to another computer, with the passwords left out or encrypted with a passphrase. See [Moving settings to another computer](#moving-settings-to-another-computer). |
 | Connection | Synchronous, can freeze the UI | Asynchronous, with timeouts and automatic reconnect (exponential backoff) |
 | NUT `LOGIN` | – | Optional, so the NUT primary waits for this computer before it cuts power |
@@ -153,15 +153,24 @@ An action's success or failure appears in Activity and the log. A failed action 
 
 ### History
 
-**History** in the main window opens a window with three tabs:
+**History** in the main window opens a window with five tabs:
 
 - **Chart:** charge, runtime, load and input voltage of one UPS over the last 24 hours, 7 days or 30 days, with the time on battery shaded and gaps left where nothing was recorded. Hover to read the values at a moment; the summary counts the outages and the time on battery. WinNUT-ng records the readings every minute while connected, and every 10 seconds on battery, and keeps them for 35 days, up to 100 MB.
 - **Event log:** power, connection and shutdown events, and what event actions did, kept across restarts for a year (up to 20 MB). Filter by UPS, period, type and text, and **Export…** what is shown to CSV. **Show all** beside Recent events, and **⋯ → Event log**, open it.
 - **Outages:** see below.
+- **Energy:** how many kWh each UPS delivered per day (the last 31) or per month (the last 24), or all UPSes together, with totals for the last 30 days and 12 months. WinNUT-ng adds up the watts from each reading to the next while it has readings, so time without them isn't counted. Days marked * are partly estimated from the load and the rated power, because the UPS doesn't report its watts. With a price per kWh under **Settings → Display**, the table shows the cost too. **Export…** saves every day to CSV. The days are kept for two years.
+- **Battery:** for each UPS, the battery's age, the replacement reminder, the last battery test, and how fast the charge fell in outages. See [Battery health](#battery-health).
 
-In service mode the service records the chart's readings and the event log, so they cover the time nobody was logged on.
+In service mode the service records the chart's readings, the event log and the energy, so they cover the time nobody was logged on.
 
-**⋯ → Outage history** (or the **Outages** tab) lists every time a UPS ran on battery: when it started and ended, how long it lasted, the lowest charge and runtime, whether a countdown started, and whether the computer was shut down. Filter by UPS and length, see totals for the last 30 days and 12 months, and **Export…** to CSV. The history is kept for 5 years. In service mode the service records it, so it covers the time nobody was logged on.
+**⋯ → Outage history** (or the **Outages** tab) lists every time a UPS ran on battery: when it started and ended, how long it lasted, the lowest charge and runtime, whether a countdown started, and whether the computer was shut down. Filter by UPS and length, see totals for the last 30 days and 12 months, and **Export…** to CSV, which also has the charge at both ends of the outage, the average load and how fast the charge fell. The history is kept for 5 years. In service mode the service records it, so it covers the time nobody was logged on.
+
+#### Battery health
+
+- **Age:** from the date under **Settings → UPSes → Battery installed**, or else the date the UPS reports (`battery.date`, or `battery.mfr.date`, when the battery was made). Enter the date when you change the battery, as most UPSes don't update theirs.
+- **Reminder:** **Remind me to replace it** after 2 to 10 years. Once the battery reaches that age, Recent events and a notification say so, then again every 30 days until you enter a new date; actions can run on **Battery reached its replacement age**. Lead-acid UPS batteries usually last 3 to 5 years. The UPS's own replace-battery flag still raises its event as before.
+- **Tests:** every battery test result of the last year, scheduled or not, and tests that couldn't start.
+- **How it drains:** an outage of at least 3 minutes that starts from at least 80 % and loses at least 3 points of charge is compared with the earliest such outage a month or more before, at a similar load: "the charge fell 1.2 % a minute then and 1.9 % a minute now, 58 % faster". It is a sign, not proof: the load is never quite the same, and only a charge the UPS reports counts, not one estimated from the battery voltage.
 
 ### Commands and battery tests
 
@@ -195,11 +204,11 @@ The NUT server runs a command, or changes a value, only for a user in `upsd.user
 |---|---|
 | `winnut-ng/desktop/status` | `online`, or `offline` when WinNUT-ng stops or drops off (the broker's last will) |
 | `winnut-ng/desktop/computer` | This computer's shutdown state, as JSON: `state` (`idle`, `countdown`, `shutting_down`, or `simulated` in test mode), `action`, `ups`, `trigger`, `seconds_left`, `deadline` |
-| `winnut-ng/desktop/ups/<ups>` | One UPS's values, as JSON: `connected`, `status`, `on_battery`, `low_battery`, `charge`, `runtime` (seconds), `load`, `power` (W), the voltages and frequency, and the times left on battery in seconds (`computer_time_left`, `server_time_left`). Unknown values are `null`. |
+| `winnut-ng/desktop/ups/<ups>` | One UPS's values, as JSON: `connected`, `status`, `on_battery`, `low_battery`, `charge`, `runtime` (seconds), `load`, `power` (W), the voltages and frequency, the times left on battery in seconds (`computer_time_left`, `server_time_left`), and `energy`, the kWh counted so far. Unknown values are `null`. |
 
-A UPS's values go out at most every 10 seconds (adjustable), but a change of power, connection or shutdown state goes out at once. With **Home Assistant discovery** on, a device appears for this computer (shutdown state and time) and one for each UPS, with a sensor for each value it reports; renaming a UPS keeps its entities, and removing it removes them. **Test connection** tries the broker with the settings as they are on the page.
+A UPS's values go out at most every 10 seconds (adjustable), but a change of power, connection or shutdown state goes out at once. With **Home Assistant discovery** on, a device appears for this computer (shutdown state and time) and one for each UPS, with a sensor for each value it reports; its **Energy** sensor is a growing total that Home Assistant's Energy dashboard accepts. Renaming a UPS keeps its entities, and removing it removes them. **Test connection** tries the broker with the settings as they are on the page.
 
-**Prometheus.** `http://localhost:9199/metrics` serves the values in the Prometheus text format. They carry the names [nut_exporter](https://github.com/DRuggeri/nut_exporter) uses, on its port and also at its path `/ups_metrics`, so its scrape jobs and Grafana dashboards work as they are: every numeric NUT variable as `network_ups_tools_<variable>` (`network_ups_tools_battery_charge`), `network_ups_tools_ups_status{flag="OB"}` and `network_ups_tools_device_info`, each labelled with `ups`, `server` and `name`. WinNUT-ng adds its own: `winnutng_shutdown_state{state}`, `winnutng_shutdown_seconds_left`, `winnutng_ups_connected`, `winnutng_ups_power_watts{method="measured"|"estimated"}`, `winnutng_ups_on_battery_seconds`, and the times left. It listens on this computer only unless **Let other computers read them** is on; then Windows Firewall must also allow the port.
+**Prometheus.** `http://localhost:9199/metrics` serves the values in the Prometheus text format. They carry the names [nut_exporter](https://github.com/DRuggeri/nut_exporter) uses, on its port and also at its path `/ups_metrics`, so its scrape jobs and Grafana dashboards work as they are: every numeric NUT variable as `network_ups_tools_<variable>` (`network_ups_tools_battery_charge`), `network_ups_tools_ups_status{flag="OB"}` and `network_ups_tools_device_info`, each labelled with `ups`, `server` and `name`. WinNUT-ng adds its own: `winnutng_shutdown_state{state}`, `winnutng_shutdown_seconds_left`, `winnutng_ups_connected`, `winnutng_ups_power_watts{method="measured"|"estimated"}`, `winnutng_ups_on_battery_seconds`, the times left, and the counter `winnutng_ups_energy_joules_total`. It listens on this computer only unless **Let other computers read them** is on; then Windows Firewall must also allow the port.
 
 ### Credentials and `LOGIN`
 
@@ -272,6 +281,7 @@ To remove the service later, run the MSI again (or **Change** in Installed apps)
 | Outage history | `history.jsonl` beside the settings (in `%APPDATA%\WinNUT-ng\`, or the service's folder in service mode) |
 | Event log and chart readings | `events.jsonl` and `samples\<UPS>\<day>.csv`, beside the outage history |
 | When each schedule last ran | `schedules.json`, beside the outage history |
+| Energy per day, and when battery reminders were given | `energy.json` and `battery-reminders.json`, beside the outage history |
 | Service settings, history and logs (service mode) | `%ProgramData%\WinNUT-ng\`, readable by Administrators and SYSTEM only. Passwords, webhook URLs and headers and email passwords are encrypted with DPAPI for the machine. |
 
 Set the environment variable `WINNUTNG_HOME` to a folder to keep both settings and logs there instead. This is useful for a portable copy or for testing.

@@ -141,4 +141,13 @@ public interface IUpsEngine : IAsyncDisposable
     /// <summary>Chart samples of one UPS in the range, in at most about <paramref name="maxPoints"/> buckets.</summary>
     Task<SampleSeries> GetSamplesAsync(Guid profileId, DateTimeOffset since, DateTimeOffset until, int maxPoints,
         CancellationToken cancellationToken = default);
+
+    /// <summary>The energy each UPS delivered per local day since <paramref name="since"/>, oldest first.</summary>
+    Task<IReadOnlyList<EnergyDay>> GetEnergyAsync(DateOnly since, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Everything counted for a UPS so far, in watt-hours, for MQTT and Prometheus, which run beside the engine. Null
+    /// before the first count, and always null over the service pipe.
+    /// </summary>
+    double? EnergyTotal(Guid profileId);
 }

@@ -259,6 +259,8 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public const int ActionsTab = 2;
 
+    public const int DisplayTab = 4;
+
     // The countdown and the default limits are on another tab; coming back shows the warning as they are now.
     partial void OnSelectedTabChanged(int value)
     {
@@ -344,6 +346,63 @@ public sealed partial class SettingsViewModel : ObservableObject
     private ShutdownLimits _defaultLimits;
 
     public DisplaySettings Display => Working.Display;
+
+    private string? _badEnergyPrice;
+
+    /// <summary>The price of a kWh in the user's number format; empty for none.</summary>
+    public string EnergyPriceText
+    {
+        get => _badEnergyPrice ?? Working.Display.EnergyPrice?.ToString(System.Globalization.CultureInfo.CurrentCulture) ?? string.Empty;
+        set
+        {
+            var text = value?.Trim() ?? string.Empty;
+            _badEnergyPrice = null;
+            if (text.Length == 0)
+            {
+                Working.Display.EnergyPrice = null;
+            }
+            else if (double.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.CurrentCulture, out var price)
+                     && double.IsFinite(price) && price >= 0)
+            {
+                Working.Display.EnergyPrice = price;
+                if (Working.Display.EnergyCurrency.Length == 0)
+                {
+                    // A start the user can change: the currency of the region Windows is set to.
+                    Working.Display.EnergyCurrency = new System.Globalization.RegionInfo(System.Globalization.CultureInfo.CurrentCulture.Name is { Length: > 0 } name
+                        && !System.Globalization.CultureInfo.CurrentCulture.IsNeutralCulture ? name : "en-US").CurrencySymbol;
+                    OnPropertyChanged(nameof(EnergyCurrency));
+                }
+            }
+            else
+            {
+                _badEnergyPrice = value;
+            }
+        }
+    }
+
+    public string EnergyCurrency
+    {
+        get => Working.Display.EnergyCurrency;
+        set => Working.Display.EnergyCurrency = value?.Trim() ?? string.Empty;
+    }
+
+    /// <summary>When a UPS's battery should be replaced.</summary>
+    public IReadOnlyList<Choice<int>> BatteryReplaceChoices { get; } =
+    [
+        new(0, Loc.Get("BatteryReplace_Never")),
+        .. new[] { 2, 3, 4, 5, 6, 8, 10 }.Select(years => new Choice<int>(years, Loc.Format("BatteryReplace_Years", years))),
+    ];
+
+    private string? ValidateDisplay()
+    {
+        if (_badEnergyPrice is null)
+        {
+            return null;
+        }
+
+        SelectedTab = DisplayTab;
+        return Loc.Get("Validate_EnergyPrice");
+    }
 
     public GeneralSettings General => Working.General;
 
@@ -598,7 +657,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             }
         }
 
-        return ValidatePowerPolicy() ?? ValidateIntegrations();
+        return ValidatePowerPolicy() ?? ValidateIntegrations() ?? ValidateDisplay();
     }
 
     public AppSettings Build()
@@ -854,6 +913,19 @@ public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> d
     {
         get => Model.BatteryTestHour;
         set => Set(Model.BatteryTestHour, value, (m, v) => m.BatteryTestHour = v);
+    }
+
+    /// <summary>The battery's date as entered, for the date picker; null to use the UPS's own.</summary>
+    public DateTime? BatteryDate
+    {
+        get => Model.BatteryDate?.ToDateTime(TimeOnly.MinValue);
+        set => Set(Model.BatteryDate, value is { } date ? DateOnly.FromDateTime(date) : (DateOnly?)null, (m, v) => m.BatteryDate = v);
+    }
+
+    public int BatteryReplaceYears
+    {
+        get => Model.BatteryReplaceYears;
+        set => Set(Model.BatteryReplaceYears, value, (m, v) => m.BatteryReplaceYears = v);
     }
 
     public int ServerShutdownMinutes

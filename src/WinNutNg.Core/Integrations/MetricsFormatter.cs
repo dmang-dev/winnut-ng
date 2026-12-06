@@ -51,6 +51,12 @@ public static class MetricsFormatter
                     labels, Math.Round(pc.TotalSeconds));
             }
 
+            if (ups.EnergyWattHours is { } energy)
+            {
+                Add("winnutng_ups_energy_joules_total", "Energy the UPS delivered since WinNUT-ng started counting, from its watts.",
+                    labels, Math.Round(energy * 3600));
+            }
+
             if (ups.ServerLeft is { } server)
             {
                 Add("winnutng_ups_server_seconds_left", "About how long until the NUT server shuts itself down, while on battery.",
@@ -72,7 +78,7 @@ public static class MetricsFormatter
             {
                 Add("winnutng_ups_power_watts", "The load in watts: measured when the UPS reports it, else estimated.",
                     Labels(("ups", ups.Profile.UpsName), ("server", $"{ups.Profile.Host}:{ups.Profile.Port}"), ("name", ups.Name),
-                        ("method", s.PowerMethod is PowerMethod.OutputRealPower or PowerMethod.UpsRealPower ? "measured" : "estimated")), Math.Round(watts, 1));
+                        ("method", s.PowerMethod.IsMeasured() ? "measured" : "estimated")), Math.Round(watts, 1));
             }
 
             var tokens = new HashSet<string>(s.Status.Raw.Split(' ', StringSplitOptions.RemoveEmptyEntries), StringComparer.OrdinalIgnoreCase);
@@ -107,7 +113,7 @@ public static class MetricsFormatter
         foreach (var (name, family) in families)
         {
             text.Append("# HELP ").Append(name).Append(' ').Append(family.Help).Append('\n');
-            text.Append("# TYPE ").Append(name).Append(" gauge\n");
+            text.Append("# TYPE ").Append(name).Append(name.EndsWith("_total", StringComparison.Ordinal) ? " counter\n" : " gauge\n");
             foreach (var line in family.Lines)
             {
                 text.Append(line).Append('\n');

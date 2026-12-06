@@ -89,7 +89,7 @@ public static class EventPresentation
     public static Severity SeverityOf(UpsEventKind kind, string? detail) => kind switch
     {
         UpsEventKind.OnBattery or UpsEventKind.ReplaceBattery or UpsEventKind.ConnectionLost
-            or UpsEventKind.BatteryTestNotStarted or UpsEventKind.BeforeShutdown => Severity.Caution,
+            or UpsEventKind.BatteryTestNotStarted or UpsEventKind.BeforeShutdown or UpsEventKind.BatteryAgeReached => Severity.Caution,
         UpsEventKind.LowBattery or UpsEventKind.Overload or UpsEventKind.ForcedShutdown
             or UpsEventKind.ShutdownStarting => Severity.Critical,
         UpsEventKind.OnLine or UpsEventKind.ConnectionRestored => Severity.Success,

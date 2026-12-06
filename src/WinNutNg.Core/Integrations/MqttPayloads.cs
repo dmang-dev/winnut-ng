@@ -44,7 +44,8 @@ internal sealed record UpsEntity(
     string? DeviceClass = null,
     bool Measurement = false,
     bool AlwaysAvailable = false,
-    Func<UpsReport, bool>? Has = null);
+    Func<UpsReport, bool>? Has = null,
+    string? StateClass = null);
 
 public static class MqttPayloads
 {
@@ -71,6 +72,8 @@ public static class MqttPayloads
             Has: u => u.Snapshot?.InputFrequency is not null),
         new("battery_voltage", "sensor", "Battery voltage", "{{ value_json.battery_voltage }}", "V", "voltage", true,
             Has: u => u.Snapshot?.BatteryVoltage is not null),
+        new("energy", "sensor", "Energy", "{{ value_json.energy }}", "kWh", "energy", Has: u => u.EnergyWattHours is not null,
+            StateClass: "total_increasing"),
         new("computer_time_left", "sensor", "This computer's time left", "{{ value_json.computer_time_left }}", "s", "duration",
             Has: u => u.Profile.PowersThisComputer),
         new("server_time_left", "sensor", "NUT server's time left", "{{ value_json.server_time_left }}", "s", "duration",
@@ -98,6 +101,7 @@ public static class MqttPayloads
             WriteNumber(w, "output_voltage", s?.OutputVoltage);
             WriteNumber(w, "input_frequency", s?.InputFrequency);
             WriteNumber(w, "battery_voltage", s?.BatteryVoltage);
+            WriteNumber(w, "energy", ups.EnergyWattHours is { } wh ? Math.Round(wh / 1000, 3) : null);
             w.WriteBoolean("powers_this_computer", ups.Profile.PowersThisComputer);
             WriteNumber(w, "computer_time_left", ups.ComputerLeft is { } pc ? Math.Round(pc.TotalSeconds) : null);
             WriteNumber(w, "server_time_left", ups.ServerLeft is { } server ? Math.Round(server.TotalSeconds) : null);
@@ -150,9 +154,9 @@ public static class MqttPayloads
                     w.WriteString("device_class", deviceClass);
                 }
 
-                if (entity.Measurement)
+                if ((entity.Measurement ? "measurement" : entity.StateClass) is { } stateClass)
                 {
-                    w.WriteString("state_class", "measurement");
+                    w.WriteString("state_class", stateClass);
                 }
 
                 // Unavailable while WinNUT-ng is gone, and (except "Connected") while the UPS can't be reached.
