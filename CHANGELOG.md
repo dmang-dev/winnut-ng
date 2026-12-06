@@ -4,6 +4,10 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.9.0-rc.1] - 2026-12-06
+
+Includes 3.8.0 (battery health and energy use), which wasn't released on its own.
+
 ### Added
 - **Energy:** a new **Energy** tab in History shows the kWh each UPS delivered per day and per month, from its watts (measured, or estimated from the load and rated power and marked so), with the cost when a price per kWh is set under **Settings → Display**. The days are kept for two years and export to CSV.
 - **Energy for Home Assistant and Prometheus:** an MQTT **Energy** sensor that Home Assistant's Energy dashboard accepts, and the counter `winnutng_ups_energy_joules_total`.
@@ -305,7 +309,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.7.0-rc.1...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.9.0-rc.1...HEAD
+[3.9.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.7.0-rc.1...v3.9.0-rc.1
 [3.7.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.6.0...v3.7.0-rc.1
 [3.6.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.5.0...v3.6.0
 [3.6.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.5.0...v3.6.0-rc.1

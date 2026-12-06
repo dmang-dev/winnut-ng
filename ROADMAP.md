@@ -20,8 +20,8 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.5.0 | History chart and event log | Released |
 | 3.6.0 | MQTT, Prometheus and the protocol library | Released |
 | 3.7.0 | Power policy for complex setups | rc.1 in testing |
-| 3.8.0 | Battery health and energy use | Built, not released |
-| 3.9.0 | Coming back after an outage | Built, not released |
+| 3.8.0 | Battery health and energy use | In 3.9.0-rc.1, in testing |
+| 3.9.0 | Coming back after an outage | rc.1 in testing |
 | 3.10.0 | Other machines, VMs and more ways to be told | Planned |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
 
