@@ -4,4 +4,8 @@
     <IsPackable>false</IsPackable>
     <Description>In-process fake NUT upsd server for tests and manual runs.</Description>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- The dummy-ups files, for DummyUpsFile; they reach every test project that references this one. -->
+    <None Include="..\nut\*.dev;..\nut\*.seq" LinkBase="nut" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

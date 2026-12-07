@@ -1,0 +1,102 @@
+# The office UPS, an APC Back-UPS XS 1500M behind NUT for Windows 2.8.5 (winhid, with onlinedischarge_calibration),
+# recorded 2026-12-06 while its plug was pulled for about 40 seconds. On mains it reports CAL in place of OL, and
+# winhid reads its status bits in the wrong order, hence the false ALARM and RB (networkupstools/nut#3717).
+# The serial number is made up. The TIMER lines are shorter than the real gaps; each step's real time is above it.
+
+device.mfr: "American Power Conversion"
+device.model: "Back-UPS XS 1500M"
+device.serial: 0B0000X00000
+device.type: ups
+ups.mfr: "American Power Conversion"
+ups.model: "Back-UPS XS 1500M"
+ups.serial: 0B0000X00000
+ups.mfr.date: 2024/10/08
+ups.firmware: "947.d13 .D"
+ups.load: 20
+ups.realpower.nominal: 900
+ups.beeper.status: enabled
+ups.test.result: "No test initiated"
+battery.date: 2001/09/25
+battery.mfr.date: 2024/10/08
+battery.type: PbAc
+battery.charge.low: 10
+battery.charge.warning: 50
+battery.runtime.low: 120
+battery.voltage.nominal: 24.0
+input.voltage.nominal: 120
+input.transfer.high: 139
+input.transfer.low: 88
+input.sensitivity: medium
+
+# 21:06:34, on mains
+ups.status: ALARM CAL DISCHRG RB
+input.voltage: 120.0
+battery.charge: 96
+battery.runtime: 1806
+battery.voltage: 26.9
+TIMER 3
+
+# 21:08:09, the plug pulled
+ups.status: ALARM OB CHRG RB
+battery.runtime: 2016
+battery.voltage: 27.3
+TIMER 1
+
+# 21:08:13
+ups.status: OB CHRG
+input.voltage: 0.0
+battery.runtime: 1941
+battery.voltage: 24.7
+TIMER 2
+
+# 21:08:23
+ups.status: OB CHRG DISCHRG
+battery.charge: 94
+TIMER 1
+
+# 21:08:25
+ups.status: OB CHRG
+TIMER 1
+
+# 21:08:27
+ups.status: OB CHRG DISCHRG
+battery.charge: 92
+TIMER 1
+
+# 21:08:29
+ups.status: OB CHRG
+battery.runtime: 1932
+battery.voltage: 24.2
+TIMER 2
+
+# 21:08:33
+ups.status: OB CHRG DISCHRG
+battery.charge: 88
+TIMER 1
+
+# 21:08:35
+ups.status: OB CHRG
+TIMER 2
+
+# 21:08:52, the plug back in
+ups.status: CAL DISCHRG
+battery.runtime: 1848
+TIMER 2
+
+# 21:09:02
+ups.status: ALARM CAL DISCHRG RB
+input.voltage: 120.0
+battery.voltage: 26.1
+TIMER 2
+
+# 21:18:21, charging
+ups.status: ALARM CAL DISCHRG RB CHRG
+battery.charge: 89
+battery.runtime: 1779
+battery.voltage: 27.3
+TIMER 1
+
+# 21:18:23
+ups.status: ALARM CAL DISCHRG RB
+battery.runtime: 1800
+TIMER 3

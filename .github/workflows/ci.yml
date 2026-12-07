@@ -45,6 +45,34 @@ jobs:
           name: nutsharp
           path: artifacts/nuget
 
+  # NutSharp against a real upsd from Ubuntu's NUT packages, with dummy-ups playing tests/nut's files: the protocol,
+  # logins, STARTTLS, a stale or stopped driver, upsd restarting, and recorded outages.
+  real-server:
+    name: Real NUT server
+    runs-on: ubuntu-latest
+    env:
+      NUTSHARP_TEST_SERVER_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Install NUT
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nut-server libnss3-tools
+
+      - name: Start upsd with dummy-ups
+        run: bash tests/nut/start-upsd.sh >> "$GITHUB_ENV"
+
+      - run: dotnet test tests/NutSharp.Tests -c Release -f net10.0 --filter Category=RealServer --logger "console;verbosity=normal"
+
+      - name: upsd's and the drivers' logs
+        if: always()
+        run: tail -n 40 /tmp/nutsharp-upsd/*.log
+
   package:
     name: Package (${{ matrix.rid }})
     needs: build

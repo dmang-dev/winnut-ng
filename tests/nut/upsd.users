@@ -1,0 +1,10 @@
+# Logins for the real-server tests. Not secret: the server listens on 127.0.0.1 only, for the tests.
+
+[monitor]
+	password = monitor-pass
+	upsmon secondary
+
+[admin]
+	password = admin-pass
+	actions = SET
+	instcmds = ALL

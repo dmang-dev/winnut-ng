@@ -1,0 +1,18 @@
+# A UPS on mains that doesn't change, for the protocol tests.
+device.mfr: "Test Power"
+device.model: "Steady 1000"
+device.type: ups
+ups.mfr: "Test Power"
+ups.model: "Steady 1000"
+ups.status: OL CHRG
+ups.load: 23
+ups.realpower.nominal: 600
+ups.delay.shutdown: 20
+battery.charge: 100
+battery.charge.low: 10
+battery.runtime: 2400
+battery.voltage: 13.6
+battery.voltage.nominal: 12.0
+input.voltage: 230.0
+input.voltage.nominal: 230
+output.voltage: 230.0
