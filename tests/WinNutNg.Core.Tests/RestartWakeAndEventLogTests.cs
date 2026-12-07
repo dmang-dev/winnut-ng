@@ -164,6 +164,68 @@ public sealed class RestartWakeAndEventLogTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Replace_battery_is_reported_once_not_after_each_settings_save_or_restart()
+    {
+        var history = Path.Combine(Path.GetTempPath(), "winnutng-tests", Guid.NewGuid().ToString("N"));
+        try
+        {
+            _ups.Set("ups.status", "OL CHRG RB");
+            var profile = Profile();
+            var events = new ConcurrentQueue<UpsEvent>();
+            int Count(UpsEventKind kind) => events.Count(e => e.Kind == kind);
+
+            async Task<MonitoringEngine> StartAsync()
+            {
+                var started = new MonitoringEngine([profile], new PowerSettings(), options: new MonitoringEngineOptions { HistoryDirectory = history });
+                started.EventRaised += (_, e) => events.Enqueue(e);
+                started.Start();
+                await Until(() => started.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "connected");
+                return started;
+            }
+
+            var engine = await StartAsync();
+            await Until(() => Count(UpsEventKind.ReplaceBattery) == 1, "replace battery");
+
+            // Saving the settings restarts the monitors; the flags it still has aren't news. Nor is on battery.
+            _ups.Set("ups.status", "OB DISCHRG RB");
+            await Until(() => Count(UpsEventKind.OnBattery) == 1, "on battery");
+            await engine.ApplyAsync([profile], new PowerSettings());
+            await Until(() => engine.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "connected again");
+            await Task.Delay(500);
+            Assert.Equal(1, Count(UpsEventKind.ReplaceBattery));
+            Assert.Equal(1, Count(UpsEventKind.OnBattery));
+
+            // Nor after a restart.
+            _ups.Set("ups.status", "OL CHRG RB");
+            await Until(() => Count(UpsEventKind.OnLine) == 1, "on line");
+            await engine.DisposeAsync();
+            engine = await StartAsync();
+            _cleanup.Add(engine);
+            await Task.Delay(500);
+            Assert.Equal(1, Count(UpsEventKind.ReplaceBattery));
+
+            // Once the flag has gone, it's news when it comes back.
+            _ups.Set("ups.status", "OL CHRG");
+            await Until(() => events.Any(e => e.Kind == UpsEventKind.ReplaceBattery && e.Cleared), "replace battery cleared");
+            _ups.Set("ups.status", "OL CHRG RB");
+            await Until(() => Count(UpsEventKind.ReplaceBattery) == 3, "replace battery again");
+        }
+        finally
+        {
+            foreach (var item in Enumerable.Reverse(_cleanup))
+            {
+                await item.DisposeAsync();
+            }
+
+            _cleanup.Clear();
+            if (Directory.Exists(history))
+            {
+                Directory.Delete(history, recursive: true);
+            }
+        }
+    }
+
+    [Fact]
     public async Task Engine_only_logs_the_return_in_test_mode_and_reports_a_failure()
     {
         var outcomes = new ConcurrentQueue<PowerActionOutcome>();

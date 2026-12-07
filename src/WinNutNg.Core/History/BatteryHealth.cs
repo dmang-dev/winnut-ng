@@ -78,7 +78,13 @@ public static class BatteryHealth
         return date.Year >= 1990 && date <= today.AddDays(1) ? date : null;
     }
 
-    /// <summary>The date entered in Settings, else the UPS's battery date, else its manufacturing date; null if none.</summary>
+    /// <summary>APC's <c>battery.date</c> on a UPS where nobody set it.</summary>
+    public static readonly DateOnly ApcUnsetDate = new(2001, 9, 25);
+
+    /// <summary>
+    /// The date entered in Settings, else the UPS's battery date, else its manufacturing date; null if none. The UPS's
+    /// battery date is passed over when it is APC's "not set" date or earlier than the battery or the UPS was made.
+    /// </summary>
     public static BatteryDate? DateOf(UpsProfile profile, IReadOnlyDictionary<string, string>? variables, DateOnly today)
     {
         ArgumentNullException.ThrowIfNull(profile);
@@ -87,14 +93,15 @@ public static class BatteryHealth
             return new BatteryDate(entered, BatteryDateSource.User);
         }
 
-        if (ParseDate(variables?.GetValueOrDefault("battery.date"), today) is { } installed)
+        var made = ParseDate(variables?.GetValueOrDefault("battery.mfr.date"), today);
+        var upsMade = ParseDate(variables?.GetValueOrDefault("ups.mfr.date"), today);
+        if (ParseDate(variables?.GetValueOrDefault("battery.date"), today) is { } installed
+            && installed != ApcUnsetDate && !(installed < made) && !(installed < upsMade))
         {
             return new BatteryDate(installed, BatteryDateSource.Ups);
         }
 
-        return ParseDate(variables?.GetValueOrDefault("battery.mfr.date"), today) is { } made
-            ? new BatteryDate(made, BatteryDateSource.Manufactured)
-            : null;
+        return made is { } date ? new BatteryDate(date, BatteryDateSource.Manufactured) : null;
     }
 
     /// <summary>Whether an outage's readings say anything about the battery (see the minimums above).</summary>
@@ -126,6 +133,93 @@ public static class BatteryHealth
         var earlier = telling.FirstOrDefault(o => latest.Start - o.Start >= MinimumApart && SimilarLoad(o.AverageLoad!.Value, latest.AverageLoad!.Value));
         return earlier is null ? null : new DrainComparison(earlier, latest);
     }
+}
+
+/// <summary>
+/// Which UPSes have had their "replace battery" (RB) flag reported, so that a flag that stays on is reported once: not
+/// again after every reconnect or restart. Forgotten when the flag goes away, so it is reported if it comes back. Kept
+/// in a small file when given a path. Thread-safe.
+/// </summary>
+public sealed partial class ReplaceBatteryMemory
+{
+    public const string FileName = "replace-battery.json";
+
+    private readonly Lock _sync = new();
+    private readonly string? _path;
+    private readonly ILogger _log;
+    private readonly HashSet<Guid> _reported;
+
+    public ReplaceBatteryMemory(string? path, ILogger log)
+    {
+        _path = path;
+        _log = log ?? throw new ArgumentNullException(nameof(log));
+        _reported = Load(path);
+    }
+
+    /// <summary>Whether the UPS's RB flag is news: true the first time, false while it is remembered.</summary>
+    public bool Report(Guid profileId)
+    {
+        lock (_sync)
+        {
+            if (!_reported.Add(profileId))
+            {
+                return false;
+            }
+
+            Save();
+            return true;
+        }
+    }
+
+    /// <summary>The UPS's flag is off: the next time it is on, it is news again.</summary>
+    public void Forget(Guid profileId)
+    {
+        lock (_sync)
+        {
+            if (_reported.Remove(profileId))
+            {
+                Save();
+            }
+        }
+    }
+
+    private void Save()
+    {
+        if (_path is null)
+        {
+            return;
+        }
+
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
+            File.WriteAllText(_path, JsonSerializer.Serialize(_reported));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            LogSaveFailed(_log, ex);
+        }
+    }
+
+    private static HashSet<Guid> Load(string? path)
+    {
+        try
+        {
+            if (path is not null && File.Exists(path))
+            {
+                return JsonSerializer.Deserialize<HashSet<Guid>>(File.ReadAllText(path)) ?? [];
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
+            // Lost: at worst the flag is reported once more.
+        }
+
+        return [];
+    }
+
+    [LoggerMessage(LogLevel.Warning, "Could not save which UPSes' replace-battery flag was reported")]
+    private static partial void LogSaveFailed(ILogger logger, Exception ex);
 }
 
 /// <summary>

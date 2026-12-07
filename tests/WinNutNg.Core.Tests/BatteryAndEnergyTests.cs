@@ -147,6 +147,48 @@ public sealed class BatteryAndEnergyTests : IDisposable
     public void Placeholders_and_impossible_battery_dates_are_ignored(string? text) => Assert.Null(BatteryHealth.ParseDate(text, Today));
 
     [Fact]
+    public void A_battery_date_earlier_than_the_ups_or_apcs_unset_date_is_passed_over()
+    {
+        // An APC Back-UPS that nobody set: battery.date is 2001/09/25 whatever the battery's age.
+        var apc = new Dictionary<string, string>
+        {
+            ["battery.date"] = "2001/09/25", ["battery.mfr.date"] = "2024/10/08", ["ups.mfr.date"] = "2024/10/08",
+        };
+        Assert.Equal(new BatteryDate(new DateOnly(2024, 10, 8), BatteryDateSource.Manufactured), BatteryHealth.DateOf(_ups, apc, Today));
+        Assert.Null(BatteryHealth.DateOf(_ups, new Dictionary<string, string> { ["battery.date"] = "2001/09/25" }, Today));
+
+        var beforeTheUps = new Dictionary<string, string> { ["battery.date"] = "2019/01/01", ["ups.mfr.date"] = "2021/06/01" };
+        Assert.Null(BatteryHealth.DateOf(_ups, beforeTheUps, Today));
+        var beforeTheBattery = new Dictionary<string, string> { ["battery.date"] = "2022/01/01", ["battery.mfr.date"] = "2022/03/01" };
+        Assert.Equal(BatteryDateSource.Manufactured, BatteryHealth.DateOf(_ups, beforeTheBattery, Today)!.Source);
+
+        // A real date, set when the battery was changed: later than both.
+        apc["battery.date"] = "2025/02/14";
+        Assert.Equal(new BatteryDate(new DateOnly(2025, 2, 14), BatteryDateSource.Ups), BatteryHealth.DateOf(_ups, apc, Today));
+        apc["battery.date"] = "2024/10/08";
+        Assert.Equal(BatteryDateSource.Ups, BatteryHealth.DateOf(_ups, apc, Today)!.Source);
+    }
+
+    [Fact]
+    public void Replace_battery_is_news_once_until_the_flag_goes_away_even_after_a_restart()
+    {
+        var path = Path.Combine(_directory, ReplaceBatteryMemory.FileName);
+        var memory = new ReplaceBatteryMemory(path, NullLogger.Instance);
+        Assert.True(memory.Report(_ups.Id));
+        Assert.False(memory.Report(_ups.Id));
+        Assert.True(memory.Report(Guid.NewGuid()));
+
+        memory = new ReplaceBatteryMemory(path, NullLogger.Instance);
+        Assert.False(memory.Report(_ups.Id));
+        memory.Forget(_ups.Id);
+        memory = new ReplaceBatteryMemory(path, NullLogger.Instance);
+        Assert.True(memory.Report(_ups.Id));
+
+        File.WriteAllText(path, "{ damaged");
+        Assert.True(new ReplaceBatteryMemory(path, NullLogger.Instance).Report(_ups.Id));
+    }
+
+    [Fact]
     public void The_entered_date_wins_then_the_battery_date_then_the_manufacturing_date()
     {
         var both = new Dictionary<string, string> { ["battery.date"] = "2023/03/01", ["battery.mfr.date"] = "2022/11/20" };

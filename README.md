@@ -199,8 +199,8 @@ In service mode the service records the chart's readings, the event log and the 
 
 #### Battery health
 
-- **Age:** from the date under **Settings → UPSes → Battery installed**, or else the date the UPS reports (`battery.date`, or `battery.mfr.date`, when the battery was made). Enter the date when you change the battery, as most UPSes don't update theirs.
-- **Reminder:** **Remind me to replace it** after 2 to 10 years. Once the battery reaches that age, Recent events and a notification say so, then again every 30 days until you enter a new date; actions can run on **Battery reached its replacement age**. Lead-acid UPS batteries usually last 3 to 5 years. The UPS's own replace-battery flag still raises its event as before.
+- **Age:** from the date under **Settings → UPSes → Battery installed**, or else the date the UPS reports (`battery.date`, or `battery.mfr.date`, when the battery was made; a `battery.date` earlier than that, or than the UPS itself, such as APC's unset 2001/09/25, is ignored). Enter the date when you change the battery, as most UPSes don't update theirs.
+- **Reminder:** **Remind me to replace it** after 2 to 10 years. Once the battery reaches that age, Recent events and a notification say so, then again every 30 days until you enter a new date; actions can run on **Battery reached its replacement age**. Lead-acid UPS batteries usually last 3 to 5 years. The UPS's own replace-battery flag raises its event once while it stays on, not again after every reconnect or restart.
 - **Tests:** every battery test result of the last year, scheduled or not, and tests that couldn't start.
 - **How it drains:** an outage of at least 3 minutes that starts from at least 80 % and loses at least 3 points of charge is compared with the earliest such outage a month or more before, at a similar load: "the charge fell 1.2 % a minute then and 1.9 % a minute now, 58 % faster". It is a sign, not proof: the load is never quite the same, and only a charge the UPS reports counts, not one estimated from the battery voltage.
 

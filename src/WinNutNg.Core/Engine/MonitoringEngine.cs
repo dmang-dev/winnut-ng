@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using NutSharp;
 using WinNutNg.Core.Actions;
 using WinNutNg.Core.Control;
 using WinNutNg.Core.History;
@@ -63,6 +64,7 @@ public sealed partial class MonitoringEngine : IUpsEngine
     private readonly EventJournal? _journal;
     private readonly EnergyMeter? _energy;
     private readonly BatteryReminder _batteryReminder;
+    private readonly ReplaceBatteryMemory _replaceBattery;
     private readonly ActionDispatcher _actions;
     /// <summary>The last fresh reading of each UPS, for <see cref="UpsEventDetector"/>.</summary>
     private readonly Dictionary<Guid, UpsSnapshot> _lastSnapshots = [];
@@ -97,6 +99,9 @@ public sealed partial class MonitoringEngine : IUpsEngine
         _batteryReminder = new BatteryReminder(_time,
             _options.HistoryDirectory is { } reminderDirectory ? Path.Combine(reminderDirectory, BatteryReminder.FileName) : null,
             _loggers.CreateLogger<BatteryReminder>());
+        _replaceBattery = new ReplaceBatteryMemory(
+            _options.HistoryDirectory is { } flagDirectory ? Path.Combine(flagDirectory, ReplaceBatteryMemory.FileName) : null,
+            _loggers.CreateLogger<ReplaceBatteryMemory>());
 
         _actions = new ActionDispatcher(
             () => Power.TestMode || _options.SimulateOnly,
@@ -246,7 +251,19 @@ public sealed partial class MonitoringEngine : IUpsEngine
             old = _monitors;
             _monitors = fresh;
             _power = power;
-            _lastSnapshots.Clear();
+
+            // A UPS still reached the same way keeps its last reading, so saving the settings doesn't report its flags
+            // (on battery, replace battery...) as if they had just appeared.
+            foreach (var id in _lastSnapshots.Keys.ToList())
+            {
+                if (old.FirstOrDefault(m => m.Profile.Id == id)?.Profile is not { } before
+                    || fresh.FirstOrDefault(m => m.Profile.Id == id)?.Profile is not { } after
+                    || !SameUps(before, after))
+                {
+                    _lastSnapshots.Remove(id);
+                }
+            }
+
             _lastStates.Clear();
         }
 
@@ -473,6 +490,10 @@ public sealed partial class MonitoringEngine : IUpsEngine
         }
     }
 
+    private static bool SameUps(UpsProfile a, UpsProfile b) =>
+        string.Equals(a.Host, b.Host, StringComparison.OrdinalIgnoreCase) && a.Port == b.Port
+        && string.Equals(a.UpsName, b.UpsName, StringComparison.Ordinal);
+
     private UpsMonitor? Find(Guid id)
     {
         lock (_sync)
@@ -508,8 +529,20 @@ public sealed partial class MonitoringEngine : IUpsEngine
             _energy?.OnUpsChanged(info);
             UpsChanged?.Invoke(this, info);
 
+            if (!snapshot.IsStale && snapshot.Status.Flags != UpsStatusCodes.None && !snapshot.Status.Has(UpsStatusCodes.ReplaceBattery))
+            {
+                _replaceBattery.Forget(monitor.Profile.Id);
+            }
+
             foreach (var kind in UpsEventDetector.Detect(previous, snapshot))
             {
+                // A UPS that keeps saying "replace battery" (some say it for no reason) is reported once, not after every
+                // reconnect or restart.
+                if (kind == UpsEventKind.ReplaceBattery && !_replaceBattery.Report(monitor.Profile.Id))
+                {
+                    continue;
+                }
+
                 Raise(kind, monitor.Profile.Id, monitor.Profile.Title, snapshot);
             }
 

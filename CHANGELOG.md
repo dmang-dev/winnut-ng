@@ -6,6 +6,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ### Fixed
 - **Service mode:** your own settings changed in **Settings** (theme, language, notifications, display and updates, such as **Include pre-releases**) were lost. The elevated settings window saved them, but the app in the tray kept its older ones and wrote them back when it checked for updates or closed. It now takes them as saved, and applies the theme at once.
+- **Battery age:** a `battery.date` earlier than when the battery or the UPS was made, or APC's "not set" date 2001/09/25, is passed over for `battery.mfr.date`. An APC Back-UPS made in 2024 showed a battery 25 years old.
+- **Replace battery** is reported once while the UPS keeps saying so, not again whenever the monitor reconnected, the settings were saved or the service restarted. It is reported again if the flag goes away and comes back. Saving the settings also no longer repeats **On battery** for a UPS that is still on battery.
 
 ## [3.10.0-rc.1] - 2026-12-07
 
