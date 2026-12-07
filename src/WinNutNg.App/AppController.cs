@@ -802,7 +802,7 @@ public sealed partial class AppController : IAsyncDisposable
         Settings.General = saved.General;
         Settings.Display = saved.Display;
         Settings.Updates = saved.Updates;
-        SaveUserSettings();
+        SaveUserSettings(takeStored: false);
         SyncStartupEntry();
         App.ApplyTheme(Settings.General.Theme);
         Activity.Add("WinNUT-ng", Loc.Get("Event_SettingsSaved"));
@@ -812,7 +812,7 @@ public sealed partial class AppController : IAsyncDisposable
         }
     }
 
-    private static void RelaunchElevatedForSettings()
+    private void RelaunchElevatedForSettings()
     {
         var args = "--service-settings";
         if (Environment.GetEnvironmentVariable(ServiceProtocol.PipeNameVariable) is { Length: > 0 } pipe)
@@ -823,11 +823,80 @@ public sealed partial class AppController : IAsyncDisposable
 
         try
         {
-            Process.Start(new ProcessStartInfo(Environment.ProcessPath!, args) { UseShellExecute = true, Verb = "runas" })?.Dispose();
+            if (Process.Start(new ProcessStartInfo(Environment.ProcessPath!, args) { UseShellExecute = true, Verb = "runas" }) is { } elevated)
+            {
+                _ = ReloadUserSettingsAfterAsync(elevated);
+            }
         }
         catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223)
         {
             // The user said no to the elevation prompt.
+        }
+    }
+
+    /// <summary>
+    /// The elevated copy saves this user's own settings (General, Display, Updates) as well as the service's. Once it
+    /// has closed, take them, so this copy works with them and doesn't write its older ones back.
+    /// </summary>
+    private async Task ReloadUserSettingsAfterAsync(Process elevated)
+    {
+        using (elevated)
+        {
+            try
+            {
+                await elevated.WaitForExitAsync();
+            }
+            catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+            {
+                // No handle to wait on: SaveUserSettings still takes the saved settings before it writes.
+            }
+        }
+
+        if (_exiting || StoredUserSettings() is not { } stored)
+        {
+            return;
+        }
+
+        var languageChanged = stored.General.Language != Settings.General.Language;
+        TakeUserSettings(stored);
+        App.ApplyTheme(Settings.General.Theme);
+        if (languageChanged)
+        {
+            Dialog.Show(null, Loc.Get("Settings_LanguageRestart"), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+    }
+
+    /// <summary>This user's settings as saved, or null when there are none or they can't be read just now.</summary>
+    private AppSettings? StoredUserSettings()
+    {
+        if (!_store.Exists)
+        {
+            return null;
+        }
+
+        try
+        {
+            var stored = _store.Load();
+            return _store.LoadError is null ? stored : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>Takes this user's own settings as saved, keeping what only this copy changes: the selected UPS and the last update check.</summary>
+    private void TakeUserSettings(AppSettings stored)
+    {
+        var selected = Settings.General.SelectedUps;
+        var lastChecked = Settings.Updates.LastChecked;
+        Settings.General = stored.General;
+        Settings.Display = stored.Display;
+        Settings.Updates = stored.Updates;
+        Settings.General.SelectedUps = selected ?? stored.General.SelectedUps;
+        if (lastChecked > (stored.Updates.LastChecked ?? DateTimeOffset.MinValue))
+        {
+            Settings.Updates.LastChecked = lastChecked;
         }
     }
 
@@ -902,12 +971,20 @@ public sealed partial class AppController : IAsyncDisposable
     /// Saves this user's own settings. In service mode the UPS list and power settings in memory are the service's;
     /// the user's file keeps its own, for when the service is removed.
     /// </summary>
-    private void SaveUserSettings()
+    /// <param name="takeStored">False when these settings were just edited here and are the ones to keep.</param>
+    private void SaveUserSettings(bool takeStored = true)
     {
         if (!IsServiceMode)
         {
             _store.Save(Settings);
             return;
+        }
+
+        // The elevated copy may have saved this user's settings since this copy read them: start from those, so a save here
+        // (on exit, or after an update check) doesn't put the older ones back.
+        if (takeStored && !_settingsOnly && StoredUserSettings() is { } stored)
+        {
+            TakeUserSettings(stored);
         }
 
         var copy = SettingsStore.Clone(Settings);
@@ -991,6 +1068,12 @@ public sealed partial class AppController : IAsyncDisposable
     {
         try
         {
+            if (IsServiceMode && !_settingsOnly && StoredUserSettings() is { } stored)
+            {
+                // Include pre-releases may have been changed in the elevated settings window since.
+                TakeUserSettings(stored);
+            }
+
             var checker = new UpdateChecker(Http, UpdateRepository);
             var update = await checker.CheckAsync(Version, Settings.Updates.IncludePrereleases);
             Settings.Updates.LastChecked = DateTimeOffset.Now;

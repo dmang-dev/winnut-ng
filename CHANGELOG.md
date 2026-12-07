@@ -4,6 +4,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+- **Service mode:** your own settings changed in **Settings** (theme, language, notifications, display and updates, such as **Include pre-releases**) were lost. The elevated settings window saved them, but the app in the tray kept its older ones and wrote them back when it checked for updates or closed. It now takes them as saved, and applies the theme at once.
+
 ## [3.10.0-rc.1] - 2026-12-07
 
 ### Added

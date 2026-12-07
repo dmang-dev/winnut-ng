@@ -30,7 +30,7 @@ Covers the parts of the service's automatic install that were never seen, then b
 - [ ] After the hour: **About** shows 3.9.0, the service runs, and WinNUT-ng closed and came back by itself **in every logged-on session**.
 - [ ] As an administrator, open the service's log for today in `%ProgramData%\WinNUT-ng\logs\` and find the lines about the update: found, downloaded, checksum checked, installed (and, with the hold-back, *waiting because a UPS is on battery*). Keep that excerpt; the roadmap asks for it.
 - [ ] Turn **Let the service install new versions** off again if you don't want it. (Running a release candidate, the service would also install the next release candidate.)
-- [ ] Settings → General: tick **Include pre-releases**. **⋯ → About → Update now**: it offers 3.10.0-rc.1, downloads it, checks its checksum and runs the installer (Windows asks for permission). Afterwards **About** shows 3.10.0-rc.1 and the service still runs.
+- [ ] Settings → General: tick **Include pre-releases**. (Up to 3.10.0-rc.1, in service mode the app in the tray loses that tick when it checks for updates or closes; on those versions install the next release candidate's MSI from its release page instead, and check this step again from rc.2 on.) **⋯ → About → Update now**: it offers the newest release candidate, downloads it, checks its checksum and runs the installer (Windows asks for permission). Afterwards **About** shows that version and the service still runs.
 
 If the service installs nothing by the hour, note it and use **Update now** for both steps.
 
