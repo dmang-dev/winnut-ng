@@ -23,6 +23,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.8.0 | Battery health and energy use | Released |
 | 3.9.0 | Coming back after an outage | Released |
 | 3.10.0 | Other machines, VMs and more ways to be told | rc.4 in testing |
+| 3.11.0 | Trusted updates and fewer false alarms | Planned |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
@@ -310,6 +311,16 @@ Looked at and left out for now:
 - **Importing WinNUT 1.x ini files** (upstream #121): gawindx's 2.0 already reads them, and WinNUT-ng imports 2.x settings.
 - **SNMP traps** (PowerPanel Business): no requests from users; MQTT, Prometheus and webhooks cover monitoring systems.
 
+## 3.11.0: trusted updates and fewer false alarms
+
+What 3.10's testing turned up: **Update now** and the service trust any release on the GitHub account, a UPS behind NUT for Windows can report flags that aren't true, and the only real server the tests meet is a person pulling a plug. Upstream's tracker has nothing new since 2026-11-24, so this release is about trust rather than new features.
+
+- **Signed releases.** Each release also carries `SHA256SUMS`, the hashes of its four files, and `SHA256SUMS.sig`, an SSH signature (`ssh-keygen -Y sign -n winnut-ng-release`) made with an Ed25519 key that never goes to GitHub, not even as a CI secret. Then a stolen GitHub account or a changed workflow can publish a release but not sign it. The app and the service carry the public key, with room for a second so the key can be changed, and check the signature with BouncyCastle's Ed25519, which SSH.NET already brings, so no new dependency. The downloaded file must match the signed hash as well as GitHub's own digest. From the first signed release on, an update without a valid signature is refused, with a message that says to download it by hand and check it. 3.10 and older can't check, so they reach the first signed release as they do today. A script downloads a draft's files, writes `SHA256SUMS`, signs it and uploads both, as a step of cutting a release. To decide: the key that signs the tags now, or a separate one kept offline. The README's **Updating** section and the releases' known limitations then change. This isn't Authenticode signing: SmartScreen still warns.
+- **Real NUT in CI.** A Linux job installs NUT from Ubuntu's packages (2.8.1 on 24.04) and runs `upsd` with `dummy-ups`, a few users and a TLS certificate. NutSharp's tests (cross-platform) get a category that runs against it: `LIST UPS`, `VAR`, `CMD` and `RW`, `GET`, `LOGIN` and its refusals, STARTTLS with a pinned certificate, `DATA-STALE` when the driver is stopped, and `upsd` restarting. The `.seq` files include real sequences, starting with the office UPS's pull test (`OB CHRG` flickering to `DISCHRG`, `CAL DISCHRG` on return, the false `ALARM` and `RB`). FakeUpsd plays the same files in the Windows tests, so the event detector, the shutdown policy and the Event Log see them too, since the engine is Windows-only.
+- **Ignore a UPS's false flags.** Per UPS, **Ignore these status flags**: `RB`, `ALARM` and the other flags that don't decide a shutdown, never `OL`, `OB`, `LB` or `FSD`. An ignored flag raises no event, notification, action or Event Log entry, and doesn't count towards battery health. The main window still shows it, marked as ignored; `--status`, MQTT and Prometheus report the UPS's status as it is. A hint appears when a UPS contradicts itself, such as `ups.alarm` *No battery installed!* with the battery charged: it names NUT for Windows' winhid ([networkupstools/nut#3717](https://github.com/networkupstools/nut/issues/3717), fixed by NUT 2.8.6's `winhid_layout` option) and offers the setting. The office APC Back-UPS XS 1500M reports *replace battery* this way.
+- **Urgent events stand out on ntfy and Gotify.** Their presets send every event at the same priority; Pushover's already raises it for urgent events (`{priority}` = 1). ntfy's preset moves to ntfy's JSON form so that it can carry a priority, high (4) for urgent events and default (3) otherwise, and Gotify's sends 8 or 5. That needs a way to write both values in the template, as `{priority}` is only 0 or 1. Existing actions keep their body; **Start from** again picks up the new one.
+- **Translations** of the new strings into all 24 languages.
+
 ## After 3.7.0: real-world tests and what else is open
 
 What earlier releases left open. Reports from users can bring any of it forward. [docs/real-world-tests.md](docs/real-world-tests.md) turns it, and 3.10's SSH, Hyper-V and presets, into a step-by-step checklist.
@@ -334,6 +345,8 @@ What earlier releases left open. Reports from users can bring any of it forward.
 - The chart and event log in service mode, with a few real outages recorded (3.5).
 - MQTT into a real Home Assistant and `/metrics` into a real Prometheus, from an installed service (3.6).
 - A scheduled restart that really restarts, and a UPS's own Hibernate on a computer that can hibernate, from an installed service (3.7).
+
+**A local NUT server for a USB UPS** (after NUT 2.8.6). Install and manage NUT for Windows for a UPS on this computer's USB, as the Electron client does: the `winhid` driver, `ups.conf`, `upsd` and its users, and NUT's own updates, set up from the first-run setup. Left out of 3.10 because 2.8.5's `winhid` can't send commands; planned once NUT 2.8.6 is released with writes and the `winhid_layout` fix. Direct USB without NUT stays out of scope.
 
 **NutSharp on nuget.org** (from 3.6.0). Publish 1.0.0 with the **Publish NutSharp** workflow (needs the `NUGET_API_KEY` secret), then set it as the package validation baseline (`PackageValidationBaselineVersion`) so a breaking change fails the build. Whether to tell upstream and Coco.Nut about it is still open.
 
