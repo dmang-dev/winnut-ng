@@ -226,6 +226,7 @@
   "Update_None": "您使用的已是最新版本 ({0})。",
   "Update_Downloading": "正在下載 WinNUT-ng {0}…",
   "Update_Installing": "正在安裝 WinNUT-ng {0}…",
+  "Update_InstallingAskPermission": "正在安裝 WinNUT-ng {0}…Windows 會先要求權限：如果看不到提示，請在工作列中尋找。",
   "Update_NotDuringOutage": "當 UPS 正使用電池供電、連線中斷或有待執行的關機時，WinNUT-ng 不會更新。請在市電恢復後再試一次。",
   "Update_PackageManager": "此 WinNUT-ng 是透過套件管理員安裝的，其版本由套件管理員追蹤。請使用以下指令更新（已複製到剪貼簿）：\n\n{0}",
   "Update_NoFile": "新版本中沒有適用於此安裝類型的檔案。請改從版本資訊頁面下載。",

@@ -226,6 +226,7 @@
   "Update_None": "Je hebt de nieuwste versie ({0}).",
   "Update_Downloading": "WinNUT-ng {0} downloaden…",
   "Update_Installing": "WinNUT-ng {0} installeren…",
+  "Update_InstallingAskPermission": "WinNUT-ng {0} installeren… Windows vraagt eerst om toestemming: zie je de vraag niet, kijk dan op de taakbalk.",
   "Update_NotDuringOutage": "WinNUT-ng wordt niet bijgewerkt zolang een UPS op accu werkt of de verbinding kwijt is, of zolang er een afsluiting aanstaande is. Probeer het opnieuw zodra de stroom terug is.",
   "Update_PackageManager": "Deze kopie van WinNUT-ng is geïnstalleerd met een pakketbeheerder, die de versie ervan bijhoudt. Werk WinNUT-ng bij met deze opdracht, die al op het klembord staat:\n\n{0}",
   "Update_NoFile": "De nieuwe release heeft geen bestand voor dit soort installatie. Download de nieuwe versie in plaats daarvan van de releasepagina.",

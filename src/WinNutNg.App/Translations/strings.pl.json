@@ -226,6 +226,7 @@
   "Update_None": "Masz najnowszą wersję ({0}).",
   "Update_Downloading": "Pobieranie WinNUT-ng {0}…",
   "Update_Installing": "Instalowanie WinNUT-ng {0}…",
+  "Update_InstallingAskPermission": "Instalowanie WinNUT-ng {0}… Windows najpierw poprosi o zgodę: jeśli nie widzisz monitu, poszukaj go na pasku zadań.",
   "Update_NotDuringOutage": "WinNUT-ng nie instaluje aktualizacji, gdy zasilacz UPS pracuje na baterii, utracił połączenie lub zamknięcie jest w toku. Spróbuj ponownie, gdy wróci zasilanie.",
   "Update_PackageManager": "Ta kopia WinNUT-ng została zainstalowana za pomocą menedżera pakietów, który śledzi jej wersję. Zaktualizuj ją tym poleceniem, które jest w schowku:\n\n{0}",
   "Update_NoFile": "Nowe wydanie nie zawiera pliku dla tego typu instalacji. Zamiast tego pobierz je ze strony wydania.",

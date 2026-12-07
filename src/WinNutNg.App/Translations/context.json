@@ -40,6 +40,7 @@
   "Update_None": "{0}: the installed version, such as 3.1.0.",
   "Update_Downloading": "In the update banner, above a progress bar. {0}: the new version, such as 3.2.0.",
   "Update_Installing": "In the update banner while Windows Installer runs. {0}: the new version, such as 3.2.0.",
+  "Update_InstallingAskPermission": "In the update banner while the installer waits for Windows’ permission prompt (UAC), which can open behind other windows or only flash on the taskbar. {0}: the new version.",
   "Update_PackageManager": "{0}: the command, such as \"scoop update winnut-ng\". Not translated.",
   "Update_DownloadFailed": "{0}: why, as an error message, often in English.",
   "Update_ChecksumMismatch": "SHA-256 is the name of the checksum; keep it as it is.",

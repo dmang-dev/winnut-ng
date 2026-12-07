@@ -226,6 +226,7 @@
   "Update_None": "A legújabb verziót használja ({0}).",
   "Update_Downloading": "A WinNUT-ng {0} verziójának letöltése…",
   "Update_Installing": "A WinNUT-ng {0} verziójának telepítése…",
+  "Update_InstallingAskPermission": "A WinNUT-ng {0} verziójának telepítése… A Windows először engedélyt kér: ha nem látja a kérést, keresse a tálcán.",
   "Update_NotDuringOutage": "A WinNUT-ng nem frissül, amíg egy UPS akkumulátorról üzemel, megszakadt a kapcsolata, vagy leállítás van folyamatban. Próbálja újra, ha helyreállt az áramellátás.",
   "Update_PackageManager": "A WinNUT-ng ezen példányát csomagkezelővel telepítették, amely nyilvántartja a verzióját. Frissítse ezzel a paranccsal, amely a vágólapra került:\n\n{0}",
   "Update_NoFile": "Az új kiadásban nincs fájl az ilyen típusú telepítéshez. Töltse le inkább a kiadás oldaláról.",

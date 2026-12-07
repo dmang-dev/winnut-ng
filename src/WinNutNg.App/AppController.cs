@@ -1251,6 +1251,7 @@ public sealed partial class AppController : IAsyncDisposable
     {
         var log = Path.Combine(Updater.DownloadFolder, "install.log");
         int code;
+        Main.UpdateMessage = Loc.Format("Update_InstallingAskPermission", update.Version);
         using (var installer = Updater.StartMsi(msi, log))
         {
             // Restart Manager usually closes this app part way through, and starts the new version afterwards.

@@ -226,6 +226,7 @@
   "Update_None": "Bạn đang dùng phiên bản mới nhất ({0}).",
   "Update_Downloading": "Đang tải xuống WinNUT-ng {0}…",
   "Update_Installing": "Đang cài đặt WinNUT-ng {0}…",
+  "Update_InstallingAskPermission": "Đang cài đặt WinNUT-ng {0}… Windows sẽ hỏi quyền trước: nếu bạn không thấy hộp thoại, hãy tìm nó trên thanh tác vụ.",
   "Update_NotDuringOutage": "WinNUT-ng không cập nhật khi bộ lưu điện đang chạy bằng pin, mất kết nối hoặc đang chờ tắt máy. Hãy thử lại khi có điện lưới trở lại.",
   "Update_PackageManager": "Bản WinNUT-ng này được cài đặt bằng trình quản lý gói, và trình quản lý gói theo dõi phiên bản của nó. Hãy cập nhật bằng lệnh sau (đã được sao chép vào bảng tạm):\n\n{0}",
   "Update_NoFile": "Bản phát hành mới không có tệp cho kiểu cài đặt này. Hãy tải xuống từ trang bản phát hành.",

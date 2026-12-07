@@ -226,6 +226,7 @@
   "Update_None": "Você tem a versão mais recente ({0}).",
   "Update_Downloading": "Baixando o WinNUT-ng {0}…",
   "Update_Installing": "Instalando o WinNUT-ng {0}…",
+  "Update_InstallingAskPermission": "Instalando o WinNUT-ng {0}… O Windows pede permissão primeiro: se você não vir a solicitação, procure-a na barra de tarefas.",
   "Update_NotDuringOutage": "O WinNUT-ng não é atualizado enquanto um nobreak está na bateria ou perdeu a conexão, ou enquanto há um desligamento pendente. Tente novamente quando a energia voltar.",
   "Update_PackageManager": "Esta cópia do WinNUT-ng foi instalada com um gerenciador de pacotes, que controla a versão dela. Atualize-a com este comando, que já está na área de transferência:\n\n{0}",
   "Update_NoFile": "A nova versão não tem um arquivo para este tipo de instalação. Baixe-a na página da versão.",

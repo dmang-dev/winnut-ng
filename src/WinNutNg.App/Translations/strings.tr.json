@@ -226,6 +226,7 @@
   "Update_None": "En son sürümü kullanıyorsunuz ({0}).",
   "Update_Downloading": "WinNUT-ng {0} indiriliyor…",
   "Update_Installing": "WinNUT-ng {0} yükleniyor…",
+  "Update_InstallingAskPermission": "WinNUT-ng {0} yükleniyor… Windows önce izin ister: istemi görmüyorsanız görev çubuğunda arayın.",
   "Update_NotDuringOutage": "Bir UPS aküyle çalışırken, bağlantısı kesildiğinde veya bekleyen bir kapatma varken WinNUT-ng güncellenmez. Elektrik geri geldiğinde yeniden deneyin.",
   "Update_PackageManager": "WinNUT-ng'nin bu kopyası, sürümünü takip eden bir paket yöneticisiyle yüklendi. Panoya kopyalanan şu komutla güncelleyin:\n\n{0}",
   "Update_NoFile": "Yeni sürümde bu yükleme türü için bir dosya yok. Bunun yerine sürüm sayfasından indirin.",

@@ -50,12 +50,27 @@ internal static partial class Updater
     /// upgrade and starts it again afterwards (see App's RegisterApplicationRestart). The MSI keeps the service if it
     /// was installed.
     /// </summary>
-    public static Process StartMsi(string msiPath, string logPath) =>
-        Process.Start(new ProcessStartInfo("msiexec.exe")
+    /// <remarks>
+    /// The installer asks for permission part way through, half a minute or more after it starts. By then its window
+    /// may not be allowed to come to the front, and Windows then only flashes the prompt on the taskbar, where it can
+    /// go unseen until the install is given up. This app, in front since Update now was clicked, lets the installer
+    /// take the foreground. The installer elevates itself rather than being started elevated, so that Restart Manager
+    /// starts this app again as the user, not as an administrator.
+    /// </remarks>
+    public static Process StartMsi(string msiPath, string logPath)
+    {
+        var installer = Process.Start(new ProcessStartInfo("msiexec.exe")
         {
             ArgumentList = { "/i", msiPath, "/passive", "/norestart", "/l*v", logPath },
             UseShellExecute = false,
         }) ?? throw new InvalidOperationException("msiexec didn't start.");
+        _ = AllowSetForegroundWindow(installer.Id);
+        return installer;
+    }
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool AllowSetForegroundWindow(int processId);
 
     /// <summary>
     /// Puts the new portable exe in place of this one. Windows lets a running exe be renamed, so this one moves aside

@@ -226,6 +226,7 @@
   "Update_None": "You have the latest version ({0}).",
   "Update_Downloading": "Downloading WinNUT-ng {0}…",
   "Update_Installing": "Installing WinNUT-ng {0}…",
+  "Update_InstallingAskPermission": "Installing WinNUT-ng {0}… Windows asks for permission first: if you don't see the prompt, look for it on the taskbar.",
   "Update_NotDuringOutage": "WinNUT-ng doesn't update while a UPS is on battery, has lost its connection or a shutdown is pending. Try again once the power is back.",
   "Update_PackageManager": "This copy of WinNUT-ng was installed with a package manager, which keeps track of its version. Update it with this command, which is on the clipboard:\n\n{0}",
   "Update_NoFile": "The new release has no file for this kind of install. Download it from the release page instead.",

@@ -226,6 +226,7 @@
   "Update_None": "최신 버전({0})을 사용하고 있습니다.",
   "Update_Downloading": "WinNUT-ng {0} 다운로드 중…",
   "Update_Installing": "WinNUT-ng {0} 설치 중…",
+  "Update_InstallingAskPermission": "WinNUT-ng {0} 설치 중… Windows에서 먼저 권한을 요청합니다. 확인 창이 보이지 않으면 작업 표시줄을 확인하세요.",
   "Update_NotDuringOutage": "UPS가 배터리로 작동 중이거나 연결이 끊어졌거나 종료가 대기 중일 때는 WinNUT-ng를 업데이트하지 않습니다. 전원이 복구된 후 다시 시도하세요.",
   "Update_PackageManager": "이 WinNUT-ng는 패키지 관리자로 설치되었으며, 버전은 패키지 관리자에서 관리합니다. 클립보드에 복사된 다음 명령으로 업데이트하세요:\n\n{0}",
   "Update_NoFile": "새 릴리스에는 이 설치 유형에 맞는 파일이 없습니다. 대신 릴리스 페이지에서 다운로드하세요.",

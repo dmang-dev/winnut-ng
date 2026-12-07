@@ -226,6 +226,7 @@
   "Update_None": "Du har den nyeste version ({0}).",
   "Update_Downloading": "Downloader WinNUT-ng {0}…",
   "Update_Installing": "Installerer WinNUT-ng {0}…",
+  "Update_InstallingAskPermission": "Installerer WinNUT-ng {0}… Windows beder først om tilladelse: Hvis du ikke kan se forespørgslen, så kig efter den på proceslinjen.",
   "Update_NotDuringOutage": "WinNUT-ng opdateres ikke, mens en UPS kører på batteri, har mistet forbindelsen, eller en nedlukning venter. Prøv igen, når strømmen er tilbage.",
   "Update_PackageManager": "Denne kopi af WinNUT-ng blev installeret med en pakkehåndtering, som holder styr på versionen. Opdater den med denne kommando, som er kopieret til Udklipsholder:\n\n{0}",
   "Update_NoFile": "Den nye version har ingen fil til denne type installation. Download den i stedet fra versionssiden.",

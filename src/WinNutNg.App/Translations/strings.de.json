@@ -226,6 +226,7 @@
   "Update_None": "Sie haben die neueste Version ({0}).",
   "Update_Downloading": "WinNUT-ng {0} wird heruntergeladen…",
   "Update_Installing": "WinNUT-ng {0} wird installiert…",
+  "Update_InstallingAskPermission": "WinNUT-ng {0} wird installiert… Windows fragt zuerst nach der Berechtigung: Wenn Sie die Abfrage nicht sehen, suchen Sie sie in der Taskleiste.",
   "Update_NotDuringOutage": "WinNUT-ng wird nicht aktualisiert, solange eine USV im Akkubetrieb ist, ihre Verbindung verloren hat oder ein Herunterfahren ansteht. Versuchen Sie es erneut, sobald der Strom wieder da ist.",
   "Update_PackageManager": "Diese Installation von WinNUT-ng stammt aus einem Paketmanager, der ihre Version verwaltet. Aktualisieren Sie sie mit diesem Befehl, der bereits in der Zwischenablage liegt:\n\n{0}",
   "Update_NoFile": "Das neue Release enthält keine Datei für diese Installationsart. Laden Sie die neue Version stattdessen von der Release-Seite herunter.",

@@ -226,6 +226,7 @@
   "Update_None": "Vous avez la dernière version ({0}).",
   "Update_Downloading": "Téléchargement de WinNUT-ng {0}…",
   "Update_Installing": "Installation de WinNUT-ng {0}…",
+  "Update_InstallingAskPermission": "Installation de WinNUT-ng {0}… Windows demande d’abord l’autorisation : si vous ne voyez pas la demande, cherchez-la dans la barre des tâches.",
   "Update_NotDuringOutage": "WinNUT-ng ne se met pas à jour tant qu’un onduleur est sur batterie ou a perdu sa connexion, ou qu’un arrêt est en attente. Réessayez une fois le courant revenu.",
   "Update_PackageManager": "Cette copie de WinNUT-ng a été installée avec un gestionnaire de paquets, qui suit sa version. Mettez-la à jour avec cette commande, déjà copiée dans le presse-papiers :\n\n{0}",
   "Update_NoFile": "La nouvelle version ne contient aucun fichier pour ce type d’installation. Téléchargez-la plutôt depuis la page de la version.",

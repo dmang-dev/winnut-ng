@@ -226,6 +226,7 @@
   "Update_None": "Máte nejnovější verzi ({0}).",
   "Update_Downloading": "Stahování WinNUT-ng {0}…",
   "Update_Installing": "Instalace WinNUT-ng {0}…",
+  "Update_InstallingAskPermission": "Instalace WinNUT-ng {0}… Windows nejprve požádá o oprávnění: pokud výzvu nevidíte, hledejte ji na hlavním panelu.",
   "Update_NotDuringOutage": "WinNUT-ng se neaktualizuje, když zdroj UPS běží na baterii, ztratil připojení nebo se blíží vypnutí. Zkuste to znovu, až se obnoví napájení.",
   "Update_PackageManager": "Tato kopie WinNUT-ng byla nainstalována správcem balíčků, který sleduje její verzi. Aktualizujte ji tímto příkazem, který je ve schránce:\n\n{0}",
   "Update_NoFile": "Nové vydání neobsahuje soubor pro tento typ instalace. Stáhněte si ho místo toho ze stránky vydání.",
