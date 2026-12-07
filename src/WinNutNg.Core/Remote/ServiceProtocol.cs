@@ -81,6 +81,7 @@ public static class ServiceProtocol
         public const string Writable = "writable";
         public const string RunCommand = "runCommand";
         public const string SetVariable = "setVariable";
+        public const string InstallUpdate = "installUpdate";
     }
 
     internal static class Errors
@@ -154,6 +155,9 @@ internal sealed record ExportSecretsRequest(string Passphrase, List<string> Stor
 internal sealed record ProfileRequest(Guid Id);
 
 internal sealed record UpdatingDto(string Version);
+
+/// <summary>An app asks the service to install <paramref name="Version"/>, a release it found newer than its own.</summary>
+public sealed record InstallUpdateRequest(string Version);
 
 internal sealed record DescriptionsRequest(Guid Id, List<string> Names);
 
@@ -240,4 +244,7 @@ public sealed class ServiceRequestException(string code, string message) : Excep
     public string Code { get; } = code;
 
     public bool IsDenied => Code == ServiceProtocol.Errors.Denied;
+
+    /// <summary>The service doesn't know or can't do this request, an older version, say.</summary>
+    public bool IsUnsupported => Code == ServiceProtocol.Errors.Unknown;
 }

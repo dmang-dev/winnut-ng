@@ -1,4 +1,5 @@
 using System.IO.Pipes;
+using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Text.Json;
@@ -31,6 +32,20 @@ public sealed class EngineServerOptions
 
     /// <summary>Whether the client may change settings. Defaults to an elevated member of Administrators (or SYSTEM).</summary>
     public Func<NamedPipeServerStream, bool>? IsAdministrator { get; init; }
+
+    /// <summary>
+    /// Downloads and checks the release an app asked for, then installs it in the background as the automatic update
+    /// does: the apps are told to close and are started again afterwards. Throws if it can't go ahead. Null where the
+    /// service doesn't install updates.
+    /// </summary>
+    public Func<InstallUpdateRequest, CancellationToken, Task>? InstallUpdateAsync { get; init; }
+
+    /// <summary>
+    /// Whether the client may ask for an update. Defaults to an account in Administrators, elevated or not: one click on
+    /// Windows' permission prompt would let it install the same release, and the service installs only newer official
+    /// releases with a matching checksum.
+    /// </summary>
+    public Func<NamedPipeServerStream, bool>? MayInstallUpdates { get; init; }
 
     /// <summary>Who may connect. Defaults to <see cref="EngineServer.DefaultSecurity"/>.</summary>
     public PipeSecurity? Security { get; init; }
@@ -205,7 +220,7 @@ public sealed partial class EngineServer : IAsyncDisposable
                     return;
                 }
 
-                client = new Client(channel, IsAdministrator(pipe));
+                client = new Client(channel, IsAdministrator(pipe), MayInstallUpdates(pipe));
                 lock (_clientsLock)
                 {
                     _clients.Add(client);
@@ -346,6 +361,16 @@ public sealed partial class EngineServer : IAsyncDisposable
                 RequireAdministrator(client);
                 var t = Require<TestActionRequest>(request);
                 return await test(t.Action, t.Secrets ?? []).ConfigureAwait(false);
+            case ServiceProtocol.Ops.InstallUpdate when _options.InstallUpdateAsync is { } install:
+                if (!client.MayInstallUpdates)
+                {
+                    throw new UnauthorizedAccessException("Installing an update through the service needs an administrator's account.");
+                }
+
+                var u = Require<InstallUpdateRequest>(request);
+                LogUpdateRequested(_log, u.Version);
+                await install(u, _stopping.Token).ConfigureAwait(false);
+                return null;
             case ServiceProtocol.Ops.ExportSecrets when _options.ExportSecrets is { } export:
                 // Hands out the passwords, if only under a passphrase the caller chose.
                 RequireAdministrator(client);
@@ -395,6 +420,49 @@ public sealed partial class EngineServer : IAsyncDisposable
         return result;
     }
 
+    private bool MayInstallUpdates(NamedPipeServerStream pipe)
+    {
+        if (_options.MayInstallUpdates is { } check)
+        {
+            return check(pipe);
+        }
+
+        var result = false;
+        try
+        {
+            pipe.RunAsClient(() =>
+            {
+                using var identity = WindowsIdentity.GetCurrent(TokenAccessLevels.Query);
+                result = identity.IsSystem || new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator)
+                    || IsUnelevatedAdministrator(identity);
+            });
+        }
+#pragma warning disable CA1031 // Whatever went wrong, the answer is no.
+        catch (Exception ex)
+#pragma warning restore CA1031
+        {
+            LogIdentityFailed(_log, ex);
+            result = false;
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// An administrator's account running without elevation: with UAC on, its token is the "limited" half of a split
+    /// token. A standard user's token is never split.
+    /// </summary>
+    private static bool IsUnelevatedAdministrator(WindowsIdentity identity) =>
+        GetTokenInformation(identity.AccessToken, TokenElevationType, out var type, sizeof(int), out _) && type == TokenElevationTypeLimited;
+
+    private const int TokenElevationType = 18;
+    private const int TokenElevationTypeLimited = 3;
+
+    [LibraryImport("advapi32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool GetTokenInformation(Microsoft.Win32.SafeHandles.SafeAccessTokenHandle token, int informationClass,
+        out int information, int length, out int returnLength);
+
     private static Envelope? Parse(string line)
     {
         try
@@ -440,12 +508,14 @@ public sealed partial class EngineServer : IAsyncDisposable
     }
 
     /// <summary>A connected app. Holds events back until it has been sent the state they apply to.</summary>
-    private sealed class Client(LineChannel channel, bool isAdministrator)
+    private sealed class Client(LineChannel channel, bool isAdministrator, bool mayInstallUpdates)
     {
         private readonly Lock _gate = new();
         private List<string>? _backlog = [];
 
         public bool IsAdministrator { get; } = isAdministrator;
+
+        public bool MayInstallUpdates { get; } = mayInstallUpdates;
 
         public void Open(string hello)
         {
@@ -492,6 +562,9 @@ public sealed partial class EngineServer : IAsyncDisposable
 
     [LoggerMessage(LogLevel.Debug, "App disconnected")]
     private static partial void LogClientDisconnected(ILogger logger);
+
+    [LoggerMessage(LogLevel.Information, "An app asked to install {Version}")]
+    private static partial void LogUpdateRequested(ILogger logger, string version);
 
     [LoggerMessage(LogLevel.Information, "A user cancelled the countdown from their session")]
     private static partial void LogCancelledByClient(ILogger logger);

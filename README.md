@@ -69,6 +69,7 @@ To check that a download wasn't changed on its way to you, compare its SHA-256 h
 With **Settings → General → Check for new versions every day** on, WinNUT-ng asks GitHub once a day while it runs, and shows a banner when there is a newer release. **About**, in the **More** menu, offers it too, even after you dismiss the banner, or checks when you ask. **Update now** downloads the file for your kind of install and your computer (x64 or ARM64), checks it against the SHA-256 checksum that GitHub publishes for it, and installs it:
 
 - **MSI:** runs the new installer with a progress bar. Windows asks for permission. The installer closes WinNUT-ng, upgrades it with the features you chose (the service too, if you installed it) and starts it again.
+- **MSI with the service:** the service installs it, as it does its automatic updates, if your account is an administrator's. There is no permission prompt and no installer window: WinNUT-ng closes and starts again once the new version is in. A standard user's **Update now** works as above, with Windows asking for an administrator's password.
 - **Portable:** puts the new `WinNUT-ng.exe` in place of the old one and restarts. If the exe is in a folder that needs administrator rights to change, download the zip and replace the file yourself.
 - **Scoop or Chocolatey:** shows the command that updates it, `scoop update winnut-ng` or `choco upgrade winnut-ng`, and copies it to the clipboard, so that the package manager keeps track of the version.
 

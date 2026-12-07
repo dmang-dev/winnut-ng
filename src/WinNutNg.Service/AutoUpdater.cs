@@ -31,6 +31,9 @@ internal sealed partial class AutoUpdater : IAsyncDisposable
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromMinutes(30) };
     private readonly CancellationTokenSource _stopping = new();
     private readonly string _installFolder;
+
+    /// <summary>One install at a time: the daily one or one an app asked for.</summary>
+    private readonly SemaphoreSlim _installing = new(1, 1);
     private DateTime? _handledWindow;
     private DateTime? _heldBackWindow;
     private Task? _loop;
@@ -106,37 +109,146 @@ internal sealed partial class AutoUpdater : IAsyncDisposable
 
         // One try a day from here on, so that a failing download or installer isn't repeated every few minutes.
         _handledWindow = window;
-        var update = await new UpdateChecker(_http, UpdatePackage.Repository).CheckAsync(_version, includePrereleases: false, ct).ConfigureAwait(false);
-        if (update is null)
+        if (!await _installing.WaitAsync(0, ct).ConfigureAwait(false))
         {
-            LogUpToDate(_log, _version);
+            // An app asked for an update, which is under way.
             return;
         }
 
-        if (UpdatePackage.PickAsset(update, InstallKind.Msi, RuntimeInformation.ProcessArchitecture) is not { } asset)
+        try
         {
-            LogNoFile(_log, update.Version);
-            return;
+            var update = await new UpdateChecker(_http, UpdatePackage.Repository).CheckAsync(_version, includePrereleases: false, ct).ConfigureAwait(false);
+            if (update is null)
+            {
+                LogUpToDate(_log, _version);
+                return;
+            }
+
+            if (UpdatePackage.PickAsset(update, InstallKind.Msi, RuntimeInformation.ProcessArchitecture) is not { } asset)
+            {
+                LogNoFile(_log, update.Version);
+                return;
+            }
+
+            var msi = await DownloadAsync(asset, ct).ConfigureAwait(false);
+            if (HeldBackBy() is { } late)
+            {
+                // The power went while downloading: try again later in the window.
+                _handledWindow = null;
+                LogHeldBack(_log, late);
+                return;
+            }
+
+            await InstallAsync(update.Version, msi, ct).ConfigureAwait(false);
+        }
+        finally
+        {
+            _installing.Release();
+        }
+    }
+
+    /// <summary>
+    /// Installs <paramref name="version"/> for an app that asked (its Update now), the same way as the automatic update
+    /// but at once and whatever <see cref="AutoUpdateSettings"/> say. Returns once the release is downloaded and its
+    /// checksum matches, and installs in the background; throws, with a message for the user, if it can't go ahead.
+    /// </summary>
+    public async Task InstallNowAsync(string version, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(version);
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, _stopping.Token);
+        var ct = linked.Token;
+        if (!await _installing.WaitAsync(0, ct).ConfigureAwait(false))
+        {
+            throw new UpdateException("An update is already being installed.");
         }
 
+        var handedOver = false;
+        try
+        {
+            if (HeldBackBy() is { } reason)
+            {
+                throw new UpdateException($"Not now: {reason}.");
+            }
+
+            // Only the newest release above this one, from the project's own repository: an app can't pick an older
+            // or a foreign one.
+            var update = await new UpdateChecker(_http, UpdatePackage.Repository)
+                .CheckAsync(_version, includePrereleases: UpdateChecker.IsPrerelease(version), ct).ConfigureAwait(false);
+            if (update is null)
+            {
+                throw new UpdateException($"{version} isn't newer than the installed {_version}.");
+            }
+
+            if (UpdateChecker.CompareVersions(update.Version, version) != 0)
+            {
+                throw new UpdateException($"The newest release is now {update.Version}. Check for updates again.");
+            }
+
+            if (UpdatePackage.PickAsset(update, InstallKind.Msi, RuntimeInformation.ProcessArchitecture) is not { } asset)
+            {
+                throw new UpdateException($"Release {update.Version} has no installer for this computer.");
+            }
+
+            LogRequested(_log, update.Version);
+            var msi = await DownloadAsync(asset, ct).ConfigureAwait(false);
+            if (HeldBackBy() is { } late)
+            {
+                throw new UpdateException($"Not now: {late}.");
+            }
+
+            handedOver = true;
+            _ = Task.Run(() => InstallRequestedAsync(update.Version, msi), CancellationToken.None);
+        }
+        finally
+        {
+            if (!handedOver)
+            {
+                _installing.Release();
+            }
+        }
+    }
+
+    private async Task InstallRequestedAsync(string version, string msi)
+    {
+        try
+        {
+            // Let the reply reach the app before it is told to close.
+            await Task.Delay(TimeSpan.FromSeconds(1), _stopping.Token).ConfigureAwait(false);
+            await InstallAsync(version, msi, _stopping.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (_stopping.IsCancellationRequested)
+        {
+            // The service is stopping, most likely for the installer.
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or Win32Exception or InvalidOperationException
+                                   or JsonException)
+        {
+            LogUpdateFailed(_log, ex.Message);
+        }
+        finally
+        {
+            _installing.Release();
+        }
+    }
+
+    /// <summary>Downloads the MSI and checks it against the SHA-256 GitHub published; throws <see cref="UpdateException"/> if it doesn't match.</summary>
+    private async Task<string> DownloadAsync(UpdateAsset asset, CancellationToken ct)
+    {
         // The data folder is open to Administrators and SYSTEM only, so nobody can swap the file between the check and
         // the install.
         DeleteFolder(UpdateFolder);
-        var msi = await UpdatePackage.DownloadAsync(_http, asset, UpdateFolder, cancellationToken: ct).ConfigureAwait(false);
-        if (HeldBackBy() is { } late)
-        {
-            // The power went while downloading: try again later in the window.
-            _handledWindow = null;
-            LogHeldBack(_log, late);
-            return;
-        }
+        return await UpdatePackage.DownloadAsync(_http, asset, UpdateFolder, cancellationToken: ct).ConfigureAwait(false);
+    }
 
-        var sessions = await CloseAppsAsync(update.Version, ct).ConfigureAwait(false);
+    /// <summary>Closes the apps, runs the installer and, if this service is still running afterwards, finishes up.</summary>
+    private async Task InstallAsync(string version, string msi, CancellationToken ct)
+    {
+        var sessions = await CloseAppsAsync(version, ct).ConfigureAwait(false);
         var log = Path.Combine(UpdateFolder, "install.log");
-        var marker = new PendingUpdate(update.Version, sessions, log);
+        var marker = new PendingUpdate(version, sessions, log);
         await File.WriteAllTextAsync(MarkerPath, JsonSerializer.Serialize(marker), ct).ConfigureAwait(false);
 
-        LogInstalling(_log, update.Version, sessions.Count);
+        LogInstalling(_log, version, sessions.Count);
         using var installer = Process.Start(new ProcessStartInfo("msiexec.exe")
         {
             ArgumentList = { "/i", msi, "/qn", "/norestart", "/l*v", log },
@@ -351,6 +463,7 @@ internal sealed partial class AutoUpdater : IAsyncDisposable
         }
 
         _stopping.Dispose();
+        _installing.Dispose();
         _http.Dispose();
     }
 
@@ -358,6 +471,9 @@ internal sealed partial class AutoUpdater : IAsyncDisposable
 
     [LoggerMessage(LogLevel.Information, "Automatic update: holding back, {Reason}")]
     private static partial void LogHeldBack(ILogger logger, string reason);
+
+    [LoggerMessage(LogLevel.Information, "Update: an app asked for {Version}; downloading it")]
+    private static partial void LogRequested(ILogger logger, string version);
 
     [LoggerMessage(LogLevel.Information, "Automatic update: {Version} is the latest version")]
     private static partial void LogUpToDate(ILogger logger, string version);

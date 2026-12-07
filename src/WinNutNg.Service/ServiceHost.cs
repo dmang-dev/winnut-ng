@@ -26,6 +26,9 @@ public sealed class ServiceHostOptions
 
     public Func<NamedPipeServerStream, bool>? IsAdministrator { get; init; }
 
+    /// <summary>For tests: who may ask for an update. See <see cref="EngineServerOptions.MayInstallUpdates"/>.</summary>
+    public Func<NamedPipeServerStream, bool>? MayInstallUpdates { get; init; }
+
     /// <summary>Install new versions when <see cref="AutoUpdateSettings"/> says so. Only the installed service does.</summary>
     public bool AutoUpdate { get; init; }
 
@@ -125,6 +128,12 @@ public sealed partial class ServiceHost : IAsyncDisposable
             TestActionAsync = TestActionAsync,
             ExportSecrets = ExportSecrets,
             IsAdministrator = _options.IsAdministrator,
+            MayInstallUpdates = _options.MayInstallUpdates,
+
+            // Only the installed service updates itself; a console run or a test answers that it doesn't.
+            InstallUpdateAsync = (request, ct) => _autoUpdater is { } updater
+                ? updater.InstallNowAsync(request.Version, ct)
+                : throw new NotSupportedException("This copy of the service doesn't install updates."),
         }, _loggers.CreateLogger<EngineServer>());
 
         if (_options.WriteEventLog)

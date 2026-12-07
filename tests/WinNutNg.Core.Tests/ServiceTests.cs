@@ -81,7 +81,7 @@ public sealed class ServiceTests : IAsyncLifetime
     }
 
     private ServiceHost StartHost(PowerSettings? power = null, bool admin = false, Action<UpsProfile>? configure = null,
-        List<EventAction>? actions = null, IEnumerable<UpsProfile>? more = null, bool autoUpdate = false)
+        List<EventAction>? actions = null, IEnumerable<UpsProfile>? more = null, bool autoUpdate = false, bool mayUpdate = false)
     {
         var profile = Profile();
         configure?.Invoke(profile);
@@ -101,6 +101,7 @@ public sealed class ServiceTests : IAsyncLifetime
             Version = "9.9.9-test",
             Engine = EngineOptions(),
             IsAdministrator = _ => admin,
+            MayInstallUpdates = _ => mayUpdate,
             Loggers = NullLoggerFactory.Instance,
             AutoUpdate = autoUpdate,
         });
@@ -752,6 +753,42 @@ public sealed class ServiceTests : IAsyncLifetime
 
         await Until(() => !File.Exists(marker), "the pending update to be finished");
         await Until(() => !Directory.Exists(update), "the installer to be cleared away");
+    }
+
+    [Fact]
+    public async Task Update_now_through_a_service_that_doesnt_install_updates_says_so()
+    {
+        // A console run or a test, or a service older than this request: the app then installs as in tray mode.
+        StartHost(mayUpdate: true);
+        var client = await ConnectAsync();
+
+        var refused = await Assert.ThrowsAsync<ServiceRequestException>(() => client.InstallUpdateAsync("10.0.0"));
+        Assert.True(refused.IsUnsupported);
+        Assert.False(refused.IsDenied);
+    }
+
+    [Fact]
+    public async Task Update_now_through_the_service_needs_an_administrators_account()
+    {
+        StartHost(autoUpdate: true, mayUpdate: false);
+        var client = await ConnectAsync();
+
+        var refused = await Assert.ThrowsAsync<ServiceRequestException>(() => client.InstallUpdateAsync("10.0.0"));
+        Assert.True(refused.IsDenied);
+    }
+
+    [Fact]
+    public async Task Update_now_waits_while_a_ups_is_on_battery()
+    {
+        // Refused before anything is downloaded, so this needs no network.
+        _ups.Set("ups.status", "OB DISCHRG");
+        StartHost(autoUpdate: true, mayUpdate: true);
+        var client = await ConnectAsync();
+        await Until(() => client.Upses is [{ Snapshot.IsOnBattery: true }], "on battery");
+
+        var refused = await Assert.ThrowsAsync<ServiceRequestException>(() => client.InstallUpdateAsync("10.0.0"));
+        Assert.False(refused.IsDenied || refused.IsUnsupported);
+        Assert.Contains("on battery", refused.Message, StringComparison.Ordinal);
     }
 
     [Fact]

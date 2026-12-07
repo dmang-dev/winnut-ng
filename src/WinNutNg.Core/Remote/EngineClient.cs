@@ -28,6 +28,9 @@ public sealed partial class EngineClient : IUpsEngine
     /// <summary>Commands wait for the UPS to report back, and listing a UPS's variables asks the server many questions.</summary>
     private static readonly TimeSpan ControlTimeout = TimeSpan.FromSeconds(90);
 
+    /// <summary>The service downloads the release before it answers.</summary>
+    private static readonly TimeSpan InstallRequestTimeout = TimeSpan.FromMinutes(20);
+
     private readonly string _pipeName;
     private readonly bool _requireService;
     private readonly ILogger _log;
@@ -246,6 +249,16 @@ public sealed partial class EngineClient : IUpsEngine
         var reply = await RequestAsync(ServiceProtocol.Ops.ExportSecrets, request, cancellationToken).ConfigureAwait(false);
         return reply.Read<EncryptedSecrets>();
     }
+
+    /// <summary>
+    /// Asks the service to install <paramref name="version"/>, as it does its automatic updates: no permission prompt,
+    /// no installer window. Returns once the service has downloaded and checked it; the service then tells the apps to
+    /// close (<see cref="UpdateInstalling"/>) and starts them again afterwards. Throws
+    /// <see cref="ServiceRequestException"/>: <see cref="ServiceProtocol.Errors.Denied"/> for a standard user,
+    /// <see cref="ServiceProtocol.Errors.Unknown"/> from a service that can't, and otherwise with the reason.
+    /// </summary>
+    public Task InstallUpdateAsync(string version, CancellationToken cancellationToken = default) =>
+        RequestAsync(ServiceProtocol.Ops.InstallUpdate, new InstallUpdateRequest(version), InstallRequestTimeout, cancellationToken);
 
     private Task<Envelope> RequestAsync(string op, object? data = null, CancellationToken cancellationToken = default) =>
         RequestAsync(op, data, RequestTimeout, cancellationToken);

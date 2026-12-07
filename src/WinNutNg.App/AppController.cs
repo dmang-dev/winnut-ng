@@ -1150,6 +1150,11 @@ public sealed partial class AppController : IAsyncDisposable
             return;
         }
 
+        if (kind == InstallKind.Msi && _engine is EngineClient service && await InstallThroughServiceAsync(service, update))
+        {
+            return;
+        }
+
         Main.IsUpdating = true;
         Main.UpdateProgress = 0;
         Main.UpdateMessage = Loc.Format("Update_Downloading", update.Version);
@@ -1193,6 +1198,52 @@ public sealed partial class AppController : IAsyncDisposable
                 Main.UpdateProgress = null;
                 Main.UpdateMessage = Loc.Format("Update_Available", update.Version);
             }
+        }
+    }
+
+    /// <summary>
+    /// In service mode the service installs the update, as it does its automatic ones: no permission prompt and no
+    /// installer window, either of which can open unseen behind other windows. It tells this app to close once it starts
+    /// the installer and starts it again afterwards. False when the service won't (a standard user's account, or a
+    /// service too old to know how), to install from here as before.
+    /// </summary>
+    private async Task<bool> InstallThroughServiceAsync(EngineClient service, UpdateInfo update)
+    {
+        Main.IsUpdating = true;
+        Main.UpdateProgress = null;
+        Main.UpdateMessage = Loc.Format("Update_Installing", update.Version);
+        try
+        {
+            await service.InstallUpdateAsync(update.Version);
+            LogServiceInstalling(_log, update.Version);
+
+            // Normally closed by the service within seconds; should that never come, don't say "Installing" forever.
+            _ = Task.Delay(TimeSpan.FromMinutes(5)).ContinueWith(_ => ShowUpdateAvailable(update), CancellationToken.None,
+                TaskContinuationOptions.None, TaskScheduler.FromCurrentSynchronizationContext());
+            return true;
+        }
+        catch (ServiceRequestException ex) when (ex.IsDenied || ex.IsUnsupported)
+        {
+            LogServiceWontInstall(_log, ex.Message);
+            ShowUpdateAvailable(update);
+            return false;
+        }
+        catch (Exception ex) when (ex is ServiceRequestException or TimeoutException)
+        {
+            LogUpdateInstallFailed(_log, ex);
+            ShowUpdateAvailable(update);
+            Dialog.Show(_mainWindow, Loc.Format("Update_InstallFailed", ex.Message), "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return true;
+        }
+    }
+
+    private void ShowUpdateAvailable(UpdateInfo update)
+    {
+        if (!_exiting)
+        {
+            Main.IsUpdating = false;
+            Main.UpdateProgress = null;
+            Main.UpdateMessage = Loc.Format("Update_Available", update.Version);
         }
     }
 
@@ -1295,6 +1346,12 @@ public sealed partial class AppController : IAsyncDisposable
 
     [LoggerMessage(LogLevel.Information, "Installing WinNUT-ng {Version} ({Kind}) from {File}")]
     private static partial void LogInstallingUpdate(ILogger logger, string version, InstallKind kind, string file);
+
+    [LoggerMessage(LogLevel.Information, "The service downloaded WinNUT-ng {Version} and is installing it")]
+    private static partial void LogServiceInstalling(ILogger logger, string version);
+
+    [LoggerMessage(LogLevel.Information, "The service won't install the update ({Reason}); installing it from here")]
+    private static partial void LogServiceWontInstall(ILogger logger, string reason);
 
     [LoggerMessage(LogLevel.Information, "The installer finished with code {Code}")]
     private static partial void LogMsiFinished(ILogger logger, int code);

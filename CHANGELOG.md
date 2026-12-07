@@ -4,6 +4,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+- **Update now in service mode** asks the service to install the update, the way it installs its automatic updates: no Windows permission prompt and no installer window, which could open unseen behind other windows and leave the update waiting. That happened on a real upgrade from 3.6.0: the installer sat at the permission prompt until its window was closed. The service installs only the newest official release above its own version, after checking its SHA-256 checksum, and only for an administrator's account (elevated or not); a standard user, or an older service, gets the installer as before.
+
 ## [3.10.0-rc.3] - 2026-12-07
 
 One fix found by pulling the plug on a real UPS. Everything else is as in rc.2.
