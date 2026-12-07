@@ -19,9 +19,9 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.4.0 | UPS control | Released |
 | 3.5.0 | History chart and event log | Released |
 | 3.6.0 | MQTT, Prometheus and the protocol library | Released |
-| 3.7.0 | Power policy for complex setups | rc.1 in testing |
-| 3.8.0 | Battery health and energy use | In 3.9.0-rc.1, in testing |
-| 3.9.0 | Coming back after an outage | rc.1 in testing |
+| 3.7.0 | Power policy for complex setups | Released |
+| 3.8.0 | Battery health and energy use | Released |
+| 3.9.0 | Coming back after an outage | Released |
 | 3.10.0 | Other machines, VMs and more ways to be told | Planned |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
 
@@ -231,7 +231,7 @@ Done:
 - Tried in the app against FakeUpsd's new broker: discovery, values, an outage and a low-battery countdown going out at once, the simulated action and back to idle, the last will when the app was killed, and the metrics endpoint.
 - **NutSharp:** the protocol library is now `src/NutSharp` (namespace, assembly and package `NutSharp`), version 1.0.0 on its own, for .NET 8 and 10, with XML documentation for the whole public API, a package readme with examples, Source Link and a symbols package. CI packs it on every run (the `nutsharp` artifact). The readme's examples were compiled against the packed package for .NET 8 and run against FakeUpsd. A manual **Publish NutSharp** workflow tests, packs and pushes it, refusing a version that doesn't match the project file.
 
-## 3.7.0: power policy for complex setups
+## 3.7.0: power policy for complex setups (released)
 
 - **Named groups of UPSes:** "shut down when both A and B, or C, can no longer carry the PC".
 - **A power action per UPS:** for example hibernate on one UPS and shut down on another.
@@ -247,7 +247,7 @@ Done:
 - **Translations** of the new strings into all 24 languages.
 - Tried in the app against FakeUpsd, in test mode: a schedule starting its restart countdown on time, a low battery on both UPSes of a group taking over from it with Shut down winning over the other UPS's Hibernate, removing the group in Settings, and one UPS then starting a countdown alone. The development machine can't hibernate, so its per-UPS Hibernate fell back to Shut down, as it should; the hibernate path itself is covered by tests.
 
-## 3.8.0: battery health and energy use
+## 3.8.0: battery health and energy use (released)
 
 Users keep a history to see how often the power fails and to notice the battery ageing (upstream #245), and the commercial tools (PowerChute, PowerPanel) track battery replacement and energy use. WinNUT-ng already records the readings; this release reads them for the battery and the power drawn.
 
@@ -268,7 +268,7 @@ Done:
 - **Translations** of the new strings into all 24 languages.
 - **Tried in the app** with FakeUpsd (one UPS reporting `battery.date`, one `battery.mfr.date` and real watts), in German: the Energy tab with seeded days, estimated rows and the cost; the replacement event in Recent events; a real 4-minute outage compared with one 60 days earlier (1.5 against 3.0 % a minute at 22 % load, flagged); the new Settings fields. The replacement list now has its own row, since it wrapped under the date.
 
-## 3.9.0: coming back after an outage
+## 3.9.0: coming back after an outage (released)
 
 What happens once the power returns, which today is left to the user.
 

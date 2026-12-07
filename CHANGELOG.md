@@ -4,9 +4,17 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.9.0] - 2026-12-07
+
+What happens once the power returns: starting this computer again, Wake-on-LAN and the Windows Event Log. It is the same as 3.9.0-rc.1; the details are in that entry below.
+
+- **Start again after an outage:** asks the UPS to turn its output off and on again once mains is back, so a computer that shut down on battery starts again. Off by default, per UPS.
+- **Wake-on-LAN action:** wakes other computers, by default 5 minutes after the power is restored.
+- **Windows Event Log:** power, connection and shutdown events and failed actions also go to the Application log.
+
 ## [3.9.0-rc.1] - 2026-12-06
 
-Includes 3.8.0 (battery health and energy use), which wasn't released on its own.
+Includes 3.8.0 (battery health and energy use), which was released on its own afterwards.
 
 ### Added
 - **Energy:** a new **Energy** tab in History shows the kWh each UPS delivered per day and per month, from its watts (measured, or estimated from the load and rated power and marked so), with the cost when a price per kWh is set under **Settings → Display**. The days are kept for two years and export to CSV.
@@ -21,6 +29,28 @@ Includes 3.8.0 (battery health and energy use), which wasn't released on its own
 
 ### Changed
 - A waiting **Power restored** action is called off when the power fails again before its wait is over, if it is set to be called off.
+
+## [3.8.0] - 2026-12-07
+
+Battery health and energy use. It is the same as 3.8.0-rc.1, and its changes are listed under 3.9.0-rc.1 above, which included it.
+
+## [3.8.0-rc.1] - 2026-12-07
+
+Published after 3.9.0-rc.1, which already included it.
+
+### Added
+- **Energy:** a new **Energy** tab in History with the kWh each UPS delivered per day and per month, and the cost when a price per kWh is set; an MQTT **Energy** sensor for Home Assistant and the Prometheus counter `winnutng_ups_energy_joules_total`.
+- **Battery health:** a new **Battery** tab in History with each battery's age, when to replace it, its last test and how fast the charge fell in a recent outage, and a reminder to replace it after 2 to 10 years.
+- **Outage records** keep the charge at both ends and the average load.
+- **Translations** of the new strings into all 24 languages.
+
+## [3.7.0] - 2026-12-07
+
+A power policy for setups with several UPSes, and planned shutdowns. It is the same as 3.7.0-rc.1; the details are in that entry below.
+
+- **Groups of UPSes:** shut down as soon as one named group of UPSes can no longer carry the computer.
+- **An action per UPS:** hibernate, sleep or shut down, per UPS.
+- **Scheduled shutdown and restart** at set times on chosen days.
 
 ## [3.7.0-rc.1] - 2026-12-06
 
@@ -309,8 +339,12 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.9.0-rc.1...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.9.0...HEAD
+[3.9.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.8.0...v3.9.0
 [3.9.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.7.0-rc.1...v3.9.0-rc.1
+[3.8.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.7.0...v3.8.0
+[3.8.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.7.0...v3.8.0-rc.1
+[3.7.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.6.0...v3.7.0
 [3.7.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.6.0...v3.7.0-rc.1
 [3.6.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.5.0...v3.6.0
 [3.6.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.5.0...v3.6.0-rc.1
