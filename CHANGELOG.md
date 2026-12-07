@@ -4,6 +4,10 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.10.0-rc.3] - 2026-12-07
+
+One fix found by pulling the plug on a real UPS. Everything else is as in rc.2.
+
 ### Fixed
 - **Power back, reported as `CAL`:** with NUT's `onlinedischarge_calibration` option, a UPS that says it is discharging while on mains reports `CAL` in place of `OL`, so it came back from an outage without ever reporting `OL`. WinNUT-ng then didn't see mains return: **Power restored** wasn't raised, and a shutdown countdown already running wouldn't have been called off. `CAL` without `OB` now counts as on mains. Found by pulling the plug of an APC Back-UPS XS 1500M behind NUT for Windows 2.8.5.
 
@@ -364,7 +368,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.2...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.3...HEAD
+[3.10.0-rc.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.2...v3.10.0-rc.3
 [3.10.0-rc.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.1...v3.10.0-rc.2
 [3.10.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.9.0...v3.10.0-rc.1
 [3.9.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.8.0...v3.9.0
