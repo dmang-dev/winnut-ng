@@ -170,10 +170,10 @@ public sealed class IntegrationTests : IAsyncLifetime
         _ups.Set("ups.status", "OB DISCHRG");
         await Until(() => Json(_broker.Retained[ups]).GetProperty("on_battery").GetBoolean(), "on battery");
 
-        // Turned off: "offline", and a clean goodbye.
+        // Turned off: "offline", and a clean goodbye. The broker reads them on its own thread, so it may be a moment behind.
         await host.ApplyAsync(new IntegrationSettings());
+        await Until(() => _broker.Disconnects >= 1, "a clean goodbye");
         Assert.Equal("offline", _broker.RetainedOrNull("winnut-ng/desktop-1/status"));
-        Assert.True(_broker.Disconnects >= 1);
     }
 
     [Fact]
