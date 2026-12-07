@@ -251,6 +251,8 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public bool IsServiceMode { get; }
 
+    public bool IsTrayMode => !IsServiceMode;
+
     /// <summary>The tab shown: 0 Connections, 1 Power, 2 Actions, 3 Integrations, 4 Display, 5 General.</summary>
     [ObservableProperty]
     private int _selectedTab;
@@ -291,7 +293,14 @@ public sealed partial class SettingsViewModel : ObservableObject
             Type = type,
             Name = EventActionViewModel.TypeLabel(type) + " " + (Actions.Count(a => a.Model.Type == type) + 1),
             // A wake-up is for when the power is back for good: five minutes on mains, called off if it fails again.
-            Events = [type == EventActionType.WakeOnLan ? UpsEventKind.OnLine : UpsEventKind.OnBattery],
+            // An SSH command usually shuts another machine down: when this computer's countdown starts, so it gets its share
+            // of the battery.
+            Events = [type switch
+            {
+                EventActionType.WakeOnLan => UpsEventKind.OnLine,
+                EventActionType.Ssh => UpsEventKind.ShutdownStarting,
+                _ => UpsEventKind.OnBattery,
+            }],
             DelaySeconds = type == EventActionType.WakeOnLan ? 300 : 0,
             RunInTestMode = EventAction.DefaultRunInTestMode(type),
         };
@@ -342,6 +351,23 @@ public sealed partial class SettingsViewModel : ObservableObject
     public ObservableCollection<string> DiscoveredUps { get; } = [];
 
     public PowerSettings Power => Working.Power;
+
+    public static IReadOnlyList<Choice<VirtualMachineAction>> VmActionChoices { get; } =
+    [
+        new(VirtualMachineAction.Save, Loc.Get("Vm_Action_Save")),
+        new(VirtualMachineAction.ShutDown, Loc.Get("Vm_Action_ShutDown")),
+    ];
+
+    /// <summary>The guests to stop, comma separated as typed; empty for every running one.</summary>
+    public string VmNames
+    {
+        get => string.Join(", ", Power.VirtualMachines.Names);
+        set
+        {
+            Power.VirtualMachines.Names = [.. (value ?? string.Empty).Split([',', ';', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)];
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>The limits on the Shutdown page, for every UPS without its own. Written back by <see cref="Build"/>.</summary>
     [ObservableProperty]

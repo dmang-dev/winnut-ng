@@ -92,6 +92,18 @@ public sealed partial class ChartViewModel : ObservableObject
     [ObservableProperty]
     private DateTimeOffset? _hoverTime;
 
+    /// <summary>Where a drag to zoom started, shared so every panel shades the stretch.</summary>
+    [ObservableProperty]
+    private DateTimeOffset? _selectionStart;
+
+    /// <summary>Showing a stretch picked on the chart rather than the whole range.</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(ResetZoomCommand))]
+    private bool _isZoomed;
+
+    /// <summary>The shortest stretch to zoom into: a few samples at the finest resolution.</summary>
+    private static readonly TimeSpan ShortestZoom = TimeSpan.FromMinutes(5);
+
     [ObservableProperty]
     private bool _isLoading;
 
@@ -141,8 +153,39 @@ public sealed partial class ChartViewModel : ObservableObject
         }
     }
 
+    /// <summary>The whole range picked above, up to now.</summary>
     [RelayCommand]
-    public async Task LoadAsync()
+    public Task LoadAsync()
+    {
+        var to = DateTimeOffset.UtcNow;
+        return LoadRangeAsync(to - SelectedRange.Value, to, zoomed: false);
+    }
+
+    /// <summary>A stretch dragged across on the chart, with its samples at a finer resolution.</summary>
+    [RelayCommand]
+    private Task ZoomAsync(Controls.ChartZoom? zoom)
+    {
+        if (zoom is null || Series.Samples.Count == 0)
+        {
+            return Task.CompletedTask;
+        }
+
+        var (from, to) = (zoom.From, zoom.To);
+        if (to - from < ShortestZoom)
+        {
+            var middle = from + ((to - from) / 2);
+            (from, to) = (middle - (ShortestZoom / 2), middle + (ShortestZoom / 2));
+        }
+
+        return LoadRangeAsync(from, to, zoomed: true);
+    }
+
+    private bool CanResetZoom => IsZoomed;
+
+    [RelayCommand(CanExecute = nameof(CanResetZoom))]
+    private Task ResetZoomAsync() => LoadAsync();
+
+    private async Task LoadRangeAsync(DateTimeOffset from, DateTimeOffset to, bool zoomed)
     {
         if (SelectedUps is not { } ups)
         {
@@ -150,8 +193,6 @@ public sealed partial class ChartViewModel : ObservableObject
             return;
         }
 
-        var to = DateTimeOffset.UtcNow;
-        var from = to - SelectedRange.Value;
         IsLoading = true;
         Error = null;
         try
@@ -164,6 +205,7 @@ public sealed partial class ChartViewModel : ObservableObject
 
             From = from;
             To = to;
+            IsZoomed = zoomed;
             Series = series;
             Summary = Summarise(series);
         }

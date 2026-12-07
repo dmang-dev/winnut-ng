@@ -166,6 +166,7 @@ public sealed partial class AppController : IAsyncDisposable
             {
                 // Tray mode: MQTT and Prometheus run here, while this app runs. In service mode the service runs them.
                 _integrations = new IntegrationHost(local, Version, _loggers);
+                _integrations.StartStatusPipe(Core.Remote.StatusPipe.SessionName(Core.Remote.StatusPipe.CurrentSession), forEveryone: false);
                 _ = ApplyIntegrationsAsync();
             }
         }

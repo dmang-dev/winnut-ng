@@ -4,6 +4,9 @@ namespace WinNutNg.Core.Actions;
 public sealed record WebhookPreset(string Id, string Name, string UrlPattern, string Method, string ContentType, string Body,
     string Headers = "")
 {
+    /// <summary>The name, which is also what a screen reader reads for it in a list.</summary>
+    public override string ToString() => Name;
+
     public void ApplyTo(WebhookActionSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
@@ -34,6 +37,27 @@ public static class WebhookPresets
         }
         """;
 
+    private const string TeamsCard =
+        """
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                "type": "AdaptiveCard",
+                "version": "1.4",
+                "body": [
+                  { "type": "TextBlock", "text": "{ups}: {event}", "weight": "Bolder", "wrap": true },
+                  { "type": "TextBlock", "text": "{message}", "wrap": true }
+                ]
+              }
+            }
+          ]
+        }
+        """;
+
     public static IReadOnlyList<WebhookPreset> All { get; } =
     [
         new("ntfy", "ntfy", "https://ntfy.sh/<topic>", "POST", "text/plain", "{message}", "Title: {ups}: {event}\nTags: electric_plug"),
@@ -44,6 +68,14 @@ public static class WebhookPresets
         new("homeassistant", "Home Assistant", "http://homeassistant.local:8123/api/webhook/<webhook_id>", "POST", "application/json", AllFields),
         new("gotify", "Gotify", "https://<gotify-server>/message?token=<app-token>", "POST", "application/json",
             """{ "title": "{ups}: {event}", "message": "{message}", "priority": 5 }"""),
+        // A bot token goes in the URL, which is stored encrypted; the chat is the bot's chat with you, a group or a channel.
+        new("telegram", "Telegram", "https://api.telegram.org/bot<bot-token>/sendMessage", "POST", "application/json",
+            """{ "chat_id": "<chat-id>", "text": "{ups}: {message}" }"""),
+        // Pushover takes its keys in the body only, which isn't encrypted as the URL and headers are.
+        new("pushover", "Pushover", "https://api.pushover.net/1/messages.json", "POST", "application/json",
+            """{ "token": "<app-token>", "user": "<user-key>", "title": "{ups}: {event}", "message": "{message}", "priority": {priority} }"""),
+        // A Teams Workflows webhook ("Post to a channel when a webhook request is received"); Office 365 connectors are retired.
+        new("teams", "Microsoft Teams", "https://<workflow-url>", "POST", "application/json", TeamsCard),
         new("json", "JSON", "https://<server>/<path>", "POST", "application/json", AllFields),
     ];
 }

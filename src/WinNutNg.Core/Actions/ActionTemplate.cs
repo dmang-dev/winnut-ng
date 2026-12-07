@@ -5,7 +5,7 @@ namespace WinNutNg.Core.Actions;
 
 /// <summary>
 /// Fills <c>{event}</c>, <c>{ups}</c>, <c>{ups_id}</c>, <c>{status}</c>, <c>{charge}</c>, <c>{runtime}</c>, <c>{time}</c>,
-/// <c>{detail}</c>, <c>{message}</c> and <c>{test}</c> into a webhook URL, body or header, or an email. A JSON body
+/// <c>{detail}</c>, <c>{message}</c>, <c>{test}</c> and <c>{priority}</c> into a webhook URL, body or header, or an email. A JSON body
 /// isn't confused by its own braces: only <c>{word}</c> is a placeholder, and unknown ones are left as they are.
 /// </summary>
 public static partial class ActionTemplate

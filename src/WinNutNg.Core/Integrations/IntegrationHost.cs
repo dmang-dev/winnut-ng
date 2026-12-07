@@ -25,6 +25,7 @@ public sealed partial class IntegrationHost : IAsyncDisposable
     private MetricsServer? _metrics;
     private string? _metricsKey;
     private PowerActionNotice? _lastNotice;
+    private Remote.StatusPipe? _statusPipe;
 
     public IntegrationHost(IUpsEngine engine, string version, ILoggerFactory? loggers = null, TimeProvider? time = null,
         string? computerName = null)
@@ -85,7 +86,7 @@ public sealed partial class IntegrationHost : IAsyncDisposable
                 MetricsProblem = null;
                 if (metricsKey is not null)
                 {
-                    var server = new MetricsServer(Render, _loggers.CreateLogger("WinNutNg.Metrics"));
+                    var server = new MetricsServer(Render, _loggers.CreateLogger("WinNutNg.Metrics"), StatusJson);
                     try
                     {
                         server.Start(metrics.Port, metrics.AllowRemote);
@@ -114,9 +115,44 @@ public sealed partial class IntegrationHost : IAsyncDisposable
         _version,
         _computerName);
 
+    /// <summary>The status document, as <c>--status</c> and <c>/status.json</c> give it.</summary>
+    public string StatusJson() => StatusReport.Json(
+        IntegrationState.From(_engine, Volatile.Read(ref _lastNotice), _time.GetUtcNow()),
+        _version,
+        _computerName);
+
+    /// <summary>
+    /// Serves <see cref="StatusJson"/> on a pipe for <c>--status</c>: the service's to every local user, the app's to its
+    /// own user. A name another process holds is logged and left.
+    /// </summary>
+    public void StartStatusPipe(string name, bool forEveryone)
+    {
+        if (_statusPipe is not null)
+        {
+            return;
+        }
+
+        var pipe = new Remote.StatusPipe(name, forEveryone, StatusJson, _log);
+        try
+        {
+            pipe.Start();
+            _statusPipe = pipe;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            LogStatusPipeFailed(_log, name, ex.Message);
+        }
+    }
+
     public async ValueTask DisposeAsync()
     {
         _engine.PowerActionReported -= OnPowerAction;
+        if (_statusPipe is not null)
+        {
+            await _statusPipe.DisposeAsync().ConfigureAwait(false);
+            _statusPipe = null;
+        }
+
         await _applying.WaitAsync().ConfigureAwait(false);
         try
         {
@@ -148,4 +184,7 @@ public sealed partial class IntegrationHost : IAsyncDisposable
 
     [LoggerMessage(LogLevel.Warning, "Prometheus metrics: can't listen on port {Port}: {Reason}")]
     private static partial void LogMetricsFailed(ILogger logger, int port, string reason);
+
+    [LoggerMessage(LogLevel.Warning, "Can't serve the status pipe {Name} for --status: {Reason}")]
+    private static partial void LogStatusPipeFailed(ILogger logger, string name, string reason);
 }

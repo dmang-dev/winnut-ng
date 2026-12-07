@@ -22,8 +22,9 @@ What changed in each release is in [CHANGELOG.md](CHANGELOG.md), and what comes 
 | Shutdown triggers | Charge or runtime below a limit, forced shutdown (FSD) | The same, plus the UPS's own low-battery flag, a time-on-battery limit, and an optional fail-safe for when the server is lost during an outage. Each UPS can have its own limits and its own action. With several UPSes, shut down when any of them triggers, only when none can carry the computer (redundant power supplies), or when one of your named groups of UPSes can't. |
 | Windows service | – | Optional. The service monitors and shuts down even when nobody is logged on; the app in each session shows its data and countdown. See [Service mode](#service-mode). |
 | Test mode | – | The whole countdown runs but nothing is shut down. Use it to check your limits safely. |
-| Event actions | – | Run a program, call a webhook (ntfy, Discord, Slack, Home Assistant, Gotify…), send an email or wake computers with Wake-on-LAN on a power failure, low battery and other events, optionally after a delay, and run a command just before shutting down. See [Event actions](#event-actions). |
+| Event actions | – | Run a program, call a webhook (ntfy, Discord, Slack, Teams, Telegram, Pushover, Home Assistant, Gotify…), send an email, run a command on another machine over SSH or wake computers with Wake-on-LAN on a power failure, low battery and other events, optionally after a delay, and run a command just before shutting down. See [Event actions](#event-actions). |
 | After an outage | – | Optionally asks the UPS to turn its output off and on again once mains is back, so a computer that shut down on battery starts again. See [Starting again when the power returns](#starting-again-when-the-power-returns). |
+| Hyper-V guests | – | In service mode, saves or shuts down Hyper-V virtual machines before this computer goes down. See [Hyper-V guests](#hyper-v-guests). |
 | Windows Event Log | – | Power, connection and shutdown events, and failed actions, also go to the Application log for monitoring tools. See [Windows Event Log](#windows-event-log). |
 | Watts and charge | Hard-coded power factor and 12 V batteries | Measured watts when the UPS reports them, else estimated from its rated values. You can enter a UPS's rated watts, VA, power factor and battery voltages yourself when it reports them wrongly or not at all. See [Rated power and battery](#rated-power-and-battery). |
 | History | – | A chart of charge, runtime, load and input voltage per UPS over the last day, week or month, with outages marked; an event log kept for a year; every outage with its length, lowest charge and runtime, and what happened to the computer; the energy each UPS delivered per day and month, with its cost; and each battery's age, a reminder to replace it, its tests and how fast it drains compared with earlier outages. The event log, outages and energy export to CSV. See [History](#history). |
@@ -123,6 +124,15 @@ A computer that shuts down while its UPS still powers it never loses power, so t
 - Every UPS that powers this computer and has the option on is asked, since any one of them would keep the computer powered. Scheduled shutdowns and sleep don't ask.
 - Whether each UPS agreed appears in Activity and the log, and as the events **UPS asked to restart this computer** and **UPS couldn't be asked to restart this computer**, which event actions can follow. If a UPS refuses, the computer still shuts down. In test mode, WinNUT-ng only logs that it would ask.
 
+### Hyper-V guests
+
+In service mode, **Shutdown → Hyper-V virtual machines** can save or shut down this computer's Hyper-V guests when the countdown has run out, alongside the **Just before shutting down** actions and before shutting down or hibernating (not before sleep). Hyper-V would stop them during the shutdown anyway, by each guest's automatic stop action, but by then the battery may be nearly empty; this starts sooner.
+
+- **Save their state** (the default) or **Shut them down**. A guest without integration services can't be asked to shut down, so it is saved instead.
+- **Only these guests:** names as Hyper-V Manager shows them, separated by commas. Empty means every running guest.
+- WinNUT-ng waits up to the time limit (3 minutes by default, 30 s to 30 minutes), then goes on; Hyper-V handles any guest still running. Each guest's outcome appears in the log.
+- It needs the service, which controls Hyper-V as an administrator through WMI (`root\virtualization\v2`). In tray mode the option is shown but turned off. Test mode only logs which guests it would stop.
+
 ### Rated power and battery
 
 Many UPSes don't measure their output power, so WinNUT-ng estimates it from the load and the rated power. When the UPS reports no rated power, or a wrong one, enter it under **Settings → UPSes → Rated power and battery**:
@@ -136,7 +146,7 @@ Many UPSes don't measure their output power, so WinNUT-ng estimates it from the 
 
 **Settings → Actions** adds actions that run when something happens to a UPS: a power failure, power restored, low battery, battery needs replacing, overload, forced shutdown (FSD), connection lost or restored, the shutdown countdown starting or being cancelled, a battery test's result or a scheduled test that couldn't start, the battery reaching its replacement age, whether the UPS will [start this computer again](#starting-again-when-the-power-returns), and **Just before shutting down**. Each action can be limited to some UPSes, wait first (and be called off if the condition clears in the meantime, for example when power returns), and be turned off. **Test** runs the action now with a test event, as it is on the page, even before you save.
 
-Test mode doesn't run programs unless you tick **Run it in test mode too**; webhooks and emails run in test mode by default, since they only inform. Wake-on-LAN doesn't, since it starts real computers. In test mode, an action that doesn't run is listed in Activity as what would have run.
+Test mode doesn't run programs unless you tick **Run it in test mode too**; webhooks and emails run in test mode by default, since they only inform. Wake-on-LAN and SSH commands don't, since they start or change real computers. In test mode, an action that doesn't run is listed in Activity as what would have run.
 
 An action's success or failure appears in Activity and the log. A failed action never stops or delays a shutdown, except a **Just before shutting down** program with **Wait for it to finish**, which the shutdown waits for up to its time limit (at most 10 minutes).
 
@@ -152,14 +162,21 @@ An action's success or failure appears in Activity and the log. A failed action 
 | `WINNUTNG_MESSAGE` | The sentence the Activity list shows, in your language |
 | `WINNUTNG_DETAIL` | Extra detail, such as why a connection was lost |
 | `WINNUTNG_TEST` | `1` for test mode or the Test button, otherwise `0` |
+| `WINNUTNG_PRIORITY` | `1` for low battery, overload, a forced shutdown and the shutdown starting or about to happen, otherwise `0` |
 
-**Webhook.** A POST or GET to a URL. **Start from** fills in the URL pattern, body and headers for ntfy, Discord, Slack, Home Assistant, Gotify or plain JSON; replace the parts of the URL in angle brackets. The URL, body and headers can use `{event}`, `{ups}`, `{ups_id}`, `{status}`, `{charge}`, `{runtime}`, `{time}`, `{detail}`, `{message}` and `{test}`, which are escaped for JSON in a JSON body. Each try times out after 10 s; a failure is tried twice more, after 5 s and 30 s, unless the server refused it (a 4xx answer other than 408 and 429). The URL and headers are stored encrypted, since they often hold a token, and only the host name ever appears in the log.
+**Webhook.** A POST or GET to a URL. **Start from** fills in the URL pattern, body and headers for ntfy, Discord, Slack, Microsoft Teams (a Workflows webhook, sent as an Adaptive Card), Telegram, Pushover, Home Assistant, Gotify or plain JSON; replace the parts in angle brackets, such as the bot token and chat id for Telegram. The URL, body and headers can use `{event}`, `{ups}`, `{ups_id}`, `{status}`, `{charge}`, `{runtime}`, `{time}`, `{detail}`, `{message}`, `{test}` and `{priority}` (as for `WINNUTNG_PRIORITY`), which are escaped for JSON in a JSON body. Pushover's preset sends `{priority}` as its priority, so the urgent events can ring through quiet hours. Each try times out after 10 s; a failure is tried twice more, after 5 s and 30 s, unless the server refused it (a 4xx answer other than 408 and 429). The URL and headers are stored encrypted, since they often hold a token, and only the host name ever appears in the log. Pushover takes its app token and user key in the body, which is stored as typed, not encrypted.
 
 **Email.** Sent through your mail server on port 587 with STARTTLS, or a relay on your network on port 25 without encryption. Leave the username empty for a relay that doesn't need a sign-in; the password is stored encrypted. The subject and message use the same placeholders. Limits of the built-in mail client:
 - Port 465 (TLS from the first byte) isn't supported. Mail providers also offer port 587 with STARTTLS.
 - With STARTTLS the server's certificate must be trusted by Windows, so a relay with a self-signed certificate has to use **None** on port 25.
 
 **Wake-on-LAN.** Sends a magic packet to wake other computers, for example a server that WinNUT-ng's action or its own UPS shut down, once **Power restored** has lasted a few minutes (a new Wake-on-LAN action starts as that, after 5 minutes, and a power failure in the meantime calls it off). Enter one or more MAC addresses, in any common form (`AA:BB:CC:DD:EE:FF`, `aa-bb-cc-dd-ee-ff`, `aabb.ccdd.eeff`). Leave **Send to** empty to broadcast on every network this computer is on, or enter a broadcast address, host name or IP address, for example a subnet's broadcast address that a router forwards. Each packet goes out three times on UDP port 9 (or the port you set); nothing confirms that a computer woke up. The computer to wake must have Wake-on-LAN turned on in its BIOS or UEFI and network adapter.
+
+**SSH command.** Runs a command on another machine, for example to shut down a NAS or a second computer on the same UPS when this computer's countdown starts (a new SSH action starts as **Shutdown countdown started**), so it shuts down while there is battery to spare. **Start from** fills in the command for Linux or a NAS (`sudo poweroff`), Synology DSM (`sudo synopoweroff`) or Windows with the OpenSSH server (`shutdown /s /f /t 0`).
+- **Host key:** WinNUT-ng only connects to a server whose host key you have trusted. **Check host key** shows the key the server presents; compare it with the server's own (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the server) and click **Trust this key**. If the key later changes, the action is refused and Activity shows both keys.
+- **Login:** a private key (OpenSSH or PEM, optionally with a passphrase; **Load key file…** stores it encrypted with the settings, so the file isn't needed afterwards), or a password, which is also tried for keyboard-interactive logins. A key is safer.
+- **The command** runs as that user, so `sudo` must not ask for a password for it (for example `winnut ALL=(root) NOPASSWD: /usr/sbin/poweroff` in `sudoers`). It can use the same placeholders as a webhook; their values keep only letters, digits, spaces and `. , : @ % + - _ /`, so a UPS name or a server's message can't change the command. The command's output and exit code go to the log; it is stopped after its time limit (60 s by default).
+- WinNUT-ng uses its own SSH client ([SSH.NET](https://github.com/sshnet/SSH.NET)), not `ssh.exe`, so it works the same in the service, as SYSTEM.
 
 **In service mode** the service runs the actions, so they also run when nobody is logged on:
 - Programs run as **SYSTEM** in the background (session 0): they can't show anything on screen, and they reach the network as the computer account.
@@ -170,7 +187,7 @@ An action's success or failure appears in Activity and the log. A failed action 
 
 **History** in the main window opens a window with five tabs:
 
-- **Chart:** charge, runtime, load and input voltage of one UPS over the last 24 hours, 7 days or 30 days, with the time on battery shaded and gaps left where nothing was recorded. Hover to read the values at a moment; the summary counts the outages and the time on battery. WinNUT-ng records the readings every minute while connected, and every 10 seconds on battery, and keeps them for 35 days, up to 100 MB.
+- **Chart:** charge, runtime, load and input voltage of one UPS over the last 24 hours, 7 days or 30 days, with the time on battery shaded and gaps left where nothing was recorded. Drag across the chart to zoom into that stretch (down to 5 minutes); double-click or **Show the whole range** zooms out. Hover to read the values at a moment; the summary counts the outages and the time on battery. WinNUT-ng records the readings every minute while connected, and every 10 seconds on battery, and keeps them for 35 days, up to 100 MB.
 - **Event log:** power, connection and shutdown events, and what event actions did, kept across restarts for a year (up to 20 MB). Filter by UPS, period, type and text, and **Export…** what is shown to CSV. **Show all** beside Recent events, and **⋯ → Event log**, open it.
 - **Outages:** see below.
 - **Energy:** how many kWh each UPS delivered per day (the last 31) or per month (the last 24), or all UPSes together, with totals for the last 30 days and 12 months. WinNUT-ng adds up the watts from each reading to the next while it has readings, so time without them isn't counted. Days marked * are partly estimated from the load and the rated power, because the UPS doesn't report its watts. With a price per kWh under **Settings → Display**, the table shows the cost too. **Export…** saves every day to CSV. The days are kept for two years.
@@ -224,6 +241,8 @@ The NUT server runs a command, or changes a value, only for a user in `upsd.user
 A UPS's values go out at most every 10 seconds (adjustable), but a change of power, connection or shutdown state goes out at once. With **Home Assistant discovery** on, a device appears for this computer (shutdown state and time) and one for each UPS, with a sensor for each value it reports; its **Energy** sensor is a growing total that Home Assistant's Energy dashboard accepts. Renaming a UPS keeps its entities, and removing it removes them. **Test connection** tries the broker with the settings as they are on the page.
 
 **Prometheus.** `http://localhost:9199/metrics` serves the values in the Prometheus text format. They carry the names [nut_exporter](https://github.com/DRuggeri/nut_exporter) uses, on its port and also at its path `/ups_metrics`, so its scrape jobs and Grafana dashboards work as they are: every numeric NUT variable as `network_ups_tools_<variable>` (`network_ups_tools_battery_charge`), `network_ups_tools_ups_status{flag="OB"}` and `network_ups_tools_device_info`, each labelled with `ups`, `server` and `name`. WinNUT-ng adds its own: `winnutng_shutdown_state{state}`, `winnutng_shutdown_seconds_left`, `winnutng_ups_connected`, `winnutng_ups_power_watts{method="measured"|"estimated"}`, `winnutng_ups_on_battery_seconds`, the times left, and the counter `winnutng_ups_energy_joules_total`. It listens on this computer only unless **Let other computers read them** is on; then Windows Firewall must also allow the port.
+
+**Status as JSON.** `http://localhost:9199/status.json` serves the same status as [`--status --json`](#command-line): each UPS's values and this computer's shutdown state, as in the MQTT payloads.
 
 ### Credentials and `LOGIN`
 
@@ -324,6 +343,7 @@ Set the environment variable `WINNUTNG_HOME` to a folder to keep both settings a
 | `--service-console` | Run the service's work in a normal process, for development. With `WINNUTNG_PIPE` set (to the same name for the app), the app connects to it instead of an installed service. |
 | `--demo` | [Demo mode](#demo-mode): a simulated UPS, apart from your settings. |
 | `--import file` | Import a settings export without opening a window. See [Setting up many computers](#setting-up-many-computers). |
+| `--status [--json]` | Print each UPS's state and what this computer is doing about the power, as text or, with `--json`, as JSON, from the running service or tray app. For scripts and monitoring: the exit code is `0` on mains, `1` on battery, `2` when a shutdown is under way or a battery is low, `3` when a UPS isn't connected (or none is set up), and `4` when WinNUT-ng isn't running. It reads the UPSes that power this computer, or all of them if none does. |
 
 Starting WinNUT-ng a second time brings the running copy to the front, unless it was started with `--autostart`.
 
@@ -408,7 +428,7 @@ $env:WINNUTNG_HOME = "$env:TEMP\winnut-ng-test"; dotnet run --project src/WinNut
 | Path | Contents |
 |---|---|
 | `src/NutSharp` | Async NUT protocol client, also packaged on its own as [NutSharp](src/NutSharp/README.md) (`net8.0` and `net10.0`, no dependencies, no Windows-only code): commands, quoting, error codes, STARTTLS |
-| `src/WinNutNg.Core` | Monitoring loop and reconnect, snapshots and power estimates, event detection, shutdown policy and countdown, the engine that runs them, the service pipe (server and client), settings, 2.x import, power actions |
+| `src/WinNutNg.Core` | Monitoring loop and reconnect, snapshots and power estimates, event detection, shutdown policy and countdown, the engine that runs them, the service pipe (server and client), settings, 2.x import, power actions, event actions (SSH through SSH.NET), Hyper-V through WMI |
 | `src/WinNutNg.Service` | The Windows service host: machine-wide settings, the locked-down data folder, and the pipe the apps connect to. Runs inside `WinNUT-ng.exe --service`. |
 | `src/WinNutNg.App` | WPF app (MVVM with CommunityToolkit.Mvvm): windows, gauges, tray icon, notifications, localisation |
 | `tests/` | xUnit tests for the protocol client and the core logic, run against an in-process fake NUT server |

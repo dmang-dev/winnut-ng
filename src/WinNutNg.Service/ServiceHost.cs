@@ -107,7 +107,14 @@ public sealed partial class ServiceHost : IAsyncDisposable
 
         var engineOptions = _options.Engine ?? new MonitoringEngineOptions();
         _engine = new MonitoringEngine(_settings.Ups, _settings.Power, _loggers,
-            engineOptions with { HistoryDirectory = engineOptions.HistoryDirectory ?? DataDirectory, RequireTrustedPrograms = true },
+            engineOptions with
+            {
+                HistoryDirectory = engineOptions.HistoryDirectory ?? DataDirectory,
+                RequireTrustedPrograms = true,
+
+                // As SYSTEM the service may control Hyper-V guests; null where Hyper-V isn't installed.
+                HyperV = engineOptions.HyperV ?? Core.Platform.WmiHyperV.IfAvailable(),
+            },
             _settings.Actions);
         _server = new EngineServer(_engine, new EngineServerOptions
         {
@@ -135,6 +142,9 @@ public sealed partial class ServiceHost : IAsyncDisposable
         // MQTT and Prometheus, so they report with nobody logged on. Starting them only connects in the background.
         _integrations = new IntegrationHost(_engine, _options.Version, _loggers);
         _integrations.ApplyAsync(_settings.Integrations).GetAwaiter().GetResult();
+
+        // For WinNUT-ng.exe --status, open to every local user like the UPS data.
+        _integrations.StartStatusPipe(Core.Remote.StatusPipe.ServiceName, forEveryone: true);
 
         if (_options.AutoUpdate)
         {

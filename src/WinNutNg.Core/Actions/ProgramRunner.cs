@@ -28,8 +28,16 @@ public sealed record ActionContext(UpsEvent Event, string UpsId, bool IsTest, st
             ["detail"] = Event.Detail ?? string.Empty,
             ["message"] = Message,
             ["test"] = IsTest ? "true" : "false",
+            ["priority"] = IsUrgent(Event.Kind) ? "1" : "0",
         };
     }
+
+    /// <summary>
+    /// The events that call for attention now: the computer is about to go down or the UPS is in trouble. A preset raises
+    /// their priority (<c>{priority}</c> is 1, otherwise 0).
+    /// </summary>
+    public static bool IsUrgent(UpsEventKind kind) => kind is UpsEventKind.LowBattery or UpsEventKind.ForcedShutdown
+        or UpsEventKind.Overload or UpsEventKind.ShutdownStarting or UpsEventKind.BeforeShutdown or UpsEventKind.PowerReturnNotRequested;
 
     public IReadOnlyDictionary<string, string> Environment() =>
         Values().ToDictionary(v => "WINNUTNG_" + v.Key.ToUpperInvariant(), v => v.Key == "test" ? (IsTest ? "1" : "0") : v.Value);

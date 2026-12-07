@@ -17,15 +17,18 @@ public sealed partial class MetricsServer : IAsyncDisposable
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(10);
 
     private readonly Func<string> _render;
+    private readonly Func<string>? _status;
     private readonly ILogger _log;
     private readonly List<TcpListener> _listeners = [];
     private readonly CancellationTokenSource _stop = new();
     private readonly List<Task> _loops = [];
 
-    public MetricsServer(Func<string> render, ILogger? log = null)
+    /// <param name="status">The status document for <c>/status.json</c>; without it the path isn't served.</param>
+    public MetricsServer(Func<string> render, ILogger? log = null, Func<string>? status = null)
     {
         ArgumentNullException.ThrowIfNull(render);
         _render = render;
+        _status = status;
         _log = log ?? NullLogger.Instance;
     }
 
@@ -168,9 +171,20 @@ public sealed partial class MetricsServer : IAsyncDisposable
                     return ("500 Internal Server Error", "text/plain; charset=utf-8", "Could not read the UPS state\n");
                 }
 
+            case "/status.json" when _status is not null:
+                try
+                {
+                    return ("200 OK", "application/json; charset=utf-8", _status());
+                }
+                catch (Exception ex) when (ex is InvalidOperationException or ArgumentException or KeyNotFoundException)
+                {
+                    LogRenderFailed(_log, ex);
+                    return ("500 Internal Server Error", "text/plain; charset=utf-8", "Could not read the UPS state\n");
+                }
+
             case "/":
                 return ("200 OK", "text/html; charset=utf-8",
-                    "<!DOCTYPE html><html><head><title>WinNUT-ng</title></head><body><h1>WinNUT-ng</h1><p><a href=\"/metrics\">Metrics</a></p></body></html>\n");
+                    "<!DOCTYPE html><html><head><title>WinNUT-ng</title></head><body><h1>WinNUT-ng</h1><p><a href=\"/metrics\">Metrics</a> · <a href=\"/status.json\">Status (JSON)</a></p></body></html>\n");
             default:
                 return ("404 Not Found", "text/plain; charset=utf-8", "Not found\n");
         }

@@ -445,6 +445,41 @@
                             </StackPanel>
                         </Button>
 
+                        <TextBlock Text="{loc:Tr Section_VirtualMachines}" Style="{StaticResource SectionHeader}" />
+                        <StackPanel IsEnabled="{Binding DataContext.IsServiceMode, RelativeSource={RelativeSource AncestorType=Window}}">
+                            <CheckBox Content="{loc:Tr Vm_Enabled}" IsChecked="{Binding VirtualMachines.Enabled}" />
+                            <TextBlock Text="{loc:Tr Vm_Enabled_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
+                            <Grid Margin="28,4,0,0" IsEnabled="{Binding VirtualMachines.Enabled}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" MinWidth="140" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="{loc:Tr Vm_Action}" Style="{StaticResource FieldLabel}" />
+                                <ComboBox Grid.Column="1" MinWidth="220" HorizontalAlignment="Left"
+                                          ItemsSource="{Binding DataContext.VmActionChoices, RelativeSource={RelativeSource AncestorType=Window}}"
+                                          DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding VirtualMachines.Action}"
+                                          AutomationProperties.Name="{loc:Tr Vm_Action}" />
+                                <TextBlock Grid.Row="2" Text="{loc:Tr Vm_Names}" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Row="2" Grid.Column="1" AutomationProperties.Name="{loc:Tr Vm_Names}"
+                                         Text="{Binding DataContext.VmNames, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=LostFocus}" />
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="{loc:Tr Vm_Names_Help}" Style="{StaticResource Help}" />
+                                <TextBlock Grid.Row="5" Text="{loc:Tr Field_ProgramTimeLimit}" Style="{StaticResource FieldLabel}" />
+                                <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal">
+                                    <TextBox FlowDirection="LeftToRight" Style="{StaticResource Num}" AutomationProperties.Name="{loc:Tr Field_ProgramTimeLimit}"
+                                             Text="{Binding VirtualMachines.TimeLimitSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{loc:Tr Unit_Seconds}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                </StackPanel>
+                                <TextBlock Grid.Row="6" Grid.Column="1" Text="{loc:Tr Vm_TimeLimit_Help}" Style="{StaticResource Help}" />
+                            </Grid>
+                        </StackPanel>
+                        <TextBlock Text="{loc:Tr Vm_ServiceOnly}" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap" Margin="28,4,0,0"
+                                   Visibility="{Binding DataContext.IsTrayMode, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource VisibleWhen}}" />
+
                         <TextBlock Text="{loc:Tr Section_Testing}" Style="{StaticResource SectionHeader}" />
                         <CheckBox Content="{loc:Tr Power_TestMode}" IsChecked="{Binding TestMode}" />
                         <TextBlock Text="{loc:Tr Power_TestMode_Help}" Style="{StaticResource Help}" Margin="28,0,0,4" />
@@ -476,6 +511,7 @@
                                         <MenuItem Header="{loc:Tr ActionType_Webhook}" Tag="Webhook" Click="OnAddActionType" />
                                         <MenuItem Header="{loc:Tr ActionType_Email}" Tag="Email" Click="OnAddActionType" />
                                         <MenuItem Header="{loc:Tr ActionType_WakeOnLan}" Tag="WakeOnLan" Click="OnAddActionType" />
+                                        <MenuItem Header="{loc:Tr ActionType_Ssh}" Tag="Ssh" Click="OnAddActionType" />
                                     </ContextMenu>
                                 </Button.ContextMenu>
                             </Button>
@@ -615,7 +651,8 @@
                                     </Grid.RowDefinitions>
                                     <TextBlock Text="{loc:Tr Field_WebhookPreset}" Style="{StaticResource FieldLabel}" />
                                     <ComboBox Grid.Column="1" MinWidth="200" HorizontalAlignment="Left" ItemsSource="{Binding Presets}" DisplayMemberPath="Name"
-                                              SelectedItem="{Binding SelectedPreset}" ToolTip="{loc:Tr Field_WebhookPreset_Help}" />
+                                              SelectedItem="{Binding SelectedPreset}" ToolTip="{loc:Tr Field_WebhookPreset_Help}"
+                                              AutomationProperties.Name="{loc:Tr Field_WebhookPreset}" />
 
                                     <TextBlock Grid.Row="2" Text="{loc:Tr Field_WebhookUrl}" Style="{StaticResource FieldLabel}" />
                                     <TextBox FlowDirection="LeftToRight" Grid.Row="2" Grid.Column="1" Text="{Binding WebhookUrl, UpdateSourceTrigger=PropertyChanged}" />
@@ -732,6 +769,90 @@
                                              Text="{Binding WakePort, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{loc:Tr Field_Port}" />
                                 </Grid>
                                 <TextBlock Text="{loc:Tr Action_WakeOnLan_Help}" Style="{StaticResource Help}" Margin="0,8,0,0" />
+                            </StackPanel>
+
+                            <!-- SSH -->
+                            <StackPanel Visibility="{Binding IsSsh, Converter={StaticResource VisibleWhen}}">
+                                <TextBlock Text="{loc:Tr Section_Ssh}" Style="{StaticResource SectionHeader}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" MinWidth="140" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="{loc:Tr Field_SshHost}" Style="{StaticResource FieldLabel}" />
+                                    <DockPanel Grid.Column="1">
+                                        <TextBox FlowDirection="LeftToRight" DockPanel.Dock="Right" Width="90" Margin="8,0,0,0" AutomationProperties.Name="{loc:Tr Field_Port}"
+                                                 Text="{Binding SshPort, UpdateSourceTrigger=PropertyChanged}" />
+                                        <TextBlock DockPanel.Dock="Right" Text="{loc:Tr Field_Port}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                                        <TextBox FlowDirection="LeftToRight" Text="{Binding SshHost, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{loc:Tr Field_SshHost}" />
+                                    </DockPanel>
+
+                                    <TextBlock Grid.Row="2" Text="{loc:Tr Field_SshHostKey}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,6,12,0" />
+                                    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+                                        <Button Padding="12,4" Command="{Binding CheckSshKeyCommand}" Content="{loc:Tr Ssh_CheckHostKey}" />
+                                        <Button Padding="12,4" Margin="8,0,0,0" Command="{Binding TrustSshKeyCommand}" Content="{loc:Tr Ssh_TrustHostKey}"
+                                                Visibility="{Binding CanTrustSshKey, Converter={StaticResource VisibleWhen}}" />
+                                        <ProgressBar IsIndeterminate="True" Width="60" Margin="12,0,0,0" VerticalAlignment="Center"
+                                                     Visibility="{Binding IsCheckingSshKey, Converter={StaticResource VisibleWhen}}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SshKeyStatus}" TextWrapping="Wrap" Margin="0,6,0,0" FlowDirection="LeftToRight" />
+
+                                    <TextBlock Grid.Row="5" Text="{loc:Tr Field_Username}" Style="{StaticResource FieldLabel}" />
+                                    <TextBox FlowDirection="LeftToRight" Grid.Row="5" Grid.Column="1" Text="{Binding SshUserName, UpdateSourceTrigger=PropertyChanged}"
+                                             AutomationProperties.Name="{loc:Tr Field_Username}" />
+
+                                    <TextBlock Grid.Row="7" Text="{loc:Tr Field_SshKey}" Style="{StaticResource FieldLabel}" />
+                                    <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal">
+                                        <Button Padding="12,4" Click="OnLoadSshKey" Content="{loc:Tr Ssh_LoadKey}" />
+                                        <Button Padding="12,4" Margin="8,0,0,0" Command="{Binding RemoveSshKeyCommand}" Content="{loc:Tr Ssh_RemoveKey}"
+                                                Visibility="{Binding HasSshKey, Converter={StaticResource VisibleWhen}}" />
+                                        <TextBlock Text="{Binding SshKeyState}" VerticalAlignment="Center" Margin="12,0,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Row="8" Grid.Column="1" Text="{loc:Tr Field_SshKey_Help}" Style="{StaticResource Help}" />
+
+                                    <TextBlock Grid.Row="10" Text="{loc:Tr Field_SshPassphrase}" Style="{StaticResource FieldLabel}" />
+                                    <PasswordBox FlowDirection="LeftToRight" Grid.Row="10" Grid.Column="1" x:Name="SshPassphraseInput" PasswordChanged="OnSshPassphraseChanged"
+                                                 AutomationProperties.Name="{loc:Tr Field_SshPassphrase}" />
+                                    <TextBlock Grid.Row="11" Grid.Column="1" Text="{loc:Tr Action_StoredHint}" Style="{StaticResource Help}"
+                                               Visibility="{Binding SshKeyPassphraseStored, Converter={StaticResource VisibleWhen}}" />
+
+                                    <TextBlock Grid.Row="13" Text="{loc:Tr Field_Password}" Style="{StaticResource FieldLabel}" />
+                                    <PasswordBox FlowDirection="LeftToRight" Grid.Row="13" Grid.Column="1" x:Name="SshPasswordInput" PasswordChanged="OnSshPasswordChanged"
+                                                 AutomationProperties.Name="{loc:Tr Field_Password}" />
+                                    <StackPanel Grid.Row="14" Grid.Column="1">
+                                        <TextBlock Text="{loc:Tr Action_StoredHint}" Style="{StaticResource Help}"
+                                                   Visibility="{Binding SshPasswordStored, Converter={StaticResource VisibleWhen}}" />
+                                        <TextBlock Text="{loc:Tr Field_SshPassword_Help}" Style="{StaticResource Help}" />
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Row="16" Text="{loc:Tr Field_SshPreset}" Style="{StaticResource FieldLabel}" />
+                                    <ComboBox Grid.Row="16" Grid.Column="1" MinWidth="220" HorizontalAlignment="Left" ItemsSource="{Binding SshPresets}" DisplayMemberPath="Name"
+                                              SelectedItem="{Binding SelectedSshPreset}" AutomationProperties.Name="{loc:Tr Field_SshPreset}" />
+
+                                    <TextBlock Grid.Row="18" Text="{loc:Tr Field_SshCommand}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,6,12,0" />
+                                    <TextBox FlowDirection="LeftToRight" Grid.Row="18" Grid.Column="1" Text="{Binding SshCommand, UpdateSourceTrigger=PropertyChanged}"
+                                             FontFamily="Consolas" AutomationProperties.Name="{loc:Tr Field_SshCommand}" />
+                                    <TextBlock Grid.Row="19" Grid.Column="1" Text="{loc:Tr Field_SshCommand_Help}" Style="{StaticResource Help}" />
+
+                                    <TextBlock Grid.Row="21" Text="{loc:Tr Field_ProgramTimeLimit}" Style="{StaticResource FieldLabel}" />
+                                    <StackPanel Grid.Row="21" Grid.Column="1" Orientation="Horizontal">
+                                        <TextBox FlowDirection="LeftToRight" Style="{StaticResource Num}" Text="{Binding SshTimeout, UpdateSourceTrigger=PropertyChanged}"
+                                                 AutomationProperties.Name="{loc:Tr Field_ProgramTimeLimit}" />
+                                        <TextBlock Text="{loc:Tr Unit_Seconds}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="{loc:Tr Action_Ssh_Help}" Style="{StaticResource Help}" Margin="0,8,0,0" />
                             </StackPanel>
 
                             <!-- Test -->

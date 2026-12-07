@@ -49,6 +49,12 @@ public partial class SettingsWindow : Window
         EmailPasswordInput.Password = _vm.SelectedAction is { EmailPasswordStored: true }
             ? StoredPasswordPlaceholder
             : _vm.SelectedAction?.EmailPassword ?? string.Empty;
+        SshPasswordInput.Password = _vm.SelectedAction is { SshPasswordStored: true }
+            ? StoredPasswordPlaceholder
+            : _vm.SelectedAction?.SshPassword ?? string.Empty;
+        SshPassphraseInput.Password = _vm.SelectedAction is { SshKeyPassphraseStored: true }
+            ? StoredPasswordPlaceholder
+            : _vm.SelectedAction?.SshKeyPassphrase ?? string.Empty;
         _syncingPassword = false;
     }
 
@@ -72,6 +78,59 @@ public partial class SettingsWindow : Window
         if (!_syncingPassword && EmailPasswordInput.Password != StoredPasswordPlaceholder && _vm.SelectedAction is { } action)
         {
             action.EmailPassword = EmailPasswordInput.Password;
+        }
+    }
+
+    private void OnSshPasswordChanged(object sender, RoutedEventArgs e)
+    {
+        if (!_syncingPassword && SshPasswordInput.Password != StoredPasswordPlaceholder && _vm.SelectedAction is { } action)
+        {
+            action.SshPassword = SshPasswordInput.Password;
+        }
+    }
+
+    private void OnSshPassphraseChanged(object sender, RoutedEventArgs e)
+    {
+        if (!_syncingPassword && SshPassphraseInput.Password != StoredPasswordPlaceholder && _vm.SelectedAction is { } action)
+        {
+            action.SshKeyPassphrase = SshPassphraseInput.Password;
+        }
+    }
+
+    /// <summary>Reads a private key file into the action, where it is kept encrypted; the file itself isn't needed afterwards.</summary>
+    private void OnLoadSshKey(object sender, RoutedEventArgs e)
+    {
+        if (_vm.SelectedAction is not { } action)
+        {
+            return;
+        }
+
+        var dialog = new Microsoft.Win32.OpenFileDialog { CheckFileExists = true };
+        var ssh = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".ssh");
+        if (System.IO.Directory.Exists(ssh))
+        {
+            dialog.InitialDirectory = ssh;
+        }
+
+        if (dialog.ShowDialog(this) != true)
+        {
+            return;
+        }
+
+        string? problem;
+        try
+        {
+            var info = new System.IO.FileInfo(dialog.FileName);
+            problem = info.Length > 64 * 1024 ? Localization.Loc.Get("Ssh_Key_NotAKey") : action.LoadSshKey(System.IO.File.ReadAllText(dialog.FileName));
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
+        {
+            problem = ex.Message;
+        }
+
+        if (problem is not null)
+        {
+            Dialog.Show(this, problem, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 

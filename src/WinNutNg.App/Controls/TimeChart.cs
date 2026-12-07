@@ -7,9 +7,14 @@ using WinNutNg.Core.History;
 
 namespace WinNutNg.App.Controls;
 
+/// <summary>A stretch of time picked on a chart to zoom into.</summary>
+public sealed record ChartZoom(DateTimeOffset From, DateTimeOffset To);
+
 /// <summary>
 /// One value of a UPS over time, as a line: the time on battery shaded, gaps where nothing was recorded left open, and
-/// a hover line that several charts can share through <see cref="HoverTime"/>.
+/// a hover line that several charts can share through <see cref="HoverTime"/>. Dragging across it picks a stretch to
+/// zoom into (<see cref="ZoomCommand"/>), shaded on every chart that shares <see cref="SelectionStart"/>; a double-click
+/// zooms out (<see cref="ResetZoomCommand"/>).
 /// </summary>
 public sealed class TimeChart : FrameworkElement
 {
@@ -35,6 +40,25 @@ public sealed class TimeChart : FrameworkElement
 
     public static readonly DependencyProperty HoverTimeProperty = DependencyProperty.Register(nameof(HoverTime), typeof(DateTimeOffset?),
         typeof(TimeChart), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender | FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
+
+    public static readonly DependencyProperty SelectionStartProperty = DependencyProperty.Register(nameof(SelectionStart), typeof(DateTimeOffset?),
+        typeof(TimeChart), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender | FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
+
+    public static readonly DependencyProperty ZoomCommandProperty = Register(nameof(ZoomCommand), typeof(ICommand), null);
+    public static readonly DependencyProperty ResetZoomCommandProperty = Register(nameof(ResetZoomCommand), typeof(ICommand), null);
+    public static readonly DependencyProperty SelectionBrushProperty = Register(nameof(SelectionBrush), typeof(Brush),
+        new SolidColorBrush(Color.FromArgb(0x40, 0x1E, 0x90, 0xFF)));
+
+    /// <summary>Where a drag started, while one is under way; the other end is <see cref="HoverTime"/>.</summary>
+    public DateTimeOffset? SelectionStart { get => (DateTimeOffset?)GetValue(SelectionStartProperty); set => SetValue(SelectionStartProperty, value); }
+
+    /// <summary>Given a <see cref="ChartZoom"/> when a drag ends.</summary>
+    public ICommand? ZoomCommand { get => (ICommand?)GetValue(ZoomCommandProperty); set => SetValue(ZoomCommandProperty, value); }
+
+    /// <summary>Run on a double-click.</summary>
+    public ICommand? ResetZoomCommand { get => (ICommand?)GetValue(ResetZoomCommandProperty); set => SetValue(ResetZoomCommandProperty, value); }
+
+    public Brush SelectionBrush { get => (Brush)GetValue(SelectionBrushProperty); set => SetValue(SelectionBrushProperty, value); }
 
     public SampleSeries? Series { get => (SampleSeries?)GetValue(SeriesProperty); set => SetValue(SeriesProperty, value); }
 
@@ -79,17 +103,87 @@ public sealed class TimeChart : FrameworkElement
     {
         ArgumentNullException.ThrowIfNull(e);
         base.OnMouseMove(e);
-        var plot = Plot;
         var x = e.GetPosition(this).X;
-        HoverTime = x < plot.Left || x > plot.Right || To <= From
-            ? null
-            : From + TimeSpan.FromTicks((long)((To - From).Ticks * ((x - plot.Left) / plot.Width)));
+
+        // While dragging, the end follows the mouse but stays on the chart.
+        HoverTime = IsMouseCaptured ? TimeAt(Math.Clamp(x, Plot.Left, Plot.Right)) : TimeAt(x);
     }
 
     protected override void OnMouseLeave(MouseEventArgs e)
     {
         base.OnMouseLeave(e);
-        HoverTime = null;
+        if (!IsMouseCaptured)
+        {
+            HoverTime = null;
+        }
+    }
+
+    protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        base.OnMouseLeftButtonDown(e);
+        if (e.ClickCount == 2)
+        {
+            SelectionStart = null;
+            if (ResetZoomCommand is { } reset && reset.CanExecute(null))
+            {
+                reset.Execute(null);
+            }
+
+            e.Handled = true;
+            return;
+        }
+
+        if (TimeAt(e.GetPosition(this).X) is { } start && CaptureMouse())
+        {
+            _dragFromX = e.GetPosition(this).X;
+            SelectionStart = start;
+            e.Handled = true;
+        }
+    }
+
+    protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        base.OnMouseLeftButtonUp(e);
+        if (!IsMouseCaptured)
+        {
+            return;
+        }
+
+        var start = SelectionStart;
+        var x = e.GetPosition(this).X;
+        var end = TimeAt(Math.Clamp(x, Plot.Left, Plot.Right));
+        ReleaseMouseCapture();
+
+        // A click, or a drag of a few pixels, isn't a zoom.
+        if (start is { } a && end is { } b && Math.Abs(x - _dragFromX) >= 8 && ZoomCommand is { } zoom)
+        {
+            var picked = new ChartZoom(a < b ? a : b, a < b ? b : a);
+            if (zoom.CanExecute(picked))
+            {
+                zoom.Execute(picked);
+            }
+        }
+
+        e.Handled = true;
+    }
+
+    protected override void OnLostMouseCapture(MouseEventArgs e)
+    {
+        base.OnLostMouseCapture(e);
+        SelectionStart = null;
+    }
+
+    private double _dragFromX;
+
+    /// <summary>The time at <paramref name="x"/>, or null off the plot.</summary>
+    private DateTimeOffset? TimeAt(double x)
+    {
+        var plot = Plot;
+        return x < plot.Left || x > plot.Right || To <= From
+            ? null
+            : From + TimeSpan.FromTicks((long)((To - From).Ticks * ((x - plot.Left) / plot.Width)));
     }
 
     protected override void OnRender(DrawingContext drawingContext)
@@ -223,6 +317,14 @@ public sealed class TimeChart : FrameworkElement
         if (values.Count == 0)
         {
             return;
+        }
+
+        // The stretch being picked, on every chart that shares the selection.
+        if (SelectionStart is { } selected && HoverTime is { } other)
+        {
+            var left = X(selected < other ? selected : other);
+            var right = X(selected < other ? other : selected);
+            dc.DrawRectangle(SelectionBrush, null, new Rect(new Point(Math.Max(plot.Left, left), plot.Top), new Point(Math.Min(plot.Right, right), plot.Bottom)));
         }
 
         // The hover line, and the value of the nearest sample in its title row.

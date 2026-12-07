@@ -67,6 +67,8 @@ public sealed partial class EventActionViewModel : ObservableObject
 
     public bool IsWakeOnLan => Model.Type == EventActionType.WakeOnLan;
 
+    public bool IsSsh => Model.Type == EventActionType.Ssh;
+
     public bool IsServiceMode => _serviceMode;
 
     #region Common
@@ -337,6 +339,193 @@ public sealed partial class EventActionViewModel : ObservableObject
 
     #endregion
 
+    #region SSH
+
+    public static IReadOnlyList<SshPreset> SshPresets => SshRunner.Presets;
+
+    [ObservableProperty]
+    private SshPreset? _selectedSshPreset;
+
+    partial void OnSelectedSshPresetChanged(SshPreset? value)
+    {
+        if (value is not null)
+        {
+            SshCommand = value.Command;
+        }
+    }
+
+    public string SshHost
+    {
+        get => Model.Ssh.Host;
+        set
+        {
+            if (Set(Model.Ssh.Host, value, v => Model.Ssh.Host = v))
+            {
+                SshSeenKey = null;
+                OnPropertyChanged(nameof(SshKeyStatus));
+            }
+        }
+    }
+
+    public int SshPort
+    {
+        get => Model.Ssh.Port;
+        set
+        {
+            if (Set(Model.Ssh.Port, value, v => Model.Ssh.Port = v))
+            {
+                SshSeenKey = null;
+                OnPropertyChanged(nameof(SshKeyStatus));
+            }
+        }
+    }
+
+    public string SshUserName { get => Model.Ssh.UserName; set => Set(Model.Ssh.UserName, value, v => Model.Ssh.UserName = v); }
+
+    public string SshCommand { get => Model.Ssh.Command; set => Set(Model.Ssh.Command, value, v => Model.Ssh.Command = v); }
+
+    public int SshTimeout { get => Model.Ssh.TimeoutSeconds; set => Set(Model.Ssh.TimeoutSeconds, value, v => Model.Ssh.TimeoutSeconds = v); }
+
+    /// <summary>Set from the PasswordBox. Empty while the service keeps one; typing replaces it.</summary>
+    public string? SshPassword
+    {
+        get => SshPasswordStored ? null : Model.Ssh.Password;
+        set
+        {
+            if (SshPasswordStored && string.IsNullOrEmpty(value))
+            {
+                return;
+            }
+
+            Model.Ssh.Password = string.IsNullOrEmpty(value) ? null : value;
+            OnPropertyChanged(nameof(SshPasswordStored));
+        }
+    }
+
+    public bool SshPasswordStored => Model.Ssh.ProtectedPassword == ServiceProtocol.StoredPasswordMarker;
+
+    /// <summary>Set from the PasswordBox. Empty while the service keeps one; typing replaces it.</summary>
+    public string? SshKeyPassphrase
+    {
+        get => SshKeyPassphraseStored ? null : Model.Ssh.KeyPassphrase;
+        set
+        {
+            if (SshKeyPassphraseStored && string.IsNullOrEmpty(value))
+            {
+                return;
+            }
+
+            Model.Ssh.KeyPassphrase = string.IsNullOrEmpty(value) ? null : value;
+            OnPropertyChanged(nameof(SshKeyPassphraseStored));
+        }
+    }
+
+    public bool SshKeyPassphraseStored => Model.Ssh.ProtectedKeyPassphrase == ServiceProtocol.StoredPasswordMarker;
+
+    public bool HasSshKey => Model.Ssh.ProtectedPrivateKey is not null;
+
+    /// <summary>Whether a key is set, kept by the service, or can't be read here; the key itself is never shown.</summary>
+    public string SshKeyState => Model.Ssh.ProtectedPrivateKey switch
+    {
+        null => Loc.Get("Ssh_Key_None"),
+        ServiceProtocol.StoredPasswordMarker => Loc.Get("Action_StoredHint"),
+        var stored when WinNutNg.Core.Settings.SecretProtector.IsUnreadable(stored) => Loc.Get("Secret_Unreadable"),
+        _ => Loc.Get("Ssh_Key_Set"),
+    };
+
+    /// <summary>Takes a private key file's contents, after a quick look that it is one.</summary>
+    public string? LoadSshKey(string text)
+    {
+        if (!text.Contains("PRIVATE KEY", StringComparison.Ordinal) && !text.Contains("PuTTY-User-Key-File", StringComparison.Ordinal))
+        {
+            return Loc.Get("Ssh_Key_NotAKey");
+        }
+
+        Model.Ssh.PrivateKey = text;
+        OnPropertyChanged(nameof(SshKeyState));
+        OnPropertyChanged(nameof(HasSshKey));
+        return null;
+    }
+
+    [RelayCommand]
+    private void RemoveSshKey()
+    {
+        Model.Ssh.ProtectedPrivateKey = null;
+        Model.Ssh.ProtectedKeyPassphrase = null;
+        OnPropertyChanged(nameof(SshKeyState));
+        OnPropertyChanged(nameof(HasSshKey));
+        OnPropertyChanged(nameof(SshKeyPassphraseStored));
+    }
+
+    /// <summary>The key the server showed when last checked here; null before a check.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SshKeyStatus), nameof(CanTrustSshKey))]
+    private string? _sshSeenKey;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(CheckSshKeyCommand))]
+    private bool _isCheckingSshKey;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SshKeyStatus))]
+    private string? _sshKeyProblem;
+
+    public bool CanTrustSshKey => SshSeenKey is not null && SshSeenKey != Model.Ssh.HostKey;
+
+    /// <summary>What is trusted, and what the server showed if that differs.</summary>
+    public string SshKeyStatus
+    {
+        get
+        {
+            var trusted = Model.Ssh.HostKey;
+            if (SshKeyProblem is { } problem)
+            {
+                return "✗ " + problem;
+            }
+
+            if (SshSeenKey is { } seen)
+            {
+                return trusted.Length == 0 ? Loc.Format("Ssh_HostKey_Seen", seen)
+                    : seen == trusted ? Loc.Format("Ssh_HostKey_Matches", trusted)
+                    : Loc.Format("Ssh_HostKey_Changed", seen, trusted);
+            }
+
+            return trusted.Length == 0 ? Loc.Get("Ssh_HostKey_None") : Loc.Format("Ssh_HostKey_Trusted", trusted);
+        }
+    }
+
+    private bool CanCheckSshKey => !IsCheckingSshKey;
+
+    [RelayCommand(CanExecute = nameof(CanCheckSshKey))]
+    private async Task CheckSshKeyAsync()
+    {
+        IsCheckingSshKey = true;
+        SshKeyProblem = null;
+        try
+        {
+            var (key, problem) = await SshRunner.FetchHostKeyAsync(Model.Ssh.Host, Model.Ssh.Port, CancellationToken.None);
+            SshSeenKey = key;
+            SshKeyProblem = problem;
+        }
+        finally
+        {
+            IsCheckingSshKey = false;
+        }
+    }
+
+    [RelayCommand]
+    private void TrustSshKey()
+    {
+        if (SshSeenKey is { } seen)
+        {
+            Model.Ssh.HostKey = seen;
+            OnPropertyChanged(nameof(SshKeyStatus));
+            OnPropertyChanged(nameof(CanTrustSshKey));
+        }
+    }
+
+    #endregion
+
     #region Test
 
     [ObservableProperty]
@@ -453,6 +642,33 @@ public sealed partial class EventActionViewModel : ObservableObject
                 if (mail.UserName.Length > 0 && !EmailPasswordStored && string.IsNullOrEmpty(mail.Password))
                 {
                     return Loc.Format("Validate_EmailPassword", Title);
+                }
+
+                break;
+            case EventActionType.Ssh:
+                if (model.Ssh.Host.Length == 0 || model.Ssh.Host.Any(char.IsWhiteSpace))
+                {
+                    return Loc.Format("Validate_SshHost", Title);
+                }
+
+                if (model.Ssh.UserName.Length == 0)
+                {
+                    return Loc.Format("Validate_SshUser", Title);
+                }
+
+                if (model.Ssh.ProtectedPrivateKey is null && model.Ssh.ProtectedPassword is null)
+                {
+                    return Loc.Format("Validate_SshLogin", Title);
+                }
+
+                if (model.Ssh.Command.Length == 0)
+                {
+                    return Loc.Format("Validate_SshCommand", Title);
+                }
+
+                if (model.Ssh.HostKey.Length == 0)
+                {
+                    return Loc.Format("Validate_SshHostKey", Title);
                 }
 
                 break;

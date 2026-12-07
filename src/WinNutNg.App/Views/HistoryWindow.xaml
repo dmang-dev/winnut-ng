@@ -32,6 +32,8 @@
                                   AutomationProperties.Name="{loc:Tr History_Ups}" />
                         <ComboBox ItemsSource="{Binding Ranges}" SelectedItem="{Binding SelectedRange}" DisplayMemberPath="Title" MinWidth="160" Margin="8,0,0,0"
                                   AutomationProperties.Name="{loc:Tr Chart_Range}" />
+                        <Button Margin="8,0,0,0" Padding="10,4" Command="{Binding ResetZoomCommand}" Content="{loc:Tr Chart_ResetZoom}"
+                                Visibility="{Binding IsZoomed, Converter={StaticResource VisibleWhen}}" ToolTip="{loc:Tr Chart_Zoom_Help}" />
                     </StackPanel>
                 </DockPanel>
 
@@ -57,6 +59,10 @@
                                                         From="{Binding DataContext.From, ElementName=PanelList}"
                                                         To="{Binding DataContext.To, ElementName=PanelList}"
                                                         HoverTime="{Binding DataContext.HoverTime, ElementName=PanelList}"
+                                                        SelectionStart="{Binding DataContext.SelectionStart, ElementName=PanelList}"
+                                                        ZoomCommand="{Binding DataContext.ZoomCommand, ElementName=PanelList}"
+                                                        ResetZoomCommand="{Binding DataContext.ResetZoomCommand, ElementName=PanelList}"
+                                                        ToolTip="{loc:Tr Chart_Zoom_Help}" ToolTipService.InitialShowDelay="1500"
                                                         AutomationProperties.Name="{Binding Title}" Margin="0,2" MinHeight="90" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>

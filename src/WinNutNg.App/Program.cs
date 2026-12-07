@@ -36,6 +36,11 @@ public static class Program
             return 0;
         }
 
+        if (Has(args, Services.CommandLineStatus.Switch))
+        {
+            return Services.CommandLineStatus.Run(args);
+        }
+
         if (Services.CommandLineImport.IsRequested(args))
         {
             return Services.CommandLineImport.Run(args);

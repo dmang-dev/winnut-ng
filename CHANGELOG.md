@@ -4,6 +4,17 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- **SSH command action:** runs a command on another machine, for example to shut down a NAS or a second computer on the same UPS when this computer's countdown starts. It logs in with a private key or a password, runs only once the server's host key is trusted in Settings and refuses a changed key. Presets for Linux or a NAS, Synology and Windows with OpenSSH.
+- **Hyper-V guests:** in service mode, **Shutdown → Hyper-V virtual machines** saves or shuts down this computer's guests, all or named ones, at the end of the countdown, and waits for them up to a time limit.
+- **Webhook presets** for Telegram, Pushover and Microsoft Teams, and the placeholder `{priority}` (`WINNUTNG_PRIORITY` for programs), 1 for urgent events.
+- **`--status [--json]`** prints the UPSes' state and this computer's from the running app or service, with an exit code for scripts; the same JSON is at `/status.json` on the Prometheus listener.
+- **History chart zoom:** drag across the chart to zoom in, double-click to zoom out.
+- **Translations** of the new strings into all 24 languages.
+
+### Fixed
+- Screen readers read the webhook presets by name, and the **Start from** list by its label.
+
 ## [3.9.0] - 2026-12-07
 
 What happens once the power returns: starting this computer again, Wake-on-LAN and the Windows Event Log. It is the same as 3.9.0-rc.1; the details are in that entry below.

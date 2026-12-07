@@ -271,6 +271,9 @@ public sealed class PowerSettings
     /// <summary>Shutdowns and restarts at set times, with the countdown and the pre-shutdown programs a power event gets.</summary>
     public List<PowerSchedule> Schedules { get; set; } = [];
 
+    /// <summary>Hyper-V guests to save or shut down before this computer goes down (service mode only).</summary>
+    public VirtualMachineSettings VirtualMachines { get; set; } = new();
+
     /// <summary>
     /// The default limits, for every UPS without <see cref="UpsProfile.Limits"/> of its own. They stay flat in this class
     /// so that a settings file from beta.2 and older keeps its meaning both ways.
@@ -355,6 +358,7 @@ public sealed class PowerSettings
         }).Where(g => g.Upses.Count > 0)];
 
         Schedules = [.. (Schedules ?? []).Where(s => s is not null).Select(s => s.Normalize()).Where(s => s.Days.Count > 0)];
+        VirtualMachines = (VirtualMachines ?? new()).Normalize();
     }
 
     /// <summary>The group <paramref name="profileId"/> is in, if any.</summary>
@@ -605,4 +609,49 @@ public sealed class AutoUpdateSettings
 
     /// <summary>The hour of the day, in local time (0 to 23), when the service looks.</summary>
     public int Hour { get; set; } = 3;
+}
+
+/// <summary>What to do with a Hyper-V guest before this computer shuts down.</summary>
+public enum VirtualMachineAction
+{
+    /// <summary>Save its state, as Hyper-V's "Save" stop action does: quick, and it resumes where it was.</summary>
+    Save,
+
+    /// <summary>Shut the guest system down through its integration services; one without them is saved instead.</summary>
+    ShutDown,
+}
+
+/// <summary>
+/// Saving or shutting down this computer's running Hyper-V guests when the countdown has run out, alongside the
+/// pre-shutdown programs and before the power action, while there is still battery to spare. Hyper-V would stop them
+/// during Windows shutdown anyway, by each guest's own "automatic stop action"; this starts sooner and lets the time be
+/// set. Needs the service, which runs as SYSTEM: only an administrator can control guests.
+/// </summary>
+public sealed class VirtualMachineSettings
+{
+    public const int DefaultTimeLimitSeconds = 180;
+    public const int MinimumTimeLimitSeconds = 30;
+    public const int MaximumTimeLimitSeconds = 1800;
+
+    public bool Enabled { get; set; }
+
+    public VirtualMachineAction Action { get; set; } = VirtualMachineAction.Save;
+
+    /// <summary>The guests to stop, by name as Hyper-V Manager shows it; empty means every running guest.</summary>
+    public List<string> Names { get; set; } = [];
+
+    /// <summary>How long to wait for the guests before going ahead; Hyper-V then handles any still running.</summary>
+    public int TimeLimitSeconds { get; set; } = DefaultTimeLimitSeconds;
+
+    internal VirtualMachineSettings Normalize()
+    {
+        Names = [.. (Names ?? []).Select(n => (n ?? string.Empty).Trim()).Where(n => n.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase)];
+        TimeLimitSeconds = Math.Clamp(TimeLimitSeconds, MinimumTimeLimitSeconds, MaximumTimeLimitSeconds);
+        if (!Enum.IsDefined(Action))
+        {
+            Action = VirtualMachineAction.Save;
+        }
+
+        return this;
+    }
 }

@@ -37,6 +37,12 @@ public sealed record MonitoringEngineOptions
 
     /// <summary>An event as a sentence for <c>{message}</c>; the app gives its translated ones. Defaults to English.</summary>
     public Func<UpsEvent, string>? DescribeEvent { get; init; }
+
+    /// <summary>
+    /// This computer's Hyper-V, for <see cref="PowerSettings.VirtualMachines"/>; null where it isn't available or the
+    /// engine can't control guests (the tray app, which isn't an administrator).
+    /// </summary>
+    public IHyperVHost? HyperV { get; init; }
 }
 
 /// <summary>
@@ -595,13 +601,19 @@ public sealed partial class MonitoringEngine : IUpsEngine
             pending.Trigger.ToString());
 
         // The pre-shutdown programs ("command file"): wait for the ones that asked, up to their time limit, then go ahead
-        // whatever they did. A failure is reported by the dispatcher and never stops the power action.
+        // whatever they did. A failure is reported by the dispatcher and never stops the power action. Hyper-V guests are
+        // saved or shut down meanwhile, also up to their time limit.
         var (count, done) = _actions.RunBeforeShutdown(before);
-        if (count > 0)
+        var guests = StopGuestsAsync(power, action);
+        if (count > 0 || guests is not null)
         {
-            LogPreShutdown(_log, count);
+            if (count > 0)
+            {
+                LogPreShutdown(_log, count);
+            }
+
             Report(new PowerActionNotice(pending, action, PowerActionOutcome.Preparing));
-            await done.ConfigureAwait(false);
+            await Task.WhenAll(done, guests ?? Task.CompletedTask).ConfigureAwait(false);
             power = Power;
         }
 
@@ -720,6 +732,42 @@ public sealed partial class MonitoringEngine : IUpsEngine
 
     [LoggerMessage(LogLevel.Error, "{Ups}: couldn't ask the UPS to turn on again when mains returns: {Problem}")]
     private static partial void LogPowerReturnFailed(ILogger logger, string ups, string? problem);
+
+    /// <summary>
+    /// Saves or shuts down the Hyper-V guests the settings ask for, before anything but sleep; null when there is nothing
+    /// to do. Test mode only says which guests it would stop. Never throws: Hyper-V stops what is left during shutdown.
+    /// </summary>
+    private Task? StopGuestsAsync(PowerSettings power, PowerAction action)
+    {
+        if (!power.VirtualMachines.Enabled || action == PowerAction.Sleep || _options.HyperV is not { } hyperV)
+        {
+            return null;
+        }
+
+        var settings = power.VirtualMachines;
+        if (power.TestMode || _options.SimulateOnly)
+        {
+            return Task.Run(() =>
+            {
+                try
+                {
+                    var names = VirtualMachineStopper.Chosen(hyperV.Running(), settings).Select(v => v.Name).ToList();
+                    LogGuestsSimulated(_log, settings.Action, names.Count == 0 ? "(none running)" : string.Join(", ", names));
+                }
+#pragma warning disable CA1031 // Only a log line in test mode.
+                catch (Exception ex)
+#pragma warning restore CA1031
+                {
+                    LogGuestsSimulated(_log, settings.Action, ex.Message);
+                }
+            });
+        }
+
+        return VirtualMachineStopper.StopAsync(hyperV, settings, _log, _time);
+    }
+
+    [LoggerMessage(LogLevel.Warning, "Test mode: would {Action} these Hyper-V guests: {Names}")]
+    private static partial void LogGuestsSimulated(ILogger logger, VirtualMachineAction action, string names);
 
     [LoggerMessage(LogLevel.Warning, "Test mode: would ask {Ups} to turn its output off in {Seconds} s and on again when mains returns")]
     private static partial void LogPowerReturnSimulated(ILogger logger, string ups, int seconds);
