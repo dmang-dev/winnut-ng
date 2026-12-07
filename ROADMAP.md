@@ -312,7 +312,7 @@ Looked at and left out for now:
 
 ## After 3.7.0: real-world tests and what else is open
 
-What earlier releases left open. Reports from users can bring any of it forward.
+What earlier releases left open. Reports from users can bring any of it forward. [docs/real-world-tests.md](docs/real-world-tests.md) turns it, and 3.10's SSH, Hyper-V and presets, into a step-by-step checklist.
 
 **A real sleep and wake test.** Sleep and wake (3.0.0-rc.3) and the check of what the computer can do (rc.4) are covered by tests, but haven't been tried on a computer that can sleep: the development machine supports no sleep state. Moved here from 3.0.0.
 
