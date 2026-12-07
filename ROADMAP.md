@@ -22,7 +22,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.7.0 | Power policy for complex setups | Released |
 | 3.8.0 | Battery health and energy use | Released |
 | 3.9.0 | Coming back after an outage | Released |
-| 3.10.0 | Other machines, VMs and more ways to be told | rc.1 in testing |
+| 3.10.0 | Other machines, VMs and more ways to be told | rc.2 in testing |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
@@ -321,7 +321,7 @@ What earlier releases left open. Reports from users can bring any of it forward.
 
 **The rest of the service's automatic install** (from 3.2.0). Tried on a real install: set to 1:00, the service updated 3.2.0-rc.2 to 3.2.0 by itself at 1:00, kept running as an automatic service, and WinNUT-ng closed and started again in the logged-on user's session. Still to see:
 
-- ~~The service's log for that install.~~ Seen on 2026-12-06, when the service updated 3.6.0 to 3.9.0 at 19:04 by itself: *installing 3.9.0, after closing the app in 1 session(s)*, *now running 3.9.0*, *started the app again in session 1*. It installs a few minutes into the hour, not on the hour. The same test found that in service mode the tray app wrote its older per-user settings back over what Settings saved, losing **Include pre-releases** (fixed after 3.10.0-rc.1).
+- ~~The service's log for that install.~~ Seen on 2026-12-06, when the service updated 3.6.0 to 3.9.0 at 19:04 by itself: *installing 3.9.0, after closing the app in 1 session(s)*, *now running 3.9.0*, *started the app again in session 1*. It installs a few minutes into the hour, not on the hour. The same test found that in service mode the tray app wrote its older per-user settings back over what Settings saved, losing **Include pre-releases** (fixed in 3.10.0-rc.2).
 - WinNUT-ng closing and starting again in another user's session too.
 - Holding back while a UPS is on battery, and trying again within the two hours.
 

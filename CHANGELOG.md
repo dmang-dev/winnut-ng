@@ -4,6 +4,10 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.10.0-rc.2] - 2026-12-07
+
+Fixes found while testing rc.1 on a real install. The new features are as in rc.1 below.
+
 ### Fixed
 - **Service mode:** your own settings changed in **Settings** (theme, language, notifications, display and updates, such as **Include pre-releases**) were lost. The elevated settings window saved them, but the app in the tray kept its older ones and wrote them back when it checked for updates or closed. It now takes them as saved, and applies the theme at once.
 - **Battery age:** a `battery.date` earlier than when the battery or the UPS was made, or APC's "not set" date 2001/09/25, is passed over for `battery.mfr.date`. An APC Back-UPS made in 2024 showed a battery 25 years old.
@@ -357,7 +361,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.1...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.2...HEAD
+[3.10.0-rc.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.1...v3.10.0-rc.2
 [3.10.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.9.0...v3.10.0-rc.1
 [3.9.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.8.0...v3.9.0
 [3.9.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.7.0-rc.1...v3.9.0-rc.1
