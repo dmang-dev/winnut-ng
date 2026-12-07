@@ -116,6 +116,8 @@ public class ShutdownPolicyTests
         Assert.False(ShutdownPolicy.ShouldCancel(Snap("OL CHRG FSD"), ShutdownTrigger.ForcedShutdown));
         Assert.True(ShutdownPolicy.ShouldCancel(Snap("OL CHRG"), ShutdownTrigger.ForcedShutdown)); // the flag cleared
         Assert.False(ShutdownPolicy.ShouldCancel(Snap("OB"), ShutdownTrigger.ChargeBelowThreshold));
+        Assert.True(ShutdownPolicy.ShouldCancel(Snap("CAL DISCHRG"), ShutdownTrigger.TimeOnBattery)); // CAL for OL
+        Assert.False(ShutdownPolicy.ShouldCancel(Snap("OB CAL DISCHRG"), ShutdownTrigger.TimeOnBattery));
         Assert.False(ShutdownPolicy.ShouldCancel(Snap("OL") with { IsStale = true }, ShutdownTrigger.ChargeBelowThreshold));
     }
 }
@@ -153,6 +155,19 @@ public class ShutdownCoordinatorTests
 
         Assert.Equal(["started:ChargeBelowThreshold", "execute"], _events);
         Assert.True(_sut.HasExecuted);
+    }
+
+    [Fact]
+    public void Mains_reported_as_calibrating_calls_the_countdown_off()
+    {
+        // NUT's onlinedischarge_calibration: the UPS comes back from battery as CAL DISCHRG, never OL.
+        Feed("OB CHRG", 20);
+        _time.Advance(TimeSpan.FromSeconds(10));
+        Feed("CAL DISCHRG", 20);
+        _time.Advance(TimeSpan.FromMinutes(1));
+
+        Assert.Equal(["started:ChargeBelowThreshold", "cancelled:PowerRestored"], _events);
+        Assert.False(_sut.HasExecuted);
     }
 
     [Fact]

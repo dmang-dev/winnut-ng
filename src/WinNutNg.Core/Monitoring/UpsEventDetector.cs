@@ -78,7 +78,8 @@ public static class UpsEventDetector
             return [];
         }
 
-        var before = previous is { IsStale: false } ? previous.Status.Flags : UpsStatusCodes.None;
+        var fresh = previous is { IsStale: false } ? previous : null;
+        var before = fresh?.Status.Flags ?? UpsStatusCodes.None;
         var added = current.Status.Flags & ~before;
         var events = new List<UpsEventKind>();
 
@@ -87,7 +88,8 @@ public static class UpsEventDetector
             events.Add(UpsEventKind.OnBattery);
         }
 
-        if (added.HasFlag(UpsStatusCodes.Online) && before.HasFlag(UpsStatusCodes.OnBattery))
+        // Back on mains (see UpsSnapshot.IsOnline, which counts CAL without OB) after being on battery.
+        if (current.IsOnline && fresh?.IsOnline != true && before.HasFlag(UpsStatusCodes.OnBattery))
         {
             events.Add(UpsEventKind.OnLine);
         }

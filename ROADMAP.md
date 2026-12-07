@@ -325,6 +325,8 @@ What earlier releases left open. Reports from users can bring any of it forward.
 - WinNUT-ng closing and starting again in another user's session too.
 - Holding back while a UPS is on battery, and trying again within the two hours.
 
+**Checklist part 2** (Event Log and `--status`), 2026-12-06 on 3.10.0-rc.1, pulling the plug of an APC Back-UPS XS 1500M behind NUT for Windows 2.8.5 (winhid): event **1000** with a readable message, and `--status` *on battery* with exit code **1**. But no **1001**: that UPS came back as `CAL DISCHRG`, never `OL` (NUT's `onlinedischarge_calibration` reports `CAL` in place of `OL`), so mains returning wasn't seen and a running countdown wouldn't have been called off. Fixed after 3.10.0-rc.2 by counting `CAL` without `OB` as mains. Its false `ALARM`/`RB` flags come from NUT's winhid reading that model's status bits in the wrong order ([networkupstools/nut#3717](https://github.com/networkupstools/nut/issues/3717), fixed on NUT's master by its `winhid_layout` option, not in a release yet).
+
 **Real-world tests of 3.3 to 3.7.** Released after tests in the app against FakeUpsd and a real upsd 2.8.5; still to see:
 
 - `--machine` and the MSI's `SETTINGSFILE` import on an elevated install (3.3).

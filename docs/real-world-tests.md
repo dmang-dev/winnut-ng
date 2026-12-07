@@ -19,6 +19,7 @@ When something is off, note the step, and keep:
   Copy-Item "$env:ProgramData\WinNUT-ng\settings.json" "$env:USERPROFILE\Desktop\winnut-settings-backup.json"
   ```
 - [ ] Have a way to pull the UPS's mains plug safely (or switch off its wall socket) for a minute or two.
+- If the NUT server is NUT for Windows 2.8.5 reading the UPS through `winhid` (`upsc <ups> driver.version.usb` says *winhid*): that backend is read-only there, so commands don't reach the UPS and parts 4 and 6 can't pass. NUT's master adds writes; wait for 2.8.6.
 
 ## 1. The service updates itself (3.2.0, still open)
 

@@ -4,6 +4,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+- **Power back, reported as `CAL`:** with NUT's `onlinedischarge_calibration` option, a UPS that says it is discharging while on mains reports `CAL` in place of `OL`, so it came back from an outage without ever reporting `OL`. WinNUT-ng then didn't see mains return: **Power restored** wasn't raised, and a shutdown countdown already running wouldn't have been called off. `CAL` without `OB` now counts as on mains. Found by pulling the plug of an APC Back-UPS XS 1500M behind NUT for Windows 2.8.5.
+
 ## [3.10.0-rc.2] - 2026-12-07
 
 Fixes found while testing rc.1 on a real install. The new features are as in rc.1 below.

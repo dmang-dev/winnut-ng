@@ -192,6 +192,26 @@ public class SnapshotAndEstimatorTests
     }
 
     [Fact]
+    public void Calibrating_without_on_battery_counts_as_mains_power()
+    {
+        // An APC Back-UPS behind NUT's onlinedischarge_calibration: CAL in place of OL, before and after an outage.
+        var before = Snap(("ups.status", "ALARM CAL DISCHRG RB"));
+        var onBattery = Snap(("ups.status", "OB CHRG"));
+        var back = Snap(("ups.status", "CAL DISCHRG"));
+
+        Assert.True(before.IsOnline);
+        Assert.False(onBattery.IsOnline);
+        Assert.True(back.IsOnline);
+        Assert.False(Snap(("ups.status", "OB CAL DISCHRG")).IsOnline);
+        Assert.False(Snap(("ups.status", "DISCHRG")).IsOnline);
+
+        Assert.Equal([UpsEventKind.OnBattery], UpsEventDetector.Detect(before, onBattery));
+        Assert.Equal([UpsEventKind.OnLine], UpsEventDetector.Detect(onBattery, back));
+        Assert.Empty(UpsEventDetector.Detect(back, Snap(("ups.status", "OL CHRG"))));
+        Assert.Empty(UpsEventDetector.Detect(before, back));
+    }
+
+    [Fact]
     public void Detects_conditions_that_end()
     {
         var onBattery = Snap(("ups.status", "OB DISCHRG"));

@@ -67,7 +67,12 @@ public sealed record UpsSnapshot
 
     public bool IsOnBattery => Status.Has(UpsStatusCodes.OnBattery);
 
-    public bool IsOnline => Status.Has(UpsStatusCodes.Online);
+    /// <summary>
+    /// On mains: <c>OL</c>, or <c>CAL</c> without <c>OB</c>. A calibration runs only with mains present, and NUT's
+    /// <c>onlinedischarge_calibration</c> option reports <c>CAL</c> in place of <c>OL</c> for a UPS that says it is
+    /// discharging while on mains. Without this, such a UPS would never be seen back on mains after an outage.
+    /// </summary>
+    public bool IsOnline => Status.Has(UpsStatusCodes.Online) || (Status.Has(UpsStatusCodes.Calibrating) && !IsOnBattery);
 
     /// <summary>The user's rated values that went into the estimates, kept so a copy rebuilt from the variables matches.</summary>
     public PowerOverrides? Overrides { get; init; }
