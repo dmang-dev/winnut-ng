@@ -22,7 +22,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.7.0 | Power policy for complex setups | Released |
 | 3.8.0 | Battery health and energy use | Released |
 | 3.9.0 | Coming back after an outage | Released |
-| 3.10.0 | Other machines, VMs and more ways to be told | Built, not released |
+| 3.10.0 | Other machines, VMs and more ways to be told | rc.1 in testing |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)

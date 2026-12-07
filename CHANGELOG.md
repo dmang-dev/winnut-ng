@@ -4,6 +4,8 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.10.0-rc.1] - 2026-12-07
+
 ### Added
 - **SSH command action:** runs a command on another machine, for example to shut down a NAS or a second computer on the same UPS when this computer's countdown starts. It logs in with a private key or a password, runs only once the server's host key is trusted in Settings and refuses a changed key. Presets for Linux or a NAS, Synology and Windows with OpenSSH.
 - **Hyper-V guests:** in service mode, **Shutdown → Hyper-V virtual machines** saves or shuts down this computer's guests, all or named ones, at the end of the countdown, and waits for them up to a time limit.
@@ -350,7 +352,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.9.0...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.1...HEAD
+[3.10.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.9.0...v3.10.0-rc.1
 [3.9.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.8.0...v3.9.0
 [3.9.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.7.0-rc.1...v3.9.0-rc.1
 [3.8.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.7.0...v3.8.0
