@@ -4,6 +4,10 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.10.0-rc.4] - 2026-12-07
+
+**Update now** fixed for service mode and for the installer's permission prompt. rc.3 wasn't published; its fix is below.
+
 ### Changed
 - **Update now in service mode** asks the service to install the update, the way it installs its automatic updates: no Windows permission prompt and no installer window, which could open unseen behind other windows and leave the update waiting. That happened on a real upgrade from 3.6.0: the installer sat at the permission prompt until its window was closed. The service installs only the newest official release above its own version, after checking its SHA-256 checksum, and only for an administrator's account (elevated or not); a standard user, or an older service, gets the installer as before.
 - **Update now without the service** lets the installer come to the front, so that Windows' permission prompt opens on top instead of only flashing on the taskbar, and the banner says that the prompt is coming and where to look for it. New text in all 25 languages.
@@ -372,7 +376,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.3...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.4...HEAD
+[3.10.0-rc.4]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.3...v3.10.0-rc.4
 [3.10.0-rc.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.2...v3.10.0-rc.3
 [3.10.0-rc.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.1...v3.10.0-rc.2
 [3.10.0-rc.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.9.0...v3.10.0-rc.1
