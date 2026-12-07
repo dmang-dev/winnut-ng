@@ -321,7 +321,7 @@ What earlier releases left open. Reports from users can bring any of it forward.
 
 **The rest of the service's automatic install** (from 3.2.0). Tried on a real install: set to 1:00, the service updated 3.2.0-rc.2 to 3.2.0 by itself at 1:00, kept running as an automatic service, and WinNUT-ng closed and started again in the logged-on user's session. Still to see:
 
-- The service's log (`%ProgramData%\WinNUT-ng\logs`) for that install, which needs an administrator to read.
+- ~~The service's log for that install.~~ Seen on 2026-12-06, when the service updated 3.6.0 to 3.9.0 at 19:04 by itself: *installing 3.9.0, after closing the app in 1 session(s)*, *now running 3.9.0*, *started the app again in session 1*. It installs a few minutes into the hour, not on the hour. The same test found that in service mode the tray app wrote its older per-user settings back over what Settings saved, losing **Include pre-releases** (fixed after 3.10.0-rc.1).
 - WinNUT-ng closing and starting again in another user's session too.
 - Holding back while a UPS is on battery, and trying again within the two hours.
 
