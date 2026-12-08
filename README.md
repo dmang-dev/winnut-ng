@@ -143,6 +143,16 @@ Many UPSes don't measure their output power, so WinNUT-ng estimates it from the 
 - When the UPS doesn't report its charge, WinNUT-ng estimates it from the battery voltage, between your **empty** and **full** voltages. Without them it uses `battery.voltage.low` and `battery.voltage.high` if the UPS reports them, and otherwise guesses 11.6 V empty and 13.6 V full for each 12 V block. Your voltages also set the range of the battery voltage gauge.
 - Enter numbers in your Windows number format (for example `0,95` in German).
 
+### Status flags a UPS gets wrong
+
+Some UPSes, or the drivers that read them, report flags that aren't true. An APC Back-UPS read through NUT for Windows 2.8.5's `winhid`, for one, says *replace battery* (`RB`) and `ALARM` with a new battery ([networkupstools/nut#3717](https://github.com/networkupstools/nut/issues/3717)). Under **Settings → UPSes → Status flags to ignore**, tick the flags that this UPS gets wrong:
+
+- `RB`, `ALARM`, `OVER`, `BYPASS`, `CHRG` and `DISCHRG` can be ignored. `OL`, `OB`, `LB`, `FSD` and `CAL` can't: they decide whether the UPS is on battery and when to shut down.
+- An ignored flag raises no event, so no notification, action or Event Log entry, and the battery page doesn't count it. The main window still shows it, as *Replace battery (ignored)*.
+- MQTT, Prometheus, `--status` and a program's `WINNUTNG_STATUS` still carry `ups.status` as the UPS sent it.
+- Ticking or unticking a flag doesn't report it as begun or ended.
+- When a UPS says *No battery installed!* while its battery is charged, the main window points to this setting, and names `winhid` when the UPS is read through it.
+
 ### Event actions
 
 **Settings → Actions** adds actions that run when something happens to a UPS: a power failure, power restored, low battery, battery needs replacing, overload, forced shutdown (FSD), connection lost or restored, the shutdown countdown starting or being cancelled, a battery test's result or a scheduled test that couldn't start, the battery reaching its replacement age, whether the UPS will [start this computer again](#starting-again-when-the-power-returns), and **Just before shutting down**. Each action can be limited to some UPSes, wait first (and be called off if the condition clears in the meantime, for example when power returns), and be turned off. **Test** runs the action now with a test event, as it is on the page, even before you save.

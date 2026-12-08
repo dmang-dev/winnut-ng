@@ -802,6 +802,14 @@ public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> d
     /// <summary>Whether the rated power and battery section has anything in it, so it starts open.</summary>
     public bool HasPowerOverrides => Model.Power is { IsEmpty: false };
 
+    /// <summary>The status flags this UPS can be told to ignore, each with whether it is.</summary>
+    public IReadOnlyList<IgnoredFlagChoice> IgnoredFlagChoices =>
+        _ignoredFlagChoices ??= [.. StatusFlagFilter.Ignorable.Select(f => new IgnoredFlagChoice(Model, f))];
+
+    private IReadOnlyList<IgnoredFlagChoice>? _ignoredFlagChoices;
+
+    public bool HasIgnoredFlags => Model.IgnoredFlags != UpsStatusCodes.None;
+
     /// <summary>The first problem with the rated power and battery values, or null.</summary>
     public string? ValidatePower()
     {
@@ -1021,6 +1029,26 @@ public sealed class UpsProfileViewModel(UpsProfile model, Func<ShutdownLimits> d
         if (SetProperty(current, value, Model, apply, name))
         {
             OnPropertyChanged(nameof(Title));
+        }
+    }
+}
+
+/// <summary>One status flag in a UPS's settings, checked when the UPS ignores it.</summary>
+public sealed class IgnoredFlagChoice(UpsProfile model, IgnorableFlag flag) : ObservableObject
+{
+    public string Label => $"{flag.Token}: {UpsViewModel.FlagLabel(flag.Flag)}";
+
+    public bool IsChecked
+    {
+        get => (model.IgnoredFlags & flag.Flag) != 0;
+        set
+        {
+            var flags = value ? model.IgnoredFlags | flag.Flag : model.IgnoredFlags & ~flag.Flag;
+            if (flags != model.IgnoredFlags)
+            {
+                model.IgnoredStatusFlags = StatusFlagFilter.Format(flags);
+                OnPropertyChanged();
+            }
         }
     }
 }

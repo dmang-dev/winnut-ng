@@ -1,6 +1,7 @@
 ﻿using System.Collections.Concurrent;
 using System.Text.Json;
 using Microsoft.Extensions.Logging.Abstractions;
+using NutSharp;
 using WinNutNg.Core.Actions;
 using WinNutNg.Core.Engine;
 using WinNutNg.Core.History;
@@ -1058,14 +1059,15 @@ public sealed class ServiceTests : IAsyncLifetime
     {
         var variables = new Dictionary<string, string>(StringComparer.Ordinal)
         {
-            ["ups.status"] = "OB DISCHRG",
+            ["ups.status"] = "OB DISCHRG RB ALARM",
             ["battery.voltage"] = "24.1",
             ["battery.runtime"] = "900",
             ["ups.load"] = "40",
             ["ups.realpower.nominal"] = "900",
         };
         var overrides = new PowerOverrides { NominalWatts = 1200, BatteryVoltageEmpty = 21, BatteryVoltageFull = 27 };
-        var original = UpsSnapshot.FromVariables("ups", variables, DateTimeOffset.UtcNow, overrides) with
+        var original = UpsSnapshot.FromVariables("ups", variables, DateTimeOffset.UtcNow, overrides)
+            .Ignoring(UpsStatusCodes.ReplaceBattery | UpsStatusCodes.Alarm) with
         {
             IsStale = true,
             OnBatterySince = DateTimeOffset.UtcNow.AddMinutes(-3),
@@ -1083,6 +1085,8 @@ public sealed class ServiceTests : IAsyncLifetime
         Assert.Equal(51, copy.BatteryCharge);                 // between your 21 and 27 V, not the 12 V-block guess
         Assert.Equal(PowerMethod.UserNominalRealPowerTimesLoad, copy.PowerMethod);
         Assert.Equal(original.Status.Flags, copy.Status.Flags);
+        Assert.Equal(UpsStatusCodes.ReplaceBattery | UpsStatusCodes.Alarm, copy.IgnoredFlags);
+        Assert.Equal("OB DISCHRG RB ALARM", copy.Status.Raw);
         Assert.Equal(original.OnBatterySince, copy.OnBatterySince);
         Assert.True(copy.IsStale);
         Assert.True(copy.ForcedShutdownAtStart);

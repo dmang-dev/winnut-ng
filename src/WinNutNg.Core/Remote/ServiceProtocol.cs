@@ -1,4 +1,5 @@
 using System.Text.Json;
+using NutSharp;
 using WinNutNg.Core.Engine;
 using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Settings;
@@ -187,15 +188,16 @@ internal sealed record SnapshotDto(
     bool IsStale,
     DateTimeOffset? OnBatterySince,
     bool ForcedShutdownAtStart,
-    PowerOverrides? Overrides = null)
+    PowerOverrides? Overrides = null,
+    UpsStatusCodes IgnoredFlags = UpsStatusCodes.None)
 {
     public static SnapshotDto Of(UpsSnapshot s) =>
         new(s.UpsName, s.Timestamp, new Dictionary<string, string>(s.Variables, StringComparer.Ordinal), s.IsStale,
-            s.OnBatterySince, s.ForcedShutdownAtStart, s.Overrides);
+            s.OnBatterySince, s.ForcedShutdownAtStart, s.Overrides, s.IgnoredFlags);
 
     /// <summary>Everything else in a snapshot is derived from the variables and overrides, so rebuilding it gives the same values.</summary>
     public UpsSnapshot ToSnapshot() =>
-        UpsSnapshot.FromVariables(UpsName, Variables, Timestamp, Overrides) with
+        UpsSnapshot.FromVariables(UpsName, Variables, Timestamp, Overrides).Ignoring(IgnoredFlags) with
         {
             IsStale = IsStale,
             OnBatterySince = OnBatterySince,

@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Logging;
 using WinNutNg.Core.Actions;
+using WinNutNg.Core.Monitoring;
 using WinNutNg.Core.Platform;
 using NutSharp;
 
@@ -74,6 +75,7 @@ public sealed class AppSettings
             ups.ReturnDelaySeconds = Math.Clamp(ups.ReturnDelaySeconds, UpsProfile.MinimumReturnDelaySeconds, UpsProfile.MaximumReturnDelaySeconds);
             ups.Host = (ups.Host ?? string.Empty).Trim();
             ups.UpsName = (ups.UpsName ?? string.Empty).Trim();
+            ups.IgnoredStatusFlags = StatusFlagFilter.Format(StatusFlagFilter.Parse(ups.IgnoredStatusFlags));
             ups.Limits?.Normalize();
             if (ups.Action is { } own && !PowerSettings.IsPowerEventAction(own))
             {
@@ -184,6 +186,16 @@ public sealed class UpsProfile
 
     /// <summary>How long the UPS waits before turning its output off (<c>ups.delay.shutdown</c>).</summary>
     public int ReturnDelaySeconds { get; set; } = DefaultReturnDelaySeconds;
+
+    /// <summary>
+    /// Status flags this UPS reports wrongly, by their NUT names (<c>"RB ALARM"</c>), from
+    /// <see cref="StatusFlagFilter.Ignorable"/>. They raise no event and change nothing; the main window shows them as
+    /// ignored, and MQTT, Prometheus and <c>--status</c> still pass on what the UPS sent.
+    /// </summary>
+    public string IgnoredStatusFlags { get; set; } = string.Empty;
+
+    [JsonIgnore]
+    public UpsStatusCodes IgnoredFlags => StatusFlagFilter.Parse(IgnoredStatusFlags);
 
     public const int DefaultReturnDelaySeconds = 120;
 

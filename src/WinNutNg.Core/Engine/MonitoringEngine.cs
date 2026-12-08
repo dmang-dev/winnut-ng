@@ -512,6 +512,10 @@ public sealed partial class MonitoringEngine : IUpsEngine
             // battery through a stale spell mustn't go "on battery" again, and power that came back during one must
             // still be reported.
             _lastSnapshots.TryGetValue(monitor.Profile.Id, out previous);
+
+            // Compared as if it had ignored what this reading ignores, so starting or stopping to ignore a flag doesn't
+            // report it as ended or begun.
+            previous = previous?.Ignoring(monitor.Profile.IgnoredFlags);
             if (!snapshot.IsStale)
             {
                 _lastSnapshots[monitor.Profile.Id] = snapshot;

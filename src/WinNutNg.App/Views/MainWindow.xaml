@@ -209,6 +209,8 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+                        <TextBlock Text="{Binding StatusHint}" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                   Visibility="{Binding StatusHint, Converter={StaticResource VisibleWhen}}" />
                         <TextBlock Text="{Binding LastUpdatedText}" Style="{StaticResource Caption}" Margin="0,8,0,0" />
                     </StackPanel>
                 </Border>

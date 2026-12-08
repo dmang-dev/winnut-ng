@@ -16,7 +16,14 @@ public sealed record UpsSnapshot
     /// <summary>The server answered DATA-STALE or DRIVER-NOT-CONNECTED; values are from the last good reading.</summary>
     public bool IsStale { get; init; }
 
+    /// <summary>
+    /// The UPS's status, without the flags in <see cref="IgnoredFlags"/>, so nothing acts on those. <see cref="UpsStatus.Raw"/>
+    /// and <see cref="Variables"/> keep everything the UPS sent.
+    /// </summary>
     public UpsStatus Status { get; init; } = UpsStatus.Empty;
+
+    /// <summary>Flags the UPS reported that this UPS's settings ignore (<see cref="UpsProfile.IgnoredStatusFlags"/>).</summary>
+    public UpsStatusCodes IgnoredFlags { get; init; }
 
     public string? Manufacturer { get; init; }
 
@@ -73,6 +80,13 @@ public sealed record UpsSnapshot
     /// discharging while on mains. Without this, such a UPS would never be seen back on mains after an outage.
     /// </summary>
     public bool IsOnline => Status.Has(UpsStatusCodes.Online) || (Status.Has(UpsStatusCodes.Calibrating) && !IsOnBattery);
+
+    /// <summary>This reading with the flags in <paramref name="ignored"/> ignored, in place of any it ignored before.</summary>
+    public UpsSnapshot Ignoring(UpsStatusCodes ignored)
+    {
+        var reported = Status.Flags | IgnoredFlags;
+        return this with { Status = Status with { Flags = reported & ~ignored }, IgnoredFlags = reported & ignored };
+    }
 
     /// <summary>The user's rated values that went into the estimates, kept so a copy rebuilt from the variables matches.</summary>
     public PowerOverrides? Overrides { get; init; }

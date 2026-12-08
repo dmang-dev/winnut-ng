@@ -242,6 +242,22 @@
                             </WrapPanel>
                             <TextBlock Text="{loc:Tr Field_BatteryDate_Help}" Style="{StaticResource Help}" />
 
+                            <Expander Header="{loc:Tr Section_IgnoredFlags}" IsExpanded="{Binding HasIgnoredFlags, Mode=OneTime}" Margin="0,12,0,0">
+                                <StackPanel Margin="0,8,0,0">
+                                    <TextBlock Text="{loc:Tr IgnoredFlags_Help}" Style="{StaticResource Help}" Margin="0,0,0,8" />
+                                    <ItemsControl ItemsSource="{Binding IgnoredFlagChoices}" Focusable="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox Content="{Binding Label}" IsChecked="{Binding IsChecked}" MinWidth="220" Margin="0,0,16,6" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Expander>
+
                             <Expander Header="{loc:Tr Section_RatedPower}" IsExpanded="{Binding HasPowerOverrides, Mode=OneTime}" Margin="0,12,0,0">
                                 <StackPanel Margin="0,8,0,0">
                                     <TextBlock Text="{loc:Tr RatedPower_Help}" Style="{StaticResource Help}" Margin="0,0,0,8" />
