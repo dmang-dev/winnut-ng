@@ -233,6 +233,8 @@
   "Update_DownloadFailed": "Kan de update niet downloaden: {0}",
   "Update_NoChecksum": "GitHub heeft geen SHA-256-controlesom voor de update gepubliceerd, dus WinNUT-ng installeert die niet. Download de update in plaats daarvan van de releasepagina.",
   "Update_ChecksumMismatch": "De download komt niet overeen met de SHA-256-controlesom die GitHub heeft gepubliceerd, dus WinNUT-ng heeft hem niet geïnstalleerd. Probeer het later opnieuw of download de update van de releasepagina.",
+  "Update_NotSigned": "Release {0} is niet ondertekend, dus WinNUT-ng installeert die niet. Wil je de release toch, download die dan van de releasepagina en controleer hem zelf, zoals de README uitlegt.",
+  "Update_BadSignature": "De handtekening van release {0} is ongeldig, dus WinNUT-ng heeft die niet geïnstalleerd. Iemand kan de release hebben gewijzigd: installeer hem ook niet met de hand, en meld het op GitHub.",
   "Update_InstallFailed": "Kan de update niet installeren: {0}",
   "Update_PortableFailed": "Kan WinNUT-ng.exe niet vervangen: {0}\n\nAls het bestand in een map staat waarvoor beheerdersrechten nodig zijn, download dan de nieuwe versie van de releasepagina en vervang het bestand zelf.",
   "Update_MsiFailed": "Het installatieprogramma is gestopt met fout {0}. Het logboek staat in {1}",

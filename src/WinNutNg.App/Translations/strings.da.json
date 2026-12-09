@@ -233,6 +233,8 @@
   "Update_DownloadFailed": "Opdateringen kunne ikke downloades: {0}",
   "Update_NoChecksum": "GitHub har ikke offentliggjort en SHA-256-kontrolsum for opdateringen, så WinNUT-ng installerer den ikke. Download den i stedet fra versionssiden.",
   "Update_ChecksumMismatch": "Den downloadede fil svarer ikke til den SHA-256-kontrolsum, som GitHub har offentliggjort, så WinNUT-ng har ikke installeret den. Prøv igen senere, eller download den fra versionssiden.",
+  "Update_NotSigned": "Version {0} er ikke signeret, så WinNUT-ng installerer den ikke. Hvis du vil have den, så download den fra versionssiden og kontrollér den selv, som README forklarer.",
+  "Update_BadSignature": "Signaturen på version {0} er ikke gyldig, så WinNUT-ng installerede den ikke. Nogen kan have ændret versionen: installér den heller ikke manuelt, og rapportér det på GitHub.",
   "Update_InstallFailed": "Opdateringen kunne ikke installeres: {0}",
   "Update_PortableFailed": "WinNUT-ng.exe kunne ikke erstattes: {0}\n\nHvis filen ligger i en mappe, der kræver administratorrettigheder, skal du downloade den nye version fra versionssiden og selv erstatte filen.",
   "Update_MsiFailed": "Installationsprogrammet stoppede med fejl {0}. Loggen findes i {1}",

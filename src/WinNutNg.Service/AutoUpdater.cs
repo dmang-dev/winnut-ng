@@ -130,7 +130,7 @@ internal sealed partial class AutoUpdater : IAsyncDisposable
                 return;
             }
 
-            var msi = await DownloadAsync(asset, ct).ConfigureAwait(false);
+            var msi = await DownloadAsync(update, asset, ct).ConfigureAwait(false);
             if (HeldBackBy() is { } late)
             {
                 // The power went while downloading: try again later in the window.
@@ -190,7 +190,7 @@ internal sealed partial class AutoUpdater : IAsyncDisposable
             }
 
             LogRequested(_log, update.Version);
-            var msi = await DownloadAsync(asset, ct).ConfigureAwait(false);
+            var msi = await DownloadAsync(update, asset, ct).ConfigureAwait(false);
             if (HeldBackBy() is { } late)
             {
                 throw new UpdateException($"Not now: {late}.");
@@ -231,13 +231,16 @@ internal sealed partial class AutoUpdater : IAsyncDisposable
         }
     }
 
-    /// <summary>Downloads the MSI and checks it against the SHA-256 GitHub published; throws <see cref="UpdateException"/> if it doesn't match.</summary>
-    private async Task<string> DownloadAsync(UpdateAsset asset, CancellationToken ct)
+    /// <summary>
+    /// Downloads the MSI and checks it against the release's signed SHA-256 and the one GitHub published; throws
+    /// <see cref="UpdateException"/> if the release isn't signed or the file doesn't match.
+    /// </summary>
+    private async Task<string> DownloadAsync(UpdateInfo update, UpdateAsset asset, CancellationToken ct)
     {
         // The data folder is open to Administrators and SYSTEM only, so nobody can swap the file between the check and
         // the install.
         DeleteFolder(UpdateFolder);
-        return await UpdatePackage.DownloadAsync(_http, asset, UpdateFolder, cancellationToken: ct).ConfigureAwait(false);
+        return await UpdatePackage.DownloadAsync(_http, update, asset, UpdateFolder, cancellationToken: ct).ConfigureAwait(false);
     }
 
     /// <summary>Closes the apps, runs the installer and, if this service is still running afterwards, finishes up.</summary>

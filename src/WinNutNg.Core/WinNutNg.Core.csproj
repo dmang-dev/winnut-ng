@@ -11,5 +11,7 @@
     <PackageReference Include="System.Management" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" />
     <InternalsVisibleTo Include="WinNutNg.Core.Tests" />
+    <!-- The keys that sign releases (ReleaseSignature); BouncyCastle, for Ed25519, comes with SSH.NET. -->
+    <EmbeddedResource Include="Updates\release-signers" LogicalName="WinNutNg.Core.Updates.release-signers" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,10 @@
+# The keys that sign WinNUT-ng's releases, in ssh-keygen's allowed_signers format. Each release from 3.11.0 on has
+# SHA256SUMS, the SHA-256 of its files, and SHA256SUMS.sig, an SSH signature of it by one of these keys. WinNUT-ng
+# carries this file and installs an update only with a valid signature. To check a download by hand:
+#
+#   ssh-keygen -Y verify -f release-signers -I winnut-ng -n winnut-ng-release -s SHA256SUMS.sig < SHA256SUMS
+#   sha256sum -c --ignore-missing SHA256SUMS            (or compare Get-FileHash's output with SHA256SUMS)
+#
+# Only Ed25519 keys. A key is added here, and released, before it signs anything; one that is lost or replaced is
+# removed. tools/sign_release.py signs with the key git signs the tags with, which must be one of these.
+winnut-ng namespaces="winnut-ng-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAuqE86r9nhBkooOHoliPnIxI+zWP5AMmp+eDkqxGxOp

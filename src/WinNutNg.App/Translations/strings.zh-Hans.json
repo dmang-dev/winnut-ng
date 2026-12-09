@@ -233,6 +233,8 @@
   "Update_DownloadFailed": "无法下载更新：{0}",
   "Update_NoChecksum": "GitHub 没有为此更新发布 SHA-256 校验和，因此 WinNUT-ng 不会安装它。请改为从发行版页面下载。",
   "Update_ChecksumMismatch": "下载的文件与 GitHub 发布的 SHA-256 校验和不匹配，因此 WinNUT-ng 没有安装它。请稍后重试，或从发行版页面下载。",
+  "Update_NotSigned": "版本 {0} 未签名，因此 WinNUT-ng 不会安装它。如果需要，请从发行版页面下载，并按 README 的说明自行检查。",
+  "Update_BadSignature": "版本 {0} 的签名无效，因此 WinNUT-ng 没有安装它。可能有人修改了该版本：请不要手动安装，并在 GitHub 上报告。",
   "Update_InstallFailed": "无法安装更新：{0}",
   "Update_PortableFailed": "无法替换 WinNUT-ng.exe：{0}\n\n如果它位于需要管理员权限的文件夹中，请从发行版页面下载新版本，然后自行替换该文件。",
   "Update_MsiFailed": "安装程序已停止，错误代码 {0}。日志位于 {1}",

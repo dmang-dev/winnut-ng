@@ -233,6 +233,8 @@
   "Update_DownloadFailed": "Aktualizaci se nepodařilo stáhnout: {0}",
   "Update_NoChecksum": "GitHub pro aktualizaci nezveřejnil kontrolní součet SHA-256, proto ji WinNUT-ng nenainstaluje. Stáhněte si ji místo toho ze stránky vydání.",
   "Update_ChecksumMismatch": "Stažený soubor neodpovídá kontrolnímu součtu SHA-256, který zveřejnil GitHub, proto ho WinNUT-ng nenainstaloval. Zkuste to později znovu, nebo si ho stáhněte ze stránky vydání.",
+  "Update_NotSigned": "Vydání {0} není podepsané, proto ho WinNUT-ng nenainstaluje. Pokud ho chcete, stáhněte si ho ze stránky vydání a ověřte ho sami, jak popisuje README.",
+  "Update_BadSignature": "Podpis vydání {0} není platný, proto ho WinNUT-ng nenainstaloval. Vydání mohl někdo změnit: neinstalujte ho ani ručně a nahlaste to na GitHubu.",
   "Update_InstallFailed": "Aktualizaci se nepodařilo nainstalovat: {0}",
   "Update_PortableFailed": "Soubor WinNUT-ng.exe se nepodařilo nahradit: {0}\n\nPokud je ve složce, která vyžaduje oprávnění správce, stáhněte novou verzi ze stránky vydání a nahraďte soubor sami.",
   "Update_MsiFailed": "Instalační program skončil s chybou {0}. Jeho protokol je v {1}",

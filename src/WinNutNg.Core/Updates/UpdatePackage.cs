@@ -80,18 +80,29 @@ public static class UpdatePackage
     }
 
     /// <summary>
-    /// Downloads <paramref name="asset"/> into <paramref name="folder"/> and checks it against the SHA-256 that GitHub
-    /// published. Returns the file's path; throws <see cref="UpdateException"/> if there is no checksum or it doesn't
-    /// match, and leaves no file behind then.
+    /// Downloads <paramref name="asset"/> of <paramref name="update"/> into <paramref name="folder"/>, and checks it
+    /// against the SHA-256 in the release's signed <see cref="ReleaseSignature.SumsFile"/> and the one GitHub published.
+    /// Returns the file's path; throws <see cref="UpdateException"/> if the release isn't signed by one of
+    /// <paramref name="keys"/> (<see cref="ReleaseSignature.TrustedKeys"/> if null) or the file doesn't match, and leaves
+    /// no file behind then. The signature is checked before the file is downloaded.
     /// </summary>
-    public static async Task<string> DownloadAsync(HttpClient http, UpdateAsset asset, string folder, IProgress<double>? progress = null,
-        CancellationToken cancellationToken = default)
+    public static async Task<string> DownloadAsync(HttpClient http, UpdateInfo update, UpdateAsset asset, string folder,
+        IProgress<double>? progress = null, IReadOnlyList<SignerKey>? keys = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(http);
+        ArgumentNullException.ThrowIfNull(update);
         ArgumentNullException.ThrowIfNull(asset);
         if (asset.Sha256 is null)
         {
             throw new UpdateException(UpdateFailure.NoChecksum, $"GitHub published no SHA-256 for {asset.Name}.");
+        }
+
+        var signed = await ReleaseSignature.SignedSha256Async(http, update, asset, keys, cancellationToken).ConfigureAwait(false);
+        if (!string.Equals(signed, asset.Sha256, StringComparison.OrdinalIgnoreCase))
+        {
+            // The file on GitHub was replaced after the release was signed.
+            throw new UpdateException(UpdateFailure.BadSignature,
+                $"{asset.Name} on GitHub isn't the file that was signed: its SHA-256 is {asset.Sha256}, the signed one {signed}.");
         }
 
         if (asset.Url.Scheme != Uri.UriSchemeHttps)
@@ -187,6 +198,12 @@ public enum UpdateFailure
     NoChecksum,
     ChecksumMismatch,
     BadPackage,
+
+    /// <summary>The release has no signed <see cref="ReleaseSignature.SumsFile"/>, or it doesn't list the file.</summary>
+    NotSigned,
+
+    /// <summary>The signature isn't valid, isn't by a release key, or doesn't cover the file on GitHub.</summary>
+    BadSignature,
 }
 
 public sealed class UpdateException : Exception

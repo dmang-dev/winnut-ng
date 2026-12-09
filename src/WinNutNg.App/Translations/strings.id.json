@@ -233,6 +233,8 @@
   "Update_DownloadFailed": "Tidak dapat mengunduh pembaruan: {0}",
   "Update_NoChecksum": "GitHub tidak menerbitkan checksum SHA-256 untuk pembaruan ini, sehingga WinNUT-ng tidak akan menginstalnya. Unduh dari halaman rilis sebagai gantinya.",
   "Update_ChecksumMismatch": "Unduhan tidak cocok dengan checksum SHA-256 yang diterbitkan GitHub, sehingga WinNUT-ng tidak menginstalnya. Coba lagi nanti, atau unduh dari halaman rilis.",
+  "Update_NotSigned": "Rilis {0} tidak ditandatangani, sehingga WinNUT-ng tidak akan menginstalnya. Jika Anda menginginkannya, unduh dari halaman rilis dan periksa sendiri, seperti yang dijelaskan README.",
+  "Update_BadSignature": "Tanda tangan rilis {0} tidak valid, sehingga WinNUT-ng tidak menginstalnya. Mungkin ada yang mengubah rilis tersebut: jangan menginstalnya secara manual juga, dan laporkan di GitHub.",
   "Update_InstallFailed": "Tidak dapat menginstal pembaruan: {0}",
   "Update_PortableFailed": "Tidak dapat mengganti WinNUT-ng.exe: {0}\n\nJika file berada di folder yang memerlukan hak administrator, unduh versi baru dari halaman rilis dan ganti sendiri file tersebut.",
   "Update_MsiFailed": "Penginstal berhenti dengan kesalahan {0}. Log-nya ada di {1}",

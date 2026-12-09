@@ -233,6 +233,8 @@
   "Update_DownloadFailed": "Nem sikerült letölteni a frissítést: {0}",
   "Update_NoChecksum": "A GitHub nem tett közzé SHA-256 ellenőrzőösszeget a frissítéshez, ezért a WinNUT-ng nem telepíti. Töltse le inkább a kiadás oldaláról.",
   "Update_ChecksumMismatch": "A letöltött fájl nem egyezik a GitHub által közzétett SHA-256 ellenőrzőösszeggel, ezért a WinNUT-ng nem telepítette. Próbálja újra később, vagy töltse le a kiadás oldaláról.",
+  "Update_NotSigned": "A(z) {0} kiadás nincs aláírva, ezért a WinNUT-ng nem telepíti. Ha szeretné, töltse le a kiadás oldaláról, és ellenőrizze saját maga, ahogy a README leírja.",
+  "Update_BadSignature": "A(z) {0} kiadás aláírása érvénytelen, ezért a WinNUT-ng nem telepítette. Lehet, hogy valaki módosította a kiadást: kézzel se telepítse, és jelezze a GitHubon.",
   "Update_InstallFailed": "Nem sikerült telepíteni a frissítést: {0}",
   "Update_PortableFailed": "Nem sikerült lecserélni a WinNUT-ng.exe fájlt: {0}\n\nHa olyan mappában van, amelyhez rendszergazdai jogok szükségesek, töltse le az új verziót a kiadás oldaláról, és cserélje le a fájlt saját maga.",
   "Update_MsiFailed": "A telepítő {0} hibakóddal leállt. A naplója itt található: {1}",

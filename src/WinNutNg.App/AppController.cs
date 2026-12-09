@@ -1160,7 +1160,7 @@ public sealed partial class AppController : IAsyncDisposable
         Main.UpdateMessage = Loc.Format("Update_Downloading", update.Version);
         try
         {
-            var file = await UpdatePackage.DownloadAsync(Downloads, asset, Updater.DownloadFolder, new Progress<double>(p => Main.UpdateProgress = p));
+            var file = await UpdatePackage.DownloadAsync(Downloads, update, asset, Updater.DownloadFolder, new Progress<double>(p => Main.UpdateProgress = p));
             Main.UpdateProgress = null;
             Main.UpdateMessage = Loc.Format("Update_Installing", update.Version);
             LogInstallingUpdate(_log, update.Version, kind, file);
@@ -1181,6 +1181,8 @@ public sealed partial class AppController : IAsyncDisposable
                 UpdateFailure.Download => Loc.Format("Update_DownloadFailed", ex.Message),
                 UpdateFailure.NoChecksum => Loc.Get("Update_NoChecksum"),
                 UpdateFailure.ChecksumMismatch => Loc.Get("Update_ChecksumMismatch"),
+                UpdateFailure.NotSigned => Loc.Format("Update_NotSigned", update.Version),
+                UpdateFailure.BadSignature => Loc.Format("Update_BadSignature", update.Version),
                 _ => Loc.Format("Update_InstallFailed", ex.Message),
             };
             Dialog.Show(_mainWindow, message, "WinNUT-ng", MessageBoxButton.OK, MessageBoxImage.Warning);
