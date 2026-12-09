@@ -4,9 +4,24 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.11.0] - 2026-12-09
+
+Trusted updates and fewer false alarms. From this release on, WinNUT-ng installs an update only if it is signed. 3.10 and older can't check signatures, so they update to 3.11.0 as before.
+
 ### Added
 - **Signed releases:** each release now has `SHA256SUMS`, the SHA-256 of its files, and `SHA256SUMS.sig`, an SSH signature of it made with a key that never goes to GitHub. **Update now** and the service's automatic updates install a release only if the signature is valid, by a key WinNUT-ng carries, and the file matches the signed SHA-256 as well as GitHub's. Someone who takes over the GitHub account can still publish a release, but WinNUT-ng won't install it. A release that isn't signed, or whose signature doesn't check out, is refused with a message that says what to do; the README explains how to check a download by hand. New text in all 25 languages.
 - **Status flags to ignore**, per UPS, for a UPS that reports flags that aren't true, such as the *replace battery* (`RB`) and `ALARM` that NUT for Windows 2.8.5's `winhid` reads from some APC Back-UPS models. `RB`, `ALARM`, `OVER`, `BYPASS`, `CHRG` and `DISCHRG` can be ignored; the flags that decide a shutdown can't. An ignored flag raises no event, notification, action or Event Log entry; the main window shows it as ignored, and MQTT, Prometheus and `--status` still report the status as the UPS sent it. When a UPS says *No battery installed!* with its battery charged, the main window points to the setting. New text in all 25 languages.
+
+## [3.10.0] - 2026-12-09
+
+Other machines, VMs and more ways to be told. It is the same as 3.10.0-rc.4; the details are in the release candidates' entries below.
+
+- **SSH command action:** runs a command on another machine, for example to shut down a NAS on the same UPS.
+- **Hyper-V guests:** in service mode, saves or shuts down this computer's virtual machines at the end of the countdown.
+- **Webhook presets** for Telegram, Pushover and Microsoft Teams, with a priority for urgent events.
+- **`--status [--json]`** for scripts, and `/status.json` on the Prometheus listener.
+- **History chart zoom.**
+- Fixes from testing on a real install and a real UPS: power coming back reported as `CAL`, your own settings in service mode, battery dates, *replace battery* reported once, and **Update now** in service mode and at the permission prompt.
 
 ## [3.10.0-rc.4] - 2026-12-07
 
@@ -380,7 +395,9 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.4...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.11.0...HEAD
+[3.11.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0...v3.11.0
+[3.10.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.9.0...v3.10.0
 [3.10.0-rc.4]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.3...v3.10.0-rc.4
 [3.10.0-rc.3]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.2...v3.10.0-rc.3
 [3.10.0-rc.2]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.1...v3.10.0-rc.2
