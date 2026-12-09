@@ -37,9 +37,30 @@ public sealed class ReleaseSignatureTests
     private static readonly IReadOnlyList<SignerKey> SshKeygenKeys = ReleaseSignature.ParseSigners(SshKeygenSigners);
 
     [Fact]
-    public void The_build_carries_the_release_key()
+    public void The_build_carries_the_release_key_and_the_spare()
     {
-        Assert.Contains("SHA256:Ogg/axqTlABY/cSccpYMUPbPdlsq54e7lWNx046IjA8", ReleaseSignature.TrustedKeys.Select(k => k.Fingerprint));
+        Assert.Equal(
+            ["SHA256:Ogg/axqTlABY/cSccpYMUPbPdlsq54e7lWNx046IjA8", "SHA256:62hy9u4293I2bbOwkLlBdUIaCH2bn9hI0JfE7U8uo5Q"],
+            ReleaseSignature.TrustedKeys.Select(k => k.Fingerprint));
+    }
+
+    [Fact]
+    public void Checks_a_signature_made_with_the_spare_key()
+    {
+        // ssh-keygen -Y sign -n winnut-ng-release with the spare, which installed copies must take once it replaces the release key.
+        const string sums = "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881  WinNUT-ng-3.2.0-x64.msi\n";
+        const string signature = """
+            -----BEGIN SSH SIGNATURE-----
+            U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgOPgLHHVJ16jh0gcWszi7lRRqUd
+            HOZ7GYIgZV6+FfoSMAAAARd2lubnV0LW5nLXJlbGVhc2UAAAAAAAAABnNoYTUxMgAAAFMA
+            AAALc3NoLWVkMjU1MTkAAABAn5hdu91OYuPIYnsBGEaEIdsjtanw6nWjFSeLqRyA7j7BMy
+            pEe3K1Aq6pUfoMCB5s5IFmg0lJf/ennetCUzQACA==
+            -----END SSH SIGNATURE-----
+            """;
+
+        var key = ReleaseSignature.Verify(Encoding.UTF8.GetBytes(sums), signature, ReleaseSignature.TrustedKeys);
+
+        Assert.Equal("SHA256:62hy9u4293I2bbOwkLlBdUIaCH2bn9hI0JfE7U8uo5Q", key.Fingerprint);
     }
 
     [Fact]

@@ -82,7 +82,7 @@ It should print `Good "winnut-ng-release" signature for winnut-ng with ED25519 k
 Select-String (Get-FileHash .\WinNUT-ng-<version>-x64.msi).Hash .\SHA256SUMS
 ```
 
-`release-signers` comes from the same GitHub account, so compare the key's fingerprint with the one above, or with an earlier copy of this README. A new key is added to `release-signers`, and released, before it signs anything.
+`release-signers` comes from the same GitHub account, so compare the key's fingerprint with the one above, or with an earlier copy of this README. It also holds a spare key, `SHA256:62hy9u4293I2bbOwkLlBdUIaCH2bn9hI0JfE7U8uo5Q`, kept offline for when the release key is lost or has to be replaced. A new key is added to `release-signers`, and released, before it signs anything.
 
 ### Updating
 
