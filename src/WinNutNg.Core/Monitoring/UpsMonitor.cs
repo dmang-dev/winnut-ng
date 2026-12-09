@@ -314,9 +314,13 @@ public sealed partial class UpsMonitor : IAsyncDisposable
         }
     }
 
-    /// <summary>Adds what only the history of this monitor knows: how long on battery, and whether FSD is left over.</summary>
+    /// <summary>
+    /// Leaves out the flags this UPS's settings ignore, and adds what only the history of this monitor knows: how long on
+    /// battery, and whether FSD is left over.
+    /// </summary>
     private UpsSnapshot Annotate(UpsSnapshot snapshot)
     {
+        snapshot = snapshot.Ignoring(Profile.IgnoredFlags);
         var fsd = snapshot.Status.Has(UpsStatusCodes.ForcedShutdown);
         if (!_seenFirstSnapshot)
         {

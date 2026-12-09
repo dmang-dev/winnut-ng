@@ -329,5 +329,10 @@
   "Vm_ServiceOnly": "A note when WinNUT-ng runs without its Windows service. Keep WinNUT-ng, Hyper-V and MSI.",
   "Chart_ResetZoom": "Button above the History chart, shown after zooming in: go back to the whole time range picked.",
   "Chart_Zoom_Help": "Tooltip of the History chart.",
-  "Action_Placeholders_Help": "Keep every placeholder in braces exactly as it is. \"Activity list\": the list of recent events in the main window. Update the existing translation: it now also explains {priority}."
+  "Action_Placeholders_Help": "Keep every placeholder in braces exactly as it is. \"Activity list\": the list of recent events in the main window. Update the existing translation: it now also explains {priority}.",
+  "Chip_Ignored": "A status chip in the main window, for a flag the UPS reports that its settings say to ignore. {0}: the flag's name, such as Replace battery (Chip_ReplaceBattery).",
+  "Hint_FlagsContradict": "In the main window, below the status chips, when a UPS contradicts itself. {0}: the UPS's own alarm text, in English, such as No battery installed!. {1}: the battery charge, a number. The quoted section name is Section_IgnoredFlags.",
+  "Section_IgnoredFlags": "A collapsible section in a UPS's settings, with a checkbox per status flag, such as RB: Replace battery.",
+  "IgnoredFlags_Help": "Help text in Section_IgnoredFlags. MQTT and Prometheus are product names. The four states at the end are Status_Online, Status_OnBattery, Status_LowBattery and Status_ForcedShutdown.",
+  "Hint_FlagsContradict_Winhid": "Added after Hint_FlagsContradict when the UPS is read through NUT for Windows' winhid backend. NUT for Windows and winhid are names; keep them."
 }

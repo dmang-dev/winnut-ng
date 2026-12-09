@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Sockets;
 using Microsoft.Extensions.Logging.Abstractions;
+using NutSharp;
 using WinNutNg.Core.Actions;
 using WinNutNg.Core.Control;
 using WinNutNg.Core.Engine;
@@ -223,6 +224,42 @@ public sealed class RestartWakeAndEventLogTests : IAsyncLifetime
                 Directory.Delete(history, recursive: true);
             }
         }
+    }
+
+    [Fact]
+    public async Task Ignored_flags_raise_no_event_and_starting_or_stopping_to_ignore_them_raises_none_either()
+    {
+        _ups.Set("ups.status", "OL CHRG RB ALARM");
+        var profile = Profile();
+        profile.IgnoredStatusFlags = "RB ALARM";
+        var events = new ConcurrentQueue<UpsEvent>();
+        var engine = new MonitoringEngine([profile], new PowerSettings());
+        _cleanup.Add(engine);
+        engine.EventRaised += (_, e) => events.Enqueue(e);
+        engine.Start();
+        await Until(() => engine.Upses is [{ State: MonitorState.Connected, Snapshot: not null }], "connected");
+
+        var snapshot = engine.Upses[0].Snapshot!;
+        Assert.Equal(UpsStatusCodes.Online | UpsStatusCodes.Charging, snapshot.Status.Flags);
+        Assert.Equal(UpsStatusCodes.ReplaceBattery | UpsStatusCodes.Alarm, snapshot.IgnoredFlags);
+        Assert.Equal("OL CHRG RB ALARM", snapshot.Status.Raw);
+
+        // No longer ignored, then ignored again: the flags didn't come or go, so neither is reported.
+        var showing = profile.Clone();
+        showing.IgnoredStatusFlags = string.Empty;
+        await engine.ApplyAsync([showing], new PowerSettings());
+        await Until(() => engine.Upses is [{ State: MonitorState.Connected, Snapshot.IgnoredFlags: UpsStatusCodes.None }], "flags shown");
+        await engine.ApplyAsync([profile], new PowerSettings());
+        await Until(() => engine.Upses is [{ State: MonitorState.Connected, Snapshot.IgnoredFlags: not UpsStatusCodes.None }], "flags ignored");
+        await Task.Delay(500);
+        Assert.Empty(events);
+
+        // What decides still counts.
+        _ups.Set("ups.status", "OB DISCHRG RB ALARM");
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.OnBattery), "on battery");
+        _ups.Set("ups.status", "OL CHRG RB ALARM");
+        await Until(() => events.Any(e => e.Kind == UpsEventKind.OnLine), "on line");
+        Assert.Equal([UpsEventKind.OnBattery, UpsEventKind.OnLine], events.Select(e => e.Kind));
     }
 
     [Fact]

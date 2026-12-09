@@ -112,9 +112,32 @@ public sealed partial class UpsViewModel(UpsInfo info, Func<AppSettings> setting
             Add(UpsStatusCodes.Eco, "Chip_Eco");
             Add(UpsStatusCodes.Alarm, "Chip_Alarm");
             chips.AddRange(s.Status.UnknownTokens);
+            chips.AddRange(StatusFlagFilter.Ignorable.Where(f => (s.IgnoredFlags & f.Flag) != 0)
+                .Select(f => Loc.Format("Chip_Ignored", FlagLabel(f.Flag))));
             return chips;
         }
     }
+
+    /// <summary>What the main window and Settings call a flag that can be ignored (<see cref="StatusFlagFilter.Ignorable"/>).</summary>
+    public static string FlagLabel(UpsStatusCodes flag) => Loc.Get(flag switch
+    {
+        UpsStatusCodes.ReplaceBattery => "Chip_ReplaceBattery",
+        UpsStatusCodes.Alarm => "Chip_Alarm",
+        UpsStatusCodes.Overloaded => "Chip_Overloaded",
+        UpsStatusCodes.Bypass => "Status_Bypass",
+        UpsStatusCodes.Charging => "Chip_Charging",
+        UpsStatusCodes.Discharging => "Chip_Discharging",
+        _ => throw new ArgumentOutOfRangeException(nameof(flag), flag, null),
+    });
+
+    /// <summary>
+    /// When the UPS's flags contradict each other (no battery, yet charged), a hint that its flags can be ignored in
+    /// Settings; otherwise null.
+    /// </summary>
+    public string? StatusHint => IsConnected && Snapshot is { } s && StatusFlagFilter.ContradictsItself(s)
+        ? Loc.Format("Hint_FlagsContradict", s.Variables["ups.alarm"].Trim(), ChargeText)
+            + (StatusFlagFilter.IsReadThroughWinhid(s) ? " " + Loc.Get("Hint_FlagsContradict_Winhid") : string.Empty)
+        : null;
 
     public double? Charge => Snapshot?.BatteryCharge;
 

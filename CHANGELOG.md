@@ -4,6 +4,9 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- **Status flags to ignore**, per UPS, for a UPS that reports flags that aren't true, such as the *replace battery* (`RB`) and `ALARM` that NUT for Windows 2.8.5's `winhid` reads from some APC Back-UPS models. `RB`, `ALARM`, `OVER`, `BYPASS`, `CHRG` and `DISCHRG` can be ignored; the flags that decide a shutdown can't. An ignored flag raises no event, notification, action or Event Log entry; the main window shows it as ignored, and MQTT, Prometheus and `--status` still report the status as the UPS sent it. When a UPS says *No battery installed!* with its battery charged, the main window points to the setting. New text in all 25 languages.
+
 ## [3.10.0-rc.4] - 2026-12-07
 
 **Update now** fixed for service mode and for the installer's permission prompt. rc.3 wasn't published; its fix is below.
