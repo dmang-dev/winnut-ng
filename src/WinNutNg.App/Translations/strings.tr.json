@@ -236,6 +236,8 @@
   "Update_DownloadFailed": "Güncelleme indirilemedi: {0}",
   "Update_NoChecksum": "GitHub güncelleme için bir SHA-256 sağlama toplamı yayımlamadı; bu nedenle WinNUT-ng güncellemeyi yüklemeyecek. Bunun yerine sürüm sayfasından indirin.",
   "Update_ChecksumMismatch": "İndirilen dosya, GitHub'ın yayımladığı SHA-256 sağlama toplamıyla eşleşmiyor; bu nedenle WinNUT-ng dosyayı yüklemedi. Daha sonra yeniden deneyin veya sürüm sayfasından indirin.",
+  "Update_NotSigned": "{0} sürümü imzalı değil; bu nedenle WinNUT-ng onu yüklemeyecek. İstiyorsanız sürüm sayfasından indirin ve README'de anlatıldığı gibi kendiniz doğrulayın.",
+  "Update_BadSignature": "{0} sürümünün imzası geçerli değil; bu nedenle WinNUT-ng onu yüklemedi. Sürüm başkası tarafından değiştirilmiş olabilir: elle de yüklemeyin ve durumu GitHub'da bildirin.",
   "Update_InstallFailed": "Güncelleme yüklenemedi: {0}",
   "Update_PortableFailed": "WinNUT-ng.exe değiştirilemedi: {0}\n\nDosya, yönetici hakları gerektiren bir klasördeyse yeni sürümü sürüm sayfasından indirip dosyayı kendiniz değiştirin.",
   "Update_MsiFailed": "Yükleyici {0} hatasıyla durdu. Günlüğü şurada: {1}",

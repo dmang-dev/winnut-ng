@@ -236,6 +236,8 @@
   "Update_DownloadFailed": "업데이트를 다운로드할 수 없습니다: {0}",
   "Update_NoChecksum": "GitHub에 이 업데이트의 SHA-256 체크섬이 게시되지 않아 WinNUT-ng에서 설치하지 않습니다. 대신 릴리스 페이지에서 다운로드하세요.",
   "Update_ChecksumMismatch": "다운로드한 파일이 GitHub에 게시된 SHA-256 체크섬과 일치하지 않아 WinNUT-ng에서 설치하지 않았습니다. 나중에 다시 시도하거나 릴리스 페이지에서 다운로드하세요.",
+  "Update_NotSigned": "릴리스 {0}에 서명이 없어 WinNUT-ng에서 설치하지 않습니다. 필요하면 릴리스 페이지에서 다운로드한 뒤 README의 설명에 따라 직접 확인하세요.",
+  "Update_BadSignature": "릴리스 {0}의 서명이 유효하지 않아 WinNUT-ng에서 설치하지 않았습니다. 누군가 릴리스를 변경했을 수 있습니다. 수동으로도 설치하지 말고 GitHub에 신고하세요.",
   "Update_InstallFailed": "업데이트를 설치할 수 없습니다: {0}",
   "Update_PortableFailed": "WinNUT-ng.exe 파일을 교체할 수 없습니다: {0}\n\n관리자 권한이 필요한 폴더에 있는 경우 릴리스 페이지에서 새 버전을 다운로드하여 직접 파일을 교체하세요.",
   "Update_MsiFailed": "설치 관리자가 중지되었습니다(오류 {0}). 로그 위치: {1}",

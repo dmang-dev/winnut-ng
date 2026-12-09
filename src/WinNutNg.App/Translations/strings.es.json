@@ -236,6 +236,8 @@
   "Update_DownloadFailed": "No se pudo descargar la actualización: {0}",
   "Update_NoChecksum": "GitHub no publicó ninguna suma de comprobación SHA-256 para la actualización, así que WinNUT-ng no la instalará. Descárgala desde la página de la versión.",
   "Update_ChecksumMismatch": "La descarga no coincide con la suma de comprobación SHA-256 que publicó GitHub, así que WinNUT-ng no la instaló. Vuelve a intentarlo más tarde o descárgala desde la página de la versión.",
+  "Update_NotSigned": "La versión {0} no está firmada, así que WinNUT-ng no la instalará. Si la quieres, descárgala desde la página de la versión y compruébala tú mismo, como explica el README.",
+  "Update_BadSignature": "La firma de la versión {0} no es válida, así que WinNUT-ng no la instaló. Puede que alguien haya modificado la versión: tampoco la instales a mano, y avisa en GitHub.",
   "Update_InstallFailed": "No se pudo instalar la actualización: {0}",
   "Update_PortableFailed": "No se pudo reemplazar WinNUT-ng.exe: {0}\n\nSi está en una carpeta que requiere permisos de administrador, descarga la nueva versión desde la página de la versión y reemplaza el archivo manualmente.",
   "Update_MsiFailed": "El instalador se detuvo con el error {0}. Su registro está en {1}",

@@ -5,6 +5,7 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 ## [Unreleased]
 
 ### Added
+- **Signed releases:** each release now has `SHA256SUMS`, the SHA-256 of its files, and `SHA256SUMS.sig`, an SSH signature of it made with a key that never goes to GitHub. **Update now** and the service's automatic updates install a release only if the signature is valid, by a key WinNUT-ng carries, and the file matches the signed SHA-256 as well as GitHub's. Someone who takes over the GitHub account can still publish a release, but WinNUT-ng won't install it. A release that isn't signed, or whose signature doesn't check out, is refused with a message that says what to do; the README explains how to check a download by hand. New text in all 25 languages.
 - **Status flags to ignore**, per UPS, for a UPS that reports flags that aren't true, such as the *replace battery* (`RB`) and `ALARM` that NUT for Windows 2.8.5's `winhid` reads from some APC Back-UPS models. `RB`, `ALARM`, `OVER`, `BYPASS`, `CHRG` and `DISCHRG` can be ignored; the flags that decide a shutdown can't. An ignored flag raises no event, notification, action or Event Log entry; the main window shows it as ignored, and MQTT, Prometheus and `--status` still report the status as the UPS sent it. When a UPS says *No battery installed!* with its battery charged, the main window points to the setting. New text in all 25 languages.
 
 ## [3.10.0-rc.4] - 2026-12-07

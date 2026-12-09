@@ -12,6 +12,7 @@ namespace WinNutNg.Core.Tests;
 public sealed class UpdatePackageTests : IDisposable
 {
     private readonly string _dir = Path.Combine(Path.GetTempPath(), "winnutng-update-" + Guid.NewGuid().ToString("N"));
+    private readonly TestSigner _signer = new();
 
     public void Dispose()
     {
@@ -85,26 +86,29 @@ public sealed class UpdatePackageTests : IDisposable
     }
 
     [Fact]
-    public async Task Downloads_a_file_that_matches_its_SHA256()
+    public async Task Downloads_a_file_that_matches_its_signed_SHA256()
     {
         var content = Encoding.UTF8.GetBytes("the new installer");
+        var release = SignedRelease(content);
         var progress = new List<double>();
-        using var http = new HttpClient(new Handler(_ => Bytes(content)));
+        using var http = new HttpClient(release.Server());
 
-        var path = await UpdatePackage.DownloadAsync(http, Asset("WinNUT-ng-3.2.0-x64.msi", Sha256(content)), _dir, new SyncProgress(progress.Add));
+        var path = await UpdatePackage.DownloadAsync(http, release.Update, release.Msi, _dir, new SyncProgress(progress.Add), _signer.Keys);
 
         Assert.Equal(content, await File.ReadAllBytesAsync(path));
         Assert.Equal(Path.Combine(_dir, "WinNUT-ng-3.2.0-x64.msi"), path);
         Assert.Equal(1.0, progress[^1]);
+        Assert.Equal(["SHA256SUMS", "SHA256SUMS.sig", "WinNUT-ng-3.2.0-x64.msi"], release.Requested);
     }
 
     [Fact]
     public async Task Refuses_a_download_that_does_not_match_and_leaves_nothing_behind()
     {
-        using var http = new HttpClient(new Handler(_ => Bytes(Encoding.UTF8.GetBytes("swapped"))));
+        var release = SignedRelease(Encoding.UTF8.GetBytes("original"));
+        release.Files["WinNUT-ng-3.2.0-x64.msi"] = Encoding.UTF8.GetBytes("swapped");
+        using var http = new HttpClient(release.Server());
 
-        var ex = await Assert.ThrowsAsync<UpdateException>(() =>
-            UpdatePackage.DownloadAsync(http, Asset("WinNUT-ng-3.2.0-x64.msi", Sha256(Encoding.UTF8.GetBytes("original"))), _dir));
+        var ex = await Assert.ThrowsAsync<UpdateException>(() => UpdatePackage.DownloadAsync(http, release.Update, release.Msi, _dir, keys: _signer.Keys));
 
         Assert.Equal(UpdateFailure.ChecksumMismatch, ex.Failure);
         Assert.Empty(Directory.GetFiles(_dir));
@@ -113,24 +117,92 @@ public sealed class UpdatePackageTests : IDisposable
     [Fact]
     public async Task Refuses_a_file_without_a_published_SHA256_before_downloading()
     {
-        var requests = 0;
-        using var http = new HttpClient(new Handler(_ => { requests++; return Bytes([1]); }));
+        var release = SignedRelease([1]);
+        var msi = release.Msi with { Sha256 = null };
+        using var http = new HttpClient(release.Server());
 
-        var ex = await Assert.ThrowsAsync<UpdateException>(() => UpdatePackage.DownloadAsync(http, Asset("WinNUT-ng-3.2.0-x64.msi", sha256: null), _dir));
+        var ex = await Assert.ThrowsAsync<UpdateException>(() => UpdatePackage.DownloadAsync(http, release.Update, msi, _dir, keys: _signer.Keys));
 
         Assert.Equal(UpdateFailure.NoChecksum, ex.Failure);
-        Assert.Equal(0, requests);
+        Assert.Empty(release.Requested);
     }
 
     [Fact]
     public async Task A_failed_download_is_an_update_failure()
     {
-        using var http = new HttpClient(new Handler(_ => new HttpResponseMessage(HttpStatusCode.NotFound)));
+        var release = SignedRelease([1]);
+        release.Files.Remove("WinNUT-ng-3.2.0-x64.msi");
+        using var http = new HttpClient(release.Server());
 
-        var ex = await Assert.ThrowsAsync<UpdateException>(() => UpdatePackage.DownloadAsync(http, Asset("WinNUT-ng-3.2.0-x64.msi", new string('0', 64)), _dir));
+        var ex = await Assert.ThrowsAsync<UpdateException>(() => UpdatePackage.DownloadAsync(http, release.Update, release.Msi, _dir, keys: _signer.Keys));
 
         Assert.Equal(UpdateFailure.Download, ex.Failure);
         Assert.Empty(Directory.GetFiles(_dir));
+    }
+
+    [Fact]
+    public async Task Refuses_a_release_that_is_not_signed_before_downloading()
+    {
+        var release = SignedRelease([1], signed: false);
+        using var http = new HttpClient(release.Server());
+
+        var ex = await Assert.ThrowsAsync<UpdateException>(() => UpdatePackage.DownloadAsync(http, release.Update, release.Msi, _dir, keys: _signer.Keys));
+
+        Assert.Equal(UpdateFailure.NotSigned, ex.Failure);
+        Assert.Empty(release.Requested);
+    }
+
+    [Fact]
+    public async Task Refuses_a_release_signed_by_another_key_before_downloading()
+    {
+        var release = SignedRelease([1]);
+        using var http = new HttpClient(release.Server());
+
+        var ex = await Assert.ThrowsAsync<UpdateException>(() =>
+            UpdatePackage.DownloadAsync(http, release.Update, release.Msi, _dir, keys: new TestSigner().Keys));
+
+        Assert.Equal(UpdateFailure.BadSignature, ex.Failure);
+        Assert.DoesNotContain("WinNUT-ng-3.2.0-x64.msi", release.Requested);
+    }
+
+    [Fact]
+    public async Task The_build_refuses_a_release_signed_by_a_key_it_does_not_carry()
+    {
+        var release = SignedRelease([1]);
+        using var http = new HttpClient(release.Server());
+
+        var ex = await Assert.ThrowsAsync<UpdateException>(() => UpdatePackage.DownloadAsync(http, release.Update, release.Msi, _dir));
+
+        Assert.Equal(UpdateFailure.BadSignature, ex.Failure);
+    }
+
+    [Fact]
+    public async Task Refuses_a_file_replaced_on_GitHub_after_it_was_signed()
+    {
+        // Someone with the GitHub account uploads another MSI: GitHub publishes its SHA-256, but the signed one differs.
+        var release = SignedRelease(Encoding.UTF8.GetBytes("original"));
+        var replaced = Encoding.UTF8.GetBytes("replaced");
+        release.Files["WinNUT-ng-3.2.0-x64.msi"] = replaced;
+        using var http = new HttpClient(release.Server());
+
+        var ex = await Assert.ThrowsAsync<UpdateException>(() =>
+            UpdatePackage.DownloadAsync(http, release.Update, release.Msi with { Sha256 = Sha256(replaced) }, _dir, keys: _signer.Keys));
+
+        Assert.Equal(UpdateFailure.BadSignature, ex.Failure);
+        Assert.DoesNotContain("WinNUT-ng-3.2.0-x64.msi", release.Requested);
+    }
+
+    [Fact]
+    public async Task An_older_release_signature_does_not_pass_for_a_newer_release()
+    {
+        // 3.1.0's signed list, put on a release tagged 3.2.0 with 3.1.0's MSI renamed.
+        var release = SignedRelease([1], listedAs: "WinNUT-ng-3.1.0-x64.msi");
+        using var http = new HttpClient(release.Server());
+
+        var ex = await Assert.ThrowsAsync<UpdateException>(() => UpdatePackage.DownloadAsync(http, release.Update, release.Msi, _dir, keys: _signer.Keys));
+
+        Assert.Equal(UpdateFailure.NotSigned, ex.Failure);
+        Assert.DoesNotContain("WinNUT-ng-3.2.0-x64.msi", release.Requested);
     }
 
     [Theory]
@@ -184,6 +256,39 @@ public sealed class UpdatePackageTests : IDisposable
 
         var ex = Assert.Throws<UpdateException>(() => UpdatePackage.ExtractPortableExe(zipPath, Path.Combine(_dir, "new")));
         Assert.Equal(UpdateFailure.BadPackage, ex.Failure);
+    }
+
+    /// <summary>
+    /// Release 3.2.0 with <paramref name="msi"/>, and a SHA256SUMS that lists it (as <paramref name="listedAs"/>),
+    /// signed by <see cref="_signer"/> unless <paramref name="signed"/> is false.
+    /// </summary>
+    private FakeRelease SignedRelease(byte[] msi, string listedAs = "WinNUT-ng-3.2.0-x64.msi", bool signed = true)
+    {
+        var sums = Encoding.UTF8.GetBytes($"{Sha256(msi)}  {listedAs}\n{new string('0', 64)}  WinNUT-ng-3.2.0-arm64.msi\n");
+        var files = new Dictionary<string, byte[]> { ["WinNUT-ng-3.2.0-x64.msi"] = msi };
+        var assets = new List<UpdateAsset> { Asset("WinNUT-ng-3.2.0-x64.msi", Sha256(msi)) };
+        if (signed)
+        {
+            files["SHA256SUMS"] = sums;
+            files["SHA256SUMS.sig"] = Encoding.ASCII.GetBytes(_signer.Sign(sums));
+            assets.Add(Asset("SHA256SUMS", Sha256(sums)));
+            assets.Add(Asset("SHA256SUMS.sig", null));
+        }
+
+        return new FakeRelease(Update([.. assets]), assets[0], files);
+    }
+
+    /// <summary>A release on a fake GitHub that serves its files by name and notes which were asked for.</summary>
+    private sealed record FakeRelease(UpdateInfo Update, UpdateAsset Msi, Dictionary<string, byte[]> Files)
+    {
+        public List<string> Requested { get; } = [];
+
+        public Handler Server() => new(request =>
+        {
+            var name = request.RequestUri!.Segments[^1];
+            Requested.Add(name);
+            return Files.TryGetValue(name, out var content) ? Bytes(content) : new HttpResponseMessage(HttpStatusCode.NotFound);
+        });
     }
 
     private static UpdateInfo Update(params UpdateAsset[] assets) =>

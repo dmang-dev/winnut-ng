@@ -64,9 +64,29 @@ To check that a download wasn't changed on its way to you, compare its SHA-256 h
 
 `True` means the file is exactly what was published. If you get `False`, delete the file and download it again.
 
+This catches a download that was damaged or swapped on its way to you. From 3.11.0 on, each release is also signed, which catches a release that someone else published; see the next section.
+
+### Checking a release's signature
+
+Each release from 3.11.0 on has two more files: `SHA256SUMS`, the SHA-256 of each of its files, and `SHA256SUMS.sig`, an SSH signature of that list. The key that signs it never goes to GitHub, so someone who took over the GitHub account could publish a release but couldn't sign it. WinNUT-ng checks the signature itself before it installs an update (see [Updating](#updating)).
+
+To check a download by hand, put `SHA256SUMS` and `SHA256SUMS.sig` from the release, and [`release-signers`](src/WinNutNg.Core/Updates/release-signers) (the keys WinNUT-ng carries), in the folder with your download. Then run this in PowerShell (Windows 10 and 11 come with OpenSSH's `ssh-keygen`):
+
+```powershell
+cmd /c "ssh-keygen -Y verify -f release-signers -I winnut-ng -n winnut-ng-release -s SHA256SUMS.sig < SHA256SUMS"
+```
+
+It should print `Good "winnut-ng-release" signature for winnut-ng with ED25519 key SHA256:Ogg/axqTlABY/cSccpYMUPbPdlsq54e7lWNx046IjA8`. Then check that your file is in the signed list, which prints its line:
+
+```powershell
+Select-String (Get-FileHash .\WinNUT-ng-<version>-x64.msi).Hash .\SHA256SUMS
+```
+
+`release-signers` comes from the same GitHub account, so compare the key's fingerprint with the one above, or with an earlier copy of this README. It also holds a spare key, `SHA256:62hy9u4293I2bbOwkLlBdUIaCH2bn9hI0JfE7U8uo5Q`, kept offline for when the release key is lost or has to be replaced. A new key is added to `release-signers`, and released, before it signs anything.
+
 ### Updating
 
-With **Settings → General → Check for new versions every day** on, WinNUT-ng asks GitHub once a day while it runs, and shows a banner when there is a newer release. **About**, in the **More** menu, offers it too, even after you dismiss the banner, or checks when you ask. **Update now** downloads the file for your kind of install and your computer (x64 or ARM64), checks it against the SHA-256 checksum that GitHub publishes for it, and installs it:
+With **Settings → General → Check for new versions every day** on, WinNUT-ng asks GitHub once a day while it runs, and shows a banner when there is a newer release. **About**, in the **More** menu, offers it too, even after you dismiss the banner, or checks when you ask. **Update now** downloads the file for your kind of install and your computer (x64 or ARM64), checks the release's signature and the file's SHA-256 checksum, and installs it:
 
 - **MSI:** runs the new installer with a progress bar. Windows asks for permission, part way through; the banner says so, and if the prompt isn't in front, look for it on the taskbar. The installer closes WinNUT-ng, upgrades it with the features you chose (the service too, if you installed it) and starts it again.
 - **MSI with the service:** the service installs it, as it does its automatic updates, if your account is an administrator's. There is no permission prompt and no installer window: WinNUT-ng closes and starts again once the new version is in. A standard user's **Update now** works as above, with Windows asking for an administrator's password.
@@ -77,7 +97,9 @@ WinNUT-ng doesn't update while a UPS is on battery or has lost its connection, o
 
 In [service mode](#service-mode), an administrator can also turn on **Let the service install new versions every day at** (Settings → General) and pick an hour. At that hour the service looks for a new version and installs it without asking, which suits a computer nobody watches. If a UPS is on battery or out of touch, or a shutdown is pending, it tries again for two hours and otherwise waits for the next day. Windows Installer can't close programs in other users' sessions, so the service asks WinNUT-ng to close in every session first, and starts it there again once the new version is in. A stable version installs only stable releases; a pre-release also installs newer pre-releases. The service's log says what it did.
 
-The checksum catches a download that was damaged or swapped on its way to you. Because the releases aren't code-signed, it can't catch a release published by someone who has taken over the GitHub account, since they would publish matching checksums. The same is true when you download by hand.
+**Update now** and the service install a release only if it is [signed](#checking-a-releases-signature) with one of the keys WinNUT-ng carries, and the file matches both the signed SHA-256 and the one GitHub published. That catches a download that was damaged or swapped on its way to you, and also a release published by someone who has taken over the GitHub account, since the key never goes to GitHub. The file names in the signed list hold the version, so an older release can't pass for a newer one. A release without a valid signature isn't installed: WinNUT-ng says so, and you can download it from the release page and check it by hand. Versions before 3.11.0 can't check signatures; they check GitHub's SHA-256 only, which doesn't catch a release from a taken-over account.
+
+The releases still aren't code-signed (Authenticode), so SmartScreen still warns about a new download.
 
 ## Using it
 

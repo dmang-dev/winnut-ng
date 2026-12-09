@@ -236,6 +236,8 @@
   "Update_DownloadFailed": "Could not download the update: {0}",
   "Update_NoChecksum": "GitHub published no SHA-256 checksum for the update, so WinNUT-ng won't install it. Download it from the release page instead.",
   "Update_ChecksumMismatch": "The download doesn't match the SHA-256 checksum GitHub published, so WinNUT-ng didn't install it. Try again later, or download it from the release page.",
+  "Update_NotSigned": "Release {0} isn't signed, so WinNUT-ng won't install it. If you want it, download it from the release page and check it yourself, as the README explains.",
+  "Update_BadSignature": "The signature of release {0} isn't valid, so WinNUT-ng didn't install it. Someone may have changed the release: don't install it by hand either, and report it on GitHub.",
   "Update_InstallFailed": "Could not install the update: {0}",
   "Update_PortableFailed": "Could not replace WinNUT-ng.exe: {0}\n\nIf it is in a folder that needs administrator rights, download the new version from the release page and replace the file yourself.",
   "Update_MsiFailed": "The installer stopped with error {0}. Its log is at {1}",

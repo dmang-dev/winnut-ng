@@ -236,6 +236,8 @@
   "Update_DownloadFailed": "Không thể tải xuống bản cập nhật: {0}",
   "Update_NoChecksum": "GitHub không công bố mã băm SHA-256 cho bản cập nhật, nên WinNUT-ng sẽ không cài đặt nó. Hãy tải xuống từ trang bản phát hành.",
   "Update_ChecksumMismatch": "Tệp tải xuống không khớp với mã băm SHA-256 mà GitHub công bố, nên WinNUT-ng đã không cài đặt nó. Hãy thử lại sau hoặc tải xuống từ trang bản phát hành.",
+  "Update_NotSigned": "Bản phát hành {0} không được ký, nên WinNUT-ng sẽ không cài đặt. Nếu bạn muốn, hãy tải xuống từ trang bản phát hành và tự kiểm tra như README hướng dẫn.",
+  "Update_BadSignature": "Chữ ký của bản phát hành {0} không hợp lệ, nên WinNUT-ng đã không cài đặt. Có thể ai đó đã thay đổi bản phát hành: đừng tự cài đặt thủ công, và hãy báo cáo trên GitHub.",
   "Update_InstallFailed": "Không thể cài đặt bản cập nhật: {0}",
   "Update_PortableFailed": "Không thể thay thế WinNUT-ng.exe: {0}\n\nNếu tệp nằm trong thư mục cần quyền người quản trị, hãy tải phiên bản mới từ trang bản phát hành và tự thay thế tệp.",
   "Update_MsiFailed": "Trình cài đặt đã dừng với lỗi {0}. Nhật ký nằm tại {1}",
