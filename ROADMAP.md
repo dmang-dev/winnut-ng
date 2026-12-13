@@ -24,7 +24,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.9.0 | Coming back after an outage | Released |
 | 3.10.0 | Other machines, VMs and more ways to be told | Released |
 | 3.11.0 | Trusted updates and fewer false alarms | Released |
-| 3.11.1 | The first signed update, seen working | In testing |
+| 3.11.1 | The first signed update, seen working | Released |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)
@@ -328,7 +328,7 @@ Done:
 - **Ignore a UPS's false flags:** **Status flags to ignore** under each UPS in Settings, for `RB`, `ALARM`, `OVER`, `BYPASS`, `CHRG` and `DISCHRG`; `CAL` stays out too, since it decides whether the UPS is on mains. The monitor leaves ignored flags out of the status everything acts on and keeps them apart, so the service sends them to the app; MQTT, Prometheus, `--status` and programs get `ups.status` as sent. Each reading is compared with the last one as if both ignored the same flags, so saving the setting reports nothing. The hint for *No battery installed!* with a charged battery points to the setting in words, and names winhid only when `driver.version.usb` or `driver.flag.winhid` says so. Tried on the office UPS: the hint, then *Replace battery (ignored)* and *Alarm (ignored)*, a green status and no event on saving.
 - **ntfy and Gotify priority** (after 3.11.0, for the next release): templates take `{priority:4:3}`, the first value for an urgent event and the second otherwise. ntfy's preset keeps the plain-text form and sends `Priority: {priority:4:3}` as a header, rather than moving to ntfy's JSON form as planned: that form needs the topic in the body, which isn't stored encrypted as the URL and headers are. Gotify's sends `{priority:8:5}`.
 
-## 3.11.1: the first signed update, seen working
+## 3.11.1: the first signed update, seen working (released)
 
 A small release whose main job is to be the first update that **Update now** checks the signature of: 3.11.0 can only be tested against a real signed release newer than itself.
 
