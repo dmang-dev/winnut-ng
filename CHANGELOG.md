@@ -8,6 +8,7 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 - **ntfy and Gotify presets** raise the priority of urgent events (low battery, overload, a forced shutdown, shutting down), as Pushover's already did: ntfy sends a `Priority` header, high (4) for urgent events and default (3) otherwise, and Gotify 8 or 5. An action made from the earlier preset keeps its settings; pick the preset again under **Start from** to get the new one.
 
 ### Added
+- **The update log names the signing key:** **Update now** and the service log that a release's signature is valid and the fingerprint of the key that made it, or why they refused the release.
 - **`{priority:4:3}`** in webhook, email and SSH templates writes the first value for an urgent event and the second otherwise, for services that number their priorities in their own way. New text in all 25 languages.
 
 ## [3.11.0] - 2026-12-13

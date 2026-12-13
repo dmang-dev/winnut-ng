@@ -34,12 +34,13 @@ public static class ReleaseSignature
     public static IReadOnlyList<SignerKey> TrustedKeys { get; } = LoadTrustedKeys();
 
     /// <summary>
-    /// The SHA-256 that the release's signed <see cref="SumsFile"/> gives for <paramref name="asset"/>: downloads both
+    /// The SHA-256 that the release's signed <see cref="SumsFile"/> gives for <paramref name="asset"/>, and the key that
+    /// signed it: downloads both
     /// files and checks the signature with <paramref name="keys"/> (<see cref="TrustedKeys"/> if null). Throws
     /// <see cref="UpdateException"/>: <see cref="UpdateFailure.NotSigned"/> if the release lacks them or the file isn't
     /// listed, <see cref="UpdateFailure.BadSignature"/> if the signature doesn't check out.
     /// </summary>
-    public static async Task<string> SignedSha256Async(HttpClient http, UpdateInfo update, UpdateAsset asset,
+    public static async Task<SignedHash> SignedSha256Async(HttpClient http, UpdateInfo update, UpdateAsset asset,
         IReadOnlyList<SignerKey>? keys = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(http);
@@ -54,14 +55,14 @@ public static class ReleaseSignature
 
         var sums = await DownloadSmallAsync(http, sumsAsset, cancellationToken).ConfigureAwait(false);
         var signature = await DownloadSmallAsync(http, signatureAsset, cancellationToken).ConfigureAwait(false);
-        Verify(sums, Encoding.ASCII.GetString(signature), keys ?? TrustedKeys);
+        var signer = Verify(sums, Encoding.ASCII.GetString(signature), keys ?? TrustedKeys);
         var hashes = ParseSums(Encoding.UTF8.GetString(sums));
         if (!hashes.TryGetValue(asset.Name, out var sha256))
         {
             throw new UpdateException(UpdateFailure.NotSigned, $"{asset.Name} isn't in release {update.Version}'s signed {SumsFile}.");
         }
 
-        return sha256;
+        return new SignedHash(sha256, signer);
     }
 
     /// <summary>
@@ -296,6 +297,9 @@ public static class ReleaseSignature
         }
     }
 }
+
+/// <summary>A file's SHA-256 (lower-case hex) from a release's signed list, and the key that signed the list.</summary>
+public sealed record SignedHash(string Sha256, SignerKey Signer);
 
 /// <summary>An Ed25519 public key that signs releases.</summary>
 public sealed class SignerKey(byte[] key)

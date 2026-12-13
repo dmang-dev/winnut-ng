@@ -93,10 +93,11 @@ public sealed class UpdatePackageTests : IDisposable
         var progress = new List<double>();
         using var http = new HttpClient(release.Server());
 
-        var path = await UpdatePackage.DownloadAsync(http, release.Update, release.Msi, _dir, new SyncProgress(progress.Add), _signer.Keys);
+        var download = await UpdatePackage.DownloadAsync(http, release.Update, release.Msi, _dir, new SyncProgress(progress.Add), _signer.Keys);
 
-        Assert.Equal(content, await File.ReadAllBytesAsync(path));
-        Assert.Equal(Path.Combine(_dir, "WinNUT-ng-3.2.0-x64.msi"), path);
+        Assert.Equal(content, await File.ReadAllBytesAsync(download.Path));
+        Assert.Equal(Path.Combine(_dir, "WinNUT-ng-3.2.0-x64.msi"), download.Path);
+        Assert.Equal(_signer.Keys[0].Fingerprint, download.Signer.Fingerprint);
         Assert.Equal(1.0, progress[^1]);
         Assert.Equal(["SHA256SUMS", "SHA256SUMS.sig", "WinNUT-ng-3.2.0-x64.msi"], release.Requested);
     }

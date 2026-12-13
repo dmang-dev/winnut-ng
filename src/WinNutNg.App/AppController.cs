@@ -1160,7 +1160,9 @@ public sealed partial class AppController : IAsyncDisposable
         Main.UpdateMessage = Loc.Format("Update_Downloading", update.Version);
         try
         {
-            var file = await UpdatePackage.DownloadAsync(Downloads, update, asset, Updater.DownloadFolder, new Progress<double>(p => Main.UpdateProgress = p));
+            var download = await UpdatePackage.DownloadAsync(Downloads, update, asset, Updater.DownloadFolder, new Progress<double>(p => Main.UpdateProgress = p));
+            var file = download.Path;
+            LogUpdateSigned(_log, update.Version, download.Signer.Fingerprint);
             Main.UpdateProgress = null;
             Main.UpdateMessage = Loc.Format("Update_Installing", update.Version);
             LogInstallingUpdate(_log, update.Version, kind, file);
@@ -1346,6 +1348,9 @@ public sealed partial class AppController : IAsyncDisposable
 
     [LoggerMessage(LogLevel.Warning, "Update check failed")]
     private static partial void LogUpdateFailed(ILogger logger, Exception ex);
+
+    [LoggerMessage(LogLevel.Information, "Release {Version} is signed by {Fingerprint}, a WinNUT-ng release key")]
+    private static partial void LogUpdateSigned(ILogger logger, string version, string fingerprint);
 
     [LoggerMessage(LogLevel.Information, "Installing WinNUT-ng {Version} ({Kind}) from {File}")]
     private static partial void LogInstallingUpdate(ILogger logger, string version, InstallKind kind, string file);

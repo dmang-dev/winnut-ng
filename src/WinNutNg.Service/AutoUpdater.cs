@@ -240,7 +240,17 @@ internal sealed partial class AutoUpdater : IAsyncDisposable
         // The data folder is open to Administrators and SYSTEM only, so nobody can swap the file between the check and
         // the install.
         DeleteFolder(UpdateFolder);
-        return await UpdatePackage.DownloadAsync(_http, update, asset, UpdateFolder, cancellationToken: ct).ConfigureAwait(false);
+        try
+        {
+            var download = await UpdatePackage.DownloadAsync(_http, update, asset, UpdateFolder, cancellationToken: ct).ConfigureAwait(false);
+            LogSigned(_log, update.Version, download.Signer.Fingerprint);
+            return download.Path;
+        }
+        catch (UpdateException ex) when (ex.Failure is UpdateFailure.NotSigned or UpdateFailure.BadSignature)
+        {
+            LogRefused(_log, update.Version, ex.Message);
+            throw;
+        }
     }
 
     /// <summary>Closes the apps, runs the installer and, if this service is still running afterwards, finishes up.</summary>
@@ -471,6 +481,12 @@ internal sealed partial class AutoUpdater : IAsyncDisposable
     }
 
     private sealed record PendingUpdate(string Version, List<int> Sessions, string Log);
+
+    [LoggerMessage(LogLevel.Information, "Update: release {Version} is signed by {Fingerprint}, a WinNUT-ng release key")]
+    private static partial void LogSigned(ILogger logger, string version, string fingerprint);
+
+    [LoggerMessage(LogLevel.Warning, "Update: refused release {Version}: {Reason}")]
+    private static partial void LogRefused(ILogger logger, string version, string reason);
 
     [LoggerMessage(LogLevel.Information, "Automatic update: holding back, {Reason}")]
     private static partial void LogHeldBack(ILogger logger, string reason);

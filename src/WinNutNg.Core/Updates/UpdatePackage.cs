@@ -82,11 +82,11 @@ public static class UpdatePackage
     /// <summary>
     /// Downloads <paramref name="asset"/> of <paramref name="update"/> into <paramref name="folder"/>, and checks it
     /// against the SHA-256 in the release's signed <see cref="ReleaseSignature.SumsFile"/> and the one GitHub published.
-    /// Returns the file's path; throws <see cref="UpdateException"/> if the release isn't signed by one of
+    /// Returns the file's path and the key that signed the release; throws <see cref="UpdateException"/> if the release isn't signed by one of
     /// <paramref name="keys"/> (<see cref="ReleaseSignature.TrustedKeys"/> if null) or the file doesn't match, and leaves
     /// no file behind then. The signature is checked before the file is downloaded.
     /// </summary>
-    public static async Task<string> DownloadAsync(HttpClient http, UpdateInfo update, UpdateAsset asset, string folder,
+    public static async Task<DownloadedUpdate> DownloadAsync(HttpClient http, UpdateInfo update, UpdateAsset asset, string folder,
         IProgress<double>? progress = null, IReadOnlyList<SignerKey>? keys = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(http);
@@ -98,11 +98,11 @@ public static class UpdatePackage
         }
 
         var signed = await ReleaseSignature.SignedSha256Async(http, update, asset, keys, cancellationToken).ConfigureAwait(false);
-        if (!string.Equals(signed, asset.Sha256, StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(signed.Sha256, asset.Sha256, StringComparison.OrdinalIgnoreCase))
         {
             // The file on GitHub was replaced after the release was signed.
             throw new UpdateException(UpdateFailure.BadSignature,
-                $"{asset.Name} on GitHub isn't the file that was signed: its SHA-256 is {asset.Sha256}, the signed one {signed}.");
+                $"{asset.Name} on GitHub isn't the file that was signed: its SHA-256 is {asset.Sha256}, the signed one {signed.Sha256}.");
         }
 
         if (asset.Url.Scheme != Uri.UriSchemeHttps)
@@ -145,7 +145,7 @@ public static class UpdatePackage
             }
 
             File.Move(partial, target, overwrite: true);
-            return target;
+            return new DownloadedUpdate(target, signed.Signer);
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException)
         {
@@ -169,6 +169,9 @@ public static class UpdatePackage
         return target;
     }
 }
+
+/// <summary>A downloaded update: where the file is, and the key that signed the release.</summary>
+public sealed record DownloadedUpdate(string Path, SignerKey Signer);
 
 /// <summary>When the service installs updates by itself (<see cref="Settings.AutoUpdateSettings"/>).</summary>
 public static class AutoUpdateSchedule
