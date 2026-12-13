@@ -404,7 +404,7 @@
   "Field_WebhookBody": "Corps",
   "Field_WebhookHeaders": "En-têtes",
   "Field_WebhookHeaders_Help": "Un par ligne, sous la forme Nom: valeur. L’URL et les en-têtes sont enregistrés chiffrés.",
-  "Action_Placeholders_Help": "Variables : {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (secondes), {time} (UTC), {detail}, {message} (la phrase de la liste d’activité), {test} et {priority} (1 pour batterie faible, surcharge, arrêt forcé et arrêt en cours, sinon 0). Dans un corps JSON, elles sont échappées pour vous.",
+  "Action_Placeholders_Help": "Variables : {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (secondes), {time} (UTC), {detail}, {message} (la phrase de la liste d’activité), {test} et {priority} (1 pour batterie faible, surcharge, arrêt forcé et arrêt en cours, sinon 0). Dans un corps JSON, elles sont échappées pour vous. Pour les services qui numérotent les priorités à leur façon, {priority:4:3} écrit 4 pour les événements urgents et 3 pour les autres.",
   "Section_Email": "E-mail",
   "Field_EmailServer": "Serveur de messagerie",
   "Field_EmailSecurity": "Sécurité",

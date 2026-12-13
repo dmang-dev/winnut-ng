@@ -106,6 +106,23 @@ public sealed class WebhookTests : IDisposable
     }
 
     [Fact]
+    public async Task The_ntfy_preset_sends_its_title_tags_and_priority_as_headers()
+    {
+        var settings = new WebhookActionSettings();
+        Assert.Single(WebhookPresets.All, p => p.Id == "ntfy").ApplyTo(settings);
+        settings.Url = "https://ntfy.example.test/winnut-topic";
+
+        var result = await SendAsync(settings);
+
+        Assert.Equal(ActionOutcome.Succeeded, result.Outcome);
+        var request = Assert.Single(_handler.Requests);
+        Assert.Equal("Power failure: running on battery.", request.Body);
+        Assert.Equal("Rack \"A\": OnBattery", request.Headers["Title"]);
+        Assert.Equal("electric_plug", request.Headers["Tags"]);
+        Assert.Equal("3", request.Headers["Priority"]);
+    }
+
+    [Fact]
     public async Task A_value_from_the_ups_cannot_add_a_header_line()
     {
         await SendAsync(Hook("https://example.test/", "x", "text/plain", headers: "X-Detail: {detail}"),

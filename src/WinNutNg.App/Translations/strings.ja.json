@@ -404,7 +404,7 @@
   "Field_WebhookBody": "本文",
   "Field_WebhookHeaders": "ヘッダー",
   "Field_WebhookHeaders_Help": "1 行に 1 つずつ、「名前: 値」の形式で入力します。URL とヘッダーは暗号化して保存されます。",
-  "Action_Placeholders_Help": "プレースホルダー: {event}、{ups}、{ups_id}、{status}、{charge}、{runtime} (秒)、{time} (UTC)、{detail}、{message} (「最近のイベント」の一覧に表示される文)、{test}、{priority} (バッテリー残量低下、過負荷、強制シャットダウン、シャットダウン中は 1、それ以外は 0)。JSON の本文では自動的にエスケープされます。",
+  "Action_Placeholders_Help": "プレースホルダー: {event}、{ups}、{ups_id}、{status}、{charge}、{runtime} (秒)、{time} (UTC)、{detail}、{message} (「最近のイベント」の一覧に表示される文)、{test}、{priority} (バッテリー残量低下、過負荷、強制シャットダウン、シャットダウン中は 1、それ以外は 0)。JSON の本文では自動的にエスケープされます。優先度を独自の番号で表すサービス向けに、{priority:4:3} は緊急のイベントでは 4、それ以外では 3 を書き込みます。",
   "Section_Email": "メール",
   "Field_EmailServer": "メール サーバー",
   "Field_EmailSecurity": "セキュリティ",

@@ -404,7 +404,7 @@
   "Field_WebhookBody": "Brödtext",
   "Field_WebhookHeaders": "Rubriker",
   "Field_WebhookHeaders_Help": "En per rad, som Namn: värde. URL:en och rubrikerna lagras krypterade.",
-  "Action_Placeholders_Help": "Platshållare: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (sekunder), {time} (UTC), {detail}, {message} (meningen som listan Senaste händelser visar), {test} och {priority} (1 vid låg batterinivå, överbelastning, tvingad avstängning och när datorn stängs av, annars 0). I en JSON-brödtext kodas de automatiskt så att de blir giltig JSON.",
+  "Action_Placeholders_Help": "Platshållare: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (sekunder), {time} (UTC), {detail}, {message} (meningen som listan Senaste händelser visar), {test} och {priority} (1 vid låg batterinivå, överbelastning, tvingad avstängning och när datorn stängs av, annars 0). I en JSON-brödtext kodas de automatiskt så att de blir giltig JSON. För tjänster som numrerar prioriteter på sitt eget sätt skriver {priority:4:3} 4 för de brådskande händelserna och 3 för de andra.",
   "Section_Email": "E-post",
   "Field_EmailServer": "E-postserver",
   "Field_EmailSecurity": "Säkerhet",

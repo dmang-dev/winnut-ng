@@ -114,6 +114,39 @@ public sealed class RemoteAndGuestsTests : IAsyncLifetime
         Assert.Equal("application/vnd.microsoft.card.adaptive", card.RootElement.GetProperty("attachments")[0].GetProperty("contentType").GetString());
     }
 
+    [Theory]
+    [InlineData("{priority:4:3}", UpsEventKind.LowBattery, "4")]
+    [InlineData("{priority:4:3}", UpsEventKind.OnBattery, "3")]
+    [InlineData("{priority:high:default}", UpsEventKind.ShutdownStarting, "high")]
+    [InlineData("{PRIORITY:8:5}", UpsEventKind.OnLine, "5")]
+    [InlineData("{priority::-1}", UpsEventKind.LowBattery, "")]
+    [InlineData("{test:yes:no}", UpsEventKind.OnLine, "no")]
+    [InlineData("{ups:a:b}", UpsEventKind.OnLine, "{ups:a:b}")]
+    [InlineData("{nothing:a:b}", UpsEventKind.OnLine, "{nothing:a:b}")]
+    [InlineData("{priority:4 :3}", UpsEventKind.LowBattery, "{priority:4 :3}")]
+    [InlineData("{\"priority\":5}", UpsEventKind.LowBattery, "{\"priority\":5}")]
+    public void Priority_can_be_written_as_a_service_numbers_it(string template, UpsEventKind kind, string expected)
+    {
+        Assert.Equal(expected, ActionTemplate.Expand(template, Context(kind)));
+    }
+
+    [Theory]
+    [InlineData(UpsEventKind.LowBattery, "4", 8)]
+    [InlineData(UpsEventKind.BeforeShutdown, "4", 8)]
+    [InlineData(UpsEventKind.OnBattery, "3", 5)]
+    [InlineData(UpsEventKind.OnLine, "3", 5)]
+    public void Ntfy_and_Gotify_presets_raise_the_priority_of_urgent_events(UpsEventKind kind, string ntfy, int gotify)
+    {
+        var ntfyPreset = Assert.Single(WebhookPresets.All, p => p.Id == "ntfy");
+        var header = Assert.Single(WebhookSender.ParseHeaders(ntfyPreset.Headers)!, h => h.Name == "Priority");
+        Assert.Equal(ntfy, ActionTemplate.Expand(header.Value, Context(kind)));
+        Assert.StartsWith("https://ntfy.sh/<topic>", ntfyPreset.UrlPattern, StringComparison.Ordinal);
+
+        var gotifyPreset = Assert.Single(WebhookPresets.All, p => p.Id == "gotify");
+        using var json = JsonDocument.Parse(ActionTemplate.Expand(gotifyPreset.Body, Context(kind, "Rack \"A\""), ActionTemplate.JsonEscape));
+        Assert.Equal(gotify, json.RootElement.GetProperty("priority").GetInt32());
+    }
+
     // SSH
 
     [Theory]

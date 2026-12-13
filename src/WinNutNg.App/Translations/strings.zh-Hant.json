@@ -404,7 +404,7 @@
   "Field_WebhookBody": "本文",
   "Field_WebhookHeaders": "標頭",
   "Field_WebhookHeaders_Help": "每行一個，格式為 名稱: 值。URL 和標頭會加密儲存。",
-  "Action_Placeholders_Help": "預留位置：{event}、{ups}、{ups_id}、{status}、{charge}、{runtime}（秒）、{time}（UTC）、{detail}、{message}（活動清單中的那句話）、{test} 和 {priority}（電池電量低、過載、強制關機和正在關機時為 1，否則為 0）。在 JSON 本文中會自動逸出。",
+  "Action_Placeholders_Help": "預留位置：{event}、{ups}、{ups_id}、{status}、{charge}、{runtime}（秒）、{time}（UTC）、{detail}、{message}（活動清單中的那句話）、{test} 和 {priority}（電池電量低、過載、強制關機和正在關機時為 1，否則為 0）。在 JSON 本文中會自動逸出。對於以自己方式編號優先順序的服務，{priority:4:3} 在緊急事件時寫入 4，其他時候寫入 3。",
   "Section_Email": "電子郵件",
   "Field_EmailServer": "郵件伺服器",
   "Field_EmailSecurity": "安全性",

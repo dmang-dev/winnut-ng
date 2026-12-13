@@ -404,7 +404,7 @@
   "Field_WebhookBody": "Inhalt",
   "Field_WebhookHeaders": "Header",
   "Field_WebhookHeaders_Help": "Einer pro Zeile, als Name: Wert. URL und Header werden verschlüsselt gespeichert.",
-  "Action_Placeholders_Help": "Platzhalter: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (Sekunden), {time} (UTC), {detail}, {message} (der Satz aus der Aktivitätsliste), {test} und {priority} (1 bei schwacher Batterie, Überlast, erzwungenem Herunterfahren und beim Herunterfahren, sonst 0). In einem JSON-Inhalt werden sie automatisch maskiert.",
+  "Action_Placeholders_Help": "Platzhalter: {event}, {ups}, {ups_id}, {status}, {charge}, {runtime} (Sekunden), {time} (UTC), {detail}, {message} (der Satz aus der Aktivitätsliste), {test} und {priority} (1 bei schwacher Batterie, Überlast, erzwungenem Herunterfahren und beim Herunterfahren, sonst 0). In einem JSON-Inhalt werden sie automatisch maskiert. Für Dienste, die Prioritäten anders nummerieren, schreibt {priority:4:3} bei den dringenden Ereignissen 4 und sonst 3.",
   "Section_Email": "E-Mail",
   "Field_EmailServer": "Mailserver",
   "Field_EmailSecurity": "Sicherheit",
