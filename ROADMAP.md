@@ -24,7 +24,7 @@ Where WinNUT-ng is going, release by release. The research behind it (upstream i
 | 3.9.0 | Coming back after an outage | Released |
 | 3.10.0 | Other machines, VMs and more ways to be told | Released |
 | 3.11.0 | Trusted updates and fewer false alarms | Released |
-| 3.11.1 | The first signed update, seen working | Planned |
+| 3.11.1 | The first signed update, seen working | In testing |
 | After 3.7.0 | Real-world tests and what else is open | Planned |
 
 ## 3.0.0-alpha.3: make shutdown decisions trustworthy (released)

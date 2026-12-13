@@ -4,6 +4,10 @@ All notable changes to WinNUT-ng are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [3.11.1] - 2026-12-13
+
+Urgent events stand out on ntfy and Gotify, and the update log names the key that signed the release. It is also the first release that 3.11.0 updates to with its signature checked.
+
 ### Changed
 - **ntfy and Gotify presets** raise the priority of urgent events (low battery, overload, a forced shutdown, shutting down), as Pushover's already did: ntfy sends a `Priority` header, high (4) for urgent events and default (3) otherwise, and Gotify 8 or 5. An action made from the earlier preset keeps its settings; pick the preset again under **Start from** to get the new one.
 
@@ -402,7 +406,8 @@ First preview of WinNUT-ng, a rewrite of [WinNUT-Client](https://github.com/nutd
 ### Known issues
 - This build checks for updates on `nutdotnet/WinNUT-Client`, so it never finds WinNUT-ng releases. Download 3.0.0-alpha.2 by hand.
 
-[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.11.0...HEAD
+[Unreleased]: https://github.com/dmang-dev/winnut-ng/compare/v3.11.1...HEAD
+[3.11.1]: https://github.com/dmang-dev/winnut-ng/compare/v3.11.0...v3.11.1
 [3.11.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0...v3.11.0
 [3.10.0]: https://github.com/dmang-dev/winnut-ng/compare/v3.9.0...v3.10.0
 [3.10.0-rc.4]: https://github.com/dmang-dev/winnut-ng/compare/v3.10.0-rc.3...v3.10.0-rc.4
