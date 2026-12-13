@@ -338,6 +338,7 @@ A small release whose main job is to be the first update that **Update now** che
   1. Before 3.11.1: update from 3.10.0-rc.4 to 3.11.0 with **Update now**. That is also the first real run of rc.4's service-mode install (no permission prompt, no installer window), and of the update from a version that checks only GitHub's SHA-256.
   2. Cut 3.11.1: tag, CI's draft, `tools/sign_release.py 3.11.1`, `--check`, notes, publish. Never publish before signing.
   3. **Update now** on 3.11.0: the service's log should name the release key's fingerprint, then install as in step 1, and the app should come back as 3.11.1.
+- Tried on 2026-12-12 with the log line: a portable build labelled 3.10.0 found the published 3.11.0, logged *Release 3.11.0 is signed by SHA256:Ogg/axqT…*, replaced its exe and came back as 3.11.0. This development machine's installed copy is on 3.11.0 too, so step 1 is done; step 3 is still to see.
 - Refusals (an unsigned release, another key, a replaced file) stay covered by the tests and by the check of a build labelled rc.3 against the unsigned rc.4; no unsigned release is published to try them.
 
 ## After 3.7.0: real-world tests and what else is open
